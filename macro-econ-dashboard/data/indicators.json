@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-11-28",
+  "update_time": "2026-11-29",
   "frequency_policy": {
     "daily": [
       "dr007",
@@ -114,13 +114,13 @@
     },
     "gold": {
       "name": "黄金",
-      "pct_5y": 77,
-      "pct_10y": 88,
-      "note": "近5年分位77%，处相对高位",
+      "pct_5y": 78,
+      "pct_10y": 89,
+      "note": "近5年分位78%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -17.5756,
-        "dd_52w_pct": -31.5659,
-        "mom_3m_pct": -19.6539,
+        "ma200_dev_pct": -16.9238,
+        "dd_52w_pct": -31.0225,
+        "mom_3m_pct": -19.0159,
         "date": "2026-11-27",
         "caliber": "price",
         "approx": false
@@ -132,9 +132,9 @@
       "pct_10y": 100,
       "note": "近5年分位100%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -11.2268,
-        "dd_52w_pct": -18.9094,
-        "mom_3m_pct": -15.925,
+        "ma200_dev_pct": -9.8893,
+        "dd_52w_pct": -17.6821,
+        "mom_3m_pct": -14.6525,
         "date": "2026-11-27",
         "caliber": "price",
         "approx": false
