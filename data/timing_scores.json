@@ -23735,9 +23735,7 @@
             "synced_at": "2026-11-29"
           },
           "last_updated": "2026-11-27",
-          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
-          "data_source": "akshare",
-          "collect_time": "2026-11-29T11:51:04"
+          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -23846,6 +23844,10 @@
             },
             {
               "date": "2026-11-28",
+              "value": 31.77
+            },
+            {
+              "date": "2026-11-29",
               "value": 31.77
             }
           ],
@@ -24272,6 +24274,10 @@
             },
             {
               "date": "2026-11-28",
+              "value": 1.59
+            },
+            {
+              "date": "2026-11-29",
               "value": 1.59
             }
           ],
@@ -66650,6 +66656,10 @@
             {
               "date": "2026-11-28",
               "value": 3.25
+            },
+            {
+              "date": "2026-11-29",
+              "value": 3.25
             }
           ],
           "_history_meta": {
@@ -97695,6 +97705,10 @@
             {
               "date": "2026-11-28",
               "value": 7.54
+            },
+            {
+              "date": "2026-11-29",
+              "value": 7.54
             }
           ],
           "_history_meta": {
@@ -99575,7 +99589,7 @@
           "week_change": "-146亿",
           "score": 50,
           "sub_weight": 0,
-          "note": "【P1-10④】外资流卡位替代：沪市融资余额（深市仅单日查询无法历史回填），周变化=杠杆资金进出方向",
+          "note": "【P1-10④】外资流卡位替代：沪市融资余额（深市仅单日查询无法历史回填），周变化=杠杆资金进出方向｜源暂断·继承上期",
           "as_of": "2026-11-27",
           "freq": "日频",
           "history": [
@@ -100580,7 +100594,8 @@
               "value": 11062.0
             }
           ],
-          "description": "沪市融资融券余额绝对水平(参考权重0)。持续上行=杠杆资金进场，快速下行=去杠杆风险。"
+          "description": "沪市融资融券余额绝对水平(参考权重0)。持续上行=杠杆资金进场，快速下行=去杠杆风险。",
+          "stale_inherited": true
         },
         "new_fund": {
           "name": "新发基金热度",
@@ -102018,6 +102033,10 @@
             },
             {
               "date": "2026-11-28",
+              "value": 2.1
+            },
+            {
+              "date": "2026-11-29",
               "value": 2.1
             }
           ],
@@ -112812,6 +112831,10 @@
             },
             {
               "date": "2026-11-28",
+              "value": 1.6
+            },
+            {
+              "date": "2026-11-29",
               "value": 1.6
             }
           ],
@@ -126891,6 +126914,10 @@
             {
               "date": "2026-11-28",
               "value": 7.54
+            },
+            {
+              "date": "2026-11-29",
+              "value": 7.54
             }
           ],
           "_history_meta": {
@@ -127529,13 +127556,11 @@
           "_history_meta": {
             "source": "inherited external history (1 pts)",
             "inherited_at": "2026-10-17"
-          },
-          "data_source": "akshare",
-          "collect_time": "2026-11-29T11:51:04"
+          }
         },
         "industry_concentration": {
           "name": "行业成交集中度",
-          "value": "HHI=933@2026-10-18（派生）",
+          "value": 933.4,
           "score": 61,
           "sub_weight": 35,
           "bottom_threshold": "前三行业<25%",
@@ -129463,9 +129488,7 @@
             "source": "sw_l1_industry_turnover_20w_momentum (申万HHI 20周动量)",
             "restored_at": "2026-10-14",
             "original_count": 228
-          },
-          "data_source": "derived_from_hhi",
-          "collect_time": "2026-11-29T11:51:04"
+          }
         },
         "csi1000_hs300_ratio": {
           "name": "中证1000/沪深300比值",
@@ -132635,7 +132658,7 @@
     "current": "normal",
     "since": null,
     "target_equity": null,
-    "weekly_change": 0.9,
+    "weekly_change": 1.1,
     "trigger_reason": ""
   },
   "p1_6_state": {
@@ -132657,7 +132680,7 @@
       "fed_funds 3.88% > 3月前 3.63% + 10.0bp（加息周期确认）",
       "累计加息概率100%>85%（概率单路·A1）"
     ],
-    "as_of": "2026-11-28",
+    "as_of": "2026-11-29",
     "cooldown_until": null,
     "growth_ban": [
       "创业板指",
@@ -132669,7 +132692,7 @@
     "fomc_auto": false
   },
   "global_dominance": {
-    "as_of": "2026-11-28",
+    "as_of": "2026-11-29",
     "thresholds": {
       "a_hike_slope_or_qt": {
         "met": false,
@@ -132710,7 +132733,7 @@
     "note": "F3④ 全球主导权仲裁（主人裁决 2026-10-23 B1+豁免）：≥2/3 满足→仓位上限25%+冻结全部加仓触发器；R7 has_catalyst=true 时保留 A 段左侧布局（其余加仓仍冻结）。数据缺失腿按未知处理不计满足。"
   },
   "catalyst_state": {
-    "asof": "2026-11-28",
+    "asof": "2026-11-29",
     "policy": {
       "pass": false,
       "manual_pivot": false,
@@ -132739,9 +132762,9 @@
     }
   },
   "r7_state": {
-    "as_of": "2026-11-28",
-    "position_pct": 50.0,
-    "position_zone": "high",
+    "as_of": "2026-11-29",
+    "position_pct": 47.2,
+    "position_zone": "normal",
     "window_n": 36,
     "ref_anchor": "rolling_36m_completed",
     "ref_span": "2023-10→2026-09",
@@ -132752,9 +132775,9 @@
       "decline_3m_pct": -14.9,
       "monthly_neg_streak": 3
     },
-    "conflict": null,
-    "verdict": "按既有框架（P1-7/P1-9 信号）",
-    "verdict_ref": "非冲突分档区",
+    "conflict": "A",
+    "verdict": "趋势优先（价值陷阱）",
+    "verdict_ref": "2021-22 趋势空仓避过 -41%",
     "catalyst_coupling": {
       "zone_active": false,
       "has_catalyst": false,
