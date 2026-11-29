@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-11-28",
+  "update_time": "2026-11-29",
   "us_stock": {
     "shiller_pe": {
       "value": null,
@@ -5406,7 +5406,7 @@
   },
   "gold": {
     "price_usd": {
-      "value": 3639.6001,
+      "value": 3668.5,
       "history": [
         {
           "date": "2026-09-03",
@@ -5646,7 +5646,7 @@
         },
         {
           "date": "2026-11-27",
-          "value": 3639.6001
+          "value": 3668.5
         }
       ]
     },
@@ -6684,7 +6684,7 @@
   },
   "commodity": {
     "copper": {
-      "price": 12162.889,
+      "price": 12346.9745,
       "inventory": null,
       "history": [
         {
@@ -6925,7 +6925,7 @@
         },
         {
           "date": "2026-11-27",
-          "value": 12162.889
+          "value": 12346.9745
         }
       ]
     },
