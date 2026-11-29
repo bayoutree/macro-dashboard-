@@ -15477,16 +15477,16 @@
       "liquidity": {
         "state": "紧流动性",
         "icon": "🔴",
-        "desc": "Fed目标区间中值=3.875%（3.75~4.0%，fed_watch 2026-11-28）；2Y美债=4.61%（近5年分位79%，紧）",
+        "desc": "Fed目标区间中值=3.875%（3.75~4.0%，fed_watch 2026-11-29）；2Y美债=4.61%（近5年分位79%，紧）",
         "score": 1,
         "reasons": [
-          "Fed目标区间中值=3.875%（3.75~4.0%，fed_watch 2026-11-28）；2Y美债=4.61%（近5年分位79%，紧）"
+          "Fed目标区间中值=3.875%（3.75~4.0%，fed_watch 2026-11-29）；2Y美债=4.61%（近5年分位79%，紧）"
         ],
         "target_rate_mid": {
           "name": "Fed目标区间中值",
           "value": 3.875,
           "unit": "%",
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "decimals": 2,
           "source": "data/fed_watch.json (CME FedWatch target_range)"
         },
