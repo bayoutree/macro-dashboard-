@@ -53,6 +53,18 @@ SCRIPTS = [
 ]
 
 
+# [2026-11-29 可选脚本隔离] 数据源在 GitHub 海外 runner 上不可达时（legulegu.com 等
+# 国内站点常 ConnectTimeout），失败只降级告警、不阻断整批入库。
+# 事故背景：2026-11-28 daily_update 因 collect_stock_anchor_history.py 单点
+# legulegu.com 超时 exit 1 -> 后面 SSOT/删史门禁/commit/push 全部 skipped，
+# 其余 19 个脚本成功采集的数据一条都没入库。缺的只是两张周频卡的尾点，
+# 代价却是整批数据丢失，不划算。
+# 原则不变：关键脚本失败仍然 exit 1 亮红（2026-11-12 裁决保留）。
+OPTIONAL_SCRIPTS = {
+    "collect_stock_anchor_history.py",  # 乐咕乐股周频，仅影响 capital_flow 两张卡
+}
+
+
 def run_script(script_name, description):
     """执行单个脚本，返回 (成功, 耗时, 错误信息)"""
     script_path = SCRIPTS_DIR / script_name
@@ -110,7 +122,12 @@ def main():
     logger.info("📊 执行摘要")
     logger.info(f"{'='*60}")
     for r in results:
-        status = "✅" if r["success"] else "❌"
+        if r["success"]:
+            status = "✅"
+        elif r["script"] in OPTIONAL_SCRIPTS:
+            status = "⚠️ "  # 可选脚本降级：保留旧数据，不阻断入库
+        else:
+            status = "❌"
         logger.info(f"  {status} {r['description']:30s} {r['elapsed']:6.1f}s  {r.get('error', '') or ''}")
 
     logger.info(f"\n总计: {success_count}/{len(results)} 成功, 耗时 {total_time:.1f}s")
@@ -118,15 +135,33 @@ def main():
     if success_count == len(results):
         logger.info("🎉 所有数据更新成功!")
     else:
-        failed = [r["script"] for r in results if not r["success"]]
-        logger.error(f"❌ {len(failed)} 个脚本执行失败: " + ", ".join(failed))
+        _hard = [r["script"] for r in results
+                 if not r["success"] and r["script"] not in OPTIONAL_SCRIPTS]
+        _soft = [r["script"] for r in results
+                 if not r["success"] and r["script"] in OPTIONAL_SCRIPTS]
+        if _hard:
+            logger.error(f"❌ {len(_hard)} 个关键脚本执行失败: " + ", ".join(_hard))
+        if _soft:
+            logger.warning(f"⚠️ {len(_soft)} 个可选脚本降级: " + ", ".join(_soft))
 
     # [2026-11-12 修复] 原实现失败只 warning、退出码仍 0，CI 认为整批成功，
     # 失败脚本被静默吞掉（缺数无人知）。改为非零退出，让 CI 亮红。
-    if success_count != len(results):
-        _failed = [r["script"] for r in results if not r["success"]]
-        logger.error("批次失败，退出码 1。失败脚本：" + ", ".join(_failed))
+    # [2026-11-29 修订] 区分关键/可选：关键脚本失败才 exit 1；
+    # 可选脚本（OPTIONAL_SCRIPTS）失败降级为告警，数据照常入库，避免单点外网
+    # 抖动把整批采集成果一起丢掉。降级项会在摘要里标 ⚠️ 并写入 job summary 级日志。
+    _failed = [r for r in results if not r["success"]]
+    _critical = [r["script"] for r in _failed if r["script"] not in OPTIONAL_SCRIPTS]
+    _degraded = [r["script"] for r in _failed if r["script"] in OPTIONAL_SCRIPTS]
+
+    if _critical:
+        logger.error("批次失败，退出码 1。关键脚本失败：" + ", ".join(_critical))
+        if _degraded:
+            logger.warning("另有个可选脚本降级：" + ", ".join(_degraded))
         sys.exit(1)
+
+    if _degraded:
+        logger.warning("⚠️ 可选脚本降级不阻断入库（相关指标沿用上一轮数据）；"
+                       "若连续多日降级，请检查该数据源在 runner 网络下是否可达。")
 
     # 检查输出文件
     expected_files = [
