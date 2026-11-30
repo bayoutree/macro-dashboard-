@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "update_time": "2026-11-30T22:17:22+08:00",
+    "update_time": "2026-12-01T05:06:43+08:00",
     "data_freshness_score": 81,
     "assessment_date": "2026-11-11",
     "version": "3.0",
@@ -47804,11 +47804,15 @@
               {
                 "date": "2026-11-26",
                 "value": 0.99
+              },
+              {
+                "date": "2026-11-27",
+                "value": 0.97
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
             "unit": "%",
-            "current": 0.99
+            "current": 0.97
           },
           "realized_volatility": {
             "name": " realized波动率(VIX 3M)",
@@ -48629,7 +48633,7 @@
               "frequency": "daily"
             },
             "description": "市场波动率，低波环境=风险偏好稳定",
-            "last_updated": "2026-11-28",
+            "last_updated": "2026-11-30",
             "frequency": "daily",
             "history": [
               {
@@ -49651,10 +49655,14 @@
               {
                 "date": "2026-11-27",
                 "value": 31.71
+              },
+              {
+                "date": "2026-11-30",
+                "value": 32.47
               }
             ],
             "source_url": "https://www.cboe.com/",
-            "current": 31.71
+            "current": 32.47
           },
           "cn_real_rate": {
             "name": "实际利率(1Y存款-CPI)",

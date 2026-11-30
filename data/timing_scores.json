@@ -2513,7 +2513,7 @@
         },
         "break_net_rate": {
           "name": "破净率",
-          "value": 11.77,
+          "value": 11.27,
           "unit": "%",
           "score": 25,
           "sub_weight": 25,
@@ -23728,16 +23728,20 @@
             {
               "date": "2026-11-27",
               "value": 11.77
+            },
+            {
+              "date": "2026-11-30",
+              "value": 11.27
             }
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
             "synced_at": "2026-11-30"
           },
-          "last_updated": "2026-11-27",
+          "last_updated": "2026-11-30",
           "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
           "data_source": "sina",
-          "collect_time": "2026-11-30T14:19:11"
+          "collect_time": "2026-11-30T21:07:54"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -127599,7 +127603,7 @@
             "inherited_at": "2026-10-17"
           },
           "data_source": "sina",
-          "collect_time": "2026-11-30T14:19:11"
+          "collect_time": "2026-11-30T21:07:54"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
@@ -129533,7 +129537,7 @@
             "original_count": 228
           },
           "data_source": "derived_from_hhi",
-          "collect_time": "2026-11-30T14:19:11"
+          "collect_time": "2026-11-30T21:07:54"
         },
         "csi1000_hs300_ratio": {
           "name": "中证1000/沪深300比值",
