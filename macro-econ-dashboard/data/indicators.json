@@ -73,7 +73,7 @@
     "us_stock": {
       "name": "美股(标普500)",
       "pct_5y": 89,
-      "pct_10y": 94,
+      "pct_10y": 95,
       "note": "近5年分位89%，处相对高位",
       "trend": {
         "ma200_dev_pct": -0.7721,
@@ -90,9 +90,9 @@
       "pct_10y": 98,
       "note": "近5年分位95%，处相对高位",
       "trend": {
-        "ma200_dev_pct": 6.7186,
-        "dd_52w_pct": -7.1361,
-        "mom_3m_pct": 3.657,
+        "ma200_dev_pct": 6.9783,
+        "dd_52w_pct": -6.9102,
+        "mom_3m_pct": 3.9092,
         "date": "2026-11-30",
         "caliber": "yield",
         "approx": false
@@ -104,9 +104,9 @@
       "pct_10y": 86,
       "note": "近5年分位72%，处相对高位",
       "trend": {
-        "ma200_dev_pct": 4.1589,
-        "dd_52w_pct": 0.0,
-        "mom_3m_pct": 4.9492,
+        "ma200_dev_pct": 4.1928,
+        "dd_52w_pct": -0.0,
+        "mom_3m_pct": 4.9834,
         "date": "2026-11-30",
         "caliber": "price",
         "approx": false
@@ -118,9 +118,9 @@
       "pct_10y": 88,
       "note": "近5年分位77%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -16.988,
-        "dd_52w_pct": -31.1785,
-        "mom_3m_pct": -18.3265,
+        "ma200_dev_pct": -17.2974,
+        "dd_52w_pct": -31.4361,
+        "mom_3m_pct": -18.6322,
         "date": "2026-11-30",
         "caliber": "price",
         "approx": false
@@ -132,9 +132,9 @@
       "pct_10y": 100,
       "note": "近5年分位100%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -10.6399,
-        "dd_52w_pct": -18.3876,
-        "mom_3m_pct": -15.7883,
+        "ma200_dev_pct": -10.7681,
+        "dd_52w_pct": -18.5052,
+        "mom_3m_pct": -15.9096,
         "date": "2026-11-30",
         "caliber": "price",
         "approx": false
@@ -15477,16 +15477,16 @@
       "liquidity": {
         "state": "紧流动性",
         "icon": "🔴",
-        "desc": "Fed目标区间中值=3.875%（3.75~4.0%，fed_watch 2026-11-29）；2Y美债=4.61%（近5年分位79%，紧）",
+        "desc": "Fed目标区间中值=3.875%（3.75~4.0%，fed_watch 2026-11-30）；2Y美债=4.61%（近5年分位79%，紧）",
         "score": 1,
         "reasons": [
-          "Fed目标区间中值=3.875%（3.75~4.0%，fed_watch 2026-11-29）；2Y美债=4.61%（近5年分位79%，紧）"
+          "Fed目标区间中值=3.875%（3.75~4.0%，fed_watch 2026-11-30）；2Y美债=4.61%（近5年分位79%，紧）"
         ],
         "target_rate_mid": {
           "name": "Fed目标区间中值",
           "value": 3.875,
           "unit": "%",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "decimals": 2,
           "source": "data/fed_watch.json (CME FedWatch target_range)"
         },
@@ -18133,25 +18133,13 @@
           "caliber": "10Y 美债收益率 %"
         },
         "hy_spread": {
-          "value": 3.77,
+          "value": 3.68,
           "unit": "%",
-          "change": 0.0,
-          "pct_5y": 97,
-          "pct_10y": 97,
-          "date": "2026-11-26",
+          "change": -0.09,
+          "pct_5y": 95,
+          "pct_10y": 95,
+          "date": "2026-11-27",
           "history": [
-            {
-              "date": "2023-11-28",
-              "value": 3.9
-            },
-            {
-              "date": "2023-11-29",
-              "value": 3.8
-            },
-            {
-              "date": "2023-11-30",
-              "value": 3.84
-            },
             {
               "date": "2023-12-01",
               "value": 3.87
@@ -21283,6 +21271,10 @@
             {
               "date": "2026-11-26",
               "value": 3.77
+            },
+            {
+              "date": "2026-11-27",
+              "value": 3.68
             }
           ],
           "name": "HY信用利差(HY OAS)",
@@ -25800,9 +25792,9 @@
           "caliber": "2Y 美债收益率 %"
         },
         "dxy": {
-          "value": 104.353,
+          "value": 104.39,
           "unit": "",
-          "change": 0.343,
+          "change": 0.38,
           "pct_5y": 72,
           "pct_10y": 86,
           "date": "2026-11-30",
@@ -30845,7 +30837,7 @@
             },
             {
               "date": "2026-11-30",
-              "value": 104.353
+              "value": 104.39
             }
           ],
           "name": "美元指数DXY",
