@@ -18,6 +18,7 @@ CIO 曾建议改用 S&P Global 美国制造业 PMI 另立 sp_mfg_pmi（标注断
 import json
 import re
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -28,6 +29,16 @@ OUT = DATA_DIR / "ism_pmi.json"
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+
+# [2026-11-30] PR Newswire 对 GitHub Actions 数据中心 IP 会间歇性返 403（同一分钟内
+# 11:51 那次 200、16:47 那次 403）。轮换 UA + 退避重试能救回一部分，救不回就降级。
+UA_POOL = [
+    UA,
+    ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
+     "(KHTML, like Gecko) Version/17.4 Safari/605.1.15"),
+    ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+     "(KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"),
+]
 MON = {m: i + 1 for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june",
      "july", "august", "september", "october", "november", "december"])}
@@ -37,18 +48,34 @@ URL_RE = re.compile(
     r"-ism-manufacturing-pmi-report-\d+\.html")
 
 
+def _get_with_retry(url, attempts=3, timeout=30):
+    """带 UA 轮换与退避的 GET。返回 (response, err)；三次都失败返回 (None, err)。"""
+    last = None
+    for i in range(attempts):
+        try:
+            r = requests.get(url, headers={"User-Agent": UA_POOL[i % len(UA_POOL)]}, timeout=timeout)
+            if r.status_code == 200:
+                return r, None
+            last = f"status={r.status_code}"
+            if r.status_code == 404:
+                return r, last  # 404 不重试，页面确实不存在
+        except Exception as e:
+            last = f"{type(e).__name__}: {e}"
+        if i < attempts - 1:
+            time.sleep(3 * (i + 1))
+    return None, last
+
+
 def fetch_prnewswire(max_pages=6):
     """抓 PR Newswire 的 ISM 组织页，从稿 URL 提取 (数据月, 值)。"""
     found = {}
+    last_err = None
     for page in range(1, max_pages + 1):
         url = f"https://www.prnewswire.com/news/institute-for-supply-management/?page={page}"
-        try:
-            r = requests.get(url, headers={"User-Agent": UA}, timeout=30)
-        except Exception as e:
-            print(f"  ⚠️ page{page} 请求失败 {type(e).__name__}: {e}")
-            break
-        if r.status_code != 200:
-            print(f"  ⚠️ page{page} status={r.status_code}")
+        r, err = _get_with_retry(url)
+        if r is None or r.status_code != 200:
+            last_err = err or f"status={getattr(r, 'status_code', '?')}"
+            print(f"  ⚠️ page{page} 取不到（{last_err}），重试后仍失败")
             break
         hits = URL_RE.findall(r.text)
         if not hits:
@@ -59,7 +86,7 @@ def fetch_prnewswire(max_pages=6):
             val = float(raw_v.replace("-", "."))
             found[f"{year}-{MON[mon]:02d}"] = val
         print(f"  page{page}: +{len(hits)} 稿（累计 {len(found)} 个月）")
-    return found
+    return found, last_err
 
 
 def fetch_akshare_history():
@@ -98,9 +125,15 @@ def fetch_akshare_history():
 
 def main():
     print("📡 ISM 美国制造业 PMI 采集（PR Newswire 官方稿分发）")
-    prn = fetch_prnewswire()
+    prn, prn_err = fetch_prnewswire()
     if not prn:
-        print("❌ 未从 PR Newswire 取到任何稿件，中止（不写空文件）")
+        # [2026-11-30] 区分「真没稿」与「取不到」：
+        # 取不到（403/超时）且本地存档完好时，保留上一轮序列、退出码 2 降级，
+        # 不再 exit 1 —— 否则一个反爬 403 就能把另外 19 个脚本采到的数据一起挡在门外。
+        if OUT.exists():
+            print(f"⚠️ PR Newswire 取不到（{prn_err}），本地存档存在 → 保留既有序列，本轮降级跳过")
+            sys.exit(2)
+        print(f"❌ 未从 PR Newswire 取到任何稿件（{prn_err}），且无本地存档，中止")
         sys.exit(1)
     hist = fetch_akshare_history()
     # [2026-11-19 删史防线] akshare macro_usa_ism_pmi 已随金十源整体移除（1.20.42+），

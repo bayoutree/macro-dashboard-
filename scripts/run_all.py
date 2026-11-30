@@ -62,6 +62,10 @@ SCRIPTS = [
 # 原则不变：关键脚本失败仍然 exit 1 亮红（2026-11-12 裁决保留）。
 OPTIONAL_SCRIPTS = {
     "collect_stock_anchor_history.py",  # 乐咕乐股周频，仅影响 capital_flow 两张卡
+    # [2026-11-30] PR Newswire 对 Actions 数据中心 IP 间歇返 403；取不到稿时
+    # 脚本已改为「保留本地存档 + exit 2 降级」，ISM 停在上一月属可接受降级，
+    # 不该再否决整批入库。序列是否真断档由 freshness 门禁（非阻断）兜底暴露。
+    "fetch_ism_pmi.py",
 }
 
 
