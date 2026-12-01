@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "update_time": "2026-12-01T05:06:43+08:00",
-    "data_freshness_score": 81,
+    "update_time": "2026-12-01T21:45:44+08:00",
+    "data_freshness_score": 80,
     "assessment_date": "2026-11-11",
     "version": "3.0",
     "next_assessment_date": "2026-12-11",
@@ -35,23 +35,23 @@
     "data_cutoff_date": "2026-11-11",
     "freshness_detail": {
       "method": "min(layer.score); layer.score = max(0, 100 - days_since(last_updated)); 自然日线性衰减（P0-1 修复 2026-11-01，scripts/freshness_score.py 单一真值）",
-      "as_of": "2026-11-30",
+      "as_of": "2026-12-01",
       "layers": {
         "layer_0_debt_cycle": {
           "last_updated": "2026-11-11",
-          "score": 81
+          "score": 80
         },
         "layer_1_kondratieff": {
           "last_updated": "2026-11-11",
-          "score": 81
+          "score": 80
         },
         "layer_2_perez": {
           "last_updated": "2026-11-11",
-          "score": 81
+          "score": 80
         },
         "layer_3_rate_regime": {
           "last_updated": "2026-11-11",
-          "score": 81
+          "score": 80
         }
       },
       "excluded_no_date": [
@@ -4165,7 +4165,7 @@
               "frequency": "daily"
             },
             "description": "市场隐含的长期通胀预期，锚定央行利率路径",
-            "last_updated": "2026-11-30",
+            "last_updated": "2026-12-01",
             "frequency": "daily",
             "history": [
               {
@@ -6283,7 +6283,7 @@
               "frequency": "daily"
             },
             "description": "1年后开始的5年期远期实际利率，反映市场对长期中性利率的预期",
-            "last_updated": "2026-11-30",
+            "last_updated": "2026-12-01",
             "frequency": "daily",
             "history": [
               {
@@ -18209,10 +18209,14 @@
               {
                 "date": "2026-11-25",
                 "value": 2.73
+              },
+              {
+                "date": "2026-11-27",
+                "value": 2.79
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 2.73
+            "current": 2.79
           },
           "term_premium": {
             "name": "期限溢价(10Y)",
@@ -19013,7 +19017,7 @@
               "frequency": "daily"
             },
             "description": "长债相对于短债的额外补偿，上升=市场要求更高风险补偿",
-            "last_updated": "2026-11-30",
+            "last_updated": "2026-12-01",
             "frequency": "daily",
             "history": [
               {
@@ -31824,7 +31828,7 @@
               "frequency": "daily"
             },
             "description": "倒挂→正常化信号，当前已从深度倒挂恢复正斜率",
-            "last_updated": "2026-11-30",
+            "last_updated": "2026-12-01",
             "frequency": "daily",
             "history": [
               {
@@ -43754,10 +43758,14 @@
               {
                 "date": "2026-11-27",
                 "value": 0.25
+              },
+              {
+                "date": "2026-11-30",
+                "value": 0.19
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 0.25
+            "current": 0.19
           },
           "credit_spread_ig": {
             "name": "投资级信用利差",
@@ -44582,7 +44590,7 @@
               "frequency": "daily"
             },
             "description": "AAA企业债与国债利差，<1%表示信用环境宽松",
-            "last_updated": "2026-11-30",
+            "last_updated": "2026-12-01",
             "frequency": "daily",
             "history": [
               {
@@ -51567,7 +51575,7 @@
             "source": "BLS/FRED",
             "unit": "%",
             "current": 4.1,
-            "last_updated": "2026-11-30",
+            "last_updated": "2026-12-01",
             "history": [
               {
                 "date": "2015-01-01",
