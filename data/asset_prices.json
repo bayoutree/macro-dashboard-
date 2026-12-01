@@ -500,11 +500,11 @@
       ]
     },
     "gold": {
-      "latest": 3676.6001,
-      "ma200": 4402.419,
-      "drawdown_from_high": -30.8702,
-      "momentum_3m": -16.3725,
-      "ma200_dev_pct": -16.4868,
+      "latest": 3669.8999,
+      "ma200": 4402.3855,
+      "drawdown_from_high": -30.9962,
+      "momentum_3m": -16.5249,
+      "ma200_dev_pct": -16.6384,
       "daily": [
         {
           "date": "2026-09-08",
@@ -744,16 +744,16 @@
         },
         {
           "date": "2026-12-01",
-          "value": 3676.6001
+          "value": 3669.8999
         }
       ]
     },
     "copper": {
-      "latest": 12405.3964,
-      "ma200": 13695.8545,
-      "drawdown_from_high": -17.2926,
-      "momentum_3m": -13.5173,
-      "ma200_dev_pct": -9.4223,
+      "latest": 12396.5786,
+      "ma200": 13695.8104,
+      "drawdown_from_high": -17.3514,
+      "momentum_3m": -13.5787,
+      "ma200_dev_pct": -9.4863,
       "daily": [
         {
           "date": "2026-09-08",
@@ -993,7 +993,7 @@
         },
         {
           "date": "2026-12-01",
-          "value": 12405.3964
+          "value": 12396.5786
         }
       ],
       "unit": "USD/t",
@@ -1249,11 +1249,11 @@
       ]
     },
     "usd_index": {
-      "latest": 104.332,
-      "ma200": 100.2218,
-      "drawdown_from_high": -0.0556,
-      "momentum_3m": 4.6774,
-      "ma200_dev_pct": 4.1011,
+      "latest": 104.372,
+      "ma200": 100.222,
+      "drawdown_from_high": -0.0172,
+      "momentum_3m": 4.7176,
+      "ma200_dev_pct": 4.1408,
       "daily": [
         {
           "date": "2026-09-08",
@@ -1493,16 +1493,16 @@
         },
         {
           "date": "2026-12-01",
-          "value": 104.332
+          "value": 104.372
         }
       ]
     },
     "us_10y_bond": {
-      "latest": 4.998,
+      "latest": 5.004,
       "ma200": 4.6262,
-      "drawdown_from_high": -5.8934,
-      "momentum_3m": 4.2118,
-      "ma200_dev_pct": 8.0368,
+      "drawdown_from_high": -5.7805,
+      "momentum_3m": 4.3369,
+      "ma200_dev_pct": 8.1665,
       "daily": [
         {
           "date": "2026-09-08",
@@ -1742,16 +1742,16 @@
         },
         {
           "date": "2026-12-01",
-          "value": 4.998
+          "value": 5.004
         }
       ]
     },
     "btc": {
-      "latest": 60654.8008,
-      "ma200": 71408.9274,
-      "drawdown_from_high": -29.9622,
-      "momentum_3m": -27.4659,
-      "ma200_dev_pct": -15.0599,
+      "latest": 60557.8398,
+      "ma200": 71408.4426,
+      "drawdown_from_high": -30.0741,
+      "momentum_3m": -27.5818,
+      "ma200_dev_pct": -15.1951,
       "daily": [
         {
           "date": "2026-10-03",
@@ -1991,7 +1991,7 @@
         },
         {
           "date": "2026-12-01",
-          "value": 60654.8008
+          "value": 60557.8398
         }
       ]
     },
@@ -2506,7 +2506,7 @@
   },
   "volatility": {
     "vix": {
-      "latest": 20.94,
+      "latest": 20.9,
       "history": [
         {
           "date": "2026-09-09",
@@ -2746,7 +2746,7 @@
         },
         {
           "date": "2026-12-01",
-          "value": 20.94
+          "value": 20.9
         }
       ]
     }

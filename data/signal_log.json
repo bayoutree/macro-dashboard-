@@ -160,6 +160,13 @@
       "price": 5091.3,
       "ret20": null,
       "ret60": null
+    },
+    {
+      "date": "2026-12-01",
+      "composite": 49.8,
+      "price": 5039.57,
+      "ret20": null,
+      "ret60": null
     }
   ],
   "stats": {
@@ -191,5 +198,5 @@
     "disclose_min_n": 20,
     "cite_min_n": 50
   },
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }
