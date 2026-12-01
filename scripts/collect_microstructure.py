@@ -236,31 +236,67 @@ def fetch_all_a_stocks():
     return [], None
 
 
+def _write_boards_health(ok: bool, boards: int = 0, err: str = ""):
+    """记录行业板块采集健康状态，供月度门禁判断"静默停更"。"""
+    import json as _json, os as _os
+    from datetime import datetime as _dt
+    path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
+                         "data", "collector_health.json")
+    try:
+        data = {}
+        if _os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                data = _json.load(f) or {}
+        key = "micro_structure_boards"
+        prev = data.get(key) or {}
+        now = _dt.now().astimezone().strftime("%Y-%m-%dT%H:%M:%S%z")
+        if ok:
+            data[key] = {"status": "OK", "boards": boards, "last_success": now[:10], "checked_at": now}
+        else:
+            data[key] = {"status": "UNAVAILABLE", "boards": 0, "err": err,
+                         "last_success": prev.get("last_success"), "checked_at": now}
+        with open(path, "w", encoding="utf-8") as f:
+            _json.dump(data, f, ensure_ascii=False, indent=2)
+    except Exception as e:  # 标记失败不得影响主流程
+        logger.warning(f"  ⚠️ collector_health 写入失败: {e}")
+
+
 def fetch_industry_boards_akshare():
     """
     获取行业板块成交额（东财）
     返回: list[dict] with keys: name, amount
     """
     logger.info("📡 [行业] 尝试 akshare stock_board_industry_name_em()...")
-    try:
-        import akshare as ak
-        import ak_compat  # noqa: F401  AKShare 改名兼容层（2026-11-17，scripts/ak_compat.py）
-        df = ak.stock_board_industry_name_em()
-        if df is None or df.empty:
-            raise ValueError("返回空数据")
-        
-        boards = []
-        for _, row in df.iterrows():
-            name = str(row.get("板块名称", ""))
-            amount = safe_float(row.get("总成交额", 0))
-            if amount and amount > 0:
-                boards.append({"name": name, "amount": amount})
-        
-        logger.info(f"  ✅ 行业板块: {len(boards)} 个")
-        return boards, "akshare"
-    except Exception as e:
-        logger.warning(f"  ❌ 行业板块获取失败: {e}")
-        return [], None
+    import time as _time
+    last_err = None
+    # [2026-12-01] 东财 push2 限流（5~40 分钟）会让本步静默跳过、行业集中度长期停在旧值，
+    # 故加退避重试；仍失败则写 collector_health 标记，交由月度门禁按"停更"处理。
+    for attempt in (1, 2, 3):
+        try:
+            import akshare as ak
+            import ak_compat  # noqa: F401  AKShare 改名兼容层（2026-11-17，scripts/ak_compat.py）
+            df = ak.stock_board_industry_name_em()
+            if df is None or df.empty:
+                raise ValueError("返回空数据")
+
+            boards = []
+            for _, row in df.iterrows():
+                name = str(row.get("板块名称", ""))
+                amount = safe_float(row.get("总成交额", 0))
+                if amount and amount > 0:
+                    boards.append({"name": name, "amount": amount})
+
+            logger.info(f"  ✅ 行业板块: {len(boards)} 个（第 {attempt} 次尝试）")
+            _write_boards_health(ok=True, boards=len(boards))
+            return boards, "akshare"
+        except Exception as e:
+            last_err = e
+            logger.warning(f"  ⚠️ 行业板块第 {attempt}/3 次失败: {e}")
+            if attempt < 3:
+                _time.sleep(30 * attempt)
+    logger.warning(f"  ❌ 行业板块获取最终失败: {last_err}（本次跳过，行业集中度保持旧值）")
+    _write_boards_health(ok=False, err=str(last_err)[:200])
+    return [], None
 
 
 # ============================================================

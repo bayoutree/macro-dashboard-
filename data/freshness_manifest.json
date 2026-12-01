@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated": "2026-11-11",
+  "updated": "2026-12-01",
   "calendar": "CN",
   "items": [
     {
@@ -907,6 +907,34 @@
       "note": "中美10Y利差日频(五层payload)",
       "fresh_max_trading_days": 3,
       "watch_max_trading_days": 7
+    },
+    {
+      "id": "timing_history_gaps",
+      "file": "data/timing_history_gaps.json",
+      "date_path": "generated_at",
+      "freq": "daily",
+      "calendar": "CN",
+      "lag_days": 1,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "note": "[12-01 首检 HC-D-REG] 择时历史缺口台账（history_guard 产物，供下游补点/审计）；派生文件，仅要求存在且可解析、generated_at 不超 10 天。",
+      "fresh_max_trading_days": 10,
+      "watch_max_trading_days": 20
+    },
+    {
+      "id": "micro_boards_health",
+      "file": "data/collector_health.json",
+      "date_path": "micro_structure_boards.last_success",
+      "freq": "daily",
+      "calendar": "CN",
+      "lag_days": 0,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "note": "[12-01 首检 HC-D-008 复发项] 行业板块采集健康标记（collect_microstructure 写入）。东财 push2 限流会让行业集中度静默停在旧值 44 天；此条把\"上次成功日\"纳入门禁，超 10 天 WARN、超 20 天按 60 天规则升 FAIL。",
+      "fresh_max_trading_days": 10,
+      "watch_max_trading_days": 20
     }
   ]
 }

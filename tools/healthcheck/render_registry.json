@@ -1,13 +1,13 @@
 {
-  "version": "1.1",
-  "updated": "2026-11-12",
-  "note": "呈现层断言登记表：页面实际显示值 ←→ 数据源值。新增卡片必须在此登记，未登记卡片不计覆盖率。制度裁决⑤：核心卡 12 张 100% 覆盖，分三步 12月6张/1月9张/3月12张。tolerance 为绝对容差（渲染四舍五入后允许的误差）。取值方式：selector（CSS，可选 index）/ card_name（指标卡 .ind-name 精确匹配）/ 缺省用 DOM id；pattern 为正则第 1 组。",
+  "version": "1.2",
+  "updated": "2026-12-01",
+  "note": "呈现层断言登记表：页面实际显示值 ←→ 数据源值。新增卡片必须在此登记，未登记卡片不计覆盖率。制度裁决⑤：核心卡 12 张 100% 覆盖，分三步 12月6张/1月9张/3月12张。tolerance 为绝对容差（渲染四舍五入后允许的误差）。取值方式：selector（CSS，可选 index）/ card_name（指标卡 .ind-name 精确匹配）/ 缺省用 DOM id；pattern 为正则第 1 组。 [v1.2 2026-12-01] 按 12-01 首检误报修正：恐贪卡名改前缀包含匹配（现名「恐贪指针 (日频) 情绪」）；周期定位改用 v3 卡 .crc-score/.consensus-date（.v4-hero-* 为后渲染 hero，非稳定锚点）；wait_ms 6000→9000。",
   "pages": [
     {
       "name": "stock",
       "url": "/stock_dashboard.html",
       "title_sub": "A股",
-      "wait_ms": 6000,
+      "wait_ms": 9000,
       "values": [
         {
           "id": "usdcny-value",
@@ -56,12 +56,13 @@
         {
           "id": "feargreed",
           "label": "恐贪指数",
-          "card_name": "恐贪指数",
           "file": "data/feargreed_pointer.json",
           "path": "score",
           "tolerance": 0.26,
           "decimals": 1,
-          "note": "指标卡按 .ind-name 精确匹配取 .ind-value；源=QVIX 单因子恐贪指针"
+          "note": "指标卡按 .ind-name 精确匹配取 .ind-value；源=QVIX 单因子恐贪指针",
+          "card_name": "恐贪",
+          "match": "contains"
         },
         {
           "id": "composite",
@@ -81,12 +82,12 @@
       "url": "/index.html",
       "title_sub": "宏观",
       "click": "button[data-tab=cycle]",
-      "wait_ms": 6000,
+      "wait_ms": 9000,
       "values": [
         {
           "id": "cycle-us",
           "label": "周期定位-美国共识分",
-          "selector": ".v4-hero-score",
+          "selector": ".crc-score",
           "index": 0,
           "file": "data/cycle_position_v4.json",
           "path": "cycle_consensus.united_states.consensus_score",
@@ -96,7 +97,7 @@
         {
           "id": "cycle-cn",
           "label": "周期定位-中国共识分",
-          "selector": ".v4-hero-score",
+          "selector": ".crc-score",
           "index": 1,
           "file": "data/cycle_position_v4.json",
           "path": "cycle_consensus.china.consensus_score",
@@ -106,7 +107,7 @@
         {
           "id": "cycle-date",
           "label": "周期定位-更新日期",
-          "selector": ".v4-hero-date",
+          "selector": ".consensus-date",
           "file": "data/cycle_position_v4.json",
           "path": "cycle_consensus.last_updated",
           "type": "date",

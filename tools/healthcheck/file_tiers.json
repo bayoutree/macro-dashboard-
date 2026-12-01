@@ -1,14 +1,16 @@
 {
   "version": "1.0",
-  "updated": "2026-11-12",
-  "note": "数据文件分级登记。Tier A = 呈现指标，必须在 data/freshness_manifest.json 登记并受门禁；Tier B = 中间产物/派生（有下游消费者，可无 as_of，只查文件存在与可解析）；Tier C = 回测/日志/历史归档（不巡检）。未登记文件由 monthly_audit 报 UNREGISTERED（strict 下 FAIL）。",
+  "updated": "2026-12-01",
+  "note": "数据文件分级登记。Tier A = 呈现指标，必须在 data/freshness_manifest.json 登记并受门禁；Tier B = 中间产物/派生（有下游消费者，可无 as_of，只查文件存在与可解析）；Tier C = 回测/日志/历史归档（不巡检）。未登记文件由 monthly_audit 报 UNREGISTERED（strict 下 FAIL）。 [12-01] 新增 data/collector_health.json（采集器自检台账，Tier B）。",
   "tier_b": [
     "data/asset_prices_monthly.json",
     "data/asset_prices_monthly_gold.json",
     "data/asset_valuation.json",
     "data/cn_macro_supplement.json",
     "data/cn_macro_v2.json",
+    "data/collector_health.json",
     "data/commodity_index_monthly.json",
+    "data/conflict_flags.json",
     "data/cycle_position.json",
     "data/dashboard_summary.json",
     "data/direction_signals.json",
@@ -20,8 +22,7 @@
     "data/margin_sentiment.json",
     "data/nbs_high_tech_raw.json",
     "data/nbs_inventory_raw.json",
-    "data/timing_history.json",
-    "data/conflict_flags.json"
+    "data/timing_history.json"
   ],
   "tier_c": [
     "data/composite_backtest.json",

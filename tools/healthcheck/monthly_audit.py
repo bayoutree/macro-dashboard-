@@ -545,7 +545,11 @@ def _extract_text(page, spec):
         txt = page.evaluate(
             """(nm) => {
                  const cards = [...document.querySelectorAll('.indicator-card')];
-                 const hit = cards.find(c => (c.querySelector('.ind-name')?.innerText || '').trim() === nm);
+                 const nmz = (nm || '').trim();
+                const hit = cards.find(c => {
+                  const t = (c.querySelector('.ind-name')?.innerText || '').trim();
+                  return t === nmz || (nmz && t.includes(nmz));
+                });
                  return hit ? (hit.querySelector('.ind-value')?.innerText || '') : null;
                }""", spec["card_name"])
         return txt
@@ -744,7 +748,7 @@ def layer_render(root: Path, base: str, registry: dict, results: list, coverage:
             results.append(Result(f"HC-R-{name}-ph", "L3", name, R["PASS"] if ph <= 3 else R["WARN"],
                                   f"占位符 {ph} 处"))
             toks = sorted(set(re.findall(r"\b[a-z]{2,}(?:_[a-z0-9]+){1,}\b", body_text)))
-            results.append(Result(f"HC-R-{name}-raw", "L3", name, R["PASS"] if not toks else R["WARN"],
+            results.append(Result(f"HC-R-{name}-raw", "L3", name, R["PASS"] if not toks else R["FAIL"],
                                   f"裸露英文标识符 {len(toks)} 个" + (f"：{toks[:5]}" if toks else ""),
                                   {"tokens": toks[:20]}))
 
