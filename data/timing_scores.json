@@ -1,10 +1,10 @@
 {
   "update_date": "2026-12-02",
   "version": "v4.1",
-  "composite_score": 49.8,
+  "composite_score": 51.5,
   "stage": "C",
   "position_range": "32%",
-  "market_status": "中性偏恐惧，正常配置",
+  "market_status": "中性偏贪婪，逐步兑现",
   "dimensions": {
     "valuation": {
       "name": "估值",
@@ -23747,13 +23747,11 @@
             "synced_at": "2026-12-02"
           },
           "last_updated": "2026-12-01",
-          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
-          "data_source": "sina",
-          "collect_time": "2026-12-02T05:43:19"
+          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
-          "value": 32.67,
+          "value": 32.43,
           "unit": "倍",
           "score": null,
           "sub_weight": 0,
@@ -23871,6 +23869,10 @@
             {
               "date": "2026-12-01",
               "value": 32.67
+            },
+            {
+              "date": "2026-12-02",
+              "value": 32.43
             }
           ],
           "_history_meta": {
@@ -24309,6 +24311,10 @@
             {
               "date": "2026-12-01",
               "value": 1.56
+            },
+            {
+              "date": "2026-12-02",
+              "value": 1.56
             }
           ],
           "_history_meta": {
@@ -24728,6 +24734,10 @@
             },
             {
               "date": "2026-10",
+              "value": 3.88
+            },
+            {
+              "date": "2026-11",
               "value": 3.88
             }
           ],
@@ -66714,6 +66724,10 @@
             {
               "date": "2026-12-01",
               "value": 3.38
+            },
+            {
+              "date": "2026-12-02",
+              "value": 3.37
             }
           ],
           "_history_meta": {
@@ -66733,10 +66747,10 @@
       "indicators": {
         "margin_ratio": {
           "name": "融资余额250日分位（沪市）",
-          "value": "0.8%分位",
-          "value_numeric": 0.8,
+          "value": "3.6%分位",
+          "value_numeric": 3.6,
           "unit": "分位%",
-          "score": 99.2,
+          "score": 96.4,
           "sub_weight": 0,
           "note": "【P1-10① 2026-10-18裁决】口径=沪市融资余额250日分位（逆向：分位高=杠杆热=score低）。原两融/流通市值分母无源弃用。局限：仅沪市（深市45%缺失偏保守）；250日窗口无法识别跨周期泡沫（2015式），V2恢复ratio口径",
           "bottom_threshold": "分位<10%（冰点）",
@@ -97771,6 +97785,10 @@
             {
               "date": "2026-12-01",
               "value": 7.54
+            },
+            {
+              "date": "2026-12-02",
+              "value": 7.54
             }
           ],
           "_history_meta": {
@@ -99647,22 +99665,14 @@
         },
         "margin_balance": {
           "name": "两融余额（沪市）",
-          "value": "1.11万亿",
-          "week_change": "-146亿",
+          "value": "1.14万亿",
+          "week_change": "+238亿",
           "score": 50,
           "sub_weight": 0,
-          "note": "【P1-10④】外资流卡位替代：沪市融资余额（深市仅单日查询无法历史回填），周变化=杠杆资金进出方向｜源暂断·继承上期",
-          "as_of": "2026-11-27",
+          "note": "【P1-10④】外资流卡位替代：沪市融资余额（深市仅单日查询无法历史回填），周变化=杠杆资金进出方向",
+          "as_of": "2026-12-01",
           "freq": "日频",
           "history": [
-            {
-              "date": "2025-11-18",
-              "value": 12603.0
-            },
-            {
-              "date": "2025-11-19",
-              "value": 12570.0
-            },
             {
               "date": "2025-11-20",
               "value": 12519.0
@@ -100654,10 +100664,17 @@
             {
               "date": "2026-11-27",
               "value": 11062.0
+            },
+            {
+              "date": "2026-11-30",
+              "value": 11358.0
+            },
+            {
+              "date": "2026-12-01",
+              "value": 11433.0
             }
           ],
-          "description": "沪市融资融券余额绝对水平(参考权重0)。持续上行=杠杆资金进场，快速下行=去杠杆风险。",
-          "stale_inherited": true
+          "description": "沪市融资融券余额绝对水平(参考权重0)。持续上行=杠杆资金进场，快速下行=去杠杆风险。"
         },
         "new_fund": {
           "name": "新发基金热度",
@@ -101400,7 +101417,7 @@
       "indicators": {
         "fund_3y_annual": {
           "name": "偏股基金滚动3年年化",
-          "value": "6.31%",
+          "value": "6.16%",
           "score": 50,
           "sub_weight": 20,
           "bottom_threshold": "<-10%",
@@ -102108,6 +102125,10 @@
             {
               "date": "2026-12-01",
               "value": 6.31
+            },
+            {
+              "date": "2026-12-02",
+              "value": 6.16
             }
           ],
           "_history_meta": {
@@ -112913,6 +112934,10 @@
             },
             {
               "date": "2026-12-01",
+              "value": 1.7
+            },
+            {
+              "date": "2026-12-02",
               "value": 1.7
             }
           ],
@@ -127004,6 +127029,10 @@
             {
               "date": "2026-12-01",
               "value": 7.54
+            },
+            {
+              "date": "2026-12-02",
+              "value": 7.54
             }
           ],
           "_history_meta": {
@@ -127595,10 +127624,10 @@
     },
     "micro_structure": {
       "name": "微观结构",
-      "score": 53.4,
+      "score": 66.0,
       "weight": 14,
-      "weighted_score": 7.48,
-      "signal": "中性",
+      "weighted_score": 9.24,
+      "signal": "偏热",
       "indicators": {
         "crowding_ratio": {
           "name": "交易拥挤度(前5%占比)",
@@ -127646,13 +127675,11 @@
           "_history_meta": {
             "source": "inherited external history (1 pts)",
             "inherited_at": "2026-10-17"
-          },
-          "data_source": "sina",
-          "collect_time": "2026-12-02T05:43:19"
+          }
         },
         "industry_concentration": {
           "name": "行业成交集中度",
-          "value": "HHI=1176.3 (前三:电子/计算机/机械设备)",
+          "value": 1176.3,
           "score": 55,
           "sub_weight": 35,
           "bottom_threshold": "前三行业<25%",
@@ -128656,20 +128683,7 @@
             "source": "sw_l1_industry_turnover (申万一级行业成交额HHI)",
             "restored_at": "2026-10-14",
             "original_count": 247
-          },
-          "hhi": 1176.3,
-          "top3_names": [
-            "电子",
-            "计算机",
-            "机械设备"
-          ],
-          "top3_pcts": [
-            28.63,
-            9.53,
-            8.21
-          ],
-          "data_source": "sw_level1",
-          "collect_time": "2026-12-02T05:43:19"
+          }
         },
         "concentration_trend": {
           "name": "交易集中度趋势",
@@ -129601,10 +129615,7 @@
             "source": "sw_l1_industry_turnover_20w_momentum (申万HHI 20周动量)",
             "restored_at": "2026-10-14",
             "original_count": 228
-          },
-          "data_source": "derived_from_hhi",
-          "collect_time": "2026-12-02T05:43:19",
-          "note": "history 自 2026-12-02 起为 HHI 环比变化率(%)（申万一级口径，基准=上一有效交易日）；此前为 legulegu 原始趋势值（点位量纲），跨 2026-10-18 断点不做斜率/动量计算"
+          }
         },
         "csi1000_hs300_ratio": {
           "name": "中证1000/沪深300比值",
@@ -132505,19 +132516,17 @@
             "source": "baseline history: CSI1000/HS300 ratio weekly",
             "restored_from": "18b49566b5",
             "restored_at": "2026-09-26"
-          },
-          "data_source": "index_daily_direct",
-          "collect_time": "2026-12-02T05:43:19"
+          }
         }
       }
     },
     "_style_rotation": {
       "large_small": {
         "indicator": "中证1000/沪深300比值",
-        "current_value": "小盘极弱(%B=0.02)",
+        "current_value": "1.5176｜小盘极弱(%B=0.02)",
         "status": "小盘偏弱",
         "signal": "不追涨",
-        "detail": "小盘风格小盘极弱(%B=0.02)"
+        "detail": "小盘风格1.5176｜小盘极弱(%B=0.02)"
       },
       "value_growth": {
         "indicator": "中证红利/全市场相对强弱",
@@ -132538,10 +132547,10 @@
   "style_rotation": {
     "large_small": {
       "indicator": "中证1000/沪深300比值",
-      "current_value": "小盘极弱(%B=0.02)",
+      "current_value": "1.5176｜小盘极弱(%B=0.02)",
       "status": "小盘偏弱",
       "signal": "不追涨",
-      "detail": "小盘风格小盘极弱(%B=0.02)"
+      "detail": "小盘风格1.5176｜小盘极弱(%B=0.02)"
     },
     "value_growth": {
       "indicator": "中证红利/全市场相对强弱",
@@ -132662,7 +132671,7 @@
         "dimension": "微观结构",
         "signal": "交易集中度>48%",
         "stars": 4,
-        "active": false
+        "active": true
       }
     ]
   },
@@ -132716,8 +132725,8 @@
         "note": "股债性价比突出，高股息安全边际充足"
       },
       "科技成长": {
-        "range": "10%-15%",
-        "note": "拥挤度偏高，适度降低"
+        "range": "5%-10%",
+        "note": "拥挤度仍高，降低配置"
       },
       "大盘价值": {
         "range": "10%-15%",
@@ -132728,7 +132737,7 @@
         "note": "比值仍处下行通道，暂不追涨"
       },
       "现金_债券": {
-        "range": "48%-63%",
+        "range": "63%-78%",
         "note": "防御配置"
       }
     },
@@ -132780,7 +132789,7 @@
     "current": "normal",
     "since": null,
     "target_equity": null,
-    "weekly_change": -0.4,
+    "weekly_change": 1.7,
     "trigger_reason": ""
   },
   "p1_6_state": {
@@ -132797,12 +132806,12 @@
     "layer": "event_soft",
     "cap": 32,
     "cumulative_hike_prob": 1.0,
-    "yield_10y": 4.94,
+    "yield_10y": 4.93,
     "triggers": [
       "fed_funds 3.88% > 3月前 3.63% + 10.0bp（加息周期确认）",
       "累计加息概率100%>85%（概率单路·A1）"
     ],
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-02",
     "cooldown_until": null,
     "growth_ban": [
       "创业板指",
@@ -132814,7 +132823,7 @@
     "fomc_auto": false
   },
   "global_dominance": {
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-02",
     "thresholds": {
       "a_hike_slope_or_qt": {
         "met": false,
@@ -132830,14 +132839,14 @@
         "threshold_deprec_pct": 4.5,
         "usdcny_source": "us_macro.history.usdcny",
         "fx_reserve_3m_decline": false,
-        "cnh_cny_spread_latest_bp": 3.9,
+        "cnh_cny_spread_latest_bp": 2.5,
         "cnh_cny_spread_triggered": false,
         "cnh_cny_params": {
           "streak_bp": 40,
           "streak_days": 5,
           "single_bp": 70
         },
-        "cnh_cny_detail": "最新价差 +4bp（阈值：单日>70bp 或 连续5日>40bp）；序列 26 日（连判已可判）",
+        "cnh_cny_detail": "最新价差 +2bp（阈值：单日>70bp 或 连续5日>40bp）；序列 27 日（连判已可判）",
         "note": "USDCNY年贬>4.5% ∧（外储3月连降 ∨ CNH-CNY价差触发）；原外资流代理已废弃（无数据源）"
       },
       "c_credit_form": {
@@ -132855,7 +132864,7 @@
     "note": "F3④ 全球主导权仲裁（主人裁决 2026-10-23 B1+豁免）：≥2/3 满足→仓位上限25%+冻结全部加仓触发器；R7 has_catalyst=true 时保留 A 段左侧布局（其余加仓仍冻结）。数据缺失腿按未知处理不计满足。"
   },
   "catalyst_state": {
-    "asof": "2026-12-01",
+    "asof": "2026-12-02",
     "policy": {
       "pass": false,
       "manual_pivot": false,
@@ -132884,7 +132893,7 @@
     }
   },
   "r7_state": {
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-02",
     "position_pct": 47.2,
     "position_zone": "normal",
     "window_n": 36,
