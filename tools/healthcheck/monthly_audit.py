@@ -290,6 +290,30 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
         dates = [d for d in dates if d]
         last = max(dates) if dates else None
 
+        # 分组条目：定位"拖后腿"的子序列。否则 detail 只打印整体末点，
+        # 读者会误判成 lag 配置错误（12-02 CIO 复核即如此），掩盖真实断更。
+        laggards = []
+        if "*" in (item.get("date_path") or ""):
+            for _p in paths:
+                _h = F.deep_get(doc, _p, None)
+                if not isinstance(_h, list) or not _h:
+                    continue
+                _seg = _p.split(".")[-2]
+                try:
+                    _sst = F.subseq_status(mid, _h, eval_key,
+                                           item.get("calendar", manifest.get("calendar", "CN")),
+                                           item.get("freq"), seg_name=_seg, calendar_item=item)
+                except Exception:
+                    continue
+                if _sst in ("STALE", "WATCH"):
+                    _d = last_date_of(_h)
+                    try:
+                        _td = F.trading_days_between(_d, eval_key, item.get("calendar", "CN"))
+                    except Exception:
+                        _td = None
+                    laggards.append((_sst, _seg, _d, _td))
+            laggards.sort(key=lambda x: (x[0] != "STALE", -(x[3] or 0)))
+
         # ── 分级阻断（CIO 裁决①，2026-11-12）─────────────────────────────
         #   critical（severity=block）STALE/GAP → FAIL，阻断发布与当月数据类交付
         #   非 critical STALE/GAP → WARN，进待处置清单；超 60 天未处置升 FAIL
@@ -299,6 +323,10 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
 
         detail = (f"{item.get('freq')} · 末点 {fmt_key(last)} · lag={item.get('lag_days')}d · "
                   f"critical={critical} · sev={sev}")
+        if laggards:
+            detail += " · 拖后腿子序列：" + "、".join(
+                f"{seg}({fmt_key(d)}, {st}{'' if td is None else f', 落后{td}交易日'})"
+                for st, seg, d, td in laggards[:4])
 
         # 月频/季频以"期次口径"为准（避免期初日期表示导致系统性误报）
         pv = _period_verdict(item, last, eval_date)

@@ -1,7 +1,7 @@
 {
   "version": "1.0-20261010",
   "frozen": "2026-10-10",
-  "note": "周期看板改进计划 T-1/P0-3 · 单一真值(SSOT)登记表。每个指标只允许一个主源；其余文件只引用、不各自重算。跨文件差值超容差即阻断发布。",
+  "note": "周期看板改进计划 T-1/P0-3 · 单一真值(SSOT)登记表。每个指标只允许一个主源；其余文件只引用、不各自重算。跨文件差值超容差即阻断发布。 [2026-12-02 D-046] 新增 history_path 字段：history 序列级比对用；仅 fear_greed_index 双侧均已登记，其余链待人工补。",
   "tolerance": {
     "relative": 0.01,
     "absolute": 0.05
@@ -155,18 +155,21 @@
       "unit": "score",
       "master": {
         "file": "data/feargreed_pointer.json",
-        "path": "score"
+        "path": "score",
+        "history_path": "history"
       },
       "secondaries": [
         {
           "file": "data/timing_scores.json",
           "path": "dimensions.sentiment.indicators.fear_greed_index",
-          "note": "展示节点 value 字段"
+          "note": "展示节点 value 字段",
+          "history_path": "dimensions.sentiment.indicators.fear_greed_index.history"
         },
         {
           "file": "data/timing_scores.json",
           "path": "dimensions.sentiment.indicators.fear_greed_index.score",
-          "note": "展示节点 score 字段（与 value 同值）"
+          "note": "展示节点 score 字段（与 value 同值）",
+          "history_path": "dimensions.sentiment.indicators.fear_greed_index.history"
         }
       ],
       "caliber": "QVIX 单因子反百分位（score=100−252日分位，P1-7 终态 2026-11-03）；collect_qvix 日频更新主源，update_data 引用写入 timing_scores；登记目的：消除跨 workflow 日更顺序导致的同源不同步（P0验收打回① 2026-11-04）",
