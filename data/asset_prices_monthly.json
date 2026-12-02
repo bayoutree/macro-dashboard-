@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-02T00:33:31",
+  "update_time": "2026-12-02T00:43:25",
   "generated_by": "scripts/build_asset_prices_monthly.py (P0-2: 日频聚合+口径闸门)",
   "prices": {
     "sp500": [
@@ -2115,7 +2115,7 @@
       },
       {
         "date": "2026-12",
-        "value": 86.18
+        "value": 86.17
       }
     ],
     "copper": [
@@ -3173,7 +3173,7 @@
       },
       {
         "date": "2026-12",
-        "value": 12285.2455
+        "value": 12289.6544
       }
     ],
     "usd_index": [
@@ -9105,7 +9105,7 @@
       },
       {
         "date": "2026-12",
-        "close": 3623.8999
+        "close": 3622.1001
       }
     ],
     "series_meta": {
@@ -9123,8 +9123,8 @@
         "last_month": "2026-12",
         "last_src_date": "2026-12-01",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤5%)，max_dev=0.07%）",
-        "seam_deviation_pct": 0.07,
+        "seam": "合并成功（同尺度(重叠月偏差≤5%)，max_dev=0.04%）",
+        "seam_deviation_pct": 0.04,
         "caliber": "月频准绳=FRED PCOPPUSDM(IMF/LME, 美元/吨) | 日频延伸=COMEX 主力连续(yfinance HG=F)×2204.62(写库时换算美元/吨) | 同月基差超±5%亮灰灯注记、不静默对齐",
         "basis_dev_pct": 1.86,
         "basis_month": "2026-10",
@@ -9187,8 +9187,8 @@
         "last_month": "2026-12",
         "last_src_date": "2026-12-01",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.08%）",
-        "seam_deviation_pct": 0.08,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.05%）",
+        "seam_deviation_pct": 0.05,
         "effective_last_date": "2026-12-01",
         "trading_days_stale": 1,
         "stale_10td": false

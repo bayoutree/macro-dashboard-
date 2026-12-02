@@ -23749,7 +23749,7 @@
           "last_updated": "2026-12-01",
           "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
           "data_source": "sina",
-          "collect_time": "2026-12-02T00:35:44"
+          "collect_time": "2026-12-02T00:45:21"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -127648,7 +127648,7 @@
             "inherited_at": "2026-10-17"
           },
           "data_source": "sina",
-          "collect_time": "2026-12-02T00:35:44"
+          "collect_time": "2026-12-02T00:45:21"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
@@ -128668,13 +128668,13 @@
             8.46,
             7.55
           ],
-          "data_source": "akshare_board",
-          "collect_time": "2026-12-02T00:35:44"
+          "data_source": "sw_level1",
+          "collect_time": "2026-12-02T00:45:21"
         },
         "concentration_trend": {
           "name": "交易集中度趋势",
-          "value": "加速集中(HHI↑21.2%)",
-          "score": 75,
+          "value": "持平(HHI +0.0%)",
+          "score": 50,
           "sub_weight": 25,
           "bottom_signal": "从集中到分散",
           "top_signal": "加速集中",
@@ -129603,12 +129603,12 @@
             "original_count": 228
           },
           "data_source": "derived_from_hhi",
-          "collect_time": "2026-12-02T00:35:44",
+          "collect_time": "2026-12-02T00:45:21",
           "note": "history 自 2026-12-02 起为 HHI 周环比变化量（申万一级口径）；此前为 legulegu 原始趋势值，跨断点不做斜率计算"
         },
         "csi1000_hs300_ratio": {
           "name": "中证1000/沪深300比值",
-          "value": "小盘极弱(%B=0.02)",
+          "value": "1.5176｜小盘极弱(%B=0.02)",
           "score": 55,
           "sub_weight": 0,
           "note": "【参考】中证1000/沪深300比值仅作辅助参考",
@@ -132507,7 +132507,7 @@
             "restored_at": "2026-09-26"
           },
           "data_source": "index_daily_direct",
-          "collect_time": "2026-12-02T00:35:44"
+          "collect_time": "2026-12-02T00:45:21"
         }
       }
     },
