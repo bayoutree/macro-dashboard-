@@ -59,7 +59,25 @@ jobs:
           if [ "$STRICT" != "false" ]; then ARGS="$ARGS --strict"; fi
           echo "ARGS=$ARGS"
           python tools/healthcheck/monthly_audit.py $ARGS | tee audit_console.log
-          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          AUDIT_EXIT=${PIPESTATUS[0]}
+          echo "exit=$AUDIT_EXIT" >> "$GITHUB_OUTPUT"
+          # [2026-12-02 M-007] 把"审计判定"与"审计执行"分开写进 Step Summary。
+          # 背景：12-01 18:18Z 的 cron 其实触发并跑完了（步骤 1-7 全 success），
+          # 红的是 Gate —— 按制度拒绝放过 5 项 FAIL。台账因此记成"定时从未成功"，
+          # 是定性错位，不是流程故障。
+          {
+            echo "## 月度巡检结果"
+            echo ""
+            echo "- 执行标识：\`$(date -u +%Y%m%dT%H%M%SZ)\`"
+            if [ "$AUDIT_EXIT" = "0" ]; then
+              echo "- 审计判定：**PASS**（Gate 放行）"
+            elif [ "$AUDIT_EXIT" = "1" ]; then
+              echo "- 审计判定：**FAIL（阻断）** —— 巡检跑完且有 FAIL 项，按制度 24h 内出结论"
+            else
+              echo "- 审计判定：**执行异常（exit $AUDIT_EXIT）** —— 巡检本身没跑通，先修流程"
+            fi
+            echo "- 完整报告见 artifact \`monthly-audit-${GITHUB_RUN_NUMBER}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Probe legulegu dependency & csindex alternative
         id: probe
@@ -82,5 +100,9 @@ jobs:
       - name: Gate
         if: steps.audit.outputs.exit != '0'
         run: |
-          echo "::error::月度巡检存在 FAIL 项（见 artifact 报告），按制度须 24h 内出结论"
+          if [ "${{ steps.audit.outputs.exit }}" = "1" ]; then
+            echo "::error::月度巡检判定 FAIL（有 FAIL 项，见 artifact 报告），按制度须 24h 内出结论"
+          else
+            echo "::error::月度巡检执行异常（exit ${{ steps.audit.outputs.exit }}），巡检本身未跑通，先修流程再判数据"
+          fi
           exit 1

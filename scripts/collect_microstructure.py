@@ -772,7 +772,7 @@ def _update_timing_scores(ts, source,
         ic["top3_names"] = top3_names
         ic["top3_pcts"] = top3_pcts
         ic["score"] = hhi_score
-        ic["data_source"] = "akshare_board"
+        ic["data_source"] = "sw_level1"
         ic["collect_time"] = datetime.now().isoformat(timespec="seconds")
         if "history" not in ic or not isinstance(ic["history"], list):
             ic["history"] = []
@@ -831,7 +831,7 @@ def _update_timing_scores(ts, source,
     # ---- 5. csi1000_hs300_ratio (micro_structure) ----
     csi = ms.get("indicators", {}).get("csi1000_hs300_ratio", {})
     if csi_ratio is not None:
-        csi["value"] = csi_status or f"{csi_ratio}"
+        csi["value"] = f"{csi_ratio}｜{csi_status}" if csi_status else f"{csi_ratio}"
         if csi_score is not None:
             csi["score"] = csi_score
         csi["data_source"] = "index_daily_direct"

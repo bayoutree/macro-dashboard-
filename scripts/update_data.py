@@ -3595,7 +3595,10 @@ class TimingScoreEngine:
                         score = 35  # 小盘走强 → 底部信号
                         status = f"小盘走强(%B={pct_b:.2f})"
 
-                    val_str = f"{status}"
+                    # [2026-12-02 HC-D-041] value 以比值打头：门禁会拿 value 首个数与
+                    # history 尾值比对，原格式「小盘极弱(%B=0.02)」首个数是 0.02，
+                    # 会与 history 尾（比值 1.5x）对不上，每天报一条"同日值不一致"。
+                    val_str = f"{current_ratio:.4f}｜{status}"
                     logger.info(f"      中证1000/300: {current_ratio:.4f}, %B={pct_b:.2f}, 趋势={trend}")
                     return score, val_str
         except Exception as e:
