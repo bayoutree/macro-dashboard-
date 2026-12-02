@@ -918,7 +918,7 @@
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active",
-      "note": "[12-01 首检 HC-D-REG] 择时历史缺口台账（history_guard 产物，供下游补点/审计）；派生文件，仅要求存在且可解析、generated_at 不超 10 天。",
+      "note": "[12-01 首检 HC-D-REG / 12-02 修正] 择时历史缺口台账。原登记为「history_guard 产物」是错的——全仓没有任何脚本写它，等于一条天生不可能长期通过的门禁项（只会贡献噪音）。已补 scripts/timing_history_gaps.py（run_all 排在 sync 之后）每日重建：交易日历取 break_net_asset_rate.history 的真实交易日，日历有而 timing_history 无即缺口，人工写的 reason 按区间重叠继承。仅要求存在且可解析、generated_at 不超 10 天。",
       "fresh_max_trading_days": 10,
       "watch_max_trading_days": 20
     },

@@ -48,6 +48,11 @@ SCRIPTS = [
     ("fetch_stock_anchor_gxl_breaknet.py", "股市锚点-股息率利差/破净率真源日频续采"),
     # ---- 修复timing_scores历史数据 ----
     ("sync_timing_scores_history.py", "同步timing_scores历史数据"),
+    # [2026-12-02 HC-D-043] 择时历史缺口台账自动重建（必须排在 sync 之后，
+    # 否则当日点还没落盘，会把"今天"误记成缺口）。
+    # 背景：该文件原是手工台账，manifest 却按"history_guard 产物"要求 generated_at
+    # 不超 10 个交易日，而全仓无脚本写它 → 天生不可能长期通过，只会稳定贡献噪音。
+    ("timing_history_gaps.py", "择时历史缺口台账-自动重建"),
     # 股票看板基金仓位锚点卡 —— 乐咕乐股真源周频续采（2026-09-27）
     ("collect_stock_anchor_history.py", "股票基金仓位-真源周频续采"),
 ]
@@ -200,3 +205,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
