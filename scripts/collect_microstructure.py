@@ -261,42 +261,40 @@ def _write_boards_health(ok: bool, boards: int = 0, err: str = ""):
         logger.warning(f"  ⚠️ collector_health 写入失败: {e}")
 
 
-def fetch_industry_boards_akshare():
+def fetch_industry_boards_sw():
     """
-    获取行业板块成交额（东财）
-    返回: list[dict] with keys: name, amount
+    [2026-12-02 HC-D-041 换源] 行业成交额 → 申万一级 31 行业（同口径，可续接既有 HHI 历史）
+
+    旧源：东财 push2 stock_board_industry_name_em()。GitHub runner IP 被限流到断连，
+          3 次退避（30/60s）全失败，行业集中度自 2026-10-18 起静默停在旧值 44 天。
+    为什么选申万一级而不是新浪 49 行业：既有 history（247 点，476~1570，末点 933.4）
+    是「申万一级 31 行业 HHI×10000」口径，申万一级 2026-12-02 实测 1131，落在历史分布内；
+    新浪 49 行业实测 686，粗分类必然更分散，直接续接会让读数突降约 26%，属口径跳变。
+
+    返回: (boards, source)
     """
-    logger.info("📡 [行业] 尝试 akshare stock_board_industry_name_em()...")
-    import time as _time
-    last_err = None
-    # [2026-12-01] 东财 push2 限流（5~40 分钟）会让本步静默跳过、行业集中度长期停在旧值，
-    # 故加退避重试；仍失败则写 collector_health 标记，交由月度门禁按"停更"处理。
-    for attempt in (1, 2, 3):
-        try:
-            import akshare as ak
-            import ak_compat  # noqa: F401  AKShare 改名兼容层（2026-11-17，scripts/ak_compat.py）
-            df = ak.stock_board_industry_name_em()
-            if df is None or df.empty:
-                raise ValueError("返回空数据")
-
-            boards = []
-            for _, row in df.iterrows():
-                name = str(row.get("板块名称", ""))
-                amount = safe_float(row.get("总成交额", 0))
-                if amount and amount > 0:
-                    boards.append({"name": name, "amount": amount})
-
-            logger.info(f"  ✅ 行业板块: {len(boards)} 个（第 {attempt} 次尝试）")
-            _write_boards_health(ok=True, boards=len(boards))
-            return boards, "akshare"
-        except Exception as e:
-            last_err = e
-            logger.warning(f"  ⚠️ 行业板块第 {attempt}/3 次失败: {e}")
-            if attempt < 3:
-                _time.sleep(30 * attempt)
-    logger.warning(f"  ❌ 行业板块获取最终失败: {last_err}（本次跳过，行业集中度保持旧值）")
-    _write_boards_health(ok=False, err=str(last_err)[:200])
-    return [], None
+    logger.info("📡 [行业] 申万一级 31 行业成交额 index_spot_sw()...")
+    try:
+        import akshare as ak
+        import ak_compat  # noqa: F401  AKShare 改名兼容层（2026-11-17，scripts/ak_compat.py）
+        df = ak.index_spot_sw(symbol="一级行业")
+        if df is None or df.empty:
+            raise ValueError("返回空数据")
+        boards = []
+        for _, row in df.iterrows():
+            name = str(row.get("指数名称", ""))
+            amount = safe_float(row.get("成交额", 0))
+            if amount and amount > 0:
+                boards.append({"name": name, "amount": amount})
+        if len(boards) < 20:
+            raise ValueError(f"行业数异常: {len(boards)}（申万一级应 31 个）")
+        logger.info(f"  ✅ 行业板块(申万一级): {len(boards)} 个")
+        _write_boards_health(ok=True, boards=len(boards))
+        return boards, "sw_level1"
+    except Exception as e:
+        logger.warning(f"  ❌ 申万一级行业失败: {e}（本次跳过，行业集中度保持旧值）")
+        _write_boards_health(ok=False, err=str(e)[:200])
+        return [], None
 
 
 # ============================================================
@@ -419,30 +417,76 @@ def calc_industry_concentration(boards):
     top3_pcts = [round(t[1], 2) for t in top3]
     top3_sum = sum(top3_pcts)
     
-    # HHI 归一化到 0-1
-    hhi_rounded = round(hhi, 6)
+    # [2026-12-02 HC-D-041] 统一到 HHI×10000 尺度。既有 history（247 点）即该尺度（末点 933.4）；
+    # 原实现返回 0-1 小数，一旦真采集成功就会往 933 量级的序列里塞 0.02，属口径冲突。
+    hhi_rounded = round(hhi * 10000, 1)
     
-    # 评分逻辑：
-    # HHI < 0.05: 30分（分散）
-    # 0.05-0.08: 45分
-    # 0.08-0.12: 55分
-    # 0.12-0.18: 70分
-    # >0.18: 80分（高度集中）
-    if hhi_rounded < 0.05:
+    # 评分逻辑（HHI×10000 尺度，切点等价于原 0.05/0.08/0.12/0.18）：
+    # <500: 30分（分散） / 500-800: 45 / 800-1200: 55 / 1200-1800: 70 / >1800: 80（高度集中）
+    if hhi_rounded < 500:
         score = 30
-    elif hhi_rounded < 0.08:
+    elif hhi_rounded < 800:
         score = 45
-    elif hhi_rounded < 0.12:
+    elif hhi_rounded < 1200:
         score = 55
-    elif hhi_rounded < 0.18:
+    elif hhi_rounded < 1800:
         score = 70
     else:
         score = 80
+
+    # 换源后防口径漂移：历史区间 476~1570，超出 [300, 2500] 视为源异常，不采信
+    if not (300 <= hhi_rounded <= 2500):
+        logger.warning(f"  ⚠️ HHI {hhi_rounded} 超出历史区间 [300,2500]，疑似源口径变化，本次不采信")
+        return None, None, [], []
     
     logger.info(f"  📊 HHI: {hhi_rounded} (score={score})")
     logger.info(f"  📊 前三行业: {top3_names} ({top3_pcts}%, 合计{top3_sum:.1f}%)")
     
     return hhi_rounded, score, top3_names, top3_pcts
+
+
+def calc_csi1000_hs300():
+    """
+    [2026-12-02 HC-D-041 换源] 中证1000/沪深300 比值：直接由指数日线算，不再依赖 legulegu。
+    口径不变（两个指数收盘价比值），可无缝续接既有 history（末点 1.6426 @2026-10-18）。
+    返回 (ratio, score, status, date)
+    """
+    try:
+        import akshare as ak
+        import ak_compat  # noqa: F401
+        import pandas as pd
+        a = ak.stock_zh_index_daily(symbol="sh000852")   # 中证1000
+        b = ak.stock_zh_index_daily(symbol="sh000300")   # 沪深300
+        if a is None or b is None or a.empty or b.empty:
+            raise ValueError("指数日线为空")
+        sa = a.assign(date=pd.to_datetime(a["date"])).set_index("date")["close"].astype(float).dropna()
+        sb = b.assign(date=pd.to_datetime(b["date"])).set_index("date")["close"].astype(float).dropna()
+        common = sa.index.intersection(sb.index)
+        if len(common) < 60:
+            raise ValueError(f"重叠交易日不足: {len(common)}")
+        ratio = (sa.loc[common] / sb.loc[common]).sort_index()
+        cur = float(ratio.iloc[-1])
+        d = ratio.index[-1].date().isoformat()
+        if len(ratio) >= 250:
+            ma = ratio.tail(242).mean()
+            sd = ratio.tail(242).std()
+            up, lo = ma + 2 * sd, ma - 2 * sd
+            pct_b = (cur - lo) / (up - lo) if up != lo else 0.5
+        else:
+            pct_b = 0.5
+        if pct_b < 0.1:
+            score, status = 55, f"小盘极弱(%B={pct_b:.2f})"
+        elif pct_b < 0.3:
+            score, status = 50, f"小盘偏弱(%B={pct_b:.2f})"
+        elif pct_b < 0.7:
+            score, status = 45, f"小盘中性(%B={pct_b:.2f})"
+        else:
+            score, status = 35, f"小盘走强(%B={pct_b:.2f})"
+        logger.info(f"  📊 中证1000/300: {cur:.4f} @{d}, %B={pct_b:.2f} → {status}")
+        return round(cur, 4), score, status, d
+    except Exception as e:
+        logger.warning(f"  ⚠️ 中证1000/300 比值失败: {e}")
+        return None, None, None, None
 
 
 def calc_concentration_trend(hhi_current, timing_data):
@@ -534,7 +578,7 @@ def main():
     
     # ---- Step 4: 获取行业板块数据，计算集中度 ----
     logger.info("\n--- [3/4] 行业成交集中度 ---")
-    boards, board_source = fetch_industry_boards_akshare()
+    boards, board_source = fetch_industry_boards_sw()
     
     hhi_val, hhi_score = None, None
     top3_names, top3_pcts = [], []
@@ -587,6 +631,10 @@ def main():
             trend_val, trend_score = "数据待获取(依赖HHI)", None
             logger.info("  ⚠️ HHI不可用且无history，趋势无法计算")
     
+    # ---- 中证1000/沪深300 比值（HC-D-041 换源：指数日线直算）----
+    logger.info("\n--- 中证1000/300 比值 ---")
+    csi_ratio, csi_score, csi_status, csi_date = calc_csi1000_hs300()
+
     # ---- 合理性检查 ----
     logger.info("\n--- 合理性检查 ---")
     if crowding_val is not None:
@@ -602,23 +650,25 @@ def main():
             logger.warning(f"  ⚠️ 破净率 {breaknet_val}% 偏离正常区间 (3-15%)")
     
     if hhi_val is not None:
-        if 0.01 <= hhi_val <= 0.5:
-            logger.info(f"  ✅ HHI {hhi_val} 在合理区间 (0.01-0.5)")
+        if 300 <= hhi_val <= 2500:
+            logger.info(f"  ✅ HHI {hhi_val} 在合理区间 (300-2500, HHI×10000)")
         else:
-            logger.warning(f"  ⚠️ HHI {hhi_val} 偏离正常区间")
+            logger.warning(f"  ⚠️ HHI {hhi_val} 偏离历史区间 (300-2500)")
     
     # ---- Step 6: 写入 timing_scores.json ----
     if args.dry_run:
         logger.info("\n🔸 DRY-RUN 模式，不写入文件")
         _print_results(crowding_val, crowding_score, breaknet_val, breaknet_score,
                        hhi_val, hhi_score, top3_names, top3_pcts, trend_val, trend_score)
+        logger.info(f"  csi1000_hs300: {csi_ratio} ({csi_status})")
         return True
     
     _update_timing_scores(ts, source,
                           crowding_val, crowding_score,
                           breaknet_val, breaknet_score,
                           hhi_val, hhi_score, top3_names, top3_pcts,
-                          trend_val, trend_score)
+                          trend_val, trend_score,
+                          csi_ratio, csi_score, csi_status, csi_date)
     save_timing_scores(ts)
     
     # ---- 输出采集摘要 ----
@@ -632,6 +682,7 @@ def main():
     logger.info(f"  industry_concentration HHI: {hhi_val} (score={hhi_score})")
     logger.info(f"  concentration_trend: {trend_val} (score={trend_score})")
     logger.info(f"  行业板块源: {board_source or '不可用'}")
+    logger.info(f"  csi1000_hs300: {csi_ratio} ({csi_status})")
     logger.info("=" * 60)
     
     return True
@@ -669,7 +720,8 @@ def _update_timing_scores(ts, source,
                           crowding_val, crowding_score,
                           breaknet_val, breaknet_score,
                           hhi_val, hhi_score, top3_names, top3_pcts,
-                          trend_val, trend_score):
+                          trend_val, trend_score,
+                          csi_ratio=None, csi_score=None, csi_status=None, csi_date=None):
     """更新 timing_scores.json"""
     today = today_str()
     dims = ts.get("dimensions", {})
@@ -753,13 +805,45 @@ def _update_timing_scores(ts, source,
         ct["score"] = trend_score if trend_score is not None else 50
         ct["data_source"] = "derived_from_hhi"
         ct["collect_time"] = datetime.now().isoformat(timespec="seconds")
-        # 集中度趋势不需要独立 history（它依赖 HHI history）
+        # [2026-12-02 HC-D-041] 趋势 history 是月度门禁 date_path（...indicators.*.history）的一部分，
+        # 不追加就会被判"历史停更"。本周点定义 = HHI 周环比变化量（此前 228 点为 legulegu 原始趋势值，
+        # 口径已变，跨 2026-10-18 断点不做斜率/动量计算）。
+        ct_hist = ct.get("history")
+        if not isinstance(ct_hist, list):
+            ct_hist = []
+        if hhi_val is not None:
+            prev_hhi = None
+            for _pt in reversed(ic.get("history", [])):
+                _v = _pt.get("value")
+                if isinstance(_v, (int, float)) and _pt.get("date") != today:
+                    prev_hhi = _v
+                    break
+            if prev_hhi is not None:
+                ct["history"] = append_or_update_history(
+                    ct_hist, {"date": today, "value": round(hhi_val - prev_hhi, 1)})
+                ct["note"] = "history 自 2026-12-02 起为 HHI 周环比变化量（申万一级口径）；此前为 legulegu 原始趋势值，跨断点不做斜率计算"
         logger.info(f"  ✅ concentration_trend 已更新: {trend_val}")
     else:
         ct["value"] = "数据待获取"
         ct["score"] = 50
         logger.warning("  ⚠️ concentration_trend 置灰")
     
+    # ---- 5. csi1000_hs300_ratio (micro_structure) ----
+    csi = ms.get("indicators", {}).get("csi1000_hs300_ratio", {})
+    if csi_ratio is not None:
+        csi["value"] = csi_status or f"{csi_ratio}"
+        if csi_score is not None:
+            csi["score"] = csi_score
+        csi["data_source"] = "index_daily_direct"
+        csi["collect_time"] = datetime.now().isoformat(timespec="seconds")
+        if "history" not in csi or not isinstance(csi["history"], list):
+            csi["history"] = []
+        csi["history"] = append_or_update_history(
+            csi["history"], {"date": today, "value": csi_ratio})
+        logger.info(f"  ✅ csi1000_hs300_ratio 已更新: {csi_ratio}, history点数={len(csi['history'])}")
+    else:
+        logger.warning("  ⚠️ csi1000_hs300_ratio 不可用，保留旧值")
+
     # ---- 更新 update_date ----
     ts["update_date"] = today
 
