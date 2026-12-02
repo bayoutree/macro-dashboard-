@@ -251,8 +251,8 @@
       ]
     },
     "nasdaq": {
-      "latest": 24800.0469,
-      "ma200": 25193.6395,
+      "latest": 24800.0508,
+      "ma200": 25193.6396,
       "drawdown_from_high": -10.1441,
       "momentum_3m": -4.9798,
       "ma200_dev_pct": -1.5623,
@@ -495,21 +495,17 @@
         },
         {
           "date": "2026-12-01",
-          "value": 24800.0469
+          "value": 24800.0508
         }
       ]
     },
     "gold": {
-      "latest": 3614.2,
-      "ma200": 4402.107,
-      "drawdown_from_high": -32.0435,
-      "momentum_3m": -17.7918,
-      "ma200_dev_pct": -17.8984,
+      "latest": 3635.3,
+      "ma200": 4395.8215,
+      "drawdown_from_high": -31.6467,
+      "momentum_3m": -17.6528,
+      "ma200_dev_pct": -17.301,
       "daily": [
-        {
-          "date": "2026-09-08",
-          "value": 4439.0
-        },
         {
           "date": "2026-09-09",
           "value": 4460.7002
@@ -744,21 +740,21 @@
         },
         {
           "date": "2026-12-01",
-          "value": 3614.2
+          "value": 3627.7
+        },
+        {
+          "date": "2026-12-02",
+          "value": 3635.3
         }
       ]
     },
     "copper": {
-      "latest": 12252.1754,
-      "ma200": 13695.0884,
-      "drawdown_from_high": -18.3141,
-      "momentum_3m": -14.5854,
-      "ma200_dev_pct": -10.536,
+      "latest": 12393.2714,
+      "ma200": 13694.3719,
+      "drawdown_from_high": -17.3734,
+      "momentum_3m": -13.5287,
+      "ma200_dev_pct": -9.501,
       "daily": [
-        {
-          "date": "2026-09-08",
-          "value": 14856.9338
-        },
         {
           "date": "2026-09-09",
           "value": 14999.1326
@@ -993,23 +989,23 @@
         },
         {
           "date": "2026-12-01",
-          "value": 12252.1754
+          "value": 12134.2289
+        },
+        {
+          "date": "2026-12-02",
+          "value": 12393.2714
         }
       ],
       "unit": "USD/t",
       "unit_note": "COMEX 主力连续(yfinance HG=F)×2204.62 写库时换算（P0-2 裁决2026-11-01）；月频准绳=FRED PCOPPUSDM(IMF/LME)"
     },
     "crude_oil": {
-      "latest": 86.68,
-      "ma200": 88.8724,
-      "drawdown_from_high": -23.2581,
-      "momentum_3m": -3.9237,
-      "ma200_dev_pct": -2.4669,
+      "latest": 86.88,
+      "ma200": 88.9938,
+      "drawdown_from_high": -23.081,
+      "momentum_3m": -4.538,
+      "ma200_dev_pct": -2.3752,
       "daily": [
-        {
-          "date": "2026-09-08",
-          "value": 93.03
-        },
         {
           "date": "2026-09-09",
           "value": 96.05
@@ -1244,21 +1240,21 @@
         },
         {
           "date": "2026-12-01",
-          "value": 86.68
+          "value": 86.41
+        },
+        {
+          "date": "2026-12-02",
+          "value": 86.88
         }
       ]
     },
     "usd_index": {
-      "latest": 104.744,
-      "ma200": 100.2239,
-      "drawdown_from_high": -0.0,
-      "momentum_3m": 5.0908,
-      "ma200_dev_pct": 4.51,
+      "latest": 104.679,
+      "ma200": 100.2613,
+      "drawdown_from_high": -0.0392,
+      "momentum_3m": 5.1416,
+      "ma200_dev_pct": 4.4062,
       "daily": [
-        {
-          "date": "2026-09-08",
-          "value": 98.84
-        },
         {
           "date": "2026-09-09",
           "value": 98.77
@@ -1493,7 +1489,11 @@
         },
         {
           "date": "2026-12-01",
-          "value": 104.744
+          "value": 104.72
+        },
+        {
+          "date": "2026-12-02",
+          "value": 104.679
         }
       ]
     },
@@ -1747,11 +1747,11 @@
       ]
     },
     "btc": {
-      "latest": 59669.9883,
-      "ma200": 71404.0033,
-      "drawdown_from_high": -31.0993,
-      "momentum_3m": -28.6436,
-      "ma200_dev_pct": -16.4333,
+      "latest": 59971.9688,
+      "ma200": 71405.5132,
+      "drawdown_from_high": -30.7506,
+      "momentum_3m": -28.2824,
+      "ma200_dev_pct": -16.0121,
       "daily": [
         {
           "date": "2026-10-03",
@@ -1991,7 +1991,7 @@
         },
         {
           "date": "2026-12-02",
-          "value": 59669.9883
+          "value": 59971.9688
         }
       ]
     },
