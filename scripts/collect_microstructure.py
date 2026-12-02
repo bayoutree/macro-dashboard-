@@ -724,7 +724,7 @@ def _update_timing_scores(ts, source,
                           crowding_val, crowding_score,
                           breaknet_val, breaknet_score,
                           hhi_val, hhi_score, top3_names, top3_pcts,
-                          trend_val, trend_score,
+                          trend_val, trend_score, trend_delta=None,
                           csi_ratio=None, csi_score=None, csi_status=None, csi_date=None):
     """更新 timing_scores.json"""
     today = today_str()
