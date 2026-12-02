@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json
 import pandas as pd
 import numpy as np
-from datetime import datetime
+from datetime import datetime, timedelta
 from config import (
     FRED_API_KEY, logger, today_str, safe_float, save_json,
     series_to_history, ts_to_date_str, DATA_DIR
@@ -36,6 +36,83 @@ def fetch_series(fred, series_id, start="2020-01-01"):
     except Exception as e:
         logger.warning(f"  ✗ {series_id}: {e}")
         return pd.Series(dtype=float)
+
+
+def _sina_usdcny_spot():
+    """新浪在岸人民币现货（hq.sinajs.cn fx_susdcny）→ (date, value) 或 None。
+
+    [2026-12-02] 背景：FRED DEXCHUS（H.10 系）发布节奏滞后——2026-11-23 之后连续 7 个
+    交易日无新值，而同期 H.15 系（DGS10/VIXCLS/SP500）已到 11-27/11-30，导致
+    `usdcny_market` 被判 STALE（critical/block）。实测新浪现货 12-02 有值，故用现货兜底。
+    边界：只补「卡值 + 日期」，history 仍用 FRED 官方序列，不混源；source 字段留痕。
+    """
+    try:
+        import requests
+        r = requests.get('https://hq.sinajs.cn/list=fx_susdcny',
+                         headers={'Referer': 'https://finance.sina.com.cn',
+                                  'User-Agent': 'Mozilla/5.0'},
+                         timeout=20)
+        r.encoding = 'gbk'
+        body = r.text.split('"')[1] if '"' in r.text else ''
+        cells = body.split(',')
+        if len(cells) < 18:
+            return None
+        date = (cells[17] or '').strip()
+        raw = (cells[8] or '').strip() or (cells[1] or '').strip()
+        val = float(raw)
+        if len(date) != 10 or val <= 0:
+            return None
+        return date, val
+    except Exception as e:
+        logger.warning(f"  ⚠ 新浪 USDCNY 现货不可用（{type(e).__name__}），沿用 FRED 末点")
+        return None
+
+
+def _biz_days_between(d0: str, d1: str) -> int:
+    """d0→d1 之间的工作日数（不含 d0，含 d1）；解析失败返回 -1。"""
+    try:
+        a = datetime.strptime(d0[:10], '%Y-%m-%d').date()
+        b = datetime.strptime(d1[:10], '%Y-%m-%d').date()
+    except Exception:
+        return -1
+    n, cur = 0, a
+    while cur < b:
+        cur = cur + timedelta(days=1)
+        if cur.weekday() < 5:
+            n += 1
+    return n
+
+
+_AUTO = object()   # 哨兵：区分「未传参→自动探现货」与「显式无现货」
+
+
+def resolve_usdcny(dexchus, spot=_AUTO, min_lag=2):
+    """决定 USD/CNY 卡值取哪个源 → (value, date, source)。
+
+    规则（2026-12-02 巡检 HC-D-015 处置）：
+      · FRED DEXCHUS 有值且落后现货 < min_lag 个交易日 → 用 FRED（官方口径）；
+      · 落后 ≥ min_lag 个交易日 → 用新浪现货补卡值（history 不混源，source 留痕）；
+      · 现货取不到 / 解析失败 → 退回 FRED 末点，不因兜底失败而中断采集。
+    """
+    if dexchus is not None and not dexchus.empty:
+        val = safe_float(dexchus.iloc[-1])
+        date = ts_to_date_str(dexchus.index[-1])
+    else:
+        val, date = None, None
+
+    if spot is _AUTO:
+        spot = _sina_usdcny_spot()
+    if not spot:
+        return val, date, 'fred:DEXCHUS'
+    if date is None:
+        logger.warning(f"  ⚠ FRED DEXCHUS 无数据，卡值改用新浪现货 {spot[0]}={spot[1]}")
+        return spot[1], spot[0], 'sina:fx_susdcny（FRED 无值兜底）'
+    lag = _biz_days_between(str(date), spot[0])
+    if lag >= min_lag and spot[0] > str(date)[:10]:
+        logger.warning(f"  ⚠ FRED DEXCHUS 末点 {date} 落后 {lag} 个交易日，"
+                       f"卡值改用新浪现货 {spot[0]}={spot[1]}")
+        return spot[1], spot[0], 'sina:fx_susdcny（FRED DEXCHUS 发布滞后，仅补卡值）'
+    return val, date, 'fred:DEXCHUS'
 
 
 # ============================================================
@@ -112,6 +189,9 @@ def main():
     if dexchus.empty:
         # Fallback: DEXCNUS (same series, different FRED code)
         dexchus = fetch_series(fred, "DEXCNUS", "2019-01-01")
+
+    # ---- USD/CNY 卡值兜底（2026-12-02，对应 12 月巡检 HC-D-015）----
+    usdcny_val, usdcny_date, usdcny_src = resolve_usdcny(dexchus)
 
     # ---- P2-1 补齐美国灰灯缺口：工业产出 / 非农 / 领先指标 ----
     indpro = fetch_series(fred, "INDPRO", "2019-01-01")   # 工业产出指数
@@ -359,8 +439,7 @@ def main():
                     "date": ts_to_date_str(vix.index[-1]) if not vix.empty else None},
             "fed_balance": {"value": safe_float(walcl.iloc[-1]) if not walcl.empty else None,
                             "date": ts_to_date_str(walcl.index[-1]) if not walcl.empty else None},
-            "usdcny": {"value": safe_float(dexchus.iloc[-1]) if not dexchus.empty else None,
-                       "date": ts_to_date_str(dexchus.index[-1]) if not dexchus.empty else None}
+            "usdcny": {"value": usdcny_val, "date": usdcny_date, "source": usdcny_src}
         },
         "history": history
     }

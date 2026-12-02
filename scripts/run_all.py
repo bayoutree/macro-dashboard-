@@ -60,6 +60,12 @@ SCRIPTS = [
 # 其余 19 个脚本成功采集的数据一条都没入库。缺的只是两张周频卡的尾点，
 # 代价却是整批数据丢失，不划算。
 # 原则不变：关键脚本失败仍然 exit 1 亮红（2026-11-12 裁决保留）。
+# [2026-12-02] 降级退出码：2=取不到新数据但已保留旧数据（如 PRN 403 有存档）、
+# 3=采集侧自检阻断（如上游停更 ≥2 交易日，不覆盖既有数据）。
+# 语义：这两种是"已知且已兜底"的降级，不该否决整批入库（11-29 事故的同型根因）；
+# 真正的异常仍走 exit 1 → 整批红。降级项的序列新鲜度由 freshness 门禁（非阻断 + 开 issue）暴露。
+DEGRADE_EXIT_CODES = (2, 3)
+
 OPTIONAL_SCRIPTS = {
     "collect_stock_anchor_history.py",  # 乐咕乐股周频，仅影响 capital_flow 两张卡
     # [2026-11-30] PR Newswire 对 Actions 数据中心 IP 间歇返 403；取不到稿时
@@ -87,18 +93,21 @@ def run_script(script_name, description):
         elapsed = time.time() - start
         if result.returncode == 0:
             logger.info(f"✅ {script_name} 成功 ({elapsed:.1f}s)")
-            return True, elapsed, None
-        else:
-            logger.error(f"❌ {script_name} 失败 (exit code {result.returncode}, {elapsed:.1f}s)")
-            return False, elapsed, f"exit code {result.returncode}"
+            return True, elapsed, None, 0
+        if result.returncode in DEGRADE_EXIT_CODES:
+            logger.warning(f"⚠️ {script_name} 降级退出 (exit code {result.returncode}, {elapsed:.1f}s)"
+                           f"：已保留既有数据，不阻断整批入库")
+            return False, elapsed, f"degraded(exit {result.returncode})", result.returncode
+        logger.error(f"❌ {script_name} 失败 (exit code {result.returncode}, {elapsed:.1f}s)")
+        return False, elapsed, f"exit code {result.returncode}", result.returncode
     except subprocess.TimeoutExpired:
         elapsed = time.time() - start
         logger.error(f"❌ {script_name} 超时 (>300s)")
-        return False, elapsed, "timeout"
+        return False, elapsed, "timeout", -1
     except Exception as e:
         elapsed = time.time() - start
         logger.error(f"❌ {script_name} 异常: {e}")
-        return False, elapsed, str(e)
+        return False, elapsed, str(e), -1
 
 
 def main():
@@ -109,13 +118,15 @@ def main():
 
     results = []
     for script, desc in SCRIPTS:
-        success, elapsed, error = run_script(script, desc)
+        success, elapsed, error, code = run_script(script, desc)
         results.append({
             "script": script,
             "description": desc,
             "success": success,
             "elapsed": elapsed,
-            "error": error
+            "error": error,
+            "exit_code": code,
+            "degraded": code in DEGRADE_EXIT_CODES,
         })
 
     # 打印摘要
@@ -128,8 +139,8 @@ def main():
     for r in results:
         if r["success"]:
             status = "✅"
-        elif r["script"] in OPTIONAL_SCRIPTS:
-            status = "⚠️ "  # 可选脚本降级：保留旧数据，不阻断入库
+        elif r["script"] in OPTIONAL_SCRIPTS or r.get("degraded"):
+            status = "⚠️ "  # 可选脚本 / 降级退出：保留旧数据，不阻断入库
         else:
             status = "❌"
         logger.info(f"  {status} {r['description']:30s} {r['elapsed']:6.1f}s  {r.get('error', '') or ''}")
@@ -140,9 +151,10 @@ def main():
         logger.info("🎉 所有数据更新成功!")
     else:
         _hard = [r["script"] for r in results
-                 if not r["success"] and r["script"] not in OPTIONAL_SCRIPTS]
+                 if not r["success"] and r["script"] not in OPTIONAL_SCRIPTS
+                 and not r.get("degraded")]
         _soft = [r["script"] for r in results
-                 if not r["success"] and r["script"] in OPTIONAL_SCRIPTS]
+                 if not r["success"] and (r["script"] in OPTIONAL_SCRIPTS or r.get("degraded"))]
         if _hard:
             logger.error(f"❌ {len(_hard)} 个关键脚本执行失败: " + ", ".join(_hard))
         if _soft:
@@ -154,8 +166,10 @@ def main():
     # 可选脚本（OPTIONAL_SCRIPTS）失败降级为告警，数据照常入库，避免单点外网
     # 抖动把整批采集成果一起丢掉。降级项会在摘要里标 ⚠️ 并写入 job summary 级日志。
     _failed = [r for r in results if not r["success"]]
-    _critical = [r["script"] for r in _failed if r["script"] not in OPTIONAL_SCRIPTS]
-    _degraded = [r["script"] for r in _failed if r["script"] in OPTIONAL_SCRIPTS]
+    _critical = [r["script"] for r in _failed
+                 if r["script"] not in OPTIONAL_SCRIPTS and not r.get("degraded")]
+    _degraded = [r["script"] for r in _failed
+                 if r["script"] in OPTIONAL_SCRIPTS or r.get("degraded")]
 
     if _critical:
         logger.error("批次失败，退出码 1。关键脚本失败：" + ", ".join(_critical))
