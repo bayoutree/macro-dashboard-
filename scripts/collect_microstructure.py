@@ -489,56 +489,58 @@ def calc_csi1000_hs300():
         return None, None, None, None
 
 
-def calc_concentration_trend(hhi_current, timing_data):
+def calc_concentration_trend(hhi_current, timing_data, today=None):
     """
-    交易集中度趋势：对比上期HHI判断"加速集中/分散"
-    首次运行建立基线。
-    返回: (value_str, score)
+    交易集中度趋势：HHI 相对「上一有效交易日」的环比变化率。
+
+    [2026-12-02 HC-D-041 二次修] 三处对齐，避免同日重跑把口径撕开：
+    1. prev 取 industry_concentration.history 中 **date != 今日** 的末点 ——
+       首跑与同日重跑得到同一个 delta（幂等），不再出现
+       value=0.0 / history=197.7 这种「同日值不一致」；
+    2. history 落 delta_pct（%），与 value 首数同源同单位，门禁可直接比对；
+    3. 由本函数统一返回 delta_pct，写入侧不再自己算一遍（原来两处各算一遍
+       才分叉成 0.0 与 197.7）。
+    返回: (val_str, score, delta_pct)
     """
-    # 获取历史HHI
     hist = (timing_data
             .get("dimensions", {})
             .get("micro_structure", {})
             .get("indicators", {})
             .get("industry_concentration", {})
             .get("history", []))
-    
+
     if not hist or len(hist) == 0:
-        return "基线建立中", 50
-    
-    # 取上一个有效HHI值
+        return "基线建立中", 50, None
+
     prev_hhi = None
     for point in reversed(hist):
         v = point.get("value")
-        if isinstance(v, (int, float)) and not math.isnan(v):
-            prev_hhi = v
-            break
-    
-    if prev_hhi is None:
-        return "基线建立中", 50
-    
-    # 计算变化
-    delta = hhi_current - prev_hhi
-    delta_pct = delta / prev_hhi * 100 if prev_hhi != 0 else 0
-    
+        if not isinstance(v, (int, float)) or math.isnan(v):
+            continue
+        if today and str(point.get("date", "")) == today:
+            continue
+        prev_hhi = v
+        break
+
+    if prev_hhi is None or prev_hhi == 0:
+        return "基线建立中", 50, None
+
+    delta_pct = (hhi_current - prev_hhi) / prev_hhi * 100
+
     if delta_pct > 10:
-        val_str = f"加速集中(HHI↑{delta_pct:.1f}%)"
-        score = 75
+        val_str, score = "加速集中", 75
     elif delta_pct > 3:
-        val_str = f"温和集中(HHI↑{delta_pct:.1f}%)"
-        score = 60
+        val_str, score = "温和集中", 60
     elif delta_pct > -3:
-        val_str = f"持平(HHI {delta_pct:+.1f}%)"
-        score = 50
+        val_str, score = "持平", 50
     elif delta_pct > -10:
-        val_str = f"温和分散(HHI↓{abs(delta_pct):.1f}%)"
-        score = 40
+        val_str, score = "温和分散", 40
     else:
-        val_str = f"加速分散(HHI↓{abs(delta_pct):.1f}%)"
-        score = 30
-    
-    logger.info(f"  📊 集中度趋势: {val_str} (score={score})")
-    return val_str, score
+        val_str, score = "加速分散", 30
+
+    dp = round(delta_pct, 1)
+    logger.info(f"  📊 集中度趋势: {val_str} (HHI {dp:+.1f}%, 基准 {prev_hhi}) (score={score})")
+    return val_str, score, dp
 
 
 # ============================================================
@@ -548,6 +550,7 @@ def main():
     parser = argparse.ArgumentParser(description="微观结构+估值指标真采集")
     parser.add_argument("--dry-run", action="store_true", help="仅打印不写入")
     args = parser.parse_args()
+    today = today_str()   # [2026-12-02] 集中度趋势的 prev 基准要排除当日点，需显式传 today
     
     logger.info("=" * 60)
     logger.info("🔬 v3.4.6 第三步第一批真采集 - 微观结构+估值")
@@ -595,9 +598,9 @@ def main():
         logger.error("❌ timing_scores.json 加载失败")
         return False
     
-    trend_val, trend_score = None, None
+    trend_val, trend_score, trend_delta = None, None, None
     if hhi_val is not None:
-        trend_val, trend_score = calc_concentration_trend(hhi_val, ts)
+        trend_val, trend_score, trend_delta = calc_concentration_trend(hhi_val, ts, today)
     else:
         # [P1 2026-10-14] HHI缺失时从concentration_trend.history末值派生，避免占位符覆盖425点有效历史
         ct_hist = (ts.get("dimensions", {})
@@ -611,17 +614,18 @@ def main():
             last_date = last_point.get("date", "")
             if isinstance(last_val, (int, float)) and not math.isnan(last_val):
                 # 从末值派生趋势描述（负值=分散，正值=集中）
-                if last_val < -100:
-                    trend_val = f"分散(HHI{last_val:.1f}@{last_date})"
+                # [2026-12-02] history 量纲已改为「环比变化率(%)」，阈值同步到百分比尺度
+                if last_val < -10:
+                    trend_val = f"分散({last_val:+.1f}%@{last_date})"
                     trend_score = 40
-                elif last_val < 0:
-                    trend_val = f"温和分散(HHI{last_val:.1f}@{last_date})"
+                elif last_val < -3:
+                    trend_val = f"温和分散({last_val:+.1f}%@{last_date})"
                     trend_score = 45
-                elif last_val < 100:
-                    trend_val = f"持平(HHI{last_val:+.1f}@{last_date})"
+                elif last_val < 3:
+                    trend_val = f"持平({last_val:+.1f}%@{last_date})"
                     trend_score = 50
                 else:
-                    trend_val = f"集中(HHI+{last_val:.1f}@{last_date})"
+                    trend_val = f"集中({last_val:+.1f}%@{last_date})"
                     trend_score = 60
                 logger.info(f"  ⚠️ HHI不可用，从history末值派生: {trend_val}")
             else:
@@ -667,7 +671,7 @@ def main():
                           crowding_val, crowding_score,
                           breaknet_val, breaknet_score,
                           hhi_val, hhi_score, top3_names, top3_pcts,
-                          trend_val, trend_score,
+                          trend_val, trend_score, trend_delta,
                           csi_ratio, csi_score, csi_status, csi_date)
     save_timing_scores(ts)
     
@@ -801,27 +805,22 @@ def _update_timing_scores(ts, source,
     # ---- 4. concentration_trend (micro_structure) ----
     ct = ms.get("indicators", {}).get("concentration_trend", {})
     if trend_val is not None:
-        ct["value"] = trend_val
+        # value 首数必须与 history 尾同源同单位（门禁「同日值一致性」），
+        # 故统一为 "+21.2%｜加速集中"，delta 由 calc_concentration_trend 唯一给出。
+        ct["value"] = f"{trend_delta:+.1f}%｜{trend_val}" if trend_delta is not None else trend_val
         ct["score"] = trend_score if trend_score is not None else 50
         ct["data_source"] = "derived_from_hhi"
         ct["collect_time"] = datetime.now().isoformat(timespec="seconds")
         # [2026-12-02 HC-D-041] 趋势 history 是月度门禁 date_path（...indicators.*.history）的一部分，
-        # 不追加就会被判"历史停更"。本周点定义 = HHI 周环比变化量（此前 228 点为 legulegu 原始趋势值，
-        # 口径已变，跨 2026-10-18 断点不做斜率/动量计算）。
+        # 不追加就会被判"历史停更"。新点定义 = HHI 环比变化率(%)，基准=上一有效交易日
+        # （此前 228 点为 legulegu 原始趋势值，点位量纲，跨 2026-10-18 断点不做斜率/动量计算）。
         ct_hist = ct.get("history")
         if not isinstance(ct_hist, list):
             ct_hist = []
-        if hhi_val is not None:
-            prev_hhi = None
-            for _pt in reversed(ic.get("history", [])):
-                _v = _pt.get("value")
-                if isinstance(_v, (int, float)) and _pt.get("date") != today:
-                    prev_hhi = _v
-                    break
-            if prev_hhi is not None:
-                ct["history"] = append_or_update_history(
-                    ct_hist, {"date": today, "value": round(hhi_val - prev_hhi, 1)})
-                ct["note"] = "history 自 2026-12-02 起为 HHI 周环比变化量（申万一级口径）；此前为 legulegu 原始趋势值，跨断点不做斜率计算"
+        if trend_delta is not None:
+            ct["history"] = append_or_update_history(ct_hist, {"date": today, "value": trend_delta})
+            ct["note"] = ("history 自 2026-12-02 起为 HHI 环比变化率(%)（申万一级口径，基准=上一有效交易日）；"
+                          "此前为 legulegu 原始趋势值（点位量纲），跨 2026-10-18 断点不做斜率/动量计算")
         logger.info(f"  ✅ concentration_trend 已更新: {trend_val}")
     else:
         ct["value"] = "数据待获取"
