@@ -2,8 +2,8 @@
   "update_time": "2026-12-02",
   "leading": {
     "ism_pmi": {
-      "value": 55.5,
-      "date": "2026-10",
+      "value": 55.4,
+      "date": "2026-11",
       "trend": "expanding"
     },
     "yield_curve_10y_2y": {
@@ -3628,6 +3628,10 @@
       {
         "date": "2026-10",
         "value": 55.5
+      },
+      {
+        "date": "2026-11",
+        "value": 55.4
       }
     ],
     "fed_funds": [

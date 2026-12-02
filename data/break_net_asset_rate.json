@@ -1,6 +1,6 @@
 {
   "update_date": "2026-12-01",
-  "update_time": "2026-12-02T00:14:42",
+  "update_time": "2026-12-02T00:35:44",
   "source": "akshare stock_a_below_net_asset_statistics(全部A股)",
   "formula": "below_net_asset / total_company",
   "unit": "%",
