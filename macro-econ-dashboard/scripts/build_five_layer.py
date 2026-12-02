@@ -64,6 +64,7 @@ NAME_MAP = {
     "export": "出口同比",
     "import": "进口同比",
     "trade_balance": "贸易差额",
+    "caixin_pmi": "财新制造业PMI",
     "core_cpi": "核心CPI同比",
     "unemployment": "失业率",
     "ust_2y": "2Y美债",
@@ -214,6 +215,11 @@ def _named(metric, key):
         return None
     m = dict(metric)
     m["name"] = NAME_MAP.get(key, key)
+    # [2026-12-02 R-06 复发门禁] R-02（fai_yoy_cum）/R-06（caixin_pmi）同一类问题：
+    # 展示名没进 NAME_MAP，页面上就露出英文下划线标识符。这里把"未映射"显式打出来，
+    # 跑批日志即可捕获，不再等月度巡检人工发现。
+    if key not in NAME_MAP:
+        print(f"[five-layer][WARN] 未映射展示名 {key} —— 页面会裸露英文标识符，请补 NAME_MAP（R-06 同类）")
     return m
 
 
