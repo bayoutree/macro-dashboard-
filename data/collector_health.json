@@ -3,12 +3,12 @@
     "as_of": "2026-11-18",
     "stale_trading_days": 10,
     "status": "STALE_BLOCKED",
-    "checked_at": "2026-12-02T08:43:51+0800"
+    "checked_at": "2026-12-02T09:24:18+0800"
   },
   "micro_structure_boards": {
     "status": "OK",
     "boards": 31,
     "last_success": "2026-12-02",
-    "checked_at": "2026-12-02T00:45:18+0000"
+    "checked_at": "2026-12-02T01:25:42+0000"
   }
 }
