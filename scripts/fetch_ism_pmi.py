@@ -100,6 +100,13 @@ def fetch_akshare_history():
     except ImportError:
         print("  ⚠️ akshare 不可用，跳过历史补齐")
         return {}
+    # [2026-12-02] akshare 1.20.42 已彻底移除 macro_usa_ism_pmi（金十源），无替代接口。
+    # 原来每轮都去调、每轮都抛 AttributeError 打印一行"失败"——历史补齐早已由本地
+    # 存档覆盖（≤2025-09），这行告警属纯噪音，且会稀释真失败的可见性。
+    # 现在先探测接口是否存在，不存在就直接跳过并说明，不再制造假告警。
+    if not hasattr(ak, "macro_usa_ism_pmi"):
+        print("  ℹ️ akshare 金十源 ISM 接口已于 1.20.42 移除，历史沿用本地存档（≤2025-09），跳过补齐")
+        return {}
     try:
         df = ak.macro_usa_ism_pmi()
     except Exception as e:
@@ -186,3 +193,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
