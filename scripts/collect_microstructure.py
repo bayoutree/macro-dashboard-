@@ -220,18 +220,31 @@ def fetch_all_a_stocks_sina():
     return all_stocks, "sina" if all_stocks else None
 
 
+# 全A有效股票数下限（2026-12-02 HC-D-041 三次修）。
+# 实测：东财全量约 5500-5600 只；新浪备源正常时 5572 只。
+# 残缺快照（翻页中途被限流、amount 字段大面积为 0）会让「前 5% 成交额占比」这类
+# 结构指标严重失真——12-02 曾用 2371 只（43% 覆盖）算出拥挤度 12.48%，
+# 而前一周稳定在 44-47%。低于下限一律视为「没取到」，走降级而非采信。
+MIN_VALID_STOCKS = 3500
+
+
 def fetch_all_a_stocks():
     """
     获取全A股数据，东财优先→新浪降级
-    返回: (stocks_list, source_name)
+    返回: (stocks_list, source_name)；覆盖度不足时返回 ([], None)
     """
     stocks, source = fetch_all_a_stocks_akshare()
-    if stocks:
+    if stocks and len(stocks) >= MIN_VALID_STOCKS:
         return stocks, source
+    if stocks:
+        logger.warning(f"  ⚠️ akshare 快照不完整：{len(stocks)} 只 < 下限 {MIN_VALID_STOCKS}，视为没取到")
     logger.info("⚠️ 东财不通，降级到新浪...")
     stocks, source = fetch_all_a_stocks_sina()
-    if stocks:
+    if stocks and len(stocks) >= MIN_VALID_STOCKS:
         return stocks, source
+    if stocks:
+        logger.error(f"  ❌ 新浪快照不完整：{len(stocks)} 只 < 下限 {MIN_VALID_STOCKS}，"
+                     f"残缺快照会让拥挤度/破净率严重失真，视为没取到")
     logger.error("❌ 两个数据源均失败！")
     return [], None
 
@@ -546,6 +559,20 @@ def calc_concentration_trend(hhi_current, timing_data, today=None):
 # ============================================================
 # 主采集流程
 # ============================================================
+def _last_other_date_value(ts, dim, key, today):
+    """取该指标 history 中「日期 != 今天」的最后一个有效数值（用于突变守卫）。"""
+    hist = (ts.get("dimensions", {}).get(dim, {})
+              .get("indicators", {}).get(key, {})
+              .get("history") or [])
+    for p in reversed(hist):
+        if str(p.get("date", "")) == today:
+            continue
+        v = p.get("value")
+        if isinstance(v, (int, float)) and not (isinstance(v, float) and math.isnan(v)):
+            return v
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description="微观结构+估值指标真采集")
     parser.add_argument("--dry-run", action="store_true", help="仅打印不写入")
@@ -652,25 +679,48 @@ def main():
     logger.info("\n--- 中证1000/300 比值 ---")
     csi_ratio, csi_score, csi_status, csi_date = calc_csi1000_hs300()
 
-    # ---- 合理性检查 ----
+    # ---- 合理性检查（2026-12-02 起是「守卫」，不是「提示」）----
     logger.info("\n--- 合理性检查 ---")
+    # [2026-12-02 HC-D-041 三次修] 原来只打 warning、值照样落盘：
+    # 12-02 新浪备源只拿到 2371/5572 只，拥挤度被算成 12.48%（前一周 44-47%），
+    # 一条残缺快照直接改写了当日历史点，全程零阻断。
+    # 值域外 = 读数不可信，一律不采信、保留上一轮读数。
+    _rejected = []
     if crowding_val is not None:
         if 20 <= crowding_val <= 80:
             logger.info(f"  ✅ 拥挤度 {crowding_val}% 在合理区间 (20-80%)")
         else:
-            logger.warning(f"  ⚠️ 拥挤度 {crowding_val}% 偏离正常区间 (30-60%)")
-    
+            _rejected.append(f"拥挤度 {crowding_val}% 超出 20-80%")
+            crowding_val, crowding_score = None, None
+    # 突变守卫：拥挤度是「结构占比」，一周内不会腰斩/翻倍。相对上一有效点偏离 >40%
+    # 只可能来自残缺快照（12-02 实测：2371 只 → 12.48%，上一有效点 45.59%）。不采信。
+    if crowding_val is not None:
+        _prev_cr = _last_other_date_value(ts, "micro_structure", "crowding_ratio", today)
+        if _prev_cr:
+            _dev = abs(crowding_val - _prev_cr) / abs(_prev_cr)
+            if _dev > 0.4:
+                _rejected.append(f"拥挤度 {crowding_val}% 相对上一有效点 {_prev_cr}% 偏离 {_dev:.0%}（>40%）")
+                crowding_val, crowding_score = None, None
     if breaknet_val is not None:
         if 0.5 <= breaknet_val <= 30:
             logger.info(f"  ✅ 破净率 {breaknet_val}% 在合理区间 (0.5-30%)")
         else:
-            logger.warning(f"  ⚠️ 破净率 {breaknet_val}% 偏离正常区间 (3-15%)")
-    
+            _rejected.append(f"破净率 {breaknet_val}% 超出 0.5-30%")
+            breaknet_val, breaknet_score = None, None
     if hhi_val is not None:
         if 300 <= hhi_val <= 2500:
             logger.info(f"  ✅ HHI {hhi_val} 在合理区间 (300-2500, HHI×10000)")
         else:
-            logger.warning(f"  ⚠️ HHI {hhi_val} 偏离历史区间 (300-2500)")
+            _rejected.append(f"HHI {hhi_val} 超出 300-2500")
+            hhi_val, hhi_score = None, None
+            top3_names, top3_pcts = [], []
+            # 趋势依赖 HHI，一并作废（否则会用被拒的 HHI 算出假趋势）
+            trend_val, trend_score, trend_delta = None, None, None
+    if _rejected:
+        logger.error("  ❌ 值域守卫拒绝写入：" + "；".join(_rejected) + " → 保留上一轮读数")
+    if crowding_val is None and breaknet_val is None and hhi_val is None:
+        logger.error("  ❌ 快照类指标全部不可信，本轮按降级处理（exit 2，不阻断整批入库）")
+        return 2
     
     # ---- Step 6: 写入 timing_scores.json ----
     if args.dry_run:
@@ -758,9 +808,14 @@ def _update_timing_scores(ts, source,
         cr["history"] = append_or_update_history(cr["history"], {"date": today, "value": crowding_val})
         logger.info(f"  ✅ crowding_ratio 已更新: {crowding_val}%, history点数={len(cr['history'])}")
     else:
-        cr["value"] = "数据待获取"
-        cr["score"] = 50
-        logger.warning("  ⚠️ crowding_ratio 数据不可用，置灰")
+        # [2026-12-02 HC-D-041 三次修] 单个指标被覆盖度/值域/突变守卫拒掉时，不能把卡片
+        # 擦成「数据待获取」——那是拿一个可信的旧读数去换占位符。有历史就沿用旧读数。
+        if cr.get("history"):
+            logger.warning(f"  ⚠️ crowding_ratio 本轮不采信，沿用上一有效读数 {cr.get('value')}")
+        else:
+            cr["value"] = "数据待获取"
+            cr["score"] = 50
+            logger.warning("  ⚠️ crowding_ratio 数据不可用且无历史，置灰")
     
     # ---- 2. break_net_rate (valuation) ----
     val_dim = dims.get("valuation", {})
@@ -775,9 +830,12 @@ def _update_timing_scores(ts, source,
         bnr["history"] = append_or_update_history(bnr["history"], {"date": today, "value": breaknet_val})
         logger.info(f"  ✅ break_net_rate 已更新: {breaknet_val}%, history点数={len(bnr['history'])}")
     else:
-        bnr["value"] = "数据待获取"
-        bnr["score"] = 50
-        logger.warning("  ⚠️ break_net_rate 数据不可用，置灰")
+        if bnr.get("history"):
+            logger.warning(f"  ⚠️ break_net_rate 本轮不采信，沿用上一有效读数 {bnr.get('value')}")
+        else:
+            bnr["value"] = "数据待获取"
+            bnr["score"] = 50
+            logger.warning("  ⚠️ break_net_rate 数据不可用且无历史，置灰")
     
     # ---- 3. industry_concentration (micro_structure) ----
     ic = ms.get("indicators", {}).get("industry_concentration", {})
