@@ -1,5 +1,5 @@
 {
-  "update_date": "2026-12-01",
+  "update_date": "2026-12-02",
   "version": "v4.1",
   "composite_score": 49.8,
   "stage": "C",
@@ -1034,7 +1034,7 @@
           ],
           "_history_meta": {
             "source": "ak.stock_index_pe_lg 月频全量 expanding 分位（接口月频化后 V22-3 续点）",
-            "synced_at": "2026-12-01"
+            "synced_at": "2026-12-02"
           },
           "frequency": "monthly"
         },
@@ -2016,7 +2016,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-01"
+            "synced_at": "2026-12-02"
           }
         },
         "buffett_ratio": {
@@ -2512,12 +2512,12 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-01"
+            "synced_at": "2026-12-02"
           }
         },
         "break_net_rate": {
           "name": "破净率",
-          "value": 11.27,
+          "value": 11.35,
           "unit": "%",
           "score": 25,
           "sub_weight": 25,
@@ -23736,14 +23736,20 @@
             {
               "date": "2026-11-30",
               "value": 11.27
+            },
+            {
+              "date": "2026-12-01",
+              "value": 11.35
             }
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-01"
+            "synced_at": "2026-12-02"
           },
-          "last_updated": "2026-11-30",
-          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频"
+          "last_updated": "2026-12-01",
+          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
+          "data_source": "sina",
+          "collect_time": "2026-12-02T00:14:42"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -24032,7 +24038,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-01"
+            "synced_at": "2026-12-02"
           }
         },
         "interest_rate": {
@@ -24564,7 +24570,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-01"
+            "synced_at": "2026-12-02"
           }
         },
         "fed_policy": {
@@ -25754,7 +25760,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-01"
+            "synced_at": "2026-12-02"
           }
         },
         "wanda_erp": {
@@ -46096,7 +46102,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-01"
+            "synced_at": "2026-12-02"
           },
           "last_updated": "2026-12-01",
           "unit": "%",
@@ -66432,7 +66438,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-01"
+            "synced_at": "2026-12-02"
           },
           "last_updated": "2026-12-01",
           "unit": "%",
@@ -127633,18 +127639,20 @@
               "value": 45.59
             },
             {
-              "date": "2026-12-01",
+              "date": "2026-12-02",
               "value": 46.68
             }
           ],
           "_history_meta": {
             "source": "inherited external history (1 pts)",
             "inherited_at": "2026-10-17"
-          }
+          },
+          "data_source": "sina",
+          "collect_time": "2026-12-02T00:14:42"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
-          "value": 933.4,
+          "value": "HHI=933@2026-10-18（派生）",
           "score": 61,
           "sub_weight": 35,
           "bottom_threshold": "前三行业<25%",
@@ -129572,7 +129580,9 @@
             "source": "sw_l1_industry_turnover_20w_momentum (申万HHI 20周动量)",
             "restored_at": "2026-10-14",
             "original_count": 228
-          }
+          },
+          "data_source": "derived_from_hhi",
+          "collect_time": "2026-12-02T00:14:42"
         },
         "csi1000_hs300_ratio": {
           "name": "中证1000/沪深300比值",

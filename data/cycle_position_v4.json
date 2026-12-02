@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "update_time": "2026-12-01T21:45:44+08:00",
-    "data_freshness_score": 80,
+    "update_time": "2026-12-02T08:11:57+08:00",
+    "data_freshness_score": 79,
     "assessment_date": "2026-11-11",
     "version": "3.0",
     "next_assessment_date": "2026-12-11",
@@ -35,23 +35,23 @@
     "data_cutoff_date": "2026-11-11",
     "freshness_detail": {
       "method": "min(layer.score); layer.score = max(0, 100 - days_since(last_updated)); 自然日线性衰减（P0-1 修复 2026-11-01，scripts/freshness_score.py 单一真值）",
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-02",
       "layers": {
         "constraint_debt_cycle": {
           "last_updated": "2026-11-11",
-          "score": 80
+          "score": 79
         },
         "narrative_kondratieff": {
           "last_updated": "2026-11-11",
-          "score": 80
+          "score": 79
         },
         "narrative_perez": {
           "last_updated": "2026-11-11",
-          "score": 80
+          "score": 79
         },
         "constraint_rate_regime": {
           "last_updated": "2026-11-11",
-          "score": 80
+          "score": 79
         }
       },
       "excluded_no_date": [
@@ -62,7 +62,7 @@
     },
     "assessment_overdue": false,
     "v4_builder": "scripts/build_cycle_position_v4.py",
-    "v4_built_at": "2026-12-01T13:45:44+08:00"
+    "v4_built_at": "2026-12-02T00:11:57+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -2888,11 +2888,11 @@
         {
           "indicator": "高收益债利差走阔",
           "metric": "HY spread",
-          "current_value": 3.68,
+          "current_value": 3.6,
           "threshold": 4.0,
           "status": "green",
           "description": "利差<4%正常；>4%预警；>6%确认TP",
-          "last_updated": "2026-11-27"
+          "last_updated": "2026-11-30"
         },
         {
           "indicator": "10Y-2Y利差倒挂",
@@ -6632,7 +6632,7 @@
             "name": "远期实际利率(1Y5Y)",
             "source": "FRED",
             "us": {
-              "current": 2.79,
+              "current": 2.78,
               "unit": "%",
               "history": [
                 {
@@ -18562,16 +18562,20 @@
                 {
                   "date": "2026-11-27",
                   "value": 2.79
+                },
+                {
+                  "date": "2026-11-30",
+                  "value": 2.78
                 }
               ],
               "frequency": "daily",
               "source": "FRED DFII10（10 年期 TIPS 实际利率，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-11-27",
+              "last_updated": "2026-11-30",
               "last_updated_inherited_from": "real_rate_forward"
             },
             "description": "1年后开始的5年期远期实际利率，反映市场对长期中性利率的预期",
-            "last_updated": "2026-11-27",
+            "last_updated": "2026-11-30",
             "frequency": "daily",
             "history": [
               {
@@ -30501,16 +30505,20 @@
               {
                 "date": "2026-11-27",
                 "value": 2.79
+              },
+              {
+                "date": "2026-11-30",
+                "value": 2.78
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 2.79
+            "current": 2.78
           },
           "term_premium": {
             "name": "期限溢价(10Y)",
             "source": "ACM模型/FRED",
             "us": {
-              "current": 0.8888,
+              "current": 0.8733,
               "unit": "%",
               "history": [
                 {
@@ -42424,16 +42432,32 @@
                 {
                   "date": "2026-11-20",
                   "value": 0.8888
+                },
+                {
+                  "date": "2026-11-23",
+                  "value": 0.8807
+                },
+                {
+                  "date": "2026-11-24",
+                  "value": 0.8666
+                },
+                {
+                  "date": "2026-11-25",
+                  "value": 0.8429
+                },
+                {
+                  "date": "2026-11-27",
+                  "value": 0.8733
                 }
               ],
               "frequency": "daily",
               "source": "FRED ACMTP10（ACM 10 年期期限溢价，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-11-20",
+              "last_updated": "2026-11-27",
               "last_updated_inherited_from": "term_premium"
             },
             "description": "长债相对于短债的额外补偿，上升=市场要求更高风险补偿",
-            "last_updated": "2026-11-20",
+            "last_updated": "2026-11-27",
             "frequency": "daily",
             "history": [
               {
@@ -54347,10 +54371,26 @@
               {
                 "date": "2026-11-20",
                 "value": 0.8888
+              },
+              {
+                "date": "2026-11-23",
+                "value": 0.8807
+              },
+              {
+                "date": "2026-11-24",
+                "value": 0.8666
+              },
+              {
+                "date": "2026-11-25",
+                "value": 0.8429
+              },
+              {
+                "date": "2026-11-27",
+                "value": 0.8733
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/TSYOREA01",
-            "current": 0.8888
+            "current": 0.8733
           },
           "cn_tfp_trend": {
             "name": "TFP增速",
@@ -78340,7 +78380,7 @@
             "name": "投资级信用利差",
             "source": "FRED BAMLC0A0CM",
             "us": {
-              "current": 0.97,
+              "current": 0.96,
               "unit": "%",
               "history": [
                 {
@@ -81566,16 +81606,20 @@
                 {
                   "date": "2026-11-27",
                   "value": 0.97
+                },
+                {
+                  "date": "2026-11-30",
+                  "value": 0.96
                 }
               ],
               "frequency": "daily",
               "source": "FRED BAMLC0A0CM（ICE BofA 美国投资级企业债期权调整利差，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-11-27",
+              "last_updated": "2026-11-30",
               "last_updated_inherited_from": "credit_spread_ig"
             },
             "description": "AAA企业债与国债利差，<1%表示信用环境宽松",
-            "last_updated": "2026-11-27",
+            "last_updated": "2026-11-30",
             "frequency": "daily",
             "history": [
               {
@@ -84801,17 +84845,21 @@
               {
                 "date": "2026-11-27",
                 "value": 0.97
+              },
+              {
+                "date": "2026-11-30",
+                "value": 0.96
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
             "unit": "%",
-            "current": 0.97
+            "current": 0.96
           },
           "realized_volatility": {
             "name": " realized波动率(VIX 3M)",
             "source": "自算: sp500日收益20日年化(资产价格层)",
             "us": {
-              "current": 32.47,
+              "current": 32.09,
               "unit": "",
               "history": [
                 {
@@ -85837,16 +85885,20 @@
                 {
                   "date": "2026-11-30",
                   "value": 32.47
+                },
+                {
+                  "date": "2026-12-01",
+                  "value": 32.09
                 }
               ],
               "frequency": "daily",
               "source": "FRED VIXCLS（VIX 收盘，日频；波动率由该序列派生）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-11-30",
+              "last_updated": "2026-12-01",
               "last_updated_inherited_from": "realized_volatility"
             },
             "description": "市场波动率，低波环境=风险偏好稳定",
-            "last_updated": "2026-11-30",
+            "last_updated": "2026-12-01",
             "frequency": "daily",
             "history": [
               {
@@ -86872,10 +86924,14 @@
               {
                 "date": "2026-11-30",
                 "value": 32.47
+              },
+              {
+                "date": "2026-12-01",
+                "value": 32.09
               }
             ],
             "source_url": "https://www.cboe.com/",
-            "current": 32.47
+            "current": 32.09
           },
           "cn_real_rate": {
             "name": "实际利率(1Y存款-CPI)",
@@ -88417,8 +88473,8 @@
             "name": "ISM制造业PMI",
             "source": "ISM® Manufacturing PMI®（PR Newswire 分发官方稿）",
             "unit": "",
-            "current": 55.5,
-            "last_updated": "2026-10-31",
+            "current": 55.4,
+            "last_updated": "2026-11-30",
             "percentile": {
               "p25": 48.7,
               "p50": 52.7,
@@ -88945,6 +89001,10 @@
               {
                 "date": "2026-10",
                 "value": 55.5
+              },
+              {
+                "date": "2026-11",
+                "value": 55.4
               }
             ],
             "frequency": "monthly",
@@ -92257,7 +92317,7 @@
       "implication_for_a_stock": "9个维度中4个中美反向、2个错位、3个共振。对中国而言，反向维度中多数指向中国方向更优，叠加共振维度均为积极信号，A股相对美股具有周期位置优势。核心风险在于大债务周期和利率范式层面的全球性约束。"
     },
     "high_rate_tracker": {
-      "last_updated": "2026-11-27",
+      "last_updated": "2026-11-30",
       "indicators": [
         {
           "name": "全球储蓄-投资缺口",
@@ -106075,10 +106135,14 @@
             {
               "date": "2026-11-27",
               "value": 2.79
+            },
+            {
+              "date": "2026-11-30",
+              "value": 2.78
             }
           ],
-          "last_updated": "2026-11-27",
-          "last_updated_raw": "2026-11-27",
+          "last_updated": "2026-11-30",
+          "last_updated_raw": "2026-11-30",
           "last_updated_from": "history_tail",
           "source": "派生：映射自 constraint_rate_regime 的高利率跟踪指标（盈亏平衡通胀/期限溢价/远期实际利率/信用利差等），非独立采集源",
           "source_backfilled": "2026-11-12 全站 source 扫描"
@@ -118007,10 +118071,26 @@
             {
               "date": "2026-11-20",
               "value": 0.8888
+            },
+            {
+              "date": "2026-11-23",
+              "value": 0.8807
+            },
+            {
+              "date": "2026-11-24",
+              "value": 0.8666
+            },
+            {
+              "date": "2026-11-25",
+              "value": 0.8429
+            },
+            {
+              "date": "2026-11-27",
+              "value": 0.8733
             }
           ],
-          "last_updated": "2026-11-20",
-          "last_updated_raw": "2026-11-20",
+          "last_updated": "2026-11-27",
+          "last_updated_raw": "2026-11-27",
           "last_updated_from": "history_tail",
           "source": "派生：映射自 constraint_rate_regime 的高利率跟踪指标（盈亏平衡通胀/期限溢价/远期实际利率/信用利差等），非独立采集源",
           "source_backfilled": "2026-11-12 全站 source 扫描"
@@ -122583,10 +122663,14 @@
             {
               "date": "2026-11-27",
               "value": 0.97
+            },
+            {
+              "date": "2026-11-30",
+              "value": 0.96
             }
           ],
-          "last_updated": "2026-11-27",
-          "last_updated_raw": "2026-11-27",
+          "last_updated": "2026-11-30",
+          "last_updated_raw": "2026-11-30",
           "last_updated_from": "history_tail",
           "source": "派生：映射自 constraint_rate_regime 的高利率跟踪指标（盈亏平衡通胀/期限溢价/远期实际利率/信用利差等），非独立采集源",
           "source_backfilled": "2026-11-12 全站 source 扫描"
@@ -128151,7 +128235,7 @@
   },
   "asset_ranking": {
     "version": "3.1",
-    "last_updated": "2026-12-01",
+    "last_updated": "2026-12-02",
     "description": "8资产相对强弱排序（生成器按 US/CN 分区域现态重算）",
     "calculation_method": "transmission_table(US P1=2,P2=1 / CN P1=2,P2=1) + constraint_degradation(C1+C2)",
     "base_scenario": "US:扩张早期+被动补库（当前美国）(P1=2,P2=1); CN:扩张早期+被动补库(P1=2,P2=1)",
