@@ -561,13 +561,26 @@ def main():
     stocks, source = fetch_all_a_stocks()
     if not stocks:
         logger.error("❌ 全A股数据获取失败，无法采集任何指标")
-        # 写入失败标记
+        # [2026-12-02 HC-D-041 二次修] 原来这里把 4 个 micro 指标全部置灰（"数据待获取"）
+        # 并落盘，然后 return False → exit 1：既拖红整批（后续门禁/commit 全 skipped），
+        # 又把页面上原本正常的读数擦成占位符——比"这轮不采"更糟。
+        # 改为「保留既有数据 + exit 2 降级」：与 12-02 定的降级退出码制度一致
+        # （2 = 取不到新数据但已保留旧数据），整批照常入库，序列是否真断档由
+        # freshness 门禁（非阻断 + 开 issue）暴露。
+        # 只有"从来没有过数据"（首次部署/新环境）才置灰，避免页面留空。
         if not args.dry_run:
             ts = load_timing_scores()
             if ts:
-                _mark_all_pending(ts)
-                save_timing_scores(ts)
-        return False
+                _prev_hist = (ts.get("dimensions", {}).get("micro_structure", {})
+                              .get("indicators", {}).get("crowding_ratio", {})
+                              .get("history") or [])
+                if _prev_hist:
+                    logger.warning("⚠️ 保留既有 micro 指标读数，不覆盖（exit 2 降级，不阻断整批入库）")
+                else:
+                    _mark_all_pending(ts)
+                    save_timing_scores(ts)
+                    logger.warning("⚠️ 无历史数据可保留，已置灰")
+        return 2
     
     logger.info(f"\n✅ 数据源: {source}, {len(stocks)} 只有效股票")
     
@@ -862,5 +875,6 @@ def _print_results(crowding_val, crowding_score, breaknet_val, breaknet_score,
 
 
 if __name__ == "__main__":
-    success = main()
-    sys.exit(0 if success else 1)
+    rc = main()
+    # main() 约定：True=成功 / False=真失败(exit 1) / 2=降级(exit 2，取不到新数据但保留旧数据)
+    sys.exit(0 if rc is True else (2 if rc == 2 else 1))
