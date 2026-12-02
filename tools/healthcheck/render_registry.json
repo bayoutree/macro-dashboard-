@@ -1,7 +1,7 @@
 {
-  "version": "1.2",
-  "updated": "2026-12-01",
-  "note": "呈现层断言登记表：页面实际显示值 ←→ 数据源值。新增卡片必须在此登记，未登记卡片不计覆盖率。制度裁决⑤：核心卡 12 张 100% 覆盖，分三步 12月6张/1月9张/3月12张。tolerance 为绝对容差（渲染四舍五入后允许的误差）。取值方式：selector（CSS，可选 index）/ card_name（指标卡 .ind-name 精确匹配）/ 缺省用 DOM id；pattern 为正则第 1 组。 [v1.2 2026-12-01] 按 12-01 首检误报修正：恐贪卡名改前缀包含匹配（现名「恐贪指针 (日频) 情绪」）；周期定位改用 v3 卡 .crc-score/.consensus-date（.v4-hero-* 为后渲染 hero，非稳定锚点）；wait_ms 6000→9000。",
+  "version": "1.3",
+  "updated": "2026-12-02",
+  "note": "呈现层断言登记表：页面实际显示值 ←→ 数据源值。新增卡片必须在此登记，未登记卡片不计覆盖率。制度裁决⑤：核心卡 12 张 100% 覆盖，分三步 12月6张/1月9张/3月12张。tolerance 为绝对容差（渲染四舍五入后允许的误差）。取值方式：selector（CSS，可选 index）/ card_name（指标卡 .ind-name 精确匹配）/ 缺省用 DOM id；pattern 为正则第 1 组。 [v1.2 2026-12-01] 按 12-01 首检误报修正：恐贪卡名改前缀包含匹配（现名「恐贪指针 (日频) 情绪」）；周期定位改用 v3 卡 .crc-score/.consensus-date（.v4-hero-* 为后渲染 hero，非稳定锚点）；wait_ms 6000→9000。 [v1.3 2026-12-02] 补 股债性价比(ERP) 断言（#erp-value ←→ timing_scores.json#dimensions.equity_bond.indicators.hs300_erp.value，容差 0.011；该卡主指标口径=中证全指000985）。核心卡覆盖 8/12 → 9/12；余 A股情绪/融资余额/VIX 无稳定 DOM id，待页面加锚点。",
   "pages": [
     {
       "name": "stock",
@@ -50,6 +50,15 @@
           "file": "data/timing_scores.json",
           "path": "dimensions.equity_bond.indicators.dividend_bond_spread_red.value",
           "tolerance": 0.02,
+          "decimals": 2,
+          "suffix": "%"
+        },
+        {
+          "id": "erp-value",
+          "label": "股债性价比(ERP)",
+          "file": "data/timing_scores.json",
+          "path": "dimensions.equity_bond.indicators.hs300_erp.value",
+          "tolerance": 0.011,
           "decimals": 2,
           "suffix": "%"
         },
@@ -166,7 +175,8 @@
     },
     {
       "name": "股债性价比(ERP)",
-      "covered": false
+      "covered": true,
+      "assertion": "stock/erp-value"
     },
     {
       "name": "A股情绪",

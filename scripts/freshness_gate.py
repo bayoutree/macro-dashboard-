@@ -118,6 +118,7 @@ def expand_paths(obj: Any, path: str | None) -> list[str]:
 
 _PERIOD_RE = re.compile(r"^(\d{4})\s*Q([1-4])$", re.I)
 _DATE_RE = re.compile(r"^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?$")
+_TS_SUFFIX_RE = re.compile(r"[T ]\d{2}:\d{2}.*$")  # ISO 时间戳后缀，date_key 前先剥掉
 
 
 def date_key(value: Any) -> tuple:
@@ -129,6 +130,10 @@ def date_key(value: Any) -> tuple:
       '2026'       -> (2026, 0, 0)
     """
     s = str(value).strip()
+    # [2026-12-02 HC-D-043 复验] 容忍 ISO 时间戳：`2026-11-12T19:29:27+08:00` / `2026-12-02 01:25:56`
+    # 只取日期部分。原实现直接 match 失败抛 ValueError → compute_status 判 GAP，
+    # 于是任何把 date_path 指向 generated_at/update_time 的条目都成了「天生不可能通过」的幻影门禁。
+    s = _TS_SUFFIX_RE.sub("", s)
     m = _PERIOD_RE.match(s)
     if m:
         year, q = int(m.group(1)), int(m.group(2))

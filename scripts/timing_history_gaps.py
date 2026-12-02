@@ -135,8 +135,14 @@ def build_gaps(dry_run: bool = False) -> dict:
 
     gaps.sort(key=lambda g: g["start"])
     total = sum(g["trading_days"] for g in gaps)
+    _now = datetime.now()
     doc = {
-        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        # [2026-12-02 复验修正] 原来只写 generated_at（ISO 带时分秒），而 freshness_manifest 的
+        # date_path 指的就是 generated_at → freshness_gate.date_key() 只认 YYYY-MM-DD，
+        # 解析失败一律判 GAP —— 等于又造了一条天生不可能通过的门禁项。
+        # 现在同时写 as_of（纯日期）供门禁判定，generated_at 保留时分秒供人看。
+        "as_of": _now.date().isoformat(),
+        "generated_at": _now.isoformat(timespec="seconds"),
         "file": "data/timing_history.json",
         "caliber": ("timing_history 是「A股择时综合评分」的日频序列（composite_score/stage/dimensions）。"
                     "本文件只记录该序列的断档说明，不做插值、不回补。"),
