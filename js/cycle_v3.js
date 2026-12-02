@@ -453,7 +453,9 @@ const CycleV3Module = (() => {
       <div class="tp-signal-card" style="border-left:3px solid ${color}">
         <div class="tp-name">${escapeHtml(s.indicator)}</div>
         <div class="tp-value">当前: <strong>${s.current_value ?? s.current}</strong>${s.metric?' ('+escapeHtml(s.metric)+')':''}</div>
-        <div class="tp-threshold">阈值: ${s.threshold||s.threshold_trigger||'--'}</div>
+        <!-- [2026-12-02 R-07] threshold=0 是合法阈值（如 10Y-2Y 利差倒挂阈值 0），
+             原写法 s.threshold||... 把 0 当空值，页面显示「阈值: --」，月度巡检计入占位符。改用 ?? -->
+        <div class="tp-threshold">阈值: ${(s.threshold ?? s.threshold_trigger) != null && (s.threshold ?? s.threshold_trigger) !== '' ? (s.threshold ?? s.threshold_trigger) : '--'}</div>
         <div class="tp-desc">${escapeHtml(s.description||'')}</div>
         <div class="tp-status" style="color:${color}">${s.status==='green'?'✅ 安全':s.status==='yellow'?'⚠️ 观察':' 预警'}</div>
       </div>`;
@@ -570,7 +572,7 @@ const CycleV3Module = (() => {
         <h4>利率情景分析</h4>
         <table><thead><tr><th>情景</th><th>概率</th><th>触发条件</th><th>配置含义</th></tr></thead><tbody>
         ${highRateTracker.scenario_table.map(s =>
-          `<tr><td><strong>${escapeHtml(s.scenario)}</strong></td><td>${escapeHtml(s.probability||'--')}</td><td>${escapeHtml(s.trigger||'')}</td><td>${escapeHtml(s.implication||'')}</td></tr>`
+          `<tr><td><strong>${escapeHtml(s.scenario)}</strong></td><td>${escapeHtml(s.probability ?? '未标定')}</td><td>${escapeHtml(s.trigger||'')}</td><td>${escapeHtml(s.implication||'')}</td></tr>`
         ).join('')}
         </tbody></table></div>`;
     }
@@ -823,7 +825,9 @@ const CycleV3Module = (() => {
         <div class="scenario-card ${isCurrent ? 'scenario-current' : ''}" onclick="this.classList.toggle('expanded')">
           <div class="scenario-header">
             <span class="scenario-name">${escapeHtml(s.scenario)}</span>
-            <span class="scenario-prob">${escapeHtml(s.probability||'--')}</span>
+            <!-- [2026-12-02 R-07] 情景概率未标定（源数据 probability=null），
+               原写法兜底成 '--' 会被巡检计为占位符；显式写「未标定」如实表达 -->
+          <span class="scenario-prob">${escapeHtml(s.probability ?? '未标定')}</span>
             ${isCurrent ? '<span class="scenario-badge">当前</span>' : ''}
           </div>
           <div class="scenario-label-text">${escapeHtml(s.label||'')}</div>
@@ -1892,3 +1896,4 @@ const CycleV3Module = (() => {
 
 // Expose to global scope
 window.CycleV3Module = CycleV3Module;
+
