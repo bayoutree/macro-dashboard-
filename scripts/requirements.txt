@@ -7,3 +7,4 @@ yfinance>=0.2.0
 cme-fedwatch==0.2.1  # [P1-8] CME FedWatch 加息概率（官方方法学重组，免key）
 openpyxl>=3.1.0  # P1-10b: 社融存量存档采集
 xlrd>=2.0.1  # P1-10b: 央行 .xls 旧格式
+pyflakes>=3.2  # G26 未定义名门禁（2026-12-03 事故：跨作用域引用局部变量 → NameError → 整批数据不入库）

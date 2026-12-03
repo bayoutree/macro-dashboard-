@@ -156,6 +156,7 @@ def _val(pat_yoys, pat_ann, body):
 def crawl_index():
     """遍历 sj/sjjd 列表页，返回 [{u, ym, d, t}]。"""
     seen, rows = set(), []
+    _empty = 0          # 连续无新增页计数（下面 += 用；此前漏初始化 → NameError）
     for p in range(MAX_PAGES):
         url = BASE + ("index.html" if p == 0 else "index_%d.html" % p)
         t = _get(url)

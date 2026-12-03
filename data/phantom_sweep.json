@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-03T23:11:13+0800",
+  "generated_at": "2026-12-03T23:35:50+0800",
   "summary": {
-    "gates_scanned": 22,
-    "with_selftest": 21,
+    "gates_scanned": 23,
+    "with_selftest": 22,
     "tautology_fail": 0,
     "tautology_mitigated": 0,
     "tautology_refuted": 5,
@@ -193,6 +193,15 @@
     },
     {
       "file": "tools/healthcheck/source_used_audit.py",
+      "has_selftest": true,
+      "writes": [],
+      "reads": [],
+      "n_writes": 0,
+      "n_reads": 0,
+      "findings": []
+    },
+    {
+      "file": "tools/healthcheck/undefined_name_gate.py",
       "has_selftest": true,
       "writes": [],
       "reads": [],

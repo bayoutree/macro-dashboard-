@@ -23,6 +23,7 @@ import os
 import time
 import math
 import argparse
+import re as _re   # 模块级：多处分支用 _re.search/sub，缺它即 NameError（2026-12-03 未定义名门禁抓到）
 import subprocess
 import traceback
 
@@ -920,7 +921,7 @@ def compute_f3_usdcny_and_fx(us_macro_data):
             last_row = df.iloc[-1]
             m_date = str(last_row.get("月份", ""))
             # 解析 "2026年09月份" → "2026-09"
-            m_match = re.search(r"(\d{4})年(\d{1,2})月", m_date)
+            m_match = _re.search(r"(\d{4})年(\d{1,2})月", m_date)
             if m_match:
                 iso_date = f"{m_match.group(1)}-{int(m_match.group(2)):02d}"
                 reserves_val = float(last_row.get("国家外汇储备-数值", 0))
@@ -2988,7 +2989,7 @@ class TimingScoreEngine:
             import html as _html
             _clean = _html.unescape(_re.sub(r'<[^>]+>', '', _art.text))
             _clean = _re.sub(r'\s+', ' ', _clean)
-            _m = re.search(r'一般公共预算支出[^。]{0,60}?(同比)?(增长|下降)([\d.]+)%', _clean)
+            _m = _re.search(r'一般公共预算支出[^。]{0,60}?(同比)?(增长|下降)([\d.]+)%', _clean)
             if not _m:
                 raise ValueError(f"MoF 文章未解析到支出同比: {_title}")
             cur = float(_m.group(3))
