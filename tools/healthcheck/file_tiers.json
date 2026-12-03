@@ -8,6 +8,7 @@
     "data/asset_valuation.json",
     "data/cn_macro_supplement.json",
     "data/cn_macro_v2.json",
+    "data/code_refs.json",
     "data/collector_health.json",
     "data/commodity_index_monthly.json",
     "data/conflict_flags.json",
@@ -19,10 +20,14 @@
     "data/fx_rates_em.json",
     "data/fx_rates_sina.json",
     "data/ism_pmi.json",
+    "data/manifest_code_diff.json",
     "data/margin_sentiment.json",
+    "data/mirror_map.json",
     "data/nbs_high_tech_raw.json",
     "data/nbs_inventory_raw.json",
-    "data/timing_history.json"
+    "data/ssot_shadow_report.json",
+    "data/timing_history.json",
+    "data/writer_audit.json"
   ],
   "tier_c": [
     "data/composite_backtest.json",
