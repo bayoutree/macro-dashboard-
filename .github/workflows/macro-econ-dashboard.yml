@@ -49,6 +49,8 @@ jobs:
         run: |
           python scripts/ssot_check.py --fix
           python scripts/ssot_check.py
+          # D-046 第二步：history 序列级阻断（卡值 check 是恒等比较，序列层才是真门禁）
+          python scripts/ssot_history_shadow.py --strict
 
       # ---- 0) 删史防线（入库前，阻断）：历史序列点数只增不减 ----
       # 与 freshness 门禁互补：本步只判历史点数单调性，覆盖全部数据 JSON，

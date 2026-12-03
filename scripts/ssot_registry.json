@@ -1,7 +1,7 @@
 {
   "version": "1.0-20261010",
   "frozen": "2026-10-10",
-  "note": "周期看板改进计划 T-1/P0-3 · 单一真值(SSOT)登记表。每个指标只允许一个主源；其余文件只引用、不各自重算。跨文件差值超容差即阻断发布。 [2026-12-02 D-046] 新增 history_path 字段：history 序列级比对用；仅 fear_greed_index 双侧均已登记，其余链待人工补。",
+  "note": "周期看板改进计划 T-1/P0-3 · 单一真值(SSOT)登记表。每个指标只允许一个主源；其余文件只引用、不各自重算。跨文件差值超容差即阻断发布。 [2026-12-02 D-046] 新增 history_path 字段：history 序列级比对用；2026-12-03 补齐：全部 9 指标均已完成 history 路径定位（节点内 history / 顶层 history / 季度对齐），cycle_consensus 因只存标量登记 no_history，cn_gdp_yoy 因版本修订差登记 caliber_diff（待裁决）。",
   "tolerance": {
     "relative": 0.01,
     "absolute": 0.05
@@ -69,7 +69,9 @@
           "path": "coincident.gdp_growth"
         }
       ],
-      "home_dimension": "china.validation.coincident"
+      "home_dimension": "china.validation.coincident",
+      "caliber_diff": true,
+      "caliber_note": "主源 china.validation.coincident.gdp 与副源 data/cn_macro.json history.gdp_growth 为同一 NBS 季度 GDP 的不同版本/口径：48 个可比季度中 30 个超容差（1%），主源系统性高 0.1pp（最大 0.4pp，2018Q4 6.8 vs 6.5），形态为「初步核算 vs 最终核实」修订差而非采集错误。2026-12-03 由 ssot_history_shadow --strict 首次全量比对发现，按 caliber_diff 登记为待裁决项：要么统一到主源回写副源，要么副源降级为 ref_only。裁决前不计入阻断。"
     },
     {
       "id": "cn_m2_yoy",
@@ -116,7 +118,9 @@
           "path": "cross_analysis.consensus.score"
         }
       ],
-      "home_dimension": "cycle_consensus"
+      "home_dimension": "cycle_consensus",
+      "no_history": true,
+      "no_history_reason": "三个登记点（v3 cycle_consensus.overall_score / v3+v4 cross_analysis.consensus.score）均只存当期标量，无 history 序列；本链只能做值级比对（由 ssot_check 负责），不参与 history 序列比对"
     },
     {
       "id": "cn_m1_yoy",

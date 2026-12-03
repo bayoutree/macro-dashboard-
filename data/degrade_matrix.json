@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-12-03 13:20:37",
+  "rule": "N < ceil(0.6*M) → 灰灯；critical 子项缺失 → 灰灯；否则 N/M 降级出分",
+  "dimensions": [
+    {
+      "dimension": "valuation",
+      "m_total": 5,
+      "n_available": 5,
+      "floor": 3,
+      "coverage": "5/5",
+      "level": "full",
+      "reason": "全部子项可用",
+      "missing": [],
+      "critical": [
+        "hs300_pe_percentile"
+      ],
+      "critical_absent": [],
+      "score_usable": true,
+      "source_used": "main"
+    },
+    {
+      "dimension": "liquidity",
+      "m_total": 4,
+      "n_available": 4,
+      "floor": 3,
+      "coverage": "4/4",
+      "level": "full",
+      "reason": "全部子项可用",
+      "missing": [],
+      "critical": [
+        "social_financing_trend"
+      ],
+      "critical_absent": [],
+      "score_usable": true,
+      "source_used": "main"
+    },
+    {
+      "dimension": "equity_bond",
+      "m_total": 5,
+      "n_available": 5,
+      "floor": 3,
+      "coverage": "5/5",
+      "level": "full",
+      "reason": "全部子项可用",
+      "missing": [],
+      "critical": [
+        "wanda_erp"
+      ],
+      "critical_absent": [],
+      "score_usable": true,
+      "source_used": "main"
+    },
+    {
+      "dimension": "capital_flow",
+      "m_total": 8,
+      "n_available": 8,
+      "floor": 5,
+      "coverage": "8/8",
+      "level": "full",
+      "reason": "全部子项可用",
+      "missing": [],
+      "critical": [
+        "equity_fund_position"
+      ],
+      "critical_absent": [],
+      "score_usable": true,
+      "source_used": "main"
+    },
+    {
+      "dimension": "sentiment",
+      "m_total": 5,
+      "n_available": 4,
+      "floor": 3,
+      "coverage": "4/5",
+      "level": "grey",
+      "reason": "关键子项缺失：fear_greed_index",
+      "missing": [
+        "fear_greed_index"
+      ],
+      "critical": [
+        "fear_greed_index"
+      ],
+      "critical_absent": [],
+      "score_usable": false,
+      "source_used": "none"
+    },
+    {
+      "dimension": "micro_structure",
+      "m_total": 4,
+      "n_available": 4,
+      "floor": 3,
+      "coverage": "4/4",
+      "level": "full",
+      "reason": "全部子项可用",
+      "missing": [],
+      "critical": [
+        "crowding_ratio"
+      ],
+      "critical_absent": [],
+      "score_usable": true,
+      "source_used": "main"
+    }
+  ],
+  "summary": {
+    "n_dimensions": 6,
+    "full": 5,
+    "degraded": 0,
+    "grey": 1,
+    "grey_list": [
+      "sentiment"
+    ]
+  }
+}

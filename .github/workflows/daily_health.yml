@@ -56,10 +56,26 @@ jobs:
             echo "心跳/快照见 \`data/health_snapshot/\`；artifact \`daily-snapshot-${GITHUB_RUN_NUMBER}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: 计算层回归（vs 上一提交，超容差即红）
+        run: |
+          git fetch --quiet --depth=2 origin "$GITHUB_REF_NAME" || true
+          python tools/healthcheck/regress_vs_git.py --json /tmp/regress.json | tee regress.log
+          { echo "### 计算层回归（HEAD~1 → 工作区）"; echo ""; sed -n '1,20p' regress.log; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: 跨文件同指标一致性（G3 源 vs 源）
         run: |
           python tools/healthcheck/cross_file_consistency.py | tee cross.log
           { echo "### 跨文件同指标一致性"; echo ""; sed -n '1,20p' cross.log; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: SSOT history 阻断（源 vs 源序列级，命中率<80% 视为门禁空转即红）
+        run: |
+          python scripts/ssot_history_shadow.py --strict | tee ssot.log
+          rc=${PIPESTATUS[0]}
+          { echo "### SSOT history 阻断"; echo ""; sed -n '1,20p' ssot.log; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" = "2" ]; then
+            echo "::error::SSOT history 门禁空转：registry 命中率不足 80%，阻断未生效（需补 history_path）"
+          fi
+          exit $rc
 
       - name: Boards overlap regression (主备源值级回归，累积重叠窗口)
         continue-on-error: true
@@ -71,7 +87,7 @@ jobs:
         run: |
           git config user.name  "health-bot"
           git config user.email "health-bot@users.noreply.github.com"
-          git add data/health_snapshot data/boards_overlap.json data/cross_file_consistency.json
+          git add data/health_snapshot data/boards_overlap.json data/cross_file_consistency.json data/ssot_shadow_report.json
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"
           else

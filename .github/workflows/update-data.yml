@@ -209,6 +209,9 @@ jobs:
           git config user.email "actions@github.com"
           python scripts/ssot_check.py --fix
           python scripts/ssot_check.py
+          # D-046 第二步（2026-12-03）：history 序列级阻断。卡值镜像的 check 是恒等比较，
+          # 真正的双源矛盾在序列层——命中率<80% 说明门禁空转，也按失败处理。
+          python scripts/ssot_history_shadow.py --strict
           git add data/
 
           if git diff --cached --quiet; then
