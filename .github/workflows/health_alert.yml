@@ -1,0 +1,87 @@
+name: Health Alert (P0/P1 + ack + escalate + selftest)
+
+# 告警链路（队列第 9 项）
+# 08:50 CST 发当日分级告警 → 09:00-21:00 每小时扫 2h 未 ack 并升级 → 周一 10:00 通道自测
+# 需要的 Secrets：SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / ALERT_TO（逗号分隔）/ ALERT_WEBHOOK
+# 缺凭证时 alert.py 明确 exit 3（未送达不算送达）→ 作业红 → GitHub 自带邮件通知作为兜底通道。
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "send / escalate / selftest / ack"
+        required: true
+        default: "send"
+      ack_id:
+        description: "mode=ack 时的 alert_id"
+        required: false
+        default: ""
+  schedule:
+    - cron: "50 0 * * *"      # 08:50 CST 发当日告警
+    - cron: "0 1-13 * * *"    # 09:00-21:00 CST 每小时扫升级
+    - cron: "0 2 * * 1"       # 周一 10:00 CST 通道自测
+
+permissions:
+  contents: write
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASS: ${{ secrets.SMTP_PASS }}
+      ALERT_TO: ${{ secrets.ALERT_TO }}
+      ALERT_WEBHOOK: ${{ secrets.ALERT_WEBHOOK }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Decide mode
+        id: mode
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            case "${{ github.event.schedule }}" in
+              "50 0 * * *") MODE=send ;;
+              "0 1-13 * * *") MODE=escalate ;;
+              "0 2 * * 1") MODE=selftest ;;
+              *) MODE=send ;;
+            esac
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "选定模式：$MODE"
+
+      - name: Run alert
+        id: run
+        continue-on-error: true
+        run: |
+          case "${{ steps.mode.outputs.mode }}" in
+            ack) python3 tools/healthcheck/alert.py --ack "${{ github.event.inputs.ack_id }}" --by "${{ github.actor }}" ;;
+            escalate) python3 tools/healthcheck/alert.py --escalate ;;
+            selftest) python3 tools/healthcheck/alert.py --selftest ;;
+            *) python3 tools/healthcheck/alert.py --send ;;
+          esac | tee alert.log
+          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          { echo "## 告警链路"; echo ""; sed -n '1,40p' alert.log; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit alert ledger
+        run: |
+          git config user.name  "health-bot"
+          git config user.email "health-bot@users.noreply.github.com"
+          git add data/health_snapshot/alerts data/health_snapshot/ack.json data/health_snapshot/channel_selftest.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "无变化"; else
+            git commit -m "chore(alert): ledger $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      - name: Gate (未送达/双通道失败即红)
+        if: ${{ steps.run.outputs.exit != '0' }}
+        run: |
+          echo "::error::告警链路异常（exit=${{ steps.run.outputs.exit }}）：告警未送达，按 P0 处置"
+          exit 1

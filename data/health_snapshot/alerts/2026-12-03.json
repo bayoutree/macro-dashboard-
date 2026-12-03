@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-03",
+  "alerts": [
+    {
+      "alert_id": "2026-12-03-P0-93ac2772",
+      "severity": "P0",
+      "created_at": "2026-12-03 09:16:06",
+      "subject": "【P0 当日必达】看板数据健康 2026-12-03 · 3 项",
+      "items": [
+        {
+          "code": "HC-D-001",
+          "target": "feargreed_qvix",
+          "detail": "STALE | daily · 末点 2026-11-18 · lag=1d · critical=True · sev=block",
+          "why": "S 级指标断更 / 监控自身故障"
+        },
+        {
+          "code": "HC-D-007",
+          "target": "timing_sentiment",
+          "detail": "STALE | daily · 末点 2026-12-02 · lag=1d · critical=True · sev=block · 拖后腿子序列：new_account_opening(2026-09, STALE, 落后67交易日)、fear_greed_index(2026-11-18, STALE, 落后11交易日)",
+          "why": "S 级指标断更 / 监控自身故障"
+        },
+        {
+          "code": "HC-D-055",
+          "target": "dr007",
+          "detail": "STALE | daily · 末点 2026-11-13 · lag=0d · critical=True · sev=block",
+          "why": "S 级指标断更 / 监控自身故障"
+        }
+      ],
+      "status": "undelivered",
+      "channels": {
+        "email": {
+          "ok": false,
+          "msg": "未配置 SMTP_HOST/SMTP_USER/SMTP_PASS/收件人"
+        },
+        "webhook": {
+          "ok": false,
+          "msg": "未配置 ALERT_WEBHOOK"
+        }
+      },
+      "acked_by": null,
+      "acked_at": null,
+      "escalated": true,
+      "escalated_at": "2026-12-03 12:16:12",
+      "escalation_channels": {
+        "email": {
+          "ok": false,
+          "msg": "未配置 SMTP_HOST/SMTP_USER/SMTP_PASS/收件人"
+        },
+        "webhook": {
+          "ok": false,
+          "msg": "未配置 ALERT_WEBHOOK"
+        }
+      }
+    },
+    {
+      "alert_id": "2026-12-03-P1-9a79095c",
+      "severity": "P1",
+      "created_at": "2026-12-03 12:15:58",
+      "subject": "【P1 次日汇总】看板数据健康 2026-12-03 · 11 项",
+      "items": [
+        {
+          "code": "HC-D-010",
+          "target": "treasury_10y",
+          "detail": "WATCH | daily · 末点 2026-11-30 · lag=1d · critical=True · sev=block",
+          "why": "S 级指标 WARN"
+        },
+        {
+          "code": "HC-D-011",
+          "target": "treasury_2y",
+          "detail": "WATCH | daily · 末点 2026-11-30 · lag=1d · critical=True · sev=block",
+          "why": "S 级指标 WARN"
+        },
+        {
+          "code": "HC-D-012",
+          "target": "treasury_3m",
+          "detail": "WATCH | daily · 末点 2026-11-30 · lag=1d · critical=True · sev=block",
+          "why": "S 级指标 WARN"
+        },
+        {
+          "code": "HC-D-013",
+          "target": "sp500",
+          "detail": "WATCH | daily · 末点 2026-11-30 · lag=1d · critical=True · sev=block",
+          "why": "S 级指标 WARN"
+        },
+        {
+          "code": "HC-D-014",
+          "target": "vix",
+          "detail": "WATCH | daily · 末点 2026-11-30 · lag=1d · critical=True · sev=block",
+          "why": "S 级指标 WARN"
+        },
+        {
+          "code": "HC-D-026",
+          "target": "gdp",
+          "detail": "FRESH | 期次落后 1 期：数据期 2026-09，应已发布至 2026-10（发布窗口内） | 自然日口径=FRESH · quarterly · 末点 2026-09 · lag=28d · critical=True · sev=block",
+          "why": "S 级指标 WARN"
+        },
+        {
+          "code": "HC-D-030",
+          "target": "cn_gdp",
+          "detail": "FRESH | 期次落后 1 期：数据期 2026-09，应已发布至 2026-10（发布窗口内） | 自然日口径=FRESH · quarterly · 末点 2026-09 · lag=17d · critical=True · sev=block",
+          "why": "S 级指标 WARN"
+        },
+        {
+          "code": "HC-D-056",
+          "target": "quadrant_gdp",
+          "detail": "FRESH | 期次落后 1 期：数据期 2026-07，应已发布至 2026-10（发布窗口内） | 自然日口径=FRESH · quarterly · 末点 2026-07-01 · lag=28d · critical=True · sev=block",
+          "why": "S 级指标 WARN"
+        },
+        {
+          "code": "HC-D-057",
+          "target": "quadrant_cpi",
+          "detail": "FRESH | 期次落后 1 期：数据期 2026-09，应已发布至 2026-10（发布窗口内） | 自然日口径=FRESH · monthly · 末点 2026-09-01 · lag=13d · critical=True · sev=block",
+          "why": "S 级指标 WARN"
+        },
+        {
+          "code": "HC-D-037",
+          "target": "us_federal_debt",
+          "detail": "STALE | 期次落后 1 期：数据期 2026-04，应已发布至 2026-07（发布窗口内） | 自然日口径=STALE · quarterly · 末点 2026-04-01 · lag=90d · critical=False · sev=warn",
+          "why": "WARN 连续 2 日"
+        },
+        {
+          "code": "HC-D-050",
+          "target": "us_cpi",
+          "detail": "STALE | 期次落后 1 期：数据期 2026-09，应已发布至 2026-10（发布窗口内） | 自然日口径=STALE · monthly · 末点 2026-09-01 · lag=13d · critical=False · sev=warn",
+          "why": "WARN 连续 2 日"
+        }
+      ],
+      "status": "acked",
+      "channels": {
+        "email": {
+          "ok": false,
+          "msg": "未配置 SMTP_HOST/SMTP_USER/SMTP_PASS/收件人"
+        },
+        "webhook": {
+          "ok": false,
+          "msg": "未配置 ALERT_WEBHOOK"
+        }
+      },
+      "acked_by": "songzi",
+      "acked_at": "2026-12-03 12:16:04",
+      "escalated": false
+    }
+  ]
+}

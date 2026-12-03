@@ -1,0 +1,12 @@
+{
+  "tested_at": "2026-12-03 12:16:14",
+  "email": {
+    "ok": false,
+    "msg": "未配置 SMTP_HOST/SMTP_USER/SMTP_PASS/收件人"
+  },
+  "webhook": {
+    "ok": false,
+    "msg": "未配置 ALERT_WEBHOOK"
+  },
+  "both_ok": false
+}
