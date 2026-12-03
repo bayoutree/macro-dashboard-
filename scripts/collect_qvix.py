@@ -74,6 +74,25 @@ def _source_tail_hint() -> str:
         return f"；源站末行探测失败（{type(e).__name__}）"
 
 
+def _selfcalc_standby():
+    """读自算 ATM IV 与接管判定，用于「断更时把可用替代值摊在台账里」而不是静默兜底"""
+    import json as _j, os as _o
+    root = _o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))
+    try:
+        sc = _j.load(open(_o.path.join(root, 'data', 'qvix_selfcalc.json'), encoding='utf-8'))
+        pts = sc.get('points') or []
+        last = pts[-1] if pts else {}
+    except Exception:
+        last = {}
+    try:
+        tk = _j.load(open(_o.path.join(root, 'data', 'qvix_takeover.json'), encoding='utf-8'))
+    except Exception:
+        tk = {}
+    return {'selfcalc_date': last.get('date'), 'selfcalc_iv': last.get('iv_index') or last.get('atm_iv'),
+            'takeover_approved': bool(tk.get('approved')), 'overlap_n': tk.get('n'),
+            'overlap_r': tk.get('r'), 'takeover_reason': tk.get('reason')}
+
+
 def _write_health(name: str, as_of: str, stale_days: int, status: str) -> None:
     """把采集健康状态写入 data/collector_health.json，供巡检/告警读取（不影响既有数据）。"""
     try:
@@ -147,6 +166,11 @@ def main():
               f"落后 {stale_days} 个交易日{src_tail}")
         if stale_days >= 2:
             _write_health('feargreed_qvix', new_as_of, stale_days, 'STALE_BLOCKED')
+            _sb = _selfcalc_standby()
+            if _sb.get('selfcalc_iv') is not None:
+                print(f"ℹ️ 自算 ATM IV 备用值 {_sb['selfcalc_iv']}（{_sb['selfcalc_date']}），"
+                      f"接管判定 approved={_sb['takeover_approved']} r={_sb['overlap_r']} n={_sb['overlap_n']}"
+                      f"——{_sb['takeover_reason']}")
             print(f"❌ 上游停更 ≥2 个交易日，按制度阻断（不覆盖既有数据）："
                   f"最后有效点 {new_as_of}，已落后 {stale_days} 个交易日")
             sys.exit(3)

@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-03 12:26:47",
+  "rule": "n>=20 且 r>=0.9",
+  "overlap_from": "2026-09-01",
+  "overlap_to": "2026-11-18",
+  "effective_from": null,
+  "n": 46,
+  "r": 0.5564,
+  "approved": false,
+  "reason": "r=0.556 < 0.9，自算口径不足以接管"
+}

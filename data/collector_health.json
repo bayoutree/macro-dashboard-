@@ -10,5 +10,15 @@
     "boards": 31,
     "last_success": "2026-12-03",
     "checked_at": "2026-12-03T12:22:13+0800"
+  },
+  "feargreed_qvix_selfcalc": {
+    "status": "STANDBY",
+    "note": "自算 50ETF 30天恒定到期方差指数；重叠 r=0.7756 < 0.9，不接管",
+    "overlap_n": 46,
+    "overlap_r": 0.7756,
+    "selfcalc_last": "2026-12-02",
+    "selfcalc_iv": 14.88,
+    "gate": "data/qvix_takeover.json",
+    "collector": "scripts/collect_qvix_selfcalc.py"
   }
 }

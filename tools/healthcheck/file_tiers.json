@@ -30,7 +30,9 @@
     "data/writer_audit.json",
     "data/source_registry.json",
     "data/source_used_audit.json",
-    "data/boards_overlap.json"
+    "data/boards_overlap.json",
+    "data/qvix_selfcalc.json",
+    "data/qvix_takeover.json"
   ],
   "tier_c": [
     "data/composite_backtest.json",
