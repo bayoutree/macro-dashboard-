@@ -55412,7 +55412,7 @@
           },
           "as_of": "2025",
           "last_updated": "2025-12-31",
-          "last_updated_raw": "2019",
+          "last_updated_raw": "2025-01-01",
           "last_updated_from": "history_tail"
         },
         {
@@ -55535,8 +55535,8 @@
             "match": "verified",
             "note": "[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；已按 ECICOMP 真源重建为 ECI 同比 5 年均值。"
           },
-          "last_updated": "2024",
-          "last_updated_raw": "2024",
+          "last_updated": "2026-07-01",
+          "last_updated_raw": "2026-07-01",
           "last_updated_from": "history_tail",
           "decimals": 2
         },

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T23:08:27",
+  "generated_at": "2026-12-04T00:17:45",
   "groups": [
     {
       "id": "us_cpi_yoy",
@@ -192,7 +192,7 @@
           "name": "v4.ECI 5年均值",
           "status": "OK",
           "value": 4.088,
-          "date": "2024",
+          "date": "2026-07",
           "history_tail": [
             "2026-07",
             4.088
@@ -202,7 +202,7 @@
           "name": "v3.ECI 5年均值",
           "status": "OK",
           "value": 4.088,
-          "date": "2024",
+          "date": "2026-07",
           "history_tail": [
             "2026-07",
             4.088
@@ -212,7 +212,7 @@
           "name": "兜底副本.ECI 5年均值",
           "status": "OK",
           "value": 4.088,
-          "date": "2024",
+          "date": "2026-07",
           "history_tail": [
             "2026-07",
             4.088

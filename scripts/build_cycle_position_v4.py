@@ -1972,6 +1972,60 @@ _HRT_V3_FIELDS = (
 )
 
 
+# ------------------------------------------------- point ledger（D-052 附五）
+_LEDGER_FILE = Path(__file__).resolve().parent.parent / "data" / "rejected_points.json"
+
+
+def _apply_point_ledger(out):
+    """把 data/rejected_points.json 应用到 high_rate_tracker，并在节点上留痕。
+
+    为什么必须在 build 里做（而不是一次性补丁）：
+    hrt 指标节点是 build 重新组装的，手写进 JSON 的 rejected_points/corrected_points
+    下一次 build 就被抹掉——2026-12-03 首次入库后 history_guard 立刻报 6 处 REMOVED。
+    台账是输入，不是产物：每次 build 重放 drop/set，留痕字段随节点一起重建，
+    这样「删了哪些点、为什么删、谁裁的」不会因为一次 rebuild 蒸发。
+    """
+    try:
+        with open(_LEDGER_FILE, encoding="utf-8") as f:
+            entries = (json.load(f) or {}).get("entries") or []
+    except Exception:
+        return []
+    hrt = (out.get("cross_analysis") or {}).get("high_rate_tracker") or {}
+    inds = {it.get("name"): it for it in (hrt.get("indicators") or []) if isinstance(it, dict)}
+    done = []
+    for e in entries:
+        if e.get("status") != "applied":
+            continue
+        it = inds.get(e.get("series"))
+        if not it:
+            continue
+        hist = it.get("history")
+        if not isinstance(hist, list):
+            continue
+        d, act = e.get("date"), e.get("action")
+        if act == "drop":
+            keep = [x for x in hist if not (isinstance(x, dict) and str(x.get("date")) == d)]
+            if len(keep) != len(hist):
+                it["history"] = keep
+                done.append(f"{e.get('series')} 删 {d}")
+            it.setdefault("rejected_points", [])
+            if not any(x.get("date") == d for x in it["rejected_points"]):
+                it["rejected_points"].append({k: e.get(k) for k in
+                    ("date", "value", "reason", "evidence", "source_commit", "decided_by")})
+        elif act == "set" and e.get("new_value") is not None:
+            for x in hist:
+                if isinstance(x, dict) and str(x.get("date")) == d:
+                    if x.get("value") != e["new_value"]:
+                        x["value"] = e["new_value"]
+                        done.append(f"{e.get('series')} 改 {d} → {e['new_value']}")
+                    break
+            it.setdefault("corrected_points", [])
+            if not any(x.get("date") == d for x in it["corrected_points"]):
+                it["corrected_points"].append({k: e.get(k) for k in
+                    ("date", "new_value", "reason", "evidence", "source_commit", "decided_by")})
+    return done
+
+
 def sync_high_rate_tracker_to_v3(out, v3):
     """把 high_rate_tracker 的单源派生结果回写 v3，避免 v3/v4 各存一套状态。
 
@@ -2509,6 +2563,12 @@ def build():
     if _slope_bad:
         print("❌ 断档指标出现斜率字段（CIO 2026-11-12 裁决禁止）：" + ", ".join(_slope_bad))
         return 1
+
+    _ledger_done = _apply_point_ledger(out)
+    if _ledger_done:
+        print(f"⚠ 点位台账重放：{len(_ledger_done)} 处（data/rejected_points.json）")
+        for _x in _ledger_done:
+            print(f"    - {_x}")
 
     save_json(V4_FILE, out)
 
