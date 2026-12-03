@@ -179,7 +179,9 @@
       "critical": true,
       "severity_on_gap": "block",
       "status": "active",
-      "note": "美债10年"
+      "note": "美债10年",
+      "role": "mirror",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.economic_cycle.liquidity_indicators.ust_10y"
     },
     {
       "id": "treasury_2y",
@@ -196,7 +198,9 @@
       "critical": true,
       "severity_on_gap": "block",
       "status": "active",
-      "note": "美债2年"
+      "note": "美债2年",
+      "role": "mirror",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.economic_cycle.liquidity_indicators.fed_funds"
     },
     {
       "id": "treasury_3m",
@@ -334,7 +338,9 @@
       "critical": true,
       "severity_on_gap": "block",
       "status": "active",
-      "note": "CPI同比(CPILFES为核心CPI采集源)；BLS常规发布约10-12日"
+      "note": "CPI同比(CPILFES为核心CPI采集源)；BLS常规发布约10-12日",
+      "role": "mirror",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.validation.lagging.cpi"
     },
     {
       "id": "ppi",
@@ -353,7 +359,9 @@
       "critical": true,
       "severity_on_gap": "block",
       "status": "active",
-      "note": "PPI同比(PPIFIS)；约11-13日发布"
+      "note": "PPI同比(PPIFIS)；约11-13日发布",
+      "role": "mirror",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.validation.lagging.ppi"
     },
     {
       "id": "payrolls_nonfarm",
@@ -467,7 +475,9 @@
       "critical": true,
       "severity_on_gap": "block",
       "status": "active",
-      "note": "GDP；BEA首轮预估约季末后27-28日。日期格式2026Q2，门禁支持季度格式"
+      "note": "GDP；BEA首轮预估约季末后27-28日。日期格式2026Q2，门禁支持季度格式",
+      "role": "mirror",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.economic_cycle.quadrant_indicators.gdp"
     },
     {
       "id": "timing_right",
@@ -520,7 +530,9 @@
       "critical": true,
       "severity_on_gap": "block",
       "status": "active",
-      "note": "M2同比(央行口径); 采集源=akshare macro_china_money_supply(含同比列,更新至最新); 央行约10-15日发布金融统计数据。旧源macro_china_m2_yearly(金十)自2025-08停更,已弃用(2026-10-04修复)"
+      "note": "M2同比(央行口径); 采集源=akshare macro_china_money_supply(含同比列,更新至最新); 央行约10-15日发布金融统计数据。旧源macro_china_m2_yearly(金十)自2025-08停更,已弃用(2026-10-04修复)",
+      "role": "mirror",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#china.validation.lagging.m2"
     },
     {
       "id": "cn_gdp",
@@ -539,7 +551,9 @@
       "critical": true,
       "severity_on_gap": "block",
       "status": "active",
-      "note": "中国GDP单季同比(不变价,上年同期=100); 采集源=国家统计局季度数据'国内生产总值指数当季值',单季同比=指数-100; NBS约季后15-18日发布。日期格式2026Q2。旧口径(累计同比+只取第1季度)已弃用(2026-10-04修复)"
+      "note": "中国GDP单季同比(不变价,上年同期=100); 采集源=国家统计局季度数据'国内生产总值指数当季值',单季同比=指数-100; NBS约季后15-18日发布。日期格式2026Q2。旧口径(累计同比+只取第1季度)已弃用(2026-10-04修复)",
+      "role": "mirror",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#china.validation.coincident.gdp"
     },
     {
       "id": "legulegu_gxl_spread",
@@ -702,7 +716,9 @@
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active",
-      "note": "中采PMI月末发布"
+      "note": "中采PMI月末发布",
+      "role": "mirror",
+      "mirror_of": "data/cn_macro.json#leading.pmi"
     },
     {
       "id": "cn_cpi",
@@ -719,7 +735,9 @@
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active",
-      "note": "CPI月频~10日发布"
+      "note": "CPI月频~10日发布",
+      "role": "mirror",
+      "mirror_of": "data/cn_macro.json#lagging.cpi_yoy"
     },
     {
       "id": "cn_ppi",
@@ -736,7 +754,9 @@
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active",
-      "note": "PPI月频~10日发布"
+      "note": "PPI月频~10日发布",
+      "role": "mirror",
+      "mirror_of": "data/cn_macro.json#lagging.ppi_yoy"
     },
     {
       "id": "cn_house_price",

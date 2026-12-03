@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-03T12:06:38+08:00",
+  "summary": {
+    "active": 52,
+    "mirrors": 10,
+    "explicit": 5
+  },
+  "mirrors": [
+    {
+      "id": "treasury_10y",
+      "file": "data/us_macro.json",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.economic_cycle.liquidity_indicators.ust_10y",
+      "strength": "value+date",
+      "evidence": "value=4.93 date=2026-11-30 与 macro-econ-dashboard/data/indicators.json#us.economic_cycle.liquidity_indicators.ust_10y 一致"
+    },
+    {
+      "id": "treasury_2y",
+      "file": "data/us_macro.json",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.economic_cycle.liquidity_indicators.fed_funds",
+      "strength": "value+date",
+      "evidence": "value=4.74 date=2026-11-30 与 macro-econ-dashboard/data/indicators.json#us.economic_cycle.liquidity_indicators.fed_funds 一致"
+    },
+    {
+      "id": "cpi",
+      "file": "data/us_macro.json",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.validation.lagging.cpi",
+      "strength": "explicit",
+      "evidence": "ssot_source=macro-econ-dashboard/data/indicators.json#us.validation.lagging.cpi"
+    },
+    {
+      "id": "ppi",
+      "file": "data/us_macro.json",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.validation.lagging.ppi",
+      "strength": "explicit",
+      "evidence": "ssot_source=macro-econ-dashboard/data/indicators.json#us.validation.lagging.ppi"
+    },
+    {
+      "id": "gdp",
+      "file": "data/us_macro.json",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.economic_cycle.quadrant_indicators.gdp",
+      "strength": "explicit",
+      "evidence": "ssot_source=macro-econ-dashboard/data/indicators.json#us.economic_cycle.quadrant_indicators.gdp"
+    },
+    {
+      "id": "cn_m2",
+      "file": "data/cn_macro.json",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#china.validation.lagging.m2",
+      "strength": "explicit",
+      "evidence": "ssot_source=macro-econ-dashboard/data/indicators.json#china.validation.lagging.m2"
+    },
+    {
+      "id": "cn_gdp",
+      "file": "data/cn_macro.json",
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#china.validation.coincident.gdp",
+      "strength": "explicit",
+      "evidence": "ssot_source=macro-econ-dashboard/data/indicators.json#china.validation.coincident.gdp"
+    },
+    {
+      "id": "cn_pmi",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "mirror_of": "data/cn_macro.json#leading.pmi",
+      "strength": "value+date",
+      "evidence": "value=49.4 date=2026-11 与 data/cn_macro.json#leading.pmi 一致"
+    },
+    {
+      "id": "cn_cpi",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "mirror_of": "data/cn_macro.json#lagging.cpi_yoy",
+      "strength": "value+date",
+      "evidence": "value=0.7 date=2026-10 与 data/cn_macro.json#lagging.cpi_yoy 一致"
+    },
+    {
+      "id": "cn_ppi",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "mirror_of": "data/cn_macro.json#lagging.ppi_yoy",
+      "strength": "value+date",
+      "evidence": "value=5.7 date=2026-10 与 data/cn_macro.json#lagging.ppi_yoy 一致"
+    }
+  ]
+}
