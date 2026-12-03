@@ -879,7 +879,8 @@ def main():
                           breaknet_val, breaknet_score,
                           hhi_val, hhi_score, top3_names, top3_pcts,
                           trend_val, trend_score, trend_delta,
-                          csi_ratio, csi_score, csi_status, csi_date)
+                          csi_ratio, csi_score, csi_status, csi_date,
+                          board_source=board_source)
     save_timing_scores(ts)
     
     # ---- 输出采集摘要 ----
@@ -932,8 +933,17 @@ def _update_timing_scores(ts, source,
                           breaknet_val, breaknet_score,
                           hhi_val, hhi_score, top3_names, top3_pcts,
                           trend_val, trend_score, trend_delta=None,
-                          csi_ratio=None, csi_score=None, csi_status=None, csi_date=None):
-    """更新 timing_scores.json"""
+                          csi_ratio=None, csi_score=None, csi_status=None, csi_date=None,
+                          board_source=None):
+    """更新 timing_scores.json
+
+    [P0 2026-12-03] board_source 必须显式传入：4b6b324（队列第11项）在函数体内直接引用
+    `board_source`，而它只是 main() 的局部变量 → NameError → collect_microstructure.py
+    整体 exit 1 → run_all 关键脚本失败 → 整批数据不入库（12-03 18:00/21:40 两轮 CI 全红，
+    fred_raw 停在 12-02 05:40，30Y 盈亏平衡等序列因此 STALE）。
+    教训：脚本内跨函数引用局部变量，py_compile 查不出，只有真跑到该分支才炸——
+    而该分支仅在「行业板块取数成功」时才进，属于间歇性致命。
+    """
     today = today_str()
     dims = ts.get("dimensions", {})
     
