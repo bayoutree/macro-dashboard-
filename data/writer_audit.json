@@ -1,0 +1,1397 @@
+{
+  "generated_at": "2026-12-03T12:02:59+08:00",
+  "scanned_scripts": 64,
+  "summary": {
+    "active": 52,
+    "ok": 52,
+    "weak": 0,
+    "fail": 0
+  },
+  "ok": [
+    {
+      "id": "feargreed_qvix",
+      "file": "data/feargreed_pointer.json",
+      "writers": [
+        {
+          "script": "scripts/collect_qvix.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 68
+        },
+        {
+          "script": "scripts/monthly_consistency_check.py",
+          "function": "main",
+          "role": "other",
+          "strength": "medium",
+          "dist": 20
+        },
+        {
+          "script": "tools/browser-smoke/data_layer_check.py",
+          "function": "_trig",
+          "role": "other",
+          "strength": "medium",
+          "dist": 20
+        }
+      ]
+    },
+    {
+      "id": "timing_composite",
+      "file": "data/timing_scores.json",
+      "writers": [
+        {
+          "script": "scripts/collect_microstructure.py",
+          "function": "load_timing_scores",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 11
+        },
+        {
+          "script": "scripts/build_composite_reference.py",
+          "function": "build_monthly_composite",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 78
+        },
+        {
+          "script": "scripts/collect_stock_anchor_history.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 80
+        }
+      ]
+    },
+    {
+      "id": "timing_valuation",
+      "file": "data/timing_scores.json",
+      "writers": [
+        {
+          "script": "scripts/collect_microstructure.py",
+          "function": "load_timing_scores",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 11
+        },
+        {
+          "script": "scripts/build_composite_reference.py",
+          "function": "build_monthly_composite",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 78
+        },
+        {
+          "script": "scripts/collect_stock_anchor_history.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 80
+        }
+      ]
+    },
+    {
+      "id": "timing_liquidity",
+      "file": "data/timing_scores.json",
+      "writers": [
+        {
+          "script": "scripts/collect_microstructure.py",
+          "function": "load_timing_scores",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 11
+        },
+        {
+          "script": "scripts/build_composite_reference.py",
+          "function": "build_monthly_composite",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 78
+        },
+        {
+          "script": "scripts/collect_stock_anchor_history.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 80
+        }
+      ]
+    },
+    {
+      "id": "timing_equity_bond",
+      "file": "data/timing_scores.json",
+      "writers": [
+        {
+          "script": "scripts/collect_microstructure.py",
+          "function": "load_timing_scores",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 11
+        },
+        {
+          "script": "scripts/build_composite_reference.py",
+          "function": "build_monthly_composite",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 78
+        },
+        {
+          "script": "scripts/collect_stock_anchor_history.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 80
+        }
+      ]
+    },
+    {
+      "id": "timing_capital_flow",
+      "file": "data/timing_scores.json",
+      "writers": [
+        {
+          "script": "scripts/collect_microstructure.py",
+          "function": "load_timing_scores",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 11
+        },
+        {
+          "script": "scripts/build_composite_reference.py",
+          "function": "build_monthly_composite",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 78
+        },
+        {
+          "script": "scripts/collect_stock_anchor_history.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 80
+        }
+      ]
+    },
+    {
+      "id": "timing_sentiment",
+      "file": "data/timing_scores.json",
+      "writers": [
+        {
+          "script": "scripts/collect_microstructure.py",
+          "function": "load_timing_scores",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 11
+        },
+        {
+          "script": "scripts/build_composite_reference.py",
+          "function": "build_monthly_composite",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 78
+        },
+        {
+          "script": "scripts/collect_stock_anchor_history.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 80
+        }
+      ]
+    },
+    {
+      "id": "timing_micro_structure",
+      "file": "data/timing_scores.json",
+      "writers": [
+        {
+          "script": "scripts/collect_microstructure.py",
+          "function": "load_timing_scores",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 11
+        },
+        {
+          "script": "scripts/build_composite_reference.py",
+          "function": "build_monthly_composite",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 78
+        },
+        {
+          "script": "scripts/collect_stock_anchor_history.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 80
+        }
+      ]
+    },
+    {
+      "id": "cycle_position_v4",
+      "file": "data/cycle_position_v4.json",
+      "writers": [
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 71
+        },
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 196
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "_analyze_cycle_v4",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "treasury_10y",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "treasury_2y",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "treasury_3m",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "sp500",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "vix",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "usdcny_market",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "fed_funds",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "gold",
+      "file": "data/asset_prices.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_asset_data.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/build_asset_prices_monthly.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 69
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "oil",
+      "file": "data/asset_prices.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_asset_data.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/build_asset_prices_monthly.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 69
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "cpi",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "ppi",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "payrolls_nonfarm",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "unemployment",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "retail_sales",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "industrial_production",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "dgorder_yoy",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "gdp",
+      "file": "data/us_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_us_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        },
+        {
+          "script": "scripts/generate_summary.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "timing_right",
+      "file": "data/timing_right_scores.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 195
+        },
+        {
+          "script": "scripts/build_direction_signals.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "weak-file",
+          "dist": 999
+        },
+        {
+          "script": "scripts/update_data.py",
+          "function": "main",
+          "role": "other",
+          "strength": "strong",
+          "dist": 104
+        }
+      ]
+    },
+    {
+      "id": "social_financing",
+      "file": "data/cn_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_cn_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/collect_cn_macro_supplement.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 114
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "cn_m2",
+      "file": "data/cn_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_cn_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/collect_cn_macro_supplement.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 114
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "cn_gdp",
+      "file": "data/cn_macro.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_cn_macro.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 999
+        },
+        {
+          "script": "scripts/collect_cn_macro_supplement.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 114
+        },
+        {
+          "script": "scripts/calc_valuations.py",
+          "function": "main",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "legulegu_gxl_spread",
+      "file": "data/all_a_gxl_spread.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_stock_anchor_gxl_breaknet.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 151
+        },
+        {
+          "script": "scripts/sync_timing_scores_history.py",
+          "function": "fix_dividend_spread",
+          "role": "other",
+          "strength": "medium",
+          "dist": 303
+        }
+      ]
+    },
+    {
+      "id": "legulegu_break_net",
+      "file": "data/break_net_asset_rate.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_stock_anchor_gxl_breaknet.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 150
+        },
+        {
+          "script": "scripts/timing_history_gaps.py",
+          "function": "-",
+          "role": "other",
+          "strength": "medium",
+          "dist": 143
+        },
+        {
+          "script": "scripts/sync_timing_scores_history.py",
+          "function": "fix_break_net_rate",
+          "role": "other",
+          "strength": "medium",
+          "dist": 227
+        }
+      ]
+    },
+    {
+      "id": "pe_percentile",
+      "file": "data/timing_scores.json",
+      "writers": [
+        {
+          "script": "scripts/collect_microstructure.py",
+          "function": "load_timing_scores",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 11
+        },
+        {
+          "script": "scripts/build_composite_reference.py",
+          "function": "build_monthly_composite",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 78
+        },
+        {
+          "script": "scripts/collect_stock_anchor_history.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 80
+        }
+      ]
+    },
+    {
+      "id": "fund_3y_annual",
+      "file": "data/timing_scores.json",
+      "writers": [
+        {
+          "script": "scripts/collect_microstructure.py",
+          "function": "load_timing_scores",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 11
+        },
+        {
+          "script": "scripts/build_composite_reference.py",
+          "function": "build_monthly_composite",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 78
+        },
+        {
+          "script": "scripts/collect_stock_anchor_history.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 80
+        }
+      ]
+    },
+    {
+      "id": "cn_trade_balance",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "cn_exports_imports",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "us_federal_debt",
+      "file": "data/fred_raw.json",
+      "writers": [
+        {
+          "script": "scripts/fetch_fred_data.py",
+          "function": "save_raw_data",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 2
+        },
+        {
+          "script": "scripts/fetch_fred_data_v2.py",
+          "function": "save_results",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 2
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 559
+        }
+      ]
+    },
+    {
+      "id": "cn_pmi",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "cn_cpi",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "cn_ppi",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "cn_house_price",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "cn_retail",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "cn_fiscal_revenue",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "cn_m1",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "us_hy_spread",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "us_nonfarm",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "us_unemployment",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "us_cpi",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "us_dxy",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "cross_cn_us_10y_spread",
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "writers": [
+        {
+          "script": "scripts/build_conflict_flags.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 182
+        },
+        {
+          "script": "scripts/build_cycle_position_v4.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 558
+        },
+        {
+          "script": "macro-econ-dashboard/scripts/build_five_layer.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 999
+        }
+      ]
+    },
+    {
+      "id": "timing_history_gaps",
+      "file": "data/timing_history_gaps.json",
+      "writers": [
+        {
+          "script": "scripts/timing_history_gaps.py",
+          "function": "-",
+          "role": "other",
+          "strength": "medium",
+          "dist": 142
+        }
+      ]
+    },
+    {
+      "id": "micro_boards_health",
+      "file": "data/collector_health.json",
+      "writers": [
+        {
+          "script": "scripts/collect_microstructure.py",
+          "function": "_write_boards_health",
+          "role": "primary",
+          "strength": "strong",
+          "dist": 15
+        },
+        {
+          "script": "scripts/collect_qvix.py",
+          "function": "-",
+          "role": "primary",
+          "strength": "medium",
+          "dist": 45
+        },
+        {
+          "script": "tools/healthcheck/breakage_stats.py",
+          "function": "-",
+          "role": "other",
+          "strength": "weak-file",
+          "dist": 999
+        }
+      ]
+    }
+  ],
+  "weak": [],
+  "fail": []
+}
