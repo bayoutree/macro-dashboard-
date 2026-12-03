@@ -62,7 +62,7 @@
     },
     "assessment_overdue": false,
     "v4_builder": "scripts/build_cycle_position_v4.py",
-    "v4_built_at": "2026-12-03T19:30:36+08:00"
+    "v4_built_at": "2026-12-03T19:55:24+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -94135,13 +94135,13 @@
           ],
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "派生：FRED OPHNFB（非农劳动生产率）同比的 5 年均值（%）",
-          "caliber_note": "阈值 <0.5% 与序列同为 % 口径",
+          "caliber_note": "[D-052 附·待裁] 序列为手工汇编年度 TFP 5 年均值（1959–2019，61 点，current=2019 值），source 声明的 FRED OPHNFB 自 2015 起仅 47 个季度点且口径为「劳动生产率」而非 TFP，无法支撑该序列 → 口径未验证。页面已显示 ⚠️数据断更（last_updated 2019-12-31）。",
           "threshold_caliber": {
             "threshold": "< 0.5%",
             "unit": "%",
-            "series_source": "派生：FRED OPHNFB（非农劳动生产率）同比的 5 年均值（%）",
-            "match": "verified",
-            "note": "阈值 <0.5% 与序列同为 % 口径"
+            "series_source": "手工汇编年度 TFP 5 年均值（1959–2019，无采集器）",
+            "match": "unverified",
+            "note": "[D-052 附·待裁] 序列为手工汇编年度 TFP 5 年均值（1959–2019，61 点，current=2019 值），source 声明的 FRED OPHNFB 自 2015 起仅 47 个季度点且口径为「劳动生产率」而非 TFP，无法支撑该序列 → 口径未验证。页面已显示 ⚠️数据断更（last_updated 2019-12-31）。"
           },
           "last_updated": "2019-12-31",
           "last_updated_raw": "2019",
@@ -94269,7 +94269,8 @@
           },
           "last_updated": "2026-07-01",
           "last_updated_raw": "2026-07-01",
-          "last_updated_from": "history_tail"
+          "last_updated_from": "history_tail",
+          "decimals": 2
         },
         {
           "name": "10Y实际利率(TIPS)",
@@ -94294,6 +94295,8 @@
             "match": "verified",
             "note": "[D-051] 原名「5Y-5Y远期实际利率」与序列不符：该序列是 FRED DFII10（10Y TIPS 实际收益率，2015-01 起日频），5Y5Y 远期实际利率需 5Y/10Y 双点 TIPS 拆分，本仓无该数据源。按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。"
           },
+          "history_available": false,
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
           "history": [
             {
               "date": "2015-01-02",
@@ -106255,6 +106258,8 @@
             "match": "verified",
             "note": "阈值 >0.5% 与序列同为 % 口径"
           },
+          "history_available": false,
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
           "history": [
             {
               "date": "2015-01-02",
@@ -118212,6 +118217,8 @@
             "match": "verified",
             "note": "阈值 >2.5% 与序列同为 % 口径"
           },
+          "history_available": false,
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
           "history": [
             {
               "date": "2015-01-01",
@@ -119553,6 +119560,8 @@
             "match": "verified",
             "note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）"
           },
+          "history_available": false,
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
           "history": [
             {
               "date": "2023-12-04",
@@ -122693,7 +122702,8 @@
           ],
           "last_updated": "2026-11-30",
           "last_updated_raw": "2026-11-30",
-          "last_updated_from": "history_tail"
+          "last_updated_from": "history_tail",
+          "decimals": 2
         },
         {
           "name": "核心PCE",
@@ -125929,7 +125939,8 @@
           },
           "last_updated": "2026-10-31",
           "last_updated_raw": "2026-10",
-          "last_updated_from": "history_tail"
+          "last_updated_from": "history_tail",
+          "decimals": 2
         }
       ],
       "structural_breached": 3,

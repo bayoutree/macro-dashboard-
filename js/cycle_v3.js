@@ -553,7 +553,7 @@ const CycleV3Module = (() => {
             <span class="ri-name">${escapeHtml(ind.name)}</span>
             <span class="ri-status" style="color:${color}">${escapeHtml(ind.status_label||ind.status||'')}</span>
           </div>
-          <div class="ri-value">${fmtNum(val)} <span class="ri-unit">${escapeHtml(ind.unit||'')}</span></div>
+          <div class="ri-value">${fmtNum(val, ind.decimals != null ? ind.decimals : 1)} <span class="ri-unit">${escapeHtml(ind.unit||'')}</span></div>
           <div class="ri-threshold">${escapeHtml(ind.threshold||'')}</div>
           ${descHtml}
           <div id="${chartId}" class="chart-container" style="width:100%;height:100px;margin-top:4px;"></div>

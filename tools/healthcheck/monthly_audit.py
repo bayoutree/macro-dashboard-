@@ -1040,6 +1040,23 @@ def layer_render(root: Path, base: str, registry: dict, results: list, coverage:
         coverage["core_cards_uncovered"] = [c["name"] for c in cc if not c.get("covered")]
     coverage["l3_badges"] = badges_checked
 
+    # [D-052 附 / CIO 裁决 1] 附加覆盖组：单列口径，不占核心卡名额（两个数字分开报）
+    for grp in (registry.get("coverage_groups") or []):
+        gname, page_name = grp.get("name"), grp.get("page")
+        prefix, expect = grp.get("prefix") or "", int(grp.get("expect") or 0)
+        got = [r for r in results
+               if r.layer == "L3" and r.code.startswith(f"HC-R-{page_name}-{prefix}")]
+        ok = sum(1 for r in got if r.status == R["PASS"])
+        key = grp.get("key") or ("grp_" + (page_name or "") + "_" + str(expect))
+        coverage[key] = {"name": gname, "page": page_name,
+                         "assertions": len(got), "pass": ok, "expect": expect,
+                         "counts_as_core": bool(grp.get("counts_as_core"))}
+        st = R["PASS"] if (len(got) >= expect and ok == len(got)) else R["FAIL"]
+        results.append(Result(f"HC-R-{page_name}-grp-{prefix or 'all'}", "L3", gname, st,
+                              f"{gname} {ok}/{expect} 覆盖"
+                              + ("" if st == R["PASS"] else f"（断言 {len(got)} 条，通过 {ok} 条）"),
+                              coverage[key]))
+
 
 # ------------------------------------------------------------------ 报告
 def write_report(root: Path, results: list, coverage: dict, meta: dict, out_dir: Path):

@@ -1734,6 +1734,18 @@ def sync_high_rate_tracker_values(out):
                                    "按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。")
             log.append(f"5Y-5Y远期实际利率 → 正名 10Y实际利率(TIPS)（序列实为 DFII10）")
 
+    # [D-052 附 2026-12-03] 储蓄缺口是年度手编序列（1981–2024，尾点 2024=current），
+    # 但卡片没有 last_updated → 页面一个新鲜度徽标都不显示，等于「沉默的旧数据」。
+    # 补 2024-12-31 让年频断更可见（2025 年度值本仓无采集源，未编译，不伪造）。
+    for ind in inds:
+        if not isinstance(ind, dict):
+            continue
+        if str(ind.get("name") or "") == "全球储蓄-投资缺口" and not ind.get("last_updated"):
+            ind["last_updated"] = "2024-12-31"
+            ind["caliber_note"] = ("[D-052 附] 年度序列（1981–2024），尾点 2024=current_value；"
+                                   "2025 年度值本仓无采集源，未编译。补 last_updated 使断更在页面可见。")
+            log.append("全球储蓄-投资缺口: last_updated → 2024-12-31（年度序列，2025 未编译）")
+
     # ECI 5 年均值：按真源重建口径
     _eci = _eci_5y_from_fred()
     for ind in inds:
@@ -1782,6 +1794,11 @@ def sync_high_rate_tracker_values(out):
 # 一件事的两面，分家没道理 → 归 structural。
 _HRT_LAYER_FIX = {"核心PCE": "structural"}
 
+# [D-052 附 / CIO 裁决 2 2026-12-03] 贴阈值的三条改两位小数：
+# 一位小数下 HY 3.6 距 4% 阈值只差 0.4，0.1 的分辨率吃掉阈值距离的 25%；
+# 核心PCE 3.26 显示 3.3，看不出超阈值 0.26 还是 0.34。按指标配置，不是全局改。
+_HRT_DECIMALS = {"高收益债利差": 2, "核心PCE": 2, "ECI 5年均值": 2}
+
 
 def derive_high_rate_flags(out):
     """G23：is_breached/status/status_label 单源派生 + 汇总计数重算。"""
@@ -1791,6 +1808,10 @@ def derive_high_rate_flags(out):
     for ind in inds:
         if not isinstance(ind, dict):
             continue
+        _dec = _HRT_DECIMALS.get(str(ind.get("name") or ""))
+        if _dec and ind.get("decimals") != _dec:
+            ind["decimals"] = _dec
+            log.append(f"{ind.get('name')}: decimals → {_dec}（贴阈值指标需两位小数）")
         _fix = _HRT_LAYER_FIX.get(str(ind.get("name") or ""))
         if _fix and ind.get("layer") != _fix:
             log.append(f"{ind.get('name')}: layer {ind.get('layer')} → {_fix}（分层语义修正）")
@@ -1840,6 +1861,22 @@ def derive_high_rate_flags(out):
         src = str(ind.get("source") or "")
         unit = str(ind.get("unit") or "")
         has_specific = any(k in src for k in ("FRED", "BLS", "NBS", "UN ", "国家统计局", "ECICOMP", "派生："))
+        if _name == "TFP 5年均值":
+            # [D-052 附] 序列是手工汇编的年度 TFP 5 年均值（1959–2019），而 source 声明的
+            # FRED OPHNFB 只有 2015 起 47 个季度点、口径是「劳动生产率」不是 TFP —— 撑不起
+            # 这条序列（G22 口径不匹配）。不猜着改数，先把口径标 unverified 让门禁报出来。
+            ind["caliber_note"] = ("[D-052 附·待裁] 序列为手工汇编年度 TFP 5 年均值（1959–2019，"
+                                   "61 点，current=2019 值），source 声明的 FRED OPHNFB 自 2015 起仅 47 个"
+                                   "季度点且口径为「劳动生产率」而非 TFP，无法支撑该序列 → 口径未验证。"
+                                   "页面已显示 ⚠️数据断更（last_updated 2019-12-31）。")
+            ind["threshold_caliber"] = {
+                "threshold": ind.get("threshold"),
+                "unit": str(ind.get("unit") or ""),
+                "series_source": "手工汇编年度 TFP 5 年均值（1959–2019，无采集器）",
+                "match": "unverified",
+                "note": ind["caliber_note"],
+            }
+            continue
         ind["threshold_caliber"] = {
             "threshold": ind.get("threshold"),
             "unit": unit,
