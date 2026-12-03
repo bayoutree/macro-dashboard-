@@ -18,7 +18,7 @@
       "critical": true,
       "severity_on_gap": "block",
       "status": "active",
-      "note": "恐贪指数；QVIX=中证500ETF波动率指数，akshare日频。[V22-1 2026-11-07实测] 上游发布滞后无SLA：11-06的QVIX数据11-07才出现在源（CI 11-06 23:52拉到尾11-02=2842行，本地11-07拉到尾11-06=2844行）——断更8天系上游发布节奏非链路断，阈值放宽至fresh3/watch7交易日；CIO验收标准1对该端点按watch线评估"
+      "note": "恐贪指数；QVIX=**上证50ETF期权**波动率指数（AKShare index_option_50etf_qvix，feargreed_pointer.json:23 source 与 scripts/collect_qvix.py:4 均为 50ETF，旧 note 误写「中证500ETF」已于 2026-12-03 更正）。[V22-1 2026-11-07实测] 上游发布滞后无SLA：11-06的QVIX数据11-07才出现在源，阈值 fresh3/watch7 交易日。[D-039 2026-12-03] 自算接管方案降级为中期路线：该指标用的是 252 日滚动分位，自算序列需 ≥252 交易日历史才可验证分位可用性（当前仅 61 天，水平 r=0.72/0.78 不达 0.9）；断更期间按 D-040 处置=子项下线+权重重归一化+页面标「数据待恢复」，不挂占位。"
     },
     {
       "id": "timing_composite",

@@ -15624,5 +15624,9 @@
     }
   ],
   "source_used": "optbbs k.csv（akshare index_option_50etf_qvix）",
-  "source_used_origin": "backfill-2026-12-03"
+  "source_used_origin": "backfill-2026-12-03",
+  "status": "degraded",
+  "display": "数据待恢复",
+  "degrade_reason": "QVIX 上游断更（末点 2026-11-18）+ 自算序列不足 252 交易日，score 不再作为有效展示值（D-039/D-040）",
+  "score_last_valid": 83.73
 }

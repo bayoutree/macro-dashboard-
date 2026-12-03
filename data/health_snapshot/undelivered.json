@@ -1,0 +1,31 @@
+{
+  "updated_at": "2026-12-03 13:13:26",
+  "items": [
+    {
+      "date": "2026-12-03",
+      "alert_id": "2026-12-03-P1-128b31f8",
+      "severity": "P1",
+      "targets": [
+        "feargreed_qvix",
+        "timing_sentiment",
+        "dr007",
+        "treasury_10y",
+        "treasury_2y",
+        "treasury_3m",
+        "sp500",
+        "vix",
+        "gdp",
+        "cn_gdp",
+        "quadrant_gdp",
+        "quadrant_cpi",
+        "us_federal_debt",
+        "us_cpi"
+      ],
+      "at": "2026-12-03 13:13:25",
+      "reason": {
+        "email": "未配置 SMTP_HOST/SMTP_USER/SMTP_PASS/收件人",
+        "webhook": "未配置 ALERT_WEBHOOK"
+      }
+    }
+  ]
+}

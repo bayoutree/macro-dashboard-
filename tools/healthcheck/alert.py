@@ -41,7 +41,12 @@ ALERTS = SNAP / "alerts"
 ACK_FILE = SNAP / "ack.json"
 SELFTEST_FILE = SNAP / "channel_selftest.json"
 ESCALATE_AFTER_H = 2.0
-S_LEVEL_CODES = {"HC-D-001", "HC-D-007", "HC-D-055"}  # S 级样本：恐贪/情绪/DR007；运行时以 manifest critical+block 为准
+S_LEVEL_CODES = set()  # 监控自身故障统一用 HC-S-* 前缀；HC-D-* 是指标类，别混进来
+# 业务 S 级 8 条（《指标业务分级_20261203.md》）：只有这 8 个指标断更才配「当日必达」
+BUSINESS_P0 = {"timing_right", "timing_composite", "treasury_2y", "cn_m1",
+               "cn_m2", "social_financing", "us_cpi", "gdp"}
+P0_HARD_CAP = 10   # P0 超过 10 条 = 分级失效，--plan 直接断言失败
+UNDELIVERED = SNAP / "undelivered.json"
 
 
 def _now() -> dt.datetime:
@@ -78,11 +83,15 @@ def classify(snap: dict, prev_snap: dict | None) -> dict:
         target = it.get("target", "")
         mid = target.split(".")[0]
         rec = {**it, "why": ""}
-        if mid in s_ids or it.get("code") in S_LEVEL_CODES or it.get("code", "").startswith("HC-S-"):
-            rec["why"] = "S 级指标断更 / 监控自身故障"
+        if mid in BUSINESS_P0:
+            rec["why"] = "业务 S 级断更（当日必达）"
+            p0.append(rec)
+        elif it.get("code") in S_LEVEL_CODES or it.get("code", "").startswith("HC-S-"):
+            rec["why"] = "监控自身故障"
             p0.append(rec)
         else:
-            rec["why"] = "非 S 级 FAIL"
+            # critical+block 但非业务 S 级：技术动作是 CI 自动阻断，不需要人当天动手 → P1
+            rec["why"] = "技术阻断类 FAIL（critical+block，CI 已拦）" if mid in s_ids else "非 S 级 FAIL"
             p1.append(rec)
     for it in snap.get("warn_items", []):
         mid = it.get("target", "").split(".")[0]
@@ -180,7 +189,13 @@ def cmd_plan() -> int:
         print(f"{sev}: {len(cls[sev])} 项" + (f" | {subj}" if cls[sev] else ""))
         for i in cls[sev]:
             print(f"   - [{i['why']}] {i['code']} {i['target']}")
-    print(f"S 级指标（manifest critical+block）：{len(s_level_targets())} 个")
+    n_p0 = len(cls["P0"])
+    print(f"业务 S 级 8 条：{sorted(BUSINESS_P0)}")
+    print(f"critical+block（进 P1 技术阻断）：{len(s_level_targets())} 个")
+    if n_p0 > P0_HARD_CAP:
+        print(f"[FAIL] P0={n_p0} 超过硬上限 {P0_HARD_CAP} 条 → 分级失效（P0 应≤10，当日必达才有意义）")
+        return 1
+    print(f"P0 条数 {n_p0} ≤ 硬上限 {P0_HARD_CAP} ✓")
     return 0
 
 
@@ -216,6 +231,21 @@ def cmd_send() -> int:
         if not delivered:
             sent_any_fail = True
     _dump(ledger_path, ledger)
+    # 未送达留痕：心跳作业据此判红，形成「作业红→有人看」的闭环（无凭证时不静默）
+    und = _load(UNDELIVERED, {"updated_at": None, "items": []}) or {"updated_at": None, "items": []}
+    today = snap["date"]
+    und["items"] = [x for x in und.get("items", []) if x.get("date") != today]
+    for sev in ("P0", "P1"):
+        for a in ledger["alerts"]:
+            if a["severity"] == sev and a.get("status") == "undelivered":
+                und["items"].append({"date": today, "alert_id": a["alert_id"], "severity": sev,
+                                     "targets": [i.get("target") for i in a.get("items", [])],
+                                     "at": a.get("created_at"),
+                                     "reason": {k: v.get("msg") for k, v in a.get("channels", {}).items()}})
+    und["updated_at"] = _now().strftime("%Y-%m-%d %H:%M:%S")
+    _dump(UNDELIVERED, und)
+    if und["items"]:
+        print(f"[UNDELIVERED] {len(und['items'])} 条未送达，已写 {UNDELIVERED.relative_to(ROOT)}（心跳作业会因此判红）")
     if not recipients() and not os.environ.get("ALERT_WEBHOOK"):
         print("[DRY-RUN] 无 SMTP/ALERT_WEBHOOK 凭证：只落台账，未实发（不视为已送达）")
     return 3 if sent_any_fail else 0

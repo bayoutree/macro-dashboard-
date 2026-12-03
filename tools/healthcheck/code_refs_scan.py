@@ -30,7 +30,41 @@ from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "code_refs.json")
-TARGET_GLOBS = ("scripts/build_*.py", "scripts/backtest_*.py")
+# 扫描范围（第 3.5 项扩围）：凡是「读 data/*.json 的 .py」都要扫，不能只扫 build_*/backtest_*
+# 教训：macro-econ-dashboard/scripts/build_five_layer.py 读 indicators.json 且硬编码
+# FREQUENCY_POLICY["daily"]=["dr007",...]，旧范围完全看不见 → dr007 无门禁被漏了很久。
+TARGET_GLOBS = (
+    "scripts/**/*.py",
+    "macro-econ-dashboard/scripts/**/*.py",
+    "tools/**/*.py",
+    "collect_*.py",
+    "update_data.py",
+)
+EXCLUDE_DIR_PARTS = ("__pycache__", "/tests/", "/test/", "/fixtures/", "/node_modules/",
+                     "tools/healthcheck/output/", "tools/healthcheck/evidence/",
+                     "/.git/", "/archive/", "/_archive/")
+
+
+def discover_files():
+    """按 TARGET_GLOBS 递归发现扫描目标，返回 [(abs_path, category)]。
+
+    category: prod=产出链脚本（scripts/、macro-econ-dashboard/scripts/、collect_*、update_data）
+              tool=运维/门禁脚本（tools/）
+    """
+    import glob as _glob
+    found = {}
+    for g in TARGET_GLOBS:
+        for f in _glob.glob(os.path.join(ROOT, g), recursive=True):
+            r = os.path.relpath(f, ROOT).replace("\\", "/")
+            if not r.endswith(".py"):
+                continue
+            if any(part in ("/" + r + "/") for part in EXCLUDE_DIR_PARTS):
+                continue
+            if "/tests/" in "/" + r or "/fixtures/" in "/" + r:
+                continue
+            cat = "tool" if r.startswith("tools/") else "prod"
+            found[r] = (f, cat)
+    return [(v[0], v[1]) for k, v in sorted(found.items())]
 PATH_HELPERS = {"deep_get", "get_path", "get_field", "read_path"}
 
 
@@ -92,14 +126,58 @@ def scan_file(path: str):
                 if r and r.endswith(".json"):
                     cand = norm_source("data/" + r)
             elif isinstance(v, ast.Call):
-                for a in v.args:
-                    c = const_str(a)
-                    if c and c.endswith(".json"):
-                        cand = norm_source("data/" + c)
+                # os.path.join(PROJECT_ROOT, "data", "indicators.json") —— 取尾部连续常量拼成相对路径
+                consts = [const_str(a) for a in v.args]
+                tail = []
+                for c in reversed(consts):
+                    if c is None:
+                        break
+                    tail.insert(0, c)
+                if tail and tail[-1].endswith(".json"):
+                    cand = norm_source("/".join(tail))
+                else:
+                    for a in v.args:
+                        c = const_str(a)
+                        if c and c.endswith(".json"):
+                            cand = norm_source("data/" + c)
             elif isinstance(v, ast.Constant) and isinstance(v.value, str) and v.value.endswith(".json"):
                 cand = norm_source(v.value)
             if cand:
+                # 子项目脚本里的 "data/x.json" 实际是 macro-econ-dashboard/data/x.json
+                if cand.startswith("data/") and rel.startswith("macro-econ-dashboard/"):
+                    cand = "macro-econ-dashboard/" + cand
                 gconst[st.targets[0].id] = cand
+
+    # 政策型硬编码指标 id（FREQUENCY_POLICY / NAME_MAP / REQUIRED_IDS ...）
+    # 这些 id 决定「哪些指标被读、按什么频率判新鲜」，必须与 manifest 登记对齐；
+    # dr007 就是藏在 FREQUENCY_POLICY["daily"] 里、旧扫描范围完全看不见的那条。
+    policy_refs = []
+    # 只认「决定指标频率/是否必读」的清单；REQUIRED_*/LAYERS 这类是 manifest 自身的结构键，不是指标 id
+    POLICY_NAME = re.compile(r"(FREQUENCY_POLICY|_INDICATORS?$|INDICATOR_IDS|_IDS$)", re.I)
+    ID_RE = re.compile(r"^[a-z][a-z0-9_]{2,}$")
+
+    def collect_ids(node, var):
+        out = []
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            if ID_RE.match(node.value):
+                out.append((node.value, getattr(node, "lineno", 0)))
+        elif isinstance(node, (ast.List, ast.Tuple, ast.Set)):
+            for e in node.elts:
+                out += collect_ids(e, var)
+        elif isinstance(node, ast.Dict):
+            for v2 in node.values:
+                out += collect_ids(v2, var)
+        return out
+
+    for st in tree.body:
+        if not (isinstance(st, ast.Assign) and len(st.targets) == 1 and isinstance(st.targets[0], ast.Name)):
+            continue
+        var = st.targets[0].id
+        if not POLICY_NAME.search(var):
+            continue
+        for ident, ln in collect_ids(st.value, var):
+            policy_refs.append({"file": rel, "source": f"<policy:{var}>", "path": ident,
+                                "line": ln, "kind": "policy"})
 
     env: dict[str, tuple[str, str]] = {}   # 变量名 -> (源文件, 路径)
     refs = []
@@ -259,26 +337,54 @@ def scan_file(path: str):
             self.generic_visit(node)
 
     V().visit(tree)
+
+    # 兜底：文件级覆盖。很多采集/构建脚本用 f-string / pathlib / 变量拼路径，
+    # AST 解析不出精确字段，但仍能看出「这个脚本碰了哪个 data 文件」。
+    # 这类记 kind=file_touch，只用于覆盖度统计，不参与「字段未登记」判定（避免掩盖漏检）。
+    touched = {(r["source"], r["path"]) for r in refs}
+    touched_src = {r["source"] for r in refs}
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Constant) or not isinstance(node.value, str):
+            continue
+        v = node.value.strip()
+        if not v.endswith(".json"):
+            continue
+        cand = norm_source(v if ("/" in v) else "data/" + v)
+        if cand.startswith("data/") and rel.startswith("macro-econ-dashboard/"):
+            cand = "macro-econ-dashboard/" + cand
+        if not is_data_source(cand):
+            continue
+        if cand in touched_src:
+            continue
+        touched_src.add(cand)
+        refs.append({"file": rel, "source": cand, "path": "<root>",
+                     "line": getattr(node, "lineno", 0), "kind": "file_touch"})
+
+    if policy_refs:
+        refs = refs + policy_refs
     return refs, writes
 
 
 def main():
-    files = []
-    for g in TARGET_GLOBS:
-        d, pat = os.path.dirname(g), os.path.basename(g)
-        base = os.path.join(ROOT, d)
-        if not os.path.isdir(base):
-            continue
-        prefix = pat.split("*")[0]
-        for fn in sorted(os.listdir(base)):
-            if fn.startswith(prefix) and fn.endswith(".py"):
-                files.append(os.path.join(base, fn))
+    pairs = discover_files()
+    files = [p for p, _ in pairs]
+    cat_of = {os.path.relpath(p, ROOT).replace("\\", "/"): c for p, c in pairs}
 
     all_refs, all_writes = [], []
+    per_file = []
     for f in files:
         r, w = scan_file(f)
+        for x in r + w:
+            x["category"] = cat_of.get(os.path.relpath(f, ROOT).replace("\\", "/"), "prod")
         all_refs += r
         all_writes += w
+        per_file.append({
+            "file": os.path.relpath(f, ROOT).replace("\\", "/"),
+            "category": cat_of.get(os.path.relpath(f, ROOT).replace("\\", "/"), "prod"),
+            "reads": len({(x["source"], x["path"]) for x in r}),
+            "writes": len({(x["source"], x["path"]) for x in w}),
+            "data_files": sorted({x["source"] for x in r + w}),
+        })
 
     # 去重（同文件同源同路径只留最早行号）
     def dedup(rows):
@@ -303,6 +409,7 @@ def main():
     payload = {
         "generated_at": datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%dT%H:%M:%S+08:00"),
         "scanned_files": [os.path.relpath(f, ROOT).replace("\\", "/") for f in files],
+        "scanned_detail": per_file,
         "n_refs": len(refs),
         "n_writes": len(writes),
         "refs": sorted(refs, key=lambda x: (x["source"], x["path"])),

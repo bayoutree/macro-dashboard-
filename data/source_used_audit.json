@@ -1,11 +1,22 @@
 {
-  "generated_at": "2026-12-03 12:28:06",
+  "generated_at": "2026-12-03 13:14:54",
   "registry_items": 46,
   "active_checked": 46,
-  "pass": 36,
-  "fail": 0,
+  "pass": 34,
+  "fail": 2,
   "warn": 10,
-  "fails": [],
+  "fails": [
+    {
+      "id": "us_cpi",
+      "check": "C",
+      "detail": "source_used='FRED:CPIAUCSL' 不在登记集合 ['BLS 官网 API + 自算同比链', 'DERIVE：切自算链（D-044 结论），标 source_used=selfcalc', 'FRED CPIAUCSL（卡片链）']"
+    },
+    {
+      "id": "quadrant_cpi",
+      "check": "C",
+      "detail": "source_used='FRED:CPIAUCSL' 不在登记集合 ['DERIVE：用 PPI+食品分项推算并标 N/M', 'FRED CPIAUCSL', '国家统计局 CPI 同比（备源）']"
+    }
+  ],
   "warns": [
     {
       "id": "timing_valuation",

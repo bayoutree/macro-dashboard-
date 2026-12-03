@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-03T13:14:51",
+  "groups": [
+    {
+      "id": "us_cpi_yoy",
+      "label": "美国 CPI 同比（%）",
+      "tol": 0.01,
+      "members": [
+        {
+          "name": "indicators.us.validation.lagging.cpi",
+          "status": "OK",
+          "value": 3.7173,
+          "date": "2026-09",
+          "history_tail": [
+            "2026-09",
+            3.7173
+          ]
+        },
+        {
+          "name": "indicators.us.economic_cycle.quadrant_indicators.cpi",
+          "status": "OK",
+          "value": 3.7173,
+          "date": "2026-09",
+          "history_tail": [
+            "2026-09",
+            3.7173
+          ]
+        },
+        {
+          "name": "us_macro.lagging.cpi_yoy",
+          "status": "OK",
+          "value": 3.7173,
+          "date": "2026-09",
+          "history_tail": null
+        }
+      ],
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "id": "us_gdp",
+      "label": "美国 GDP 同比（%）",
+      "tol": 0.02,
+      "members": [
+        {
+          "name": "indicators.us.validation.coincident.gdp",
+          "status": "OK",
+          "value": 6.0157,
+          "date": "2026-07",
+          "history_tail": [
+            "2026-07",
+            6.0157
+          ]
+        },
+        {
+          "name": "indicators.us.economic_cycle.quadrant_indicators.gdp",
+          "status": "OK",
+          "value": 6.0157,
+          "date": "2026-07",
+          "history_tail": [
+            "2026-07",
+            6.0157
+          ]
+        }
+      ],
+      "issues": [],
+      "status": "PASS"
+    }
+  ]
+}

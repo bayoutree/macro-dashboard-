@@ -16173,8 +16173,9 @@
           "name": "CPI同比",
           "source": "FRED CPIAUCSL",
           "caliber": "同比 %、季调",
-          "source_used": "FRED CPIAUCSL",
-          "source_used_origin": "backfill-2026-12-03"
+          "source_used": "FRED:CPIAUCSL",
+          "source_used_origin": "backfill-2026-12-03",
+          "mirror_of": "us.validation.lagging.cpi"
         },
         "ppi": {
           "value": 6.5242,
@@ -40513,9 +40514,10 @@
           ],
           "name": "CPI同比",
           "source": "FRED CPIAUCSL",
-          "caliber": "同比 %、季调",
-          "source_used": "FRED CPIAUCSL（卡片链）",
-          "source_used_origin": "backfill-2026-12-03"
+          "caliber": "yoy_calendar_aligned",
+          "source_used": "FRED:CPIAUCSL",
+          "source_used_origin": "backfill-2026-12-03",
+          "source_stamped_at": "2026-12-03"
         },
         "core_cpi": {
           "value": 2.5658,

@@ -48,9 +48,9 @@
   },
   "lagging": {
     "cpi_yoy": {
-      "value": 4.0806,
-      "date": "2026-10-01",
-      "ssot_source": "selfcalc:FRED CPIAUCSL（2026-12-03 校正：原指向 indicators.json#us.validation.lagging.cpi，该链四口径均不可复算，见 D044 归因）"
+      "value": 3.7173,
+      "date": "2026-09-01",
+      "ssot_source": "selfcalc:FRED CPIAUCSL，yoy=(CPI_t/CPI_(t-12)-1)*100，日历月对齐（fetch_us_macro/fetch_us 同源同算法）；2026-10 因上游 2025-10 缺值（BLS 停发）不可算，末点=2026-09"
     },
     "ppi_yoy": {
       "value": 6.5242,
@@ -283,51 +283,47 @@
       },
       {
         "date": "2025-11",
-        "value": 2.9883
+        "value": 2.6964
       },
       {
         "date": "2025-12",
-        "value": 3.0023
+        "value": 2.6533
       },
       {
         "date": "2026-01",
-        "value": 2.8287
+        "value": 2.3912
       },
       {
         "date": "2026-02",
-        "value": 2.6646
+        "value": 2.434
       },
       {
         "date": "2026-03",
-        "value": 3.3202
+        "value": 3.286
       },
       {
         "date": "2026-04",
-        "value": 3.947
+        "value": 3.7792
       },
       {
         "date": "2026-05",
-        "value": 4.27
+        "value": 4.1666
       },
       {
         "date": "2026-06",
-        "value": 3.7265
+        "value": 3.4635
       },
       {
         "date": "2026-07",
-        "value": 3.5398
+        "value": 3.3039
       },
       {
         "date": "2026-08",
-        "value": 3.713
+        "value": 3.353
       },
       {
         "date": "2026-09",
-        "value": 4.0233
-      },
-      {
-        "date": "2026-10",
-        "value": 4.0806
+        "value": 3.7173
       }
     ],
     "ppi_yoy": [

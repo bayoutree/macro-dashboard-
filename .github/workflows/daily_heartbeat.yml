@@ -20,7 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/healthcheck
+          sparse-checkout: |
+            tools/healthcheck
+            data/health_snapshot
 
       - uses: actions/setup-python@v5
         with:
@@ -43,3 +45,21 @@ jobs:
         run: |
           echo "::error::独立心跳失败（exit=${{ steps.hb.outputs.exit }}）：快照作业未产出或口径漂移"
           exit 1
+
+      - name: 哨兵：昨日/今日有未送达告警则本作业红
+        run: |
+          python - <<'PY'
+          import json, datetime as dt, sys, pathlib
+          p = pathlib.Path("data/health_snapshot/undelivered.json")
+          if not p.exists():
+              print("无 undelivered.json（今日无未送达告警）")
+              sys.exit(0)
+          doc = json.loads(p.read_text(encoding="utf-8"))
+          today = (dt.datetime.utcnow() + dt.timedelta(hours=8)).date()
+          recent = [i for i in doc.get("items", [])
+                    if abs((today - dt.date.fromisoformat(i["date"])).days) <= 1]
+          for i in recent:
+              print(f"::error::告警未送达 {i['alert_id']}（{i['severity']}）targets={i.get('targets')} reason={i.get('reason')}")
+          print(f"未送达 {len(recent)} 条（P0/P1 需人处理）")
+          sys.exit(1 if recent else 0)
+          PY

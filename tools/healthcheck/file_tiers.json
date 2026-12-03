@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated": "2026-12-01",
+  "updated": "2026-12-03",
   "note": "数据文件分级登记。Tier A = 呈现指标，必须在 data/freshness_manifest.json 登记并受门禁；Tier B = 中间产物/派生（有下游消费者，可无 as_of，只查文件存在与可解析）；Tier C = 回测/日志/历史归档（不巡检）。未登记文件由 monthly_audit 报 UNREGISTERED（strict 下 FAIL）。 [12-01] 新增 data/collector_health.json（采集器自检台账，Tier B）。",
   "tier_b": [
     "data/asset_prices_monthly.json",
@@ -32,7 +32,8 @@
     "data/source_used_audit.json",
     "data/boards_overlap.json",
     "data/qvix_selfcalc.json",
-    "data/qvix_takeover.json"
+    "data/qvix_takeover.json",
+    "data/cross_file_consistency.json"
   ],
   "tier_c": [
     "data/composite_backtest.json",

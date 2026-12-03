@@ -56,6 +56,11 @@ jobs:
             echo "心跳/快照见 \`data/health_snapshot/\`；artifact \`daily-snapshot-${GITHUB_RUN_NUMBER}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: 跨文件同指标一致性（G3 源 vs 源）
+        run: |
+          python tools/healthcheck/cross_file_consistency.py | tee cross.log
+          { echo "### 跨文件同指标一致性"; echo ""; sed -n '1,20p' cross.log; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Boards overlap regression (主备源值级回归，累积重叠窗口)
         continue-on-error: true
         run: |
@@ -66,7 +71,7 @@ jobs:
         run: |
           git config user.name  "health-bot"
           git config user.email "health-bot@users.noreply.github.com"
-          git add data/health_snapshot data/boards_overlap.json
+          git add data/health_snapshot data/boards_overlap.json data/cross_file_consistency.json
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"
           else

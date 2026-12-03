@@ -101421,7 +101421,7 @@
           "name": "偏股基金滚动3年年化",
           "value": "6.16%",
           "score": 50,
-          "sub_weight": 20,
+          "sub_weight": 30.77,
           "bottom_threshold": "<-10%",
           "top_threshold": ">30%",
           "source": "中证偏股型基金指数 930950（csindex 官方）",
@@ -102140,13 +102140,14 @@
             "replaces": "885001 万得偏股混合型基金指数（付费源不可得，重叠段差0.40pp）"
           },
           "source_used": "东财 偏股基金指数",
-          "source_used_origin": "backfill-2026-12-03"
+          "source_used_origin": "backfill-2026-12-03",
+          "sub_weight_before": 20
         },
         "fear_greed_index": {
           "name": "恐贪指数",
-          "value": 83.73,
-          "score": 83.73,
-          "sub_weight": 35,
+          "value": null,
+          "score": null,
+          "sub_weight": 0,
           "bottom_threshold": "<20",
           "top_threshold": ">85且QVIX<14",
           "source": "data/feargreed_pointer.json#score",
@@ -112553,13 +112554,18 @@
               "value": 83.73
             }
           ],
-          "ssot_source": "data/feargreed_pointer.json#score"
+          "ssot_source": "data/feargreed_pointer.json#score",
+          "sub_weight_before": 35,
+          "status": "offline",
+          "display": "数据待恢复",
+          "degrade_reason": "D-039：QVIX 上游断更（末点 2026-11-18），该子项为 QVIX 252 日滚动分位单因子，无独立备源；自算序列仅 61 天（需 ≥252 交易日）故不接管。按 D-040 处置：子项下线、权重归零、页面标「数据待恢复」。",
+          "last_value": 83.73
         },
         "turnover_rate": {
           "name": "全A换手率",
           "value": "1.7%",
           "score": 45,
-          "sub_weight": 25,
+          "sub_weight": 38.46,
           "bottom_threshold": "<1.5%",
           "top_threshold": ">5%",
           "description": "全A换手率。高换手率意味着交投活跃但可能过热，低换手率常对应底部区域。",
@@ -112948,7 +112954,8 @@
           "_history_meta": {
             "source": "inherited external history (60 pts)",
             "inherited_at": "2026-10-17"
-          }
+          },
+          "sub_weight_before": 25
         },
         "margin_buying_ratio": {
           "name": "融资买入占比",
@@ -127048,7 +127055,7 @@
           "name": "新增开户数",
           "value": 191.19,
           "score": 35.0,
-          "sub_weight": 20,
+          "sub_weight": 30.77,
           "bottom_threshold": "<80万",
           "top_threshold": ">200万",
           "description": "新增股票账户数(月频)。开户潮=散户跑步进场的经典顶部信号，开户冰点=底部特征。",
@@ -127622,9 +127629,12 @@
             "source": "new investor accounts monthly (10k households)",
             "restored_from": "18b49566b5",
             "restored_at": "2026-09-26"
-          }
+          },
+          "sub_weight_before": 20
         }
-      }
+      },
+      "degraded": true,
+      "degrade_note": "恐贪子项下线（QVIX 断更），剩余子项权重重归一化"
     },
     "micro_structure": {
       "name": "微观结构",

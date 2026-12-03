@@ -19,6 +19,29 @@ from config import (
 # ============================================================
 # FRED 连接
 # ============================================================
+
+def _yoy_calendar(series, periods=12):
+    """日历月对齐同比：t 与 t-periods 个月（按年月配对），任一端缺值则该月不可算。
+
+    不能用 series.shift(periods)：上游存在整月缺值（FRED CPIAUCSL 2025-10 为空，
+    BLS 当月停发），shift 会静默跳到 13 个月前，把 2026-09 的 3.7173 算成 4.0233。
+    """
+    if series is None or series.empty:
+        return pd.Series(dtype=float)
+    s = series.dropna().sort_index()
+    if s.empty:
+        return pd.Series(dtype=float)
+    idx = pd.to_datetime(s.index)
+    keyed = pd.Series(s.values, index=idx.to_period("M"))
+    keyed = keyed[~keyed.index.duplicated(keep="last")]
+    out = {}
+    for per, val in keyed.items():
+        prev = per - periods
+        if prev in keyed.index:
+            out[per.to_timestamp()] = (float(val) / float(keyed.loc[prev]) - 1) * 100
+    return pd.Series(out).sort_index() if out else pd.Series(dtype=float)
+
+
 def get_fred():
     if not FRED_API_KEY:
         raise RuntimeError("FRED_API_KEY 环境变量未设置")
@@ -203,16 +226,13 @@ def main():
     # ============================================================
     # 计算衍生指标
     # ============================================================
-    # CPI 同比
-    cpi_yoy = pd.Series(dtype=float)
-    if not cpi.empty and len(cpi) >= 13:
-        cpi_yoy = (cpi / cpi.shift(12) - 1) * 100
-        cpi_yoy = cpi_yoy.dropna()
+    # CPI 同比（日历月对齐，勿用 shift——见 _yoy_calendar 注释）
+    cpi_yoy = _yoy_calendar(cpi, 12)
 
     # PPI 同比
     ppi_yoy = pd.Series(dtype=float)
     if not ppi.empty and len(ppi) >= 13:
-        ppi_yoy = (ppi / ppi.shift(12) - 1) * 100
+        ppi_yoy = _yoy_calendar(ppi, 12)
         ppi_yoy = ppi_yoy.dropna()
 
     # GDP 同比（4 季度，SSOT 口径）
@@ -224,13 +244,13 @@ def main():
     # 工业产出同比（12 月）
     indpro_yoy = pd.Series(dtype=float)
     if not indpro.empty and len(indpro) >= 13:
-        indpro_yoy = (indpro / indpro.shift(12) - 1) * 100
+        indpro_yoy = _yoy_calendar(indpro, 12)
         indpro_yoy = indpro_yoy.dropna()
 
     # 非农就业同比（12 月）
     payems_yoy = pd.Series(dtype=float)
     if not payems.empty and len(payems) >= 13:
-        payems_yoy = (payems / payems.shift(12) - 1) * 100
+        payems_yoy = _yoy_calendar(payems, 12)
         payems_yoy = payems_yoy.dropna()
 
     # 10Y-2Y 利差
