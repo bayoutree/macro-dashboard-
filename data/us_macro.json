@@ -40,9 +40,9 @@
   },
   "lagging": {
     "cpi_yoy": {
-      "value": 3.7173,
-      "date": "2026-09-01",
-      "ssot_source": "macro-econ-dashboard/data/indicators.json#us.validation.lagging.cpi"
+      "value": 4.0806,
+      "date": "2026-10-01",
+      "ssot_source": "selfcalc:FRED CPIAUCSL（2026-12-03 校正：原指向 indicators.json#us.validation.lagging.cpi，该链四口径均不可复算，见 D044 归因）"
     },
     "ppi_yoy": {
       "value": 6.5242,

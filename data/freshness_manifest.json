@@ -549,9 +549,10 @@
       "critical": true,
       "severity_on_gap": "block",
       "status": "active",
-      "note": "中国GDP单季同比(不变价,上年同期=100); 采集源=国家统计局季度数据'国内生产总值指数当季值',单季同比=指数-100; NBS约季后15-18日发布。日期格式2026Q2。旧口径(累计同比+只取第1季度)已弃用(2026-10-04修复)",
+      "note": "中国GDP单季同比(不变价,上年同期=100); 采集源=国家统计局季度数据'国内生产总值指数当季值',单季同比=指数-100; NBS约季后15-18日发布。日期格式2026Q2。旧口径(累计同比+只取第1季度)已弃用(2026-10-04修复)；官方修订幅度可达 3%，容差 3%",
       "role": "mirror",
-      "mirror_of": "macro-econ-dashboard/data/indicators.json#china.validation.coincident.gdp"
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#china.validation.coincident.gdp",
+      "value_history_tol": 0.03
     },
     {
       "id": "legulegu_gxl_spread",

@@ -390,6 +390,52 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
     coverage["l1_active_items"] = n_active
     coverage["l1_manifest_items"] = len(manifest["items"])
     _check_file_registry(root, manifest, results, coverage, strict)
+    _check_value_history(root, manifest, results, coverage, strict)
+
+
+def _check_value_history(root: Path, manifest, results: list, coverage: dict, strict: bool):
+    """值 vs history 尾点一致性：同一个指标不许「卡片值」和「历史序列」并存两个数。
+
+    容差默认 0.5%，条目可用 value_history_tol 覆盖（如官方修订幅度大的 GDP）。
+    """
+    import json as _json
+
+    def _dg(doc, path, default=None):
+        cur = doc
+        for seg in str(path).split("."):
+            if not isinstance(cur, dict) or seg not in cur:
+                return default
+            cur = cur[seg]
+        return cur
+
+    bad, checked = [], 0
+    for it in manifest["items"]:
+        if it.get("status") == "deprecated":
+            continue
+        hp, vp = it.get("history_path"), it.get("value_path")
+        if not hp or not vp or "*" in hp:
+            continue
+        try:
+            doc = _json.loads((root / it["file"]).read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        hist, val = _dg(doc, hp), _dg(doc, vp)
+        if not isinstance(hist, list) or not hist or not isinstance(val, (int, float)):
+            continue
+        tail = hist[-1]
+        tv = tail.get("value") if isinstance(tail, dict) else tail
+        if not isinstance(tv, (int, float)):
+            continue
+        checked += 1
+        tol = float(it.get("value_history_tol", 0.005))
+        rel = abs(val - tv) / (abs(tv) if abs(tv) > 1e-9 else 1.0)
+        if rel > tol:
+            bad.append(f"{it['id']}(卡片 {val} vs 尾点 {tv}，差 {rel:.2%})")
+    coverage["l1_value_history_checked"] = checked
+    st = R["PASS"] if not bad else (R["FAIL"] if strict else R["WARN"])
+    results.append(Result("HC-D-VAL", "L1", "value_vs_history", st,
+                          f"比对 {checked} 条；不一致 {len(bad)} 条" + (f"：{'；'.join(bad[:4])}" if bad else ""),
+                          {"mismatch": bad}))
 
 
 def _check_file_registry(root: Path, manifest, results: list, coverage: dict, strict: bool):
