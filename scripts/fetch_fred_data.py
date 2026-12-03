@@ -48,6 +48,15 @@ FRED_SERIES = {
     # 全仓无任何脚本采集过该指标。真值 2026Q3 YoY = 2.06%，与写死的 1.2% 差 0.86pct。
     # OPHNFB = Nonfarm Business Sector: Real Output Per Hour (index 2017=100)，季频。
     'ophnfb': 'OPHNFB',
+    # ---- [D-052 附三 / CIO 裁决 2026-12-03] TFP 5年均值真源 ----
+    # 原 hrt「TFP 5年均值」序列停在 2019、source 却声明 OPHNFB（2015 起、且是劳动生产率），
+    # 口径不实。改用 BLS 官方 TFP 年度同比 MPU4910013（1988–2025，Last Updated 2026-12-01）。
+    'tfp_private': 'MPU4910013',
+}
+
+# 少数序列需要比默认 2015-01-01 更长的起点
+FRED_START = {
+    'tfp_private': '1988-01-01',   # BLS TFP 年度同比，1988 起
 }
 
 def fetch_fred_series(series_id, observation_start='2015-01-01', observation_end=None):
@@ -86,7 +95,7 @@ def fetch_all():
     results = {}
     for key, series_id in FRED_SERIES.items():
         print(f"  Fetching {series_id}...", end=' ')
-        data = fetch_fred_series(series_id)
+        data = fetch_fred_series(series_id, FRED_START.get(key, '2015-01-01'))
         if data:
             results[key] = data
             print(f"✅ {len(data)} observations")

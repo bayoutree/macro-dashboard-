@@ -209,9 +209,10 @@ const CycleV3Module = (() => {
     const refDate = new Date();
     const thresh = FREQ_THRESHOLDS[frequency] || FREQ_THRESHOLDS.monthly;
     const freqLabel = thresh.label;
-    // If no last_updated but we have a current value, data is available
-    if (!lastUpdated) {
-      return { cls:'no-date', label:`${freqLabel}`, days:0, freqLabel, date:'' };
+    // [D-052 附三 / CIO 2026-12-03] 沉默的旧数据比红着的数据危险：红的有信号，沉默的没有。
+    // 缺 last_updated 不许什么都不显示，必须显式「更新日期未知」（G21 变体）。
+    if (!lastUpdated || String(lastUpdated).toLowerCase() === 'unknown') {
+      return { cls:'unknown', label:`更新日期未知 | ${freqLabel}`, days:null, freqLabel, date:'' };
     }
     const days = Math.floor((refDate - new Date(lastUpdated)) / 86400000);
     // Within normal publication cycle → this is the latest period
@@ -242,9 +243,9 @@ const CycleV3Module = (() => {
       // 桩值 / 非官方观测：灰徽标 + 悬停说明「为何不可用、尾点在哪」
       return `<span class="freshness-badge ${f.cls}" title="${escapeHtml(f.note || f.label)}">${f.label}</span>`;
     }
-    if (f.cls === 'no-date') {
-      // No last_updated: show frequency tag only, no scary warning
-      return `<span class="freshness-badge fresh" title="${f.freqLabel}"><span style="font-size:9px;opacity:0.7">${f.freqLabel}</span></span>`;
+    if (f.cls === 'unknown') {
+      // 缺 last_updated：显式告警，不再静默（沿用 stale 的琥珀样式，避免新增 CSS）
+      return `<span class="freshness-badge stale" title="数据源未提供更新日期，无法判断新鲜度">${f.label}</span>`;
     }
     return `<span class="freshness-badge ${f.cls}" title="${f.label}">${f.label}</span>`;
   }

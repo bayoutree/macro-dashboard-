@@ -1644,8 +1644,8 @@ _HRT_SOURCE = {
                           "阈值 <0 与序列同为 % of GDP 口径；数值口径一致，无独立采集源（派生项）"),
     "美国利息/财政收入": ("派生：constraint_rate_regime 财政利息支出/财政收入（%，季度）",
                           "阈值 >20% 与序列同为 % 口径；派生自同层财政序列"),
-    "TFP 5年均值": ("派生：FRED OPHNFB（非农劳动生产率）同比的 5 年均值（%）",
-                   "阈值 <0.5% 与序列同为 % 口径"),
+    "TFP 5年均值": ("FRED MPU4910013（BLS 私营非农全要素生产率年度同比，%）→ 5 年均值",
+                   "阈值 <0.5% 与序列同为 % 口径；D-052 附三换源，原序列 1959–2019 来源不明已整体替换"),
     "ECI 5年均值": ("FRED ECICOMP（Employment Cost Index: Total Compensation，指数）→ 同比 → 20 季滚动均值",
                    "阈值 >3.5% 与序列同为 % 口径"),
     "10Y实际利率(TIPS)": ("FRED DFII10（10Y TIPS 实际收益率，%）", "阈值 >1.5% 与序列同为 % 口径"),
@@ -1679,6 +1679,22 @@ def _derive_breach_status(ind):
     dist = abs(cv - tv) / (abs(tv) if abs(tv) > 1e-9 else 1.0)
     status = "red" if breached else ("yellow" if dist <= NEAR_RATIO else "green")
     return breached, status, None
+
+
+def _tfp_5y_from_fred():
+    """BLS TFP 年度同比（FRED MPU4910013）→ 5 年滚动均值。
+
+    D-052 附三：原序列停在 2019、source 声明 OPHNFB（2015 起、且是劳动生产率不是 TFP），
+    口径不实。CIO 裁决整段替换，不与旧 61 点拼接（口径不同源，拼接就是造假）。
+    """
+    fr = load_json(DATA_DIR / "fred_raw.json")
+    raw = (fr.get("series") or {}).get("tfp_private") or []
+    pts = [(x["date"], float(x["value"])) for x in raw if x.get("value") is not None]
+    out = []
+    for i in range(5, len(pts) + 1):
+        win = [v for _, v in pts[i - 5:i]]
+        out.append({"date": pts[i - 1][0], "value": round(sum(win) / 5, 4)})
+    return out
 
 
 def _eci_5y_from_fred():
@@ -1745,6 +1761,44 @@ def sync_high_rate_tracker_values(out):
             ind["caliber_note"] = ("[D-052 附] 年度序列（1981–2024），尾点 2024=current_value；"
                                    "2025 年度值本仓无采集源，未编译。补 last_updated 使断更在页面可见。")
             log.append("全球储蓄-投资缺口: last_updated → 2024-12-31（年度序列，2025 未编译）")
+
+    # TFP 5年均值：按 BLS MPU4910013 整段替换（CIO 裁决 2026-12-03，不与旧序列拼接）
+    _tfp = _tfp_5y_from_fred()
+    for ind in inds:
+        if not isinstance(ind, dict) or str(ind.get("name") or "") != "TFP 5年均值":
+            continue
+        if not _tfp:
+            log.append("TFP 5年均值: fred_raw 缺 tfp_private，未重建（保留原序列并已标口径未验证）")
+            continue
+        old_cv = ind.get("current_value")
+        ind["history"] = _tfp
+        ind["current_value"] = _tfp[-1]["value"]
+        ind["unit"] = "%"
+        ind["frequency"] = "annual"
+        ind["as_of"] = _tfp[-1]["date"][:4]
+        ind["last_updated"] = _tfp[-1]["date"]
+        ind["source"] = ("FRED MPU4910013（BLS 私营非农全要素生产率年度同比，%）"
+                         "→ 5 年滚动均值；阈值 <0.5% = 生产率停滞")
+        ind["caliber_note"] = ("[D-052 附三] BLS 非农私营部门全要素生产率年度同比（FRED MPU4910013）"
+                               f"的最近 5 年均值，as_of={ind['as_of']}。原序列 1959–2019 来源不明、"
+                               "source 声明 OPHNFB（实为劳动生产率、且 2015 起）不实，已整段替换、"
+                               "不与旧点拼接。")
+        if not (isinstance(old_cv, (int, float)) and abs(old_cv - ind["current_value"]) < 1e-6):
+            log.append(f"TFP 5年均值: current {old_cv} → {ind['current_value']}"
+                       f"（MPU4910013 五均，{len(_tfp)} 点，尾 {_tfp[-1]['date']}）")
+
+    # [D-052 附三] 兜底：任何 hrt 条目仍缺 last_updated 的，显式标 unknown
+    # （页面会渲染「更新日期未知」，不许静默；有历史尾点日期的先用尾点日期，不猜）
+    for ind in inds:
+        if not isinstance(ind, dict) or ind.get("last_updated"):
+            continue
+        hist = [x for x in (ind.get("history") or []) if isinstance(x, dict) and x.get("date")]
+        if hist:
+            ind["last_updated"] = str(hist[-1]["date"])
+            log.append(f"{ind.get('name')}: last_updated ← 历史尾点 {ind['last_updated']}")
+        else:
+            ind["last_updated"] = "unknown"
+            log.append(f"{ind.get('name')}: last_updated = unknown（无历史尾点，页面显示「更新日期未知」）")
 
     # ECI 5 年均值：按真源重建口径
     _eci = _eci_5y_from_fred()
@@ -1861,22 +1915,6 @@ def derive_high_rate_flags(out):
         src = str(ind.get("source") or "")
         unit = str(ind.get("unit") or "")
         has_specific = any(k in src for k in ("FRED", "BLS", "NBS", "UN ", "国家统计局", "ECICOMP", "派生："))
-        if _name == "TFP 5年均值":
-            # [D-052 附] 序列是手工汇编的年度 TFP 5 年均值（1959–2019），而 source 声明的
-            # FRED OPHNFB 只有 2015 起 47 个季度点、口径是「劳动生产率」不是 TFP —— 撑不起
-            # 这条序列（G22 口径不匹配）。不猜着改数，先把口径标 unverified 让门禁报出来。
-            ind["caliber_note"] = ("[D-052 附·待裁] 序列为手工汇编年度 TFP 5 年均值（1959–2019，"
-                                   "61 点，current=2019 值），source 声明的 FRED OPHNFB 自 2015 起仅 47 个"
-                                   "季度点且口径为「劳动生产率」而非 TFP，无法支撑该序列 → 口径未验证。"
-                                   "页面已显示 ⚠️数据断更（last_updated 2019-12-31）。")
-            ind["threshold_caliber"] = {
-                "threshold": ind.get("threshold"),
-                "unit": str(ind.get("unit") or ""),
-                "series_source": "手工汇编年度 TFP 5 年均值（1959–2019，无采集器）",
-                "match": "unverified",
-                "note": ind["caliber_note"],
-            }
-            continue
         ind["threshold_caliber"] = {
             "threshold": ind.get("threshold"),
             "unit": unit,

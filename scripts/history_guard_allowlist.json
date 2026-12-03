@@ -72,6 +72,36 @@
       "to": 31,
       "authorized_at": "2026-12-03",
       "authorized_by": "松子（D-051，待 CIO 追认）"
+    },
+    {
+      "file": "data/cycle_position.json",
+      "path": "cross_analysis.high_rate_tracker.indicators.TFP 5年均值.history",
+      "reason": "[D-052 附三 / CIO 裁决 2026-12-03] TFP 5年均值整段换源：原序列 1959–2019（61 点）来源不明、source 声明 FRED OPHNFB（实为劳动生产率、且 2015 起）不实；已按 BLS MPU4910013 年度同比重建 5 年滚动均值（1992–2025，34 点），不与旧点拼接（口径不同源，拼接即造假）。旧序列留 git 历史。",
+      "from": 61,
+      "to": 34,
+      "authorized_at": "2026-12-03",
+      "authorized_by": "CIO（2026-12-03 裁决：TFP 整段换源，不与旧点拼接）",
+      "expires_at": "2027-12-03"
+    },
+    {
+      "file": "data/cycle_position_v3.json",
+      "path": "cross_analysis.high_rate_tracker.indicators.TFP 5年均值.history",
+      "reason": "[D-052 附三 / CIO 裁决 2026-12-03] TFP 5年均值整段换源：原序列 1959–2019（61 点）来源不明、source 声明 FRED OPHNFB（实为劳动生产率、且 2015 起）不实；已按 BLS MPU4910013 年度同比重建 5 年滚动均值（1992–2025，34 点），不与旧点拼接（口径不同源，拼接即造假）。旧序列留 git 历史。",
+      "from": 61,
+      "to": 34,
+      "authorized_at": "2026-12-03",
+      "authorized_by": "CIO（2026-12-03 裁决：TFP 整段换源，不与旧点拼接）",
+      "expires_at": "2027-12-03"
+    },
+    {
+      "file": "data/cycle_position_v4.json",
+      "path": "cross_analysis.high_rate_tracker.indicators.TFP 5年均值.history",
+      "reason": "[D-052 附三 / CIO 裁决 2026-12-03] TFP 5年均值整段换源：原序列 1959–2019（61 点）来源不明、source 声明 FRED OPHNFB（实为劳动生产率、且 2015 起）不实；已按 BLS MPU4910013 年度同比重建 5 年滚动均值（1992–2025，34 点），不与旧点拼接（口径不同源，拼接即造假）。旧序列留 git 历史。",
+      "from": 61,
+      "to": 34,
+      "authorized_at": "2026-12-03",
+      "authorized_by": "CIO（2026-12-03 裁决：TFP 整段换源，不与旧点拼接）",
+      "expires_at": "2027-12-03"
     }
   ]
 }

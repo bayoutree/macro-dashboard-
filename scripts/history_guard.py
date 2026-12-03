@@ -96,6 +96,17 @@ def _collect_history_arrays(obj, prefix: str = "", inside_confirm=False) -> dict
         elif inside_confirm and obj and all(isinstance(e, (int, float)) for e in obj):
             # confirm_signals 内的纯数字数组也纳入守护（P0-4 SSOT 序列资产）
             out[prefix] = obj
+        else:
+            # [D-052 附三] 数组套对象里的 history 以前根本不被遍历 ——
+            # high_rate_tracker.indicators[*].history 就在这个盲区里（TFP 61→34 点被漏判 PASS）。
+            # 用 name/id 作路径段，避免下标漂移造成假 REMOVED。
+            for _i, _e in enumerate(obj):
+                if not isinstance(_e, dict):
+                    continue
+                _key = _e.get("name") or _e.get("id") or _e.get("key") or _i
+                # 用点号而非方括号：方括号在 fnmatch 里是字符类，白名单会匹配不上
+                out.update(_collect_history_arrays(
+                    _e, f"{prefix}.{_key}", inside_confirm=inside_confirm))
     return out
 
 
