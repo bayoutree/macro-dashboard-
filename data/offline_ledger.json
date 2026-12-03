@@ -2,11 +2,6 @@
   "version": 1,
   "updated": "2026-12-03",
   "items": {
-    "sentiment.fear_greed_index": {
-      "offline_at": "2026-12-03",
-      "expires_at": "2027-03-03",
-      "reason": "D-039 QVIX 断更，自算不足以接管"
-    },
     "sentiment.new_account_opening": {
       "offline_at": "2026-12-03",
       "expires_at": "2027-03-03",

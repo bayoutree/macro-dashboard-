@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 16:58:00",
+  "generated_at": "2026-12-03 12:30:53",
   "rule": "N < ceil(0.6*M) → 灰灯；critical 子项缺失 → 灰灯；否则 N/M 降级出分",
   "dimensions": [
     {
@@ -69,20 +69,18 @@
     {
       "dimension": "sentiment",
       "m_total": 4,
-      "n_available": 3,
+      "n_available": 4,
       "floor": 3,
-      "coverage": "3/4",
-      "level": "degraded",
-      "reason": "降级出分 3/4（缺 1 项，权重已重归一化）",
-      "missing": [
-        "fear_greed_index"
-      ],
+      "coverage": "4/4",
+      "level": "full",
+      "reason": "全部子项可用",
+      "missing": [],
       "critical": [
         "turnover_rate"
       ],
       "critical_absent": [],
       "score_usable": true,
-      "source_used": "degraded"
+      "source_used": "main"
     },
     {
       "dimension": "micro_structure",
@@ -103,8 +101,8 @@
   ],
   "summary": {
     "n_dimensions": 6,
-    "full": 5,
-    "degraded": 1,
+    "full": 6,
+    "degraded": 0,
     "grey": 0,
     "grey_list": []
   }

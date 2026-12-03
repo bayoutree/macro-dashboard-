@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "generated_at": "2026-12-03T09:33:14+0000",
+  "generated_at": "2026-12-03T12:30:55+0000",
   "registry_version": "1.0-20261010",
   "tolerance": {
     "relative": 0.01,
@@ -68,7 +68,7 @@
           "resolved": true,
           "master_series": "us.validation.lagging.cpi.history",
           "secondary_series": "history.cpi_yoy",
-          "common_dates": 35,
+          "common_dates": 36,
           "max_rel_diff": 0.0,
           "violations": [],
           "violation_count": 0
@@ -158,7 +158,7 @@
         "file": "data/timing_scores.json",
         "path": "dimensions.sentiment.indicators.turnover_rate",
         "series": "dimensions.sentiment.indicators.turnover_rate.history",
-        "points": 95,
+        "points": 96,
         "note": "节点内 history 命中"
       },
       "secondaries": []

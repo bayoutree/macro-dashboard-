@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-02",
+  "update_time": "2026-12-03",
   "leading": {
     "ism_pmi": {
       "value": 55.4,
@@ -7,8 +7,8 @@
       "trend": "expanding"
     },
     "yield_curve_10y_2y": {
-      "value": 0.19,
-      "date": "2026-11-30"
+      "value": 0.22,
+      "date": "2026-12-01"
     }
   },
   "coincident": {
@@ -19,21 +19,15 @@
     },
     "unemployment": {
       "value": 4.1,
-      "date": "2026-10",
-      "source_used": "FRED UNRATE / BLS",
-      "source_used_origin": "backfill-2026-12-03"
+      "date": "2026-10"
     },
     "industrial_production": {
       "value": 1.6594,
-      "date": "2026-10",
-      "source_used": "FRED INDPRO / 美联储",
-      "source_used_origin": "backfill-2026-12-03"
+      "date": "2026-10"
     },
     "nonfarm_payrolls_yoy": {
       "value": 0.5587,
-      "date": "2026-10",
-      "source_used": "FRED PAYEMS / BLS",
-      "source_used_origin": "backfill-2026-12-03"
+      "date": "2026-10"
     }
   },
   "cyclical": {
@@ -41,15 +35,13 @@
       "value": 748220.0,
       "date": "2026-10",
       "unit": "十亿美元",
-      "freq": "monthly",
-      "source_used": "FRED RSAFS / 普查局",
-      "source_used_origin": "backfill-2026-12-03"
+      "freq": "monthly"
     }
   },
   "lagging": {
     "cpi_yoy": {
       "value": 3.7173,
-      "date": "2026-09-01",
+      "date": "2026-09",
       "ssot_source": "macro-econ-dashboard/data/indicators.json#us.validation.lagging.cpi"
     },
     "ppi_yoy": {
@@ -59,33 +51,29 @@
     },
     "fed_funds_rate": {
       "value": "3.88%",
-      "date": "2026-11",
-      "source_used": "FRED FEDFUNDS",
-      "source_used_origin": "backfill-2026-12-03"
+      "date": "2026-11"
     }
   },
   "rates": {
     "yield_10y": {
-      "value": 4.93,
-      "date": "2026-11-30"
+      "value": 5.06,
+      "date": "2026-12-01"
     },
     "yield_2y": {
-      "value": 4.74,
-      "date": "2026-11-30"
+      "value": 4.84,
+      "date": "2026-12-01"
     },
     "yield_3m": {
       "value": 4.32,
-      "date": "2026-11-30",
-      "source_used": "FRED DGS3MO",
-      "source_used_origin": "backfill-2026-12-03"
+      "date": "2026-12-01"
     },
     "real_rate_10y": {
-      "value": 2.78,
-      "date": "2026-11-30"
+      "value": 2.88,
+      "date": "2026-12-01"
     },
     "inflation_expectation": {
-      "value": 2.15,
-      "date": "2026-11-30"
+      "value": 2.16,
+      "date": "2026-12-02"
     },
     "term_premium": {
       "value": 0.8733,
@@ -94,27 +82,21 @@
   },
   "market": {
     "sp500": {
-      "value": 7344.73,
-      "date": "2026-11-30",
-      "source_used": "FRED SP500",
-      "source_used_origin": "backfill-2026-12-03"
+      "value": 7401.26,
+      "date": "2026-12-02"
     },
     "vix": {
-      "value": 21.96,
-      "date": "2026-11-30",
-      "source_used": "FRED VIXCLS",
-      "source_used_origin": "backfill-2026-12-03"
+      "value": 19.26,
+      "date": "2026-12-01"
     },
     "fed_balance": {
       "value": 6732044.0,
       "date": "2026-11-25"
     },
     "usdcny": {
-      "value": 6.6573,
-      "date": "2026-12-02",
-      "source": "sina:fx_susdcny（FRED DEXCHUS 发布滞后，仅补卡值）",
-      "source_used": "FRED DEXCHUS（H.10 周频）",
-      "source_used_origin": "backfill-2026-12-03"
+      "value": 6.6587,
+      "date": "2026-12-03",
+      "source": "sina:fx_susdcny（FRED DEXCHUS 发布滞后，仅补卡值）"
     }
   },
   "history": {
@@ -185,6 +167,10 @@
       }
     ],
     "cpi_yoy": [
+      {
+        "date": "2023-09",
+        "value": 3.6872
+      },
       {
         "date": "2023-10",
         "value": 3.2513
@@ -3796,10 +3782,6 @@
     ],
     "yield_10y": [
       {
-        "date": "2025-12-01",
-        "value": 4.09
-      },
-      {
         "date": "2025-12-02",
         "value": 4.09
       },
@@ -4794,13 +4776,13 @@
       {
         "date": "2026-11-30",
         "value": 4.93
+      },
+      {
+        "date": "2026-12-01",
+        "value": 5.06
       }
     ],
     "yield_2y": [
-      {
-        "date": "2025-12-01",
-        "value": 3.54
-      },
       {
         "date": "2025-12-02",
         "value": 3.51
@@ -5796,13 +5778,13 @@
       {
         "date": "2026-11-30",
         "value": 4.74
+      },
+      {
+        "date": "2026-12-01",
+        "value": 4.84
       }
     ],
     "yield_3m": [
-      {
-        "date": "2025-12-01",
-        "value": 3.81
-      },
       {
         "date": "2025-12-02",
         "value": 3.77
@@ -6797,6 +6779,10 @@
       },
       {
         "date": "2026-11-30",
+        "value": 4.32
+      },
+      {
+        "date": "2026-12-01",
         "value": 4.32
       }
     ],
@@ -7950,14 +7936,6 @@
     ],
     "inflation_expectation": [
       {
-        "date": "2025-12-01",
-        "value": 2.24
-      },
-      {
-        "date": "2025-12-02",
-        "value": 2.24
-      },
-      {
         "date": "2025-12-03",
         "value": 2.24
       },
@@ -8948,13 +8926,17 @@
       {
         "date": "2026-11-30",
         "value": 2.15
+      },
+      {
+        "date": "2026-12-01",
+        "value": 2.18
+      },
+      {
+        "date": "2026-12-02",
+        "value": 2.16
       }
     ],
     "real_rate_10y": [
-      {
-        "date": "2025-12-01",
-        "value": 1.85
-      },
       {
         "date": "2025-12-02",
         "value": 1.85
@@ -9950,17 +9932,13 @@
       {
         "date": "2026-11-30",
         "value": 2.78
+      },
+      {
+        "date": "2026-12-01",
+        "value": 2.88
       }
     ],
     "sp500": [
-      {
-        "date": "2025-12-02",
-        "value": 6829.37
-      },
-      {
-        "date": "2025-12-03",
-        "value": 6849.72
-      },
       {
         "date": "2025-12-04",
         "value": 6857.12
@@ -10952,13 +10930,17 @@
       {
         "date": "2026-11-30",
         "value": 7344.73
+      },
+      {
+        "date": "2026-12-01",
+        "value": 7404.2
+      },
+      {
+        "date": "2026-12-02",
+        "value": 7401.26
       }
     ],
     "vix": [
-      {
-        "date": "2025-12-11",
-        "value": 14.85
-      },
       {
         "date": "2025-12-12",
         "value": 15.74
@@ -11954,6 +11936,10 @@
       {
         "date": "2026-11-30",
         "value": 21.96
+      },
+      {
+        "date": "2026-12-01",
+        "value": 19.26
       }
     ],
     "fed_balance": [
@@ -12960,10 +12946,6 @@
     ],
     "yield_spread_10y_2y": [
       {
-        "date": "2025-12-01",
-        "value": 0.55
-      },
-      {
         "date": "2025-12-02",
         "value": 0.58
       },
@@ -13958,6 +13940,10 @@
       {
         "date": "2026-11-30",
         "value": 0.19
+      },
+      {
+        "date": "2026-12-01",
+        "value": 0.22
       }
     ],
     "usdcny": [
