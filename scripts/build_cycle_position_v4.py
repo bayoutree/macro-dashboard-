@@ -1777,6 +1777,12 @@ def sync_high_rate_tracker_values(out):
     return log
 
 
+# [D-052 / CIO 裁决 2026-12-03] 分层语义修正：market_based = 市场定价，
+# 核心PCE 是 BLS 官方统计（物价侧），ECI（工资侧）已在 structural，两者同属「薪资/物价」
+# 一件事的两面，分家没道理 → 归 structural。
+_HRT_LAYER_FIX = {"核心PCE": "structural"}
+
+
 def derive_high_rate_flags(out):
     """G23：is_breached/status/status_label 单源派生 + 汇总计数重算。"""
     hrt = (out.get("cross_analysis") or {}).get("high_rate_tracker") or {}
@@ -1785,6 +1791,10 @@ def derive_high_rate_flags(out):
     for ind in inds:
         if not isinstance(ind, dict):
             continue
+        _fix = _HRT_LAYER_FIX.get(str(ind.get("name") or ""))
+        if _fix and ind.get("layer") != _fix:
+            log.append(f"{ind.get('name')}: layer {ind.get('layer')} → {_fix}（分层语义修正）")
+            ind["layer"] = _fix
         breached, status, err = _derive_breach_status(ind)
         if err:
             ind["status_check"] = {"status": "unresolved", "why": err}
@@ -1841,6 +1851,31 @@ def derive_high_rate_flags(out):
     return log
 
 
+# ---------------------------------------------------------------- 兜底副本同步
+FALLBACK_FILE = DATA_DIR / "cycle_position.json"
+
+
+def sync_fallback_cycle_position(out):
+    """兜底副本 `cycle_position.json` 的 high_rate_tracker 与 v4 对齐。
+
+    事故（D-052 CIO 验收）：v4 修好后 `cycle_position.json` 仍是 ECI −2.71@2024、
+    名字还是「5Y-5Y远期实际利率」。前端 v4 加载失败时 `renderTab` 会回退到这份旧数据，
+    页面就显示旧错值——兜底副本不许留错值。
+    """
+    if not FALLBACK_FILE.exists():
+        return ["兜底副本不存在，跳过"]
+    fb = load_json(FALLBACK_FILE)
+    hrt4 = (out.get("cross_analysis") or {}).get("high_rate_tracker")
+    if not hrt4:
+        return []
+    fb.setdefault("cross_analysis", {})["high_rate_tracker"] = json.loads(
+        json.dumps(hrt4, ensure_ascii=False))
+    fb.setdefault("_meta", {})["hrt_synced_at"] = (out.get("_meta") or {}).get("v4_built_at")
+    fb["_meta"]["hrt_synced_from"] = "cycle_position_v4.json（D-052 兜底副本同步）"
+    save_json(FALLBACK_FILE, fb)
+    return [f"high_rate_tracker 9 条 ← v4（含 history，兜底副本不再留旧错值）"]
+
+
 # ---------------------------------------------------------------- v3 回写（G23 单源）
 _HRT_V3_RENAME = {"5Y-5Y远期实际利率": "10Y实际利率(TIPS)"}
 _HRT_V3_FIELDS = (
@@ -1891,6 +1926,18 @@ def sync_high_rate_tracker_to_v3(out, v3):
             if tgt.get(f) != ind[f]:
                 tgt[f] = json.loads(json.dumps(ind[f], ensure_ascii=False))
                 changed.append(f)
+        # [D-052 / CIO 裁决 2] v3 是轻量副本，日频全量只在 v4；显式声明，
+        # 免得下次又有人把它当监测对象（本轮三条假断更就是这么来的）
+        if not (isinstance(tgt.get("history"), list) and tgt["history"]):
+            if tgt.get("history_available") is not False:
+                tgt["history_available"] = False
+                tgt["history_note"] = "轻量副本：本指标日频/全量历史见 cycle_position_v4.json"
+                changed.append("history_available=false")
+        elif tgt.get("history_available") is not None:
+            tgt.pop("history_available", None)
+            tgt.pop("history_note", None)
+            changed.append("history_available 清除")
+
         h3 = tgt.get("history")
         if isinstance(h3, list) and h3:
             h4 = ind.get("history") or []
@@ -2382,6 +2429,9 @@ def build():
     # 从磁盘重读 v3：build 内部的 v3 与 out 共享嵌套对象，比对会永远「无差异」
     _v3_disk = load_json(V3_FILE)
     _v3_log = sync_high_rate_tracker_to_v3(out, _v3_disk)
+    _fb_log = sync_fallback_cycle_position(out)
+    if _fb_log:
+        print(f"⚠ 兜底副本同步：{_fb_log}")
     if _v3_log:
         print(f"⚠ high_rate_tracker 回写 v3：{len(_v3_log)} 处")
         for _x in _v3_log:

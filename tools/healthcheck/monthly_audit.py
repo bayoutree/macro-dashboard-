@@ -794,7 +794,23 @@ def _serve(root: Path, port: int):
 
 
 def _extract_text(page, spec):
-    """按登记表取 DOM 文本。支持 DOM id / CSS 选择器 / 卡片名 / 第 n 个匹配。"""
+    """按登记表取 DOM 文本。支持 DOM id / CSS 选择器 / 卡片名 / 第 n 个匹配 / 通用卡片结构。"""
+    # 通用卡片结构（D-052）：如 high_rate_tracker 的 .rate-indicator-card + .ri-name/.ri-value
+    if spec.get("card_selector"):
+        return page.evaluate(
+            """(cfg) => {
+                 const cards = [...document.querySelectorAll(cfg.card_selector)];
+                 const nm = (cfg.card_name || '').trim();
+                 const hit = cards.find(c => {
+                   const t = (c.querySelector(cfg.name_selector)?.innerText || '').trim();
+                   return t === nm || (nm && t.includes(nm));
+                 });
+                 return hit ? (hit.querySelector(cfg.value_selector)?.innerText || '') : null;
+               }""",
+            {"card_selector": spec["card_selector"],
+             "name_selector": spec.get("name_selector") or ".ri-name",
+             "value_selector": spec.get("value_selector") or ".ri-value",
+             "card_name": spec.get("card_name") or ""})
     sel = spec.get("selector")
     if sel is None and spec.get("card_name"):
         # 指标卡：.indicator-card 内 .ind-name 命中后取其 .ind-value

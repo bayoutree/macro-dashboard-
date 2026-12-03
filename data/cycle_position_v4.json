@@ -62,7 +62,7 @@
     },
     "assessment_overdue": false,
     "v4_builder": "scripts/build_cycle_position_v4.py",
-    "v4_built_at": "2026-12-03T19:11:16+08:00"
+    "v4_built_at": "2026-12-03T19:30:36+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -122697,7 +122697,7 @@
         },
         {
           "name": "核心PCE",
-          "layer": "market_based",
+          "layer": "structural",
           "current_value": 3.26,
           "unit": "%",
           "threshold": "> 3%",
@@ -125932,11 +125932,11 @@
           "last_updated_from": "history_tail"
         }
       ],
-      "structural_breached": 2,
+      "structural_breached": 3,
       "forward_looking_breached": 2,
-      "market_based_breached": 1,
+      "market_based_breached": 0,
       "overall_assessment": "高利率时代",
-      "assessment_detail": "9个指标中5个已突破阈值（2个结构性+2个前瞻+1个市场），2个处于观察区间（30Y盈亏平衡通胀、高收益债利差）。突破项：美国利息/财政收入、ECI 5年均值、10Y实际利率(TIPS)、ACM期限溢价、核心PCE。（计数与状态由 G23 单源派生自动重算，不再手写）",
+      "assessment_detail": "9个指标中5个已突破阈值（3个结构性+2个前瞻+0个市场），2个处于观察区间（30Y盈亏平衡通胀、高收益债利差）。突破项：美国利息/财政收入、ECI 5年均值、10Y实际利率(TIPS)、ACM期限溢价、核心PCE。（计数与状态由 G23 单源派生自动重算，不再手写）",
       "implication_for_portfolio": "长久期资产持续承压，浮动利率和短久期策略更优；硬资产受益于通胀中枢上移；高股息优于成长股。",
       "scenario_table": [
         {

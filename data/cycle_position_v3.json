@@ -55387,7 +55387,9 @@
             "series_source": "FRED DFII10（10Y TIPS 实际收益率，%）",
             "match": "verified",
             "note": "[D-051] 原名「5Y-5Y远期实际利率」与序列不符：该序列是 FRED DFII10（10Y TIPS 实际收益率，2015-01 起日频），5Y5Y 远期实际利率需 5Y/10Y 双点 TIPS 拆分，本仓无该数据源。按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。"
-          }
+          },
+          "history_available": false,
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json"
         },
         {
           "name": "ACM期限溢价",
@@ -55411,7 +55413,9 @@
             "series_source": "FRED TERMPREM10（ACM 10Y 期限溢价，%）",
             "match": "verified",
             "note": "阈值 >0.5% 与序列同为 % 口径"
-          }
+          },
+          "history_available": false,
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json"
         },
         {
           "name": "30Y盈亏平衡通胀",
@@ -55435,7 +55439,9 @@
             "series_source": "FRED T30YIE（30Y 盈亏平衡通胀率，%）",
             "match": "verified",
             "note": "阈值 >2.5% 与序列同为 % 口径"
-          }
+          },
+          "history_available": false,
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json"
         },
         {
           "name": "高收益债利差",
@@ -55459,11 +55465,13 @@
             "series_source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
             "match": "verified",
             "note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）"
-          }
+          },
+          "history_available": false,
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json"
         },
         {
           "name": "核心PCE",
-          "layer": "market_based",
+          "layer": "structural",
           "current_value": 3.26,
           "unit": "%",
           "threshold": "> 3%",
@@ -58695,11 +58703,11 @@
           }
         }
       ],
-      "structural_breached": 2,
+      "structural_breached": 3,
       "forward_looking_breached": 2,
-      "market_based_breached": 1,
+      "market_based_breached": 0,
       "overall_assessment": "高利率时代",
-      "assessment_detail": "9个指标中5个已突破阈值（2个结构性+2个前瞻+1个市场），2个处于观察区间（30Y盈亏平衡通胀、高收益债利差）。突破项：美国利息/财政收入、ECI 5年均值、10Y实际利率(TIPS)、ACM期限溢价、核心PCE。（计数与状态由 G23 单源派生自动重算，不再手写）",
+      "assessment_detail": "9个指标中5个已突破阈值（3个结构性+2个前瞻+0个市场），2个处于观察区间（30Y盈亏平衡通胀、高收益债利差）。突破项：美国利息/财政收入、ECI 5年均值、10Y实际利率(TIPS)、ACM期限溢价、核心PCE。（计数与状态由 G23 单源派生自动重算，不再手写）",
       "implication_for_portfolio": "长久期资产持续承压，浮动利率和短久期策略更优；硬资产受益于通胀中枢上移；高股息优于成长股。",
       "scenario_table": [
         {
