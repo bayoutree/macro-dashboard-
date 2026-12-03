@@ -1,0 +1,323 @@
+{
+  "generated_at": "2026-12-03T13:34:26+0800",
+  "window_days_requested": 7,
+  "sample_days_available": 1,
+  "sample_sufficient": false,
+  "rule": {
+    "min_days": 3,
+    "quiet_run": 3
+  },
+  "summary": {
+    "distinct_targets": 14,
+    "must_keep": 3,
+    "quietable": 0,
+    "watch": 11,
+    "alerts_sent": 1,
+    "undelivered": 1
+  },
+  "targets": [
+    {
+      "target": "cn_gdp",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "WARN"
+      ],
+      "states": [
+        "FRESH"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-030"
+      ],
+      "verdict": "watch",
+      "reason": "样本不足或未达连续阈值"
+    },
+    {
+      "target": "dr007",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "FAIL"
+      ],
+      "states": [
+        "STALE"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-055"
+      ],
+      "verdict": "must_keep",
+      "reason": "出现 FAIL 或状态跃变，必须保留即时告警"
+    },
+    {
+      "target": "feargreed_qvix",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "FAIL"
+      ],
+      "states": [
+        "STALE"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-001"
+      ],
+      "verdict": "must_keep",
+      "reason": "出现 FAIL 或状态跃变，必须保留即时告警"
+    },
+    {
+      "target": "gdp",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "WARN"
+      ],
+      "states": [
+        "FRESH"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-026"
+      ],
+      "verdict": "watch",
+      "reason": "样本不足或未达连续阈值"
+    },
+    {
+      "target": "quadrant_cpi",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "WARN"
+      ],
+      "states": [
+        "FRESH"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-057"
+      ],
+      "verdict": "watch",
+      "reason": "样本不足或未达连续阈值"
+    },
+    {
+      "target": "quadrant_gdp",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "WARN"
+      ],
+      "states": [
+        "FRESH"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-056"
+      ],
+      "verdict": "watch",
+      "reason": "样本不足或未达连续阈值"
+    },
+    {
+      "target": "sp500",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "WARN"
+      ],
+      "states": [
+        "WATCH"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-013"
+      ],
+      "verdict": "watch",
+      "reason": "样本不足或未达连续阈值"
+    },
+    {
+      "target": "timing_sentiment",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "FAIL"
+      ],
+      "states": [
+        "STALE"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-007"
+      ],
+      "verdict": "must_keep",
+      "reason": "出现 FAIL 或状态跃变，必须保留即时告警"
+    },
+    {
+      "target": "treasury_10y",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "WARN"
+      ],
+      "states": [
+        "WATCH"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-010"
+      ],
+      "verdict": "watch",
+      "reason": "样本不足或未达连续阈值"
+    },
+    {
+      "target": "treasury_2y",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "WARN"
+      ],
+      "states": [
+        "WATCH"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-011"
+      ],
+      "verdict": "watch",
+      "reason": "样本不足或未达连续阈值"
+    },
+    {
+      "target": "treasury_3m",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "WARN"
+      ],
+      "states": [
+        "WATCH"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-012"
+      ],
+      "verdict": "watch",
+      "reason": "样本不足或未达连续阈值"
+    },
+    {
+      "target": "us_cpi",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "WARN"
+      ],
+      "states": [
+        "STALE"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-050"
+      ],
+      "verdict": "watch",
+      "reason": "样本不足或未达连续阈值"
+    },
+    {
+      "target": "us_federal_debt",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "WARN"
+      ],
+      "states": [
+        "STALE"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-037"
+      ],
+      "verdict": "watch",
+      "reason": "样本不足或未达连续阈值"
+    },
+    {
+      "target": "vix",
+      "days_present": 1,
+      "sample_days": 1,
+      "longest_same_state_run": 1,
+      "levels": [
+        "WARN"
+      ],
+      "states": [
+        "WATCH"
+      ],
+      "level_flips": 0,
+      "state_flips": 0,
+      "codes": [
+        "HC-D-014"
+      ],
+      "verdict": "watch",
+      "reason": "样本不足或未达连续阈值"
+    }
+  ],
+  "alerts_sent": [
+    {
+      "date": "2026-12-03",
+      "severity": "P1",
+      "alert_id": "2026-12-03-P1-128b31f8",
+      "items": 14
+    }
+  ],
+  "undelivered": [
+    {
+      "date": "2026-12-03",
+      "alert_id": "2026-12-03-P1-128b31f8",
+      "severity": "P1",
+      "targets": [
+        "feargreed_qvix",
+        "timing_sentiment",
+        "dr007",
+        "treasury_10y",
+        "treasury_2y",
+        "treasury_3m",
+        "sp500",
+        "vix",
+        "gdp",
+        "cn_gdp",
+        "quadrant_gdp",
+        "quadrant_cpi",
+        "us_federal_debt",
+        "us_cpi"
+      ],
+      "at": "2026-12-03 13:13:25",
+      "reason": {
+        "email": "未配置 SMTP_HOST/SMTP_USER/SMTP_PASS/收件人",
+        "webhook": "未配置 ALERT_WEBHOOK"
+      }
+    }
+  ],
+  "conclusion": "样本仅 1 天（需 ≥3 天）：本期只出原始计数，**不下降噪结论**。下周同一脚本复跑即可出结论。"
+}

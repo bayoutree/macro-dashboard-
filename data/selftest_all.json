@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-12-03T13:36:28+0800",
+  "summary": {
+    "scanned": 22,
+    "with_selftest": 11,
+    "passed": 11,
+    "failed": 0,
+    "no_selftest": 11,
+    "total_secs": 9.7
+  },
+  "results": [
+    {
+      "file": "tools/healthcheck/boards_overlap_regress.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 0.4,
+      "ok": true,
+      "tail": [
+        "  ✓ 备源灰灯分支（CV 超限）：value=None",
+        "  ✓ 换算口径：377.5 × 2.867 = 1082.3（实测主源 1082.3）",
+        "[PASS] 自测 6 项，失败 0"
+      ]
+    },
+    {
+      "file": "tools/healthcheck/cross_file_consistency.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 1.0,
+      "ok": true,
+      "tail": [
+        "  [OK] hist: expect FAIL got FAIL",
+        "  [OK] repo_clean: expect PASS got PASS",
+        "selftest: 4/4"
+      ]
+    },
+    {
+      "file": "tools/healthcheck/degrade_matrix.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 0.3,
+      "ok": true,
+      "tail": [
+        "  [OK] offline 状态算缺失: level=degraded(期望 degraded) cov=2/3(期望 2/3)",
+        "  [OK] 空维度 → empty: level=empty(期望 empty) cov=0/0(期望 0/0)",
+        "selftest: 6/6"
+      ]
+    },
+    {
+      "file": "tools/healthcheck/fault_injection_test.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 0.4,
+      "ok": true,
+      "tail": [
+        "SF-15  文件损坏被静默跳过                    PASS   基线绿 + 注入红 ✓",
+        "----------------------------------------------------------------------------------------------------",
+        "合计 15 个场景：PASS 15 / FAIL 0"
+      ]
+    },
+    {
+      "file": "tools/healthcheck/heartbeat_check.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 0.4,
+      "ok": true,
+      "tail": [
+        "  [OK] 版本漂移: exit=1 期望=1",
+        "  [OK] 日期不符（3 天前）: exit=1 期望=1",
+        "selftest: 4/4"
+      ]
+    },
+    {
+      "file": "tools/healthcheck/immunity_gate.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 0.4,
+      "ok": true,
+      "tail": [
+        "  [OK] CORRUPT_SILENT       命中=['NO_DATA_WRITTEN', 'CORRUPT_SILENT']",
+        "  [OK] 健康基线应绿，实际=[]",
+        "selftest: 17/17"
+      ]
+    },
+    {
+      "file": "tools/healthcheck/phantom_sweep.py",
+      "flag": "--self-test",
+      "exit": 0,
+      "secs": 3.5,
+      "ok": true,
+      "tail": [
+        "== 幻影门禁普查",
+        "门禁脚本 20 个 · 有自测 8 · 同义反复待裁 0（已缓解 0 / 已否证 3）· 无法变红 11 · 盯错文件 0",
+        "报告：data/phantom_sweep.json"
+      ]
+    },
+    {
+      "file": "tools/healthcheck/qvix_overlap_check.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 0.4,
+      "ok": true,
+      "tail": [
+        "  ✓ 低相关 25 点→拒绝: n=25 r=0.0 → approved=False（r=0.000 < 0.9，自算口径不足以接管）",
+        "  ✓ 样本不足 10 点→拒绝: n=10 r=1.0 → approved=False（重叠样本不足：n=10 < 20（每个交易日 +1，需约 20 个交易日））",
+        "[PASS] 自测 3 项，失败 0"
+      ]
+    },
+    {
+      "file": "tools/healthcheck/regress_vs_git.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 0.5,
+      "ok": true,
+      "tail": [
+        "  [OK] 序列缩短: fail(期望 fail)",
+        "  [OK] 完全一致: pass(期望 pass)",
+        "selftest: 3/3"
+      ]
+    },
+    {
+      "file": "scripts/ssot_check.py",
+      "flag": "--self-test",
+      "exit": 0,
+      "secs": 1.7,
+      "ok": true,
+      "tail": [
+        "✅ 回写后通过",
+        "",
+        "### 自检 PASS：不一致值可被拦截，回写后可归零 ###"
+      ]
+    },
+    {
+      "file": "scripts/ssot_history_shadow.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 0.7,
+      "ok": true,
+      "tail": [
+        "  [OK] 端到端 差异0% → exit 0 期望 0",
+        "  [OK] 端到端 差异2% → exit 1 期望 1",
+        "selftest: 5/5"
+      ]
+    }
+  ],
+  "coverage_gaps": [
+    "tools/healthcheck/manifest_diff.py",
+    "tools/healthcheck/monthly_audit.py",
+    "tools/healthcheck/regress_check.py",
+    "tools/healthcheck/source_used_audit.py",
+    "tools/healthcheck/us_cpi_regress.py",
+    "tools/healthcheck/writer_audit.py",
+    "scripts/backtest_composite.py",
+    "scripts/freshness_gate.py",
+    "scripts/history_guard.py",
+    "scripts/monthly_consistency_check.py",
+    "scripts/p2_13_signal_backtest.py"
+  ]
+}

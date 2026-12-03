@@ -1,0 +1,48 @@
+name: Weekly Alert Report
+
+# 周一 09:00 CST（UTC 01:00）告警降噪周报（队列第 18 项）
+# 统计近 7 天每指标出现在 WARN/FAIL 的次数与状态跃变，输出可降噪清单 + 必须保留清单。
+# 与 daily_health 分开：日更只做快照，周报做「降噪裁决」，避免每天改一次告警策略。
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-alert-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 告警降噪周报（近 7 天）
+        run: |
+          python tools/healthcheck/alert_weekly.py --days 7 | tee weekly.log
+          { echo "## 告警降噪周报"; echo ""; sed -n '1,20p' weekly.log; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit weekly report
+        run: |
+          git config user.name  "health-bot"
+          git config user.email "health-bot@users.noreply.github.com"
+          git add data/alert_weekly.json
+          # 周报 md 落在仓外共享目录（月度巡检/），CI 里不存在该路径，只在本地提交
+          if git diff --cached --quiet; then
+            echo "无变化"
+          else
+            git commit -m "chore(health): weekly alert noise report $(date -u +%Y-%m-%d)"
+            git push
+          fi

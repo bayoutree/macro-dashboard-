@@ -83,11 +83,22 @@ jobs:
           python tools/healthcheck/boards_overlap_regress.py | tee boards.log || true
           { echo "### 行业板块主备源重叠回归"; echo ""; sed -n '1,10p' boards.log; } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: 幻影门禁普查（写后读同路径/无自测/盯错文件）
+        run: |
+          python tools/healthcheck/phantom_sweep.py | tee phantom.log
+          { echo "### 幻影门禁普查"; echo ""; sed -n '1,15p' phantom.log; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 全量 self-test（所有门禁一键复跑）
+        run: |
+          python tools/healthcheck/selftest_all.py | tee selftest.log
+          { echo "### 全量 self-test"; echo ""; sed -n '1,12p' selftest.log; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit snapshot + heartbeat
         run: |
           git config user.name  "health-bot"
           git config user.email "health-bot@users.noreply.github.com"
-          git add data/health_snapshot data/boards_overlap.json data/cross_file_consistency.json data/ssot_shadow_report.json
+          git add data/health_snapshot data/boards_overlap.json data/cross_file_consistency.json \
+                  data/ssot_shadow_report.json data/phantom_sweep.json data/selftest_all.json data/alert_weekly.json
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"
           else
