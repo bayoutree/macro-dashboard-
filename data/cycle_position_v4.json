@@ -62,7 +62,7 @@
     },
     "assessment_overdue": false,
     "v4_builder": "scripts/build_cycle_position_v4.py",
-    "v4_built_at": "2026-12-03T21:03:07+08:00"
+    "v4_built_at": "2026-12-03T21:38:50+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -94036,7 +94036,7 @@
             "note": "[D-052 附三] BLS 非农私营部门全要素生产率年度同比（FRED MPU4910013）的最近 5 年均值，as_of=2025。原序列 1959–2019 来源不明、source 声明 OPHNFB（实为劳动生产率、且 2015 起）不实，已整段替换、不与旧点拼接。"
           },
           "as_of": "2025",
-          "last_updated": "2025-01-01",
+          "last_updated": "2025-12-31",
           "last_updated_raw": "2025-01-01",
           "last_updated_from": "history_tail"
         },

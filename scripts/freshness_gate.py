@@ -47,7 +47,7 @@ REQUIRED_ITEM_KEYS = (
     "id", "file", "date_path", "freq", "lag_days",
     "critical", "severity_on_gap",
 )
-VALID_FREQ = {"daily", "weekly", "monthly", "quarterly"}
+VALID_FREQ = {"daily", "weekly", "monthly", "quarterly", "annual"}
 VALID_SEVERITY = {"block", "warn", "report"}
 VALID_STATUS = {"active", "deprecated"}
 
@@ -69,6 +69,22 @@ def deep_get(obj: Any, path: str | None, default: Any = _MISSING) -> Any:
             cur = cur[part]
         elif isinstance(cur, list) and part.isdigit() and int(part) < len(cur):
             cur = cur[int(part)]
+        elif _NAME_SEL.match(part) and isinstance(cur, dict):
+            # [D-052 附四] 按 name 定位：indicators[name=TFP 5年均值]
+            # 背景：hrt 9 条指标是数组元素，数组顺序不保证稳定，只能用 name 作锚
+            _k, _want = _NAME_SEL.match(part).group(1), _NAME_SEL.match(part).group(2)
+            _lst = cur.get(_k)
+            _hit = None
+            if isinstance(_lst, list):
+                for _el in _lst:
+                    if isinstance(_el, dict) and _el.get("name") == _want:
+                        _hit = _el
+                        break
+            if _hit is None:
+                if default is not _MISSING:
+                    return default
+                raise KeyError(path)
+            cur = _hit
         else:
             if default is not _MISSING:
                 return default
@@ -317,10 +333,12 @@ SUBSEQ_FREQ = {
     },
 }
 
+_NAME_SEL = re.compile(r"^(\w+)\[name=(.+)\]$")
 _DAILY_D, _DAILY_W = 2, 5
 _WEEKLY_D, _WEEKLY_W = 9, 16
 _MONTH_DAYS_D, _MONTH_DAYS_W = 40, 55
 _QUARTER_DAYS_D, _QUARTER_DAYS_W = 100, 135
+_ANNUAL_DAYS_D, _ANNUAL_DAYS_W = 400, 760   # [D-052 附四] 年频：滞后 1 年 + 宽限；760 = 漏一年
 
 # 分组特例：股基/灵基仓位 4/7（§4 直接照填）
 def _group_special(item_id, seg):
@@ -394,6 +412,10 @@ def subseq_status(item_id, history: list, eval_key: tuple, cal: str,
         seg_freq = group_freq if group_freq in VALID_FREQ else "daily"
     last_el = history[-1]
     as_of = date_key(last_el.get("date") if isinstance(last_el, dict) else last_el)
+    # [D-052 附四] 年度序列习惯以 YYYY-01-01 作锚点，语义是「该年度值」：
+    # 新鲜度按年末算，否则整整早一年（TFP 2025 年度值会显示成两年前 → 永久假 WATCH）
+    if seg_freq == "annual" and as_of and as_of[1] == 1 and as_of[2] == 1:
+        as_of = (as_of[0], 12, 31)
 
     special = _group_special(item_id, seg_name)
     if seg_freq in ("daily", "weekly"):
@@ -422,6 +444,8 @@ def subseq_status(item_id, history: list, eval_key: tuple, cal: str,
     days = (d1 - d0).days
     if seg_freq == "monthly":
         fd, wd = _MONTH_DAYS_D, _MONTH_DAYS_W
+    elif seg_freq == "annual":
+        fd, wd = _ANNUAL_DAYS_D, _ANNUAL_DAYS_W
     else:
         fd, wd = _QUARTER_DAYS_D, _QUARTER_DAYS_W
     if days <= fd:
@@ -568,7 +592,11 @@ def _single_status(item: dict, as_of: tuple, eval_key: tuple) -> str:
         return "STALE"
     if "expected_publish_day" in item:
         return _calendar_mode_status(item, as_of, eval_key)
-    anchor = period_end_date(as_of) if not as_of[2] else as_of
+    if freq == "annual":
+        # [D-052 附四] 年度锚点 YYYY-01-01 语义是「该年度值」→ 按年末判新鲜度
+        anchor = (as_of[0], 12, 31)
+    else:
+        anchor = period_end_date(as_of) if not as_of[2] else as_of
     import datetime as dt
     d0 = dt.date(anchor[0], anchor[1], anchor[2])
     d1 = dt.date(eval_key[0], eval_key[1], eval_key[2])

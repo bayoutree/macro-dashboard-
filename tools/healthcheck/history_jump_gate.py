@@ -39,7 +39,7 @@ EXEMPT = ROOT / "data" / "history_jump_exempt.json"
 BASELINE = ROOT / "data" / "history_jump_baseline.json"   # 首见日台账（区分「新出现」与「存量」）
 
 THRESHOLD = 0.50
-MAX_GAP_DAYS = {"daily": 7, "weekly": 14, "monthly": 50, "quarterly": 120}
+MAX_GAP_DAYS = {"daily": 7, "weekly": 14, "monthly": 50, "quarterly": 120, "annual": 400}
 DEFAULT_GAP = 7
 
 
@@ -53,6 +53,9 @@ def _load(p: Path, default=None):
 _MISSING = object()
 
 
+_NAME_SEL = __import__("re").compile(r"^(\w+)\[name=(.+)\]$")
+
+
 def deep_get(doc, path: str):
     cur = doc
     for seg in (path or "").split("."):
@@ -60,6 +63,19 @@ def deep_get(doc, path: str):
             continue
         if seg.endswith("[]"):
             seg = seg[:-2]
+        _m = _NAME_SEL.match(seg)
+        if _m and isinstance(cur, dict):
+            # [D-052 附四] 按 name 定位数组元素：indicators[name=TFP 5年均值]
+            _lst = cur.get(_m.group(1))
+            if not isinstance(_lst, list):
+                return _MISSING
+            for _el in _lst:
+                if isinstance(_el, dict) and _el.get("name") == _m.group(2):
+                    cur = _el
+                    break
+            else:
+                return _MISSING
+            continue
         if isinstance(cur, dict):
             if seg not in cur:
                 return _MISSING
@@ -73,6 +89,30 @@ def deep_get(doc, path: str):
     return cur
 
 
+def _expand_star(doc, path: str) -> list:
+    """把含 `*` 的路径展开为具体路径列表（`*` 对应 dict 的每个 key）。
+
+    此前 jump_gate 不支持 `*`，而 freshness_manifest 里 timing_* 六个分组条目用的就是
+    `dimensions.xxx.indicators.*.history` → deep_get 不可达 → 这六组（几十条子序列）
+    一处断崖都没查过，却仍在 scanned 里占名额（D-052 附四 G24 分母自证抓出）。
+    """
+    if "*" not in (path or ""):
+        return [path]
+    paths = [""]
+    for part in (path or "").split("."):
+        new = []
+        for pre in paths:
+            node = _mini_get(doc, pre) if pre else doc
+            if part == "*":
+                if isinstance(node, dict):
+                    for k in node:
+                        new.append(f"{pre}.{k}" if pre else str(k))
+            else:
+                new.append(f"{pre}.{part}" if pre else part)
+        paths = new
+    return paths
+
+
 def points_of(node) -> list:
     """从节点取 [{date,value}]：支持「列表本身」与「带 history 的 dict」。"""
     if isinstance(node, dict):
@@ -84,7 +124,9 @@ def points_of(node) -> list:
         if not isinstance(x, dict):
             continue
         d = x.get("date") or x.get("period")
-        v = x.get("value", x.get("close"))
+        # [D-052 附四] 值字段不止 value/close：feargreed 用 score、市场宽度用 ratio，
+        # 旧实现只认 value/close → 这类序列「登记了但 0 个点可解析」，等于没查
+        v = x.get("value", x.get("close", x.get("score", x.get("ratio"))))
         if d is None or not isinstance(v, (int, float)):
             continue
         out.append({"date": str(d)[:10], "value": float(v)})
@@ -92,7 +134,21 @@ def points_of(node) -> list:
     return out
 
 
+_RE_YEAR = __import__("re").compile(r"^(\d{4})$")
+_RE_QTR = __import__("re").compile(r"^(\d{4})Q([1-4])$")
+
+
 def _d(s: str):
+    # [D-052 附四] 年频/季频锚点必须能解析，否则整条序列被静默跳过
+    # （旧实现只认 %Y-%m-%d/%Y-%m，"2024"/"2026Q3" 解析失败 → 该序列 0 处断崖被检查，
+    #  与「未登记 = 没监测」是同一类幻影：登记了、看着在 scanned 里，其实一处没查）
+    _m = _RE_YEAR.match(s)
+    if _m:
+        return dt.date(int(_m.group(1)), 12, 31)
+    _m = _RE_QTR.match(s)
+    if _m:
+        _q = int(_m.group(2))
+        return dt.date(int(_m.group(1)), _q * 3, 30 if _q in (2, 3) else 31)
     for fmt in ("%Y-%m-%d", "%Y-%m", "%Y-%m-%dT%H:%M:%S"):
         try:
             return dt.datetime.strptime(s[:len(fmt.replace("%Y", "0000"))], fmt).date()
@@ -153,7 +209,7 @@ def load_exempt() -> list:
     return rows if isinstance(rows, list) else []
 
 
-def series_verdict(item: dict, rows: list) -> str:
+def series_verdict(item: dict, rows: list, sub: str = "") -> str:
     """系列级定性（口径不适合相对判据）→ 返回原因；无则空串。
 
     只接受 `kind="series"` + `verdict="ignore_derived"`，且必须写 reason。
@@ -168,6 +224,11 @@ def series_verdict(item: dict, rows: list) -> str:
             continue
         key = r.get("id") or ""
         if key and key != (item.get("id") or ""):
+            continue
+        # [D-052 附四] 支持按子序列放行：分组条目里只有个别子序列判据不适配，
+        # 不能因为一条就把整个维度放行（那会把该维其余子序列一并变成盲区）
+        want_sub = r.get("sub") or ""
+        if want_sub and want_sub not in (sub or ""):
             continue
         if r.get("file") and r["file"] != item.get("file"):
             continue
@@ -185,7 +246,9 @@ def is_exempt(jump: dict, item: dict, rows: list, today: dt.date) -> tuple:
         if r.get("file") and r["file"] != item.get("file"):
             continue
         key = r.get("id") or r.get("path") or ""
-        if key and key not in (item.get("id") or "") and key not in (item.get("history_path") or ""):
+        _sub = jump.get("sub") or ""
+        if key and key not in (item.get("id") or "") and key not in (item.get("history_path") or "") \
+                and key != _sub:
             continue
         exp = str(r.get("expires_at") or "")[:10]
         if not exp:
@@ -206,6 +269,85 @@ def load_baseline(path: Path) -> dict:
     return rows if isinstance(rows, dict) else {}
 
 
+# ------------------------------------------------------------------ G24 分母自证
+# 这两个函数刻意**不复用**上面的 deep_get / points_of / scan 循环：
+# 分母（expected）与覆盖检查必须由独立实现算出，否则「分子分母同一套代码」＝同义反复
+# （本项目第一个坑 ssot_check --fix 就是这么来的，CIO 2026-12-03 明令写进制度）。
+
+def _mini_get(doc, dotted):
+    """最小取值器：只认 dict key 与数字下标，故意不支持 [name=...] 等语法糖。"""
+    cur = doc
+    for seg in (dotted or "").split("."):
+        if not seg:
+            continue
+        if isinstance(cur, dict):
+            cur = cur.get(seg, _MISSING)
+        elif isinstance(cur, list) and seg.isdigit() and int(seg) < len(cur):
+            cur = cur[int(seg)]
+        else:
+            return _MISSING
+        if cur is _MISSING:
+            return _MISSING
+    return cur
+
+
+def _expected_registrations(manifest_path: Path, root: Path) -> tuple:
+    """独立遍历 manifest，数「声称被监测」的条目：history_path 非空、未下线、文件存在。"""
+    try:
+        raw = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    except Exception:
+        return 0, set()
+    items = raw.get("items") if isinstance(raw, dict) else raw
+    ids = set()
+    for it in items or []:
+        if not isinstance(it, dict):
+            continue
+        if (it.get("status") or "active") in ("retired", "offline"):
+            continue
+        if not (it.get("history_path") or ""):
+            continue
+        if not (root / (it.get("file") or "")).exists():
+            continue
+        ids.add(it.get("id"))
+    return len(ids), ids
+
+
+def _check_coverage(man: dict, root: Path, items: list) -> list:
+    """覆盖声明核对：coverage_targets 里点名的序列，必须在 manifest 里有活条目、且在数据里真实存在。
+
+    这是「未登记 = 没监测」的机器化落地——hrt 8 条漏登记就是这么漏的：
+    没人声明「这 9 条必须被监测」，于是漏了也不会有人报警。
+    """
+    out = []
+    targets = (man or {}).get("coverage_targets") or []
+    by_id = {it.get("id"): it for it in items if isinstance(it, dict)}
+    for t in targets:
+        if not isinstance(t, dict):
+            continue
+        doc = _load(root / (t.get("file") or ""), {}) or {}
+        arr = _mini_get(doc, t.get("array_path") or "")
+        data_names = [x.get("name") for x in arr if isinstance(x, dict)] if isinstance(arr, list) else []
+        miss_reg, miss_data = [], []
+        for e in t.get("items") or []:
+            if not isinstance(e, dict):
+                continue
+            nm, mid = e.get("name"), e.get("manifest_id")
+            if nm and data_names and nm not in data_names:
+                miss_data.append(nm)
+            reg = by_id.get(mid)
+            if not reg or (reg.get("status") or "active") in ("retired", "offline") \
+                    or not (reg.get("history_path") or ""):
+                miss_reg.append(nm or mid)
+        expect = t.get("expect") or len(t.get("items") or [])
+        out.append({"id": t.get("id"), "expect": expect,
+                    "data_names": len(data_names),
+                    "registered": expect - len(miss_reg),
+                    "missing_registration": miss_reg,
+                    "missing_in_data": miss_data,
+                    "ok": not miss_reg and not miss_data and len(data_names) == expect})
+    return out
+
+
 def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
          root: Path = ROOT, today: dt.date | None = None,
          baseline_path: Path | None = None) -> dict:
@@ -223,11 +365,26 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
     baseline_path = baseline_path or (root / "data" / "history_jump_baseline.json")
     base = load_baseline(baseline_path)
     fails, exempted, skipped = [], [], []
+    # ---- G24 分母自证（CIO 2026-12-03 裁决）----
+    # checked = 真正做了相邻点比对的条目；expected = 由独立最小遍历器算出的「声称被监测」的条目数。
+    # 两数不等 → 有登记但没查的条目（本例：日期格式解析失败 → 0 处比对却仍在 scanned 里）。
+    expected, expected_ids = _expected_registrations(manifest_path, root)
+    checked, checked_ids, pairs = 0, set(), 0
+    excluded_ids = set()   # 显式声明不扫 / 整条序列级放行：不是「查了没事」，是「声明不查」
+    dead = []          # 登记了但 0 处可比对：等于没监测
+    declared = []      # 显式声明不扫（jump_scan=false）：不是静默跳过，必须写 why
     for it in items:
         if not isinstance(it, dict):
             continue
         if (it.get("status") or "active") in ("retired", "offline"):
             skipped.append({"id": it.get("id"), "why": it.get("status")})
+            continue
+        hp = it.get("history_path") or ""
+        if not hp:
+            continue
+        if it.get("jump_scan") is False:
+            declared.append({"id": it.get("id"), "why": it.get("jump_scan_note") or "显式声明不扫（无 reason）"})
+            excluded_ids.add(it.get("id"))
             continue
         f = root / (it.get("file") or "")
         if not f.exists():
@@ -235,28 +392,57 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
         doc = _load(f)
         if doc is None:
             continue
-        node = deep_get(doc, it.get("history_path") or "")
-        pts = points_of(node)
-        if len(pts) < 2:
-            continue
         gap = MAX_GAP_DAYS.get((it.get("freq") or "daily").lower(), DEFAULT_GAP)
-        sv = series_verdict(it, rows)
-        if sv:
-            skipped.append({"id": it.get("id"), "why": sv})
+        subs = 0
+        _pairs = 0
+        _series_skipped = 0
+        for _p in _expand_star(doc, hp):
+            pts = points_of(deep_get(doc, _p))
+            if len(pts) < 2:
+                continue
+            _n = sum(1 for a, b in zip(pts, pts[1:])
+                     if _d(a["date"]) is not None and _d(b["date"]) is not None)
+            if _n == 0:
+                continue
+            _sv = series_verdict(it, rows, _p)
+            if _sv:
+                skipped.append({"id": it.get("id"), "why": f"{_p}：{_sv}"})
+                _series_skipped += 1
+                continue
+            subs += 1
+            _pairs += _n
+            for j in find_jumps(pts, gap):
+                j = {**j, "sub": _p}
+                hit, why = is_exempt(j, it, rows, today)
+                key = f"{it.get('file')}|{_p}|{j['to']}|{j['from']}"
+                seen = base.get(key)
+                row = {**j, "id": it.get("id"), "file": it.get("file"), "why": why,
+                       "key": key,
+                       "first_seen": (seen or {}).get("first_seen") or today.isoformat(),
+                       "is_new": seen is None}
+                (exempted if hit else fails).append(row)
+                base[key] = {"first_seen": row["first_seen"], "last_seen": today.isoformat(),
+                             "item": it.get("id"), "triaged": bool(hit),
+                             "change_pct": j["change_pct"]}
+        if subs == 0:
+            if _series_skipped:
+                excluded_ids.add(it.get("id"))   # 整条被序列级放行，不是死登记
+            else:
+                dead.append({"id": it.get("id"), "why": f"history_path 不可达或点数<2（{hp}）"})
             continue
-        for j in find_jumps(pts, gap):
-            hit, why = is_exempt(j, it, rows, today)
-            key = _jump_key(j, it)
-            seen = base.get(key)
-            row = {**j, "id": it.get("id"), "file": it.get("file"), "why": why,
-                   "key": key,
-                   "first_seen": (seen or {}).get("first_seen") or today.isoformat(),
-                   "is_new": seen is None}
-            (exempted if hit else fails).append(row)
-            base[key] = {"first_seen": row["first_seen"], "last_seen": today.isoformat(),
-                         "item": it.get("id"), "triaged": bool(hit),
-                         "change_pct": j["change_pct"]}
+        if _pairs == 0:
+            dead.append({"id": it.get("id"),
+                         "why": f"{subs} 条子序列无一可解析日期 → 0 处比对（等于没查）"})
+            continue
+        checked += 1
+        checked_ids.add(it.get("id"))
+        pairs += _pairs
     new_fails = [x for x in fails if x["is_new"]]
+    # 分母自证：expected 与 checked 必须相等；不等即有「登记未查」
+    _covered = checked_ids | excluded_ids
+    unregistered = sorted(set(expected_ids) - _covered)
+    vacuous = bool(dead) or bool(unregistered) or len(_covered) != expected
+    coverage = _check_coverage(man, root, items)
     try:
         baseline_path.parent.mkdir(parents=True, exist_ok=True)
         baseline_path.write_text(json.dumps(
@@ -268,6 +454,11 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
         print(f"[jump-gate] baseline 写入失败：{exc}", file=sys.stderr)
     return {"generated_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
             "scanned": len(items), "threshold": THRESHOLD,
+            "checked": checked, "expected": expected, "checked_pairs": pairs,
+            "declared_excluded": sorted(excluded_ids),
+            "dead_registrations": dead, "declared_not_scanned": declared,
+            "expected_not_checked": unregistered,
+            "vacuous": vacuous, "coverage": coverage,
             "fail": fails, "exempted": exempted, "skipped": len(skipped),
             "new_fail": new_fails, "persisted_fail": [x for x in fails if not x["is_new"]]}
 
@@ -361,6 +552,16 @@ def main(argv=None) -> int:
         Path(a.json).write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
     except Exception as exc:
         print(f"[jump-gate] 报告写入失败：{exc}", file=sys.stderr)
+    print(f"[jump-gate] G24 自证：checked={r['checked']} / expected={r['expected']}"
+          f" · 实际比对 {r['checked_pairs']} 对相邻点"
+          + ("" if not r['vacuous'] else " · ⚠ 分母不闭合：有登记未查"))
+    for d in r["dead_registrations"]:
+        print(f"  ⚠ 登记未查 {d['id']}：{d['why']}")
+    for c in r.get("coverage") or []:
+        print(f"  {'✓' if c['ok'] else '✗'} 覆盖 {c['id']}：{c['registered']}/{c['expect']}"
+              f"（数据内 {c['data_names']} 条）"
+              + (f" 未登记={c['missing_registration']}" if c['missing_registration'] else "")
+              + (f" 数据缺失={c['missing_in_data']}" if c['missing_in_data'] else ""))
     print(f"[jump-gate] 扫描 {r['scanned']} 条 · 阈值 ±{int(THRESHOLD*100)}% · "
           f"FAIL {len(r['fail'])}（新出现 {len(r.get('new_fail') or [])} / 存量 {len(r.get('persisted_fail') or [])}）"
           f" · 已豁免 {len(r['exempted'])} · 跳过下线/退休 {r['skipped']}")
@@ -369,6 +570,10 @@ def main(argv=None) -> int:
               f"{x['change_pct']}%  gap={x['gap_days']}d {x['why']}")
     for x in r["exempted"]:
         print(f"  · {x['id']:38s} {x['to']} {x['change_pct']}%  {x['why']}")
+    if r.get("vacuous") or any(not c["ok"] for c in (r.get("coverage") or [])):
+        print("[jump-gate] FAIL（G24 自证）：分母与分子不闭合，或覆盖声明里有未登记/数据缺失的序列"
+              "——先补登记/修路径，再谈断崖结论")
+        return 1
     if r.get("new_fail"):
         print("[jump-gate] FAIL（立即阻断）：出现**新**的未定性断崖——未知风险必须红，"
               "先定性再放行（豁免登记 data/history_jump_exempt.json）")

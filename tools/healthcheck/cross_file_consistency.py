@@ -59,9 +59,23 @@ GROUPS = [
 ]
 
 
+_NAME_SEL = __import__("re").compile(r"^(\w+)\[name=(.+)\]$")
+
+
 def deep_get(doc, path):
     cur = doc
     for seg in path.split("."):
+        _m = _NAME_SEL.match(seg)
+        if _m:
+            # [D-052 附四] 按 name 定位数组元素：indicators[name=核心PCE]
+            lst = cur.get(_m.group(1)) if isinstance(cur, dict) else None
+            if not isinstance(lst, list):
+                return None
+            hit = next((x for x in lst if isinstance(x, dict) and x.get("name") == _m.group(2)), None)
+            if hit is None:
+                return None
+            cur = hit
+            continue
         if not isinstance(cur, dict) or seg not in cur:
             return None
         cur = cur[seg]
@@ -97,6 +111,36 @@ def load(files_cache, rel):
     return files_cache[rel]
 
 
+# [D-052 附四] 高利率跟踪器 9 条 × 三副本（v4 / v3 / 兜底副本）一致性
+# 事故背景：2026-12-03 兜底副本 cycle_position.json 里 ECI 还是 -2.71@2024、名字还是
+# 「5Y-5Y远期实际利率」，v4 加载失败回退时页面就显示旧错值——三副本没有任何门禁比对。
+_HRT_NAMES = [
+    "全球储蓄-投资缺口", "美国利息/财政收入", "TFP 5年均值", "ECI 5年均值",
+    "10Y实际利率(TIPS)", "ACM期限溢价", "30Y盈亏平衡通胀", "高收益债利差", "核心PCE",
+]
+_HRT_FILES = [
+    ("v4", "data/cycle_position_v4.json"),
+    ("v3", "data/cycle_position_v3.json"),
+    ("兜底副本", "data/cycle_position.json"),
+]
+for _n in _HRT_NAMES:
+    GROUPS.append({
+        "id": f"hrt_three_copies::{_n}",
+        "label": f"高利率跟踪器·{_n}（v4/v3/兜底副本一致）",
+        "tol": 1e-6,
+        # hrt 的 last_updated 是「期末规范化」日期（年度值按 12-31、季度按季末），
+        # 而 history 锚点保留原始标注（2024 / 2026Q3 / 2025-01-01）——
+        # 两者语义相同、字符串不同，做日期字符串比对必假阳；值比对照旧保留。
+        "tail_check": False,
+        "members": [
+            {"name": f"{lbl}.{_n}", "file": f,
+             "path": f"cross_analysis.high_rate_tracker.indicators[name={_n}]",
+             "value_key": "current_value", "date_key": "last_updated"}
+            for lbl, f in _HRT_FILES
+        ],
+    })
+
+
 def check(groups=GROUPS, files_cache=None):
     files_cache = {} if files_cache is None else files_cache
     results = []
@@ -111,7 +155,9 @@ def check(groups=GROUPS, files_cache=None):
             if not isinstance(node, dict):
                 rows.append({"name": m["name"], "status": "FAIL", "why": f"路径不存在：{m['path']}"})
                 continue
-            val, date = node.get("value"), ym(node.get("date"))
+            _vk = m.get("value_key") or "value"
+            _dk = m.get("date_key") or "date"
+            val, date = node.get(_vk), ym(node.get(_dk))
             tail = hist_tail(node)
             rows.append({"name": m["name"], "status": "OK", "value": val, "date": date,
                          "history_tail": tail})
@@ -134,7 +180,7 @@ def check(groups=GROUPS, files_cache=None):
                 if diff > g["tol"]:
                     issues.append(f"值不一致（差 {round(diff, 4)} > {g['tol']}）："
                                   f"{base['name']}={base['value']} vs {r['name']}={r['value']}")
-        for r in ok_rows:
+        for r in ok_rows if g.get("tail_check", True) else []:
             t = r.get("history_tail")
             if t and t[0] and t[1] is not None:
                 if t[0] != r["date"]:

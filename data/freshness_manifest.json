@@ -1022,7 +1022,9 @@
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active",
-      "note": "涨跌家数比（情绪维度子项，D-048 2026-12-03 新增）；score=上涨/(上涨+下跌)×100，非分位口径"
+      "note": "涨跌家数比（情绪维度子项，D-048 2026-12-03 新增）；score=上涨/(上涨+下跌)×100，非分位口径 [D-052 附四] history 仅 1 点，jump_scan=false 显式声明；采集侧需改为累积写入。",
+      "jump_scan": false,
+      "jump_scan_note": "history 只有 1 个点（data/market_breadth.json 每次采集覆盖写、不累积），结构上无法做序列内部突变监测 → 显式声明不扫，已列采集侧工单（应改追加写并回填历史）。不是「扫了没事」，是「没法扫」。"
     },
     {
       "id": "prices_gold",
@@ -1125,12 +1127,200 @@
       "severity_on_gap": "warn",
       "status": "active",
       "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/collect_structural_indicators.py:405 的读取路径 cycle_layers.layer_4_juglar.cn.indicators.industrial_capacity_utilization 推导（history 39 点）；阈值取保守默认值，需人工复核后收紧。"
+    },
+    {
+      "id": "hrt_savings_gap",
+      "file": "data/cycle_position_v4.json",
+      "date_path": "cross_analysis.high_rate_tracker.indicators[name=全球储蓄-投资缺口].history",
+      "freq": "annual",
+      "calendar": "US",
+      "lag_days": 365,
+      "history_path": "cross_analysis.high_rate_tracker.indicators[name=全球储蓄-投资缺口].history",
+      "value_path": "cross_analysis.high_rate_tracker.indicators[name=全球储蓄-投资缺口].current_value",
+      "history_count_tolerance": 0.05,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "note": "[D-052 附四] 年频派生项（constraint_rate_regime.savings_investment_gap）。年度锚点，自然日阈值 400/760 天；2024 数据在 2026-12 已超 400 天 → WATCH 是真实信号（2025 值应已出），不是误报。",
+      "fresh_max_days": 400,
+      "watch_max_days": 760
+    },
+    {
+      "id": "hrt_tfp_5y",
+      "file": "data/cycle_position_v4.json",
+      "date_path": "cross_analysis.high_rate_tracker.indicators[name=TFP 5年均值].history",
+      "freq": "annual",
+      "calendar": "US",
+      "lag_days": 365,
+      "history_path": "cross_analysis.high_rate_tracker.indicators[name=TFP 5年均值].history",
+      "value_path": "cross_analysis.high_rate_tracker.indicators[name=TFP 5年均值].current_value",
+      "history_count_tolerance": 0.05,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "note": "[D-052 附四] 年频，源 FRED MPU4910013 的 5 年滚动均值。⚠ 2026-12-03 整段换源（1959–2019 旧序列 → 1988–2025 BLS），首跑若有 0.66→1.44 类跳变属 data_error_fixed，已在 exempt 预登记。",
+      "fresh_max_days": 400,
+      "watch_max_days": 760
+    },
+    {
+      "id": "hrt_eci_5y",
+      "file": "data/cycle_position_v4.json",
+      "date_path": "cross_analysis.high_rate_tracker.indicators[name=ECI 5年均值].history",
+      "freq": "quarterly",
+      "calendar": "US",
+      "lag_days": 120,
+      "history_path": "cross_analysis.high_rate_tracker.indicators[name=ECI 5年均值].history",
+      "value_path": "cross_analysis.high_rate_tracker.indicators[name=ECI 5年均值].current_value",
+      "history_count_tolerance": 0.05,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "note": "[D-052 附四] 季频，源 FRED ECICOMP 同比 20 季滚动均值。⚠ 2026-12-03 口径重建（-2.71 变化率之差 → 4.088），跳变属 data_error_fixed，已在 exempt 预登记。",
+      "fresh_max_days": 120,
+      "watch_max_days": 170
+    },
+    {
+      "id": "hrt_tips_10y",
+      "file": "data/cycle_position_v4.json",
+      "date_path": "cross_analysis.high_rate_tracker.indicators[name=10Y实际利率(TIPS)].history",
+      "freq": "daily",
+      "calendar": "US",
+      "lag_days": 1,
+      "history_path": "cross_analysis.high_rate_tracker.indicators[name=10Y实际利率(TIPS)].history",
+      "value_path": "cross_analysis.high_rate_tracker.indicators[name=10Y实际利率(TIPS)].current_value",
+      "history_count_tolerance": 0.05,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "note": "[D-052 附四] 日频，DFII10。3000 点级日序列，最需要断崖监测的一条（此前完全未登记 = 完全没查）。",
+      "fresh_max_trading_days": 3,
+      "watch_max_trading_days": 7
+    },
+    {
+      "id": "hrt_acm_term_premium",
+      "file": "data/cycle_position_v4.json",
+      "date_path": "cross_analysis.high_rate_tracker.indicators[name=ACM期限溢价].history",
+      "freq": "daily",
+      "calendar": "US",
+      "lag_days": 1,
+      "history_path": "cross_analysis.high_rate_tracker.indicators[name=ACM期限溢价].history",
+      "value_path": "cross_analysis.high_rate_tracker.indicators[name=ACM期限溢价].current_value",
+      "history_count_tolerance": 0.05,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "note": "[D-052 附四] 日频，ACM 期限溢价。",
+      "fresh_max_trading_days": 3,
+      "watch_max_trading_days": 7
+    },
+    {
+      "id": "hrt_breakeven_30y",
+      "file": "data/cycle_position_v4.json",
+      "date_path": "cross_analysis.high_rate_tracker.indicators[name=30Y盈亏平衡通胀].history",
+      "freq": "monthly",
+      "calendar": "US",
+      "lag_days": 35,
+      "history_path": "cross_analysis.high_rate_tracker.indicators[name=30Y盈亏平衡通胀].history",
+      "value_path": "cross_analysis.high_rate_tracker.indicators[name=30Y盈亏平衡通胀].current_value",
+      "history_count_tolerance": 0.05,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "note": "[D-052 附四] 月频，T30YIE。",
+      "fresh_max_days": 40,
+      "watch_max_days": 60
+    },
+    {
+      "id": "hrt_hy_spread",
+      "file": "data/cycle_position_v4.json",
+      "date_path": "cross_analysis.high_rate_tracker.indicators[name=高收益债利差].history",
+      "freq": "daily",
+      "calendar": "US",
+      "lag_days": 1,
+      "history_path": "cross_analysis.high_rate_tracker.indicators[name=高收益债利差].history",
+      "value_path": "cross_analysis.high_rate_tracker.indicators[name=高收益债利差].current_value",
+      "history_count_tolerance": 0.05,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "note": "[D-052 附四] 日频，BAMLH0A0HYM2。与 layer_3 的 credit_spread_ig（IG）不是同一条，IG 的断崖教训（358bp 挂 8 个月）正是这条必须登记的理由。",
+      "fresh_max_trading_days": 3,
+      "watch_max_trading_days": 7
+    },
+    {
+      "id": "hrt_core_pce",
+      "file": "data/cycle_position_v4.json",
+      "date_path": "cross_analysis.high_rate_tracker.indicators[name=核心PCE].history",
+      "freq": "monthly",
+      "calendar": "US",
+      "lag_days": 35,
+      "history_path": "cross_analysis.high_rate_tracker.indicators[name=核心PCE].history",
+      "value_path": "cross_analysis.high_rate_tracker.indicators[name=核心PCE].current_value",
+      "history_count_tolerance": 0.05,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "note": "[D-052 附四] 月频，PCEPILFE 同比。",
+      "fresh_max_days": 40,
+      "watch_max_days": 60
     }
   ],
   "notes": [
     {
       "date": "2026-12-03",
       "note": "删除 3 条误登记：market_based_{cn_real_rate_cn,credit_spread_ig_us,realized_volatility_us} —— 它们指向 cn/us 存档子分支（update_json.py 只在顶层 history 缺失时迁移用），活序列由 layer_3_rate_regime_market_based_* 监控；backfill 已加 fallback 规则防复发。"
+    },
+    {
+      "date": "2026-12-03",
+      "note": "[D-052 附四 / CIO 插单] hrt 9 条补登 8 条（第 9 条「美国利息/财政收入」由既有 layer_0_debt_cycle_us_interest_to_revenue 覆盖，不重复登记，避免同一序列双份监测）。背景：history_jump_gate 按 manifest 取路径，未登记=不扫，此前 hrt 8 条「未定性断崖 0」是空集。路径用 indicators[name=xxx] 按 name 定位（数组顺序不保证稳定）。"
+    }
+  ],
+  "coverage_targets": [
+    {
+      "id": "hrt_9",
+      "file": "data/cycle_position_v4.json",
+      "array_path": "cross_analysis.high_rate_tracker.indicators",
+      "expect": 9,
+      "note": "高利率跟踪器 9 条指标必须全部被 jump_gate/freshness_gate 监测。这是「未登记 = 没监测」的机器化防线：2026-12-03 之前其中 8 条完全没登记，jump_gate 的『未定性断崖 0』对它们是空集。",
+      "items": [
+        {
+          "name": "全球储蓄-投资缺口",
+          "manifest_id": "hrt_savings_gap"
+        },
+        {
+          "name": "美国利息/财政收入",
+          "manifest_id": "layer_0_debt_cycle_us_interest_to_revenue",
+          "via": "v3 cycle_layers 同源（同一序列，不重复登记）"
+        },
+        {
+          "name": "TFP 5年均值",
+          "manifest_id": "hrt_tfp_5y"
+        },
+        {
+          "name": "ECI 5年均值",
+          "manifest_id": "hrt_eci_5y"
+        },
+        {
+          "name": "10Y实际利率(TIPS)",
+          "manifest_id": "hrt_tips_10y"
+        },
+        {
+          "name": "ACM期限溢价",
+          "manifest_id": "hrt_acm_term_premium"
+        },
+        {
+          "name": "30Y盈亏平衡通胀",
+          "manifest_id": "hrt_breakeven_30y"
+        },
+        {
+          "name": "高收益债利差",
+          "manifest_id": "hrt_hy_spread"
+        },
+        {
+          "name": "核心PCE",
+          "manifest_id": "hrt_core_pce"
+        }
+      ]
     }
   ]
 }

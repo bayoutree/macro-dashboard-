@@ -114,6 +114,209 @@
       "verdict": "base_effect",
       "reason": "基数效应：2020Q2 GDP 同比 -9% 低基数使 2021Q2 同比 +17.5%（真实公布值），季度同比序列不适用相对阈值。",
       "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/cn_macro.json",
+      "id": "cn_gdp",
+      "date": "2021Q1",
+      "verdict": "base_effect",
+      "reason": "基数效应：中国 GDP 同比 2020Q4 6.5% → 2021Q1 18.9%（2020Q1 疫情 -6.8% 低基数，真实公布值 18.3%，此处为旧版本/修订口径 18.9），非数据错误。该条此前从未被真正检查——历史锚点日期格式为 2021Q1，旧 _d() 解析失败 → 整条 48 点序列 0 处断崖被查（D-052 附四修复）。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/cn_macro.json",
+      "id": "cn_gdp",
+      "date": "2021Q2",
+      "verdict": "base_effect",
+      "reason": "基数效应：18.9% → 8.1%，2020Q2 疫情低基数消退（公布值 7.9%），非错值。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/cn_macro.json",
+      "id": "cn_gdp",
+      "date": "2022Q2",
+      "verdict": "base_effect",
+      "reason": "基数效应：2022Q1 4.8% → 2022Q2 0.8%，2022Q2 上海封控导致同比塌陷（公布值 0.4%），真实事件。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/cycle_position_v4.json",
+      "id": "hrt_tips_10y",
+      "date": "2020-03-20",
+      "verdict": "real_event",
+      "reason": "真市场事件：COVID 流动性危机，10Y TIPS 实际利率 DFII10 2020-03-19 0.62 → 03-20 0.17 → 03-23 -0.04（已用 FRED 原始序列逐日核对一致），是当日抢现金、TIPS 被抛售的真实反应，非数据错误。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/cycle_position_v4.json",
+      "id": "hrt_acm_term_premium",
+      "date": "2020-01-01",
+      "verdict": "historical_unverified",
+      "reason": "2026-12-03 新登记 hrt ACM 后，跳变全部落在 1 月 1 日前后：该序列含 5 个「年度锚点占位点」（2020-01-01 -0.5 / 2021-01-01 -0.3 / 2022-01-01 0.8 / 2023-01-01 0.5 / 2024-01-01 0.4），FRED ACMTP10 在这些日期无观测（美股休市），值又是整数/半整数、与前后真实观测（如 2019-12-31 -0.1876、2020-01-02 -0.1979）不连续 → 判定为 2026-09 历史构建遗留的伪造占位点，非市场事件。处置建议：删掉这 5 点（2982→2977），删点会触发 history_guard 点数缩减，需白名单；删点属数据删除，按纪律先报 CIO 裁决，未删前用本豁免压住假警。\n本次跳变：2019-12-31 -0.1876 → 2020-01-01 -0.5（占位点）",
+      "expires_at": "2027-03-03"
+    },
+    {
+      "file": "data/cycle_position_v4.json",
+      "id": "hrt_acm_term_premium",
+      "date": "2020-01-02",
+      "verdict": "historical_unverified",
+      "reason": "2026-12-03 新登记 hrt ACM 后，跳变全部落在 1 月 1 日前后：该序列含 5 个「年度锚点占位点」（2020-01-01 -0.5 / 2021-01-01 -0.3 / 2022-01-01 0.8 / 2023-01-01 0.5 / 2024-01-01 0.4），FRED ACMTP10 在这些日期无观测（美股休市），值又是整数/半整数、与前后真实观测（如 2019-12-31 -0.1876、2020-01-02 -0.1979）不连续 → 判定为 2026-09 历史构建遗留的伪造占位点，非市场事件。处置建议：删掉这 5 点（2982→2977），删点会触发 history_guard 点数缩减，需白名单；删点属数据删除，按纪律先报 CIO 裁决，未删前用本豁免压住假警。\n本次跳变：2020-01-01 -0.5 → 2020-01-02 -0.1979（占位点回归真值）",
+      "expires_at": "2027-03-03"
+    },
+    {
+      "file": "data/cycle_position_v4.json",
+      "id": "hrt_acm_term_premium",
+      "date": "2021-01-04",
+      "verdict": "historical_unverified",
+      "reason": "2026-12-03 新登记 hrt ACM 后，跳变全部落在 1 月 1 日前后：该序列含 5 个「年度锚点占位点」（2020-01-01 -0.5 / 2021-01-01 -0.3 / 2022-01-01 0.8 / 2023-01-01 0.5 / 2024-01-01 0.4），FRED ACMTP10 在这些日期无观测（美股休市），值又是整数/半整数、与前后真实观测（如 2019-12-31 -0.1876、2020-01-02 -0.1979）不连续 → 判定为 2026-09 历史构建遗留的伪造占位点，非市场事件。处置建议：删掉这 5 点（2982→2977），删点会触发 history_guard 点数缩减，需白名单；删点属数据删除，按纪律先报 CIO 裁决，未删前用本豁免压住假警。\n本次跳变：2021-01-01 -0.3 → 2021-01-04 -0.4881（占位点回归真值）",
+      "expires_at": "2027-03-03"
+    },
+    {
+      "file": "data/cycle_position_v4.json",
+      "id": "hrt_acm_term_premium",
+      "date": "2023-01-01",
+      "verdict": "historical_unverified",
+      "reason": "2026-12-03 新登记 hrt ACM 后，跳变全部落在 1 月 1 日前后：该序列含 5 个「年度锚点占位点」（2020-01-01 -0.5 / 2021-01-01 -0.3 / 2022-01-01 0.8 / 2023-01-01 0.5 / 2024-01-01 0.4），FRED ACMTP10 在这些日期无观测（美股休市），值又是整数/半整数、与前后真实观测（如 2019-12-31 -0.1876、2020-01-02 -0.1979）不连续 → 判定为 2026-09 历史构建遗留的伪造占位点，非市场事件。处置建议：删掉这 5 点（2982→2977），删点会触发 history_guard 点数缩减，需白名单；删点属数据删除，按纪律先报 CIO 裁决，未删前用本豁免压住假警。\n本次跳变：2022-12-30 0.2801 → 2023-01-01 0.5（占位点）",
+      "expires_at": "2027-03-03"
+    },
+    {
+      "file": "data/cycle_position_v4.json",
+      "id": "hrt_acm_term_premium",
+      "date": "2023-01-03",
+      "verdict": "historical_unverified",
+      "reason": "2026-12-03 新登记 hrt ACM 后，跳变全部落在 1 月 1 日前后：该序列含 5 个「年度锚点占位点」（2020-01-01 -0.5 / 2021-01-01 -0.3 / 2022-01-01 0.8 / 2023-01-01 0.5 / 2024-01-01 0.4），FRED ACMTP10 在这些日期无观测（美股休市），值又是整数/半整数、与前后真实观测（如 2019-12-31 -0.1876、2020-01-02 -0.1979）不连续 → 判定为 2026-09 历史构建遗留的伪造占位点，非市场事件。处置建议：删掉这 5 点（2982→2977），删点会触发 history_guard 点数缩减，需白名单；删点属数据删除，按纪律先报 CIO 裁决，未删前用本豁免压住假警。\n本次跳变：2023-01-01 0.5 → 2023-01-03 0.2448（占位点回归真值）",
+      "expires_at": "2027-03-03"
+    },
+    {
+      "file": "data/cycle_position_v4.json",
+      "id": "hrt_acm_term_premium",
+      "date": "2024-01-01",
+      "verdict": "historical_unverified",
+      "reason": "2026-12-03 新登记 hrt ACM 后，跳变全部落在 1 月 1 日前后：该序列含 5 个「年度锚点占位点」（2020-01-01 -0.5 / 2021-01-01 -0.3 / 2022-01-01 0.8 / 2023-01-01 0.5 / 2024-01-01 0.4），FRED ACMTP10 在这些日期无观测（美股休市），值又是整数/半整数、与前后真实观测（如 2019-12-31 -0.1876、2020-01-02 -0.1979）不连续 → 判定为 2026-09 历史构建遗留的伪造占位点，非市场事件。处置建议：删掉这 5 点（2982→2977），删点会触发 history_guard 点数缩减，需白名单；删点属数据删除，按纪律先报 CIO 裁决，未删前用本豁免压住假警。\n本次跳变：2023-12-29 0.0917 → 2024-01-01 0.4（占位点）",
+      "expires_at": "2027-03-03"
+    },
+    {
+      "file": "data/cycle_position_v4.json",
+      "id": "hrt_acm_term_premium",
+      "date": "2024-01-02",
+      "verdict": "historical_unverified",
+      "reason": "2026-12-03 新登记 hrt ACM 后，跳变全部落在 1 月 1 日前后：该序列含 5 个「年度锚点占位点」（2020-01-01 -0.5 / 2021-01-01 -0.3 / 2022-01-01 0.8 / 2023-01-01 0.5 / 2024-01-01 0.4），FRED ACMTP10 在这些日期无观测（美股休市），值又是整数/半整数、与前后真实观测（如 2019-12-31 -0.1876、2020-01-02 -0.1979）不连续 → 判定为 2026-09 历史构建遗留的伪造占位点，非市场事件。处置建议：删掉这 5 点（2982→2977），删点会触发 history_guard 点数缩减，需白名单；删点属数据删除，按纪律先报 CIO 裁决，未删前用本豁免压住假警。\n本次跳变：2024-01-01 0.4 → 2024-01-02 0.1253（占位点回归真值）",
+      "expires_at": "2027-03-03"
+    },
+    {
+      "kind": "series",
+      "id": "timing_capital_flow",
+      "file": "data/timing_scores.json",
+      "sub": "margin_ratio",
+      "verdict": "ignore_derived",
+      "reason": "「融资余额250日分位（沪市）」是 0-100 分位序列（unit=分位%），不是融资余额本身：分位在 0-100 之间摆动，11.6→32.8 是分位正常跳档，相对变化率无意义。数值正确性由分位算法（250 日窗口）与末点核对负责。"
+    },
+    {
+      "kind": "series",
+      "id": "timing_sentiment",
+      "file": "data/timing_scores.json",
+      "sub": "fear_greed_index",
+      "verdict": "ignore_derived",
+      "reason": "恐贪指数 0-100 评分（与 feargreed_pointer 的 QVIX 分位同源同类），单日 53.57→0.4 是评分口径正常抖动，相对变化率无意义；该序列的数值正确性由末点核对与 collect_qvix 链路负责。"
+    },
+    {
+      "file": "data/timing_scores.json",
+      "id": "timing_valuation",
+      "path": "dimensions.valuation.indicators.break_net_rate.history",
+      "date": "2006-06-08",
+      "verdict": "real_event",
+      "reason": "与 data/break_net_asset_rate.json 同一序列（A股破净率）：2.52%→3.86%，2006/2008 危机期破净家数占比抬升，小基数比率序列放大相对变化率；该结论已于 2026-12-03 在 break_net_asset_rate 侧定性为真市场事件，此处为同一数据的第二个存储位置，复用同一裁决。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/timing_scores.json",
+      "id": "timing_valuation",
+      "path": "dimensions.valuation.indicators.break_net_rate.history",
+      "date": "2008-08-19",
+      "verdict": "real_event",
+      "reason": "与 data/break_net_asset_rate.json 同一序列（A股破净率）：1.25%→2.26%，2006/2008 危机期破净家数占比抬升，小基数比率序列放大相对变化率；该结论已于 2026-12-03 在 break_net_asset_rate 侧定性为真市场事件，此处为同一数据的第二个存储位置，复用同一裁决。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/timing_scores.json",
+      "id": "timing_valuation",
+      "path": "dimensions.valuation.indicators.break_net_rate.history",
+      "date": "2008-09-24",
+      "verdict": "real_event",
+      "reason": "与 data/break_net_asset_rate.json 同一序列（A股破净率）：2.25%→3.5%，2006/2008 危机期破净家数占比抬升，小基数比率序列放大相对变化率；该结论已于 2026-12-03 在 break_net_asset_rate 侧定性为真市场事件，此处为同一数据的第二个存储位置，复用同一裁决。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/timing_scores.json",
+      "id": "timing_valuation",
+      "path": "dimensions.valuation.indicators.break_net_rate.history",
+      "date": "2008-10-07",
+      "verdict": "real_event",
+      "reason": "与 data/break_net_asset_rate.json 同一序列（A股破净率）：2.56%→3.87%，2006/2008 危机期破净家数占比抬升，小基数比率序列放大相对变化率；该结论已于 2026-12-03 在 break_net_asset_rate 侧定性为真市场事件，此处为同一数据的第二个存储位置，复用同一裁决。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/timing_scores.json",
+      "id": "timing_valuation",
+      "path": "dimensions.valuation.indicators.break_net_rate.history",
+      "date": "2008-11-19",
+      "verdict": "real_event",
+      "reason": "与 data/break_net_asset_rate.json 同一序列（A股破净率）：3.56%→6.43%，2006/2008 危机期破净家数占比抬升，小基数比率序列放大相对变化率；该结论已于 2026-12-03 在 break_net_asset_rate 侧定性为真市场事件，此处为同一数据的第二个存储位置，复用同一裁决。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/timing_scores.json",
+      "id": "timing_equity_bond",
+      "path": "dimensions.equity_bond.indicators.dividend_bond_spread_red.history",
+      "date": "2016-06-30",
+      "verdict": "near_zero_artifact",
+      "reason": "与 all_a_gxl_spread / legulegu_gxl_spread 同一股债利差序列：0.1914→0.5489 是穿零区间的正常摆动（分母仅 0.19），绝对变化 0.36pct 无异常；该结论已于 2026-12-03 在 gxl_spread 侧定性，此处复用。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/timing_scores.json",
+      "id": "timing_equity_bond",
+      "path": "dimensions.equity_bond.indicators.dividend_bond_spread_hs300.history",
+      "date": "2016-06-30",
+      "verdict": "near_zero_artifact",
+      "reason": "与 all_a_gxl_spread / legulegu_gxl_spread 同一股债利差序列：0.1914→0.5489 是穿零区间的正常摆动（分母仅 0.19），绝对变化 0.36pct 无异常；该结论已于 2026-12-03 在 gxl_spread 侧定性，此处复用。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/timing_scores.json",
+      "id": "timing_capital_flow",
+      "path": "dimensions.capital_flow.indicators.margin_buying_ratio.history",
+      "date": "2015-07-09",
+      "verdict": "real_event",
+      "reason": "真市场事件：2015 股灾期融资买入占比 4.11%→10.51%（融资盘在暴跌中占比剧烈波动，交易所公布口径），非数据错误；同一序列在 capital_flow 与 sentiment 两个维度各存一份，故两处同时登记。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/timing_scores.json",
+      "id": "timing_capital_flow",
+      "path": "dimensions.capital_flow.indicators.margin_buying_ratio.history",
+      "date": "2015-09-07",
+      "verdict": "real_event",
+      "reason": "真市场事件：2015 股灾期融资买入占比 4.6%→8.45%（融资盘在暴跌中占比剧烈波动，交易所公布口径），非数据错误；同一序列在 capital_flow 与 sentiment 两个维度各存一份，故两处同时登记。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/timing_scores.json",
+      "id": "timing_sentiment",
+      "path": "dimensions.sentiment.indicators.margin_buying_ratio.history",
+      "date": "2015-07-09",
+      "verdict": "real_event",
+      "reason": "真市场事件：2015 股灾期融资买入占比 4.11%→10.51%（融资盘在暴跌中占比剧烈波动，交易所公布口径），非数据错误；同一序列在 capital_flow 与 sentiment 两个维度各存一份，故两处同时登记。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/timing_scores.json",
+      "id": "timing_sentiment",
+      "path": "dimensions.sentiment.indicators.margin_buying_ratio.history",
+      "date": "2015-09-07",
+      "verdict": "real_event",
+      "reason": "真市场事件：2015 股灾期融资买入占比 4.6%→8.45%（融资盘在暴跌中占比剧烈波动，交易所公布口径），非数据错误；同一序列在 capital_flow 与 sentiment 两个维度各存一份，故两处同时登记。",
+      "expires_at": "2027-06-03"
     }
   ]
 }

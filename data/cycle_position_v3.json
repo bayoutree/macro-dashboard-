@@ -53672,7 +53672,10 @@
             "series_source": "派生：constraint_rate_regime.savings_investment_gap（% of GDP，年度）",
             "match": "verified",
             "note": "阈值 <0 与序列同为 % of GDP 口径；数值口径一致，无独立采集源（派生项）"
-          }
+          },
+          "last_updated": "2024-12-31",
+          "last_updated_raw": "2024",
+          "last_updated_from": "history_tail"
         },
         {
           "name": "美国利息/财政收入",
@@ -54973,7 +54976,10 @@
             "series_source": "派生：constraint_rate_regime 财政利息支出/财政收入（%，季度）",
             "match": "verified",
             "note": "阈值 >20% 与序列同为 % 口径；派生自同层财政序列"
-          }
+          },
+          "last_updated": "2026-09-30",
+          "last_updated_raw": "2026Q3",
+          "last_updated_from": "history_tail"
         },
         {
           "name": "TFP 5年均值",
@@ -55135,7 +55141,10 @@
             "match": "verified",
             "note": "[D-052 附三] BLS 非农私营部门全要素生产率年度同比（FRED MPU4910013）的最近 5 年均值，as_of=2025。原序列 1959–2019 来源不明、source 声明 OPHNFB（实为劳动生产率、且 2015 起）不实，已整段替换、不与旧点拼接。"
           },
-          "as_of": "2025"
+          "as_of": "2025",
+          "last_updated": "2025-12-31",
+          "last_updated_raw": "2025-01-01",
+          "last_updated_from": "history_tail"
         },
         {
           "name": "ECI 5年均值",
@@ -55256,7 +55265,11 @@
             "series_source": "FRED ECICOMP（Employment Cost Index: Total Compensation，指数）→ 同比 → 20 季滚动均值",
             "match": "verified",
             "note": "[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；已按 ECICOMP 真源重建为 ECI 同比 5 年均值。"
-          }
+          },
+          "last_updated": "2026-07-01",
+          "last_updated_raw": "2026-07-01",
+          "last_updated_from": "history_tail",
+          "decimals": 2
         },
         {
           "name": "10Y实际利率(TIPS)",
@@ -55282,7 +55295,10 @@
             "note": "[D-051] 原名「5Y-5Y远期实际利率」与序列不符：该序列是 FRED DFII10（10Y TIPS 实际收益率，2015-01 起日频），5Y5Y 远期实际利率需 5Y/10Y 双点 TIPS 拆分，本仓无该数据源。按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。"
           },
           "history_available": false,
-          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json"
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
+          "last_updated": "2026-11-30",
+          "last_updated_raw": "2026-11-30",
+          "last_updated_from": "history_tail"
         },
         {
           "name": "ACM期限溢价",
@@ -55308,7 +55324,10 @@
             "note": "阈值 >0.5% 与序列同为 % 口径"
           },
           "history_available": false,
-          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json"
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
+          "last_updated": "2026-11-27",
+          "last_updated_raw": "2026-11-27",
+          "last_updated_from": "history_tail"
         },
         {
           "name": "30Y盈亏平衡通胀",
@@ -55334,7 +55353,10 @@
             "note": "阈值 >2.5% 与序列同为 % 口径"
           },
           "history_available": false,
-          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json"
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
+          "last_updated": "2026-10-01",
+          "last_updated_raw": "2026-10-01",
+          "last_updated_from": "history_tail"
         },
         {
           "name": "高收益债利差",
@@ -55360,7 +55382,11 @@
             "note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）"
           },
           "history_available": false,
-          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json"
+          "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
+          "last_updated": "2026-11-30",
+          "last_updated_raw": "2026-11-30",
+          "last_updated_from": "history_tail",
+          "decimals": 2
         },
         {
           "name": "核心PCE",
@@ -58593,7 +58619,11 @@
             "series_source": "FRED PCEPILFE（核心 PCE 价格指数同比，%）",
             "match": "verified",
             "note": "[D-051] 序列为 FRED PCEPILFE 同比口径（1960-01 起 802 点，2022 峰值 5.3~5.6 与公开数据一致），阈值 >3% 与序列同口径；与 CPI 核心（CPILFESL 同比 2.57）的差属两个指数口径差异，本批未复核源文件版本，列入口径待核清单。"
-          }
+          },
+          "last_updated": "2026-10-31",
+          "last_updated_raw": "2026-10",
+          "last_updated_from": "history_tail",
+          "decimals": 2
         }
       ],
       "structural_breached": 3,

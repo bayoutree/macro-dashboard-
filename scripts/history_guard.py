@@ -73,6 +73,22 @@ def _discover_files(root: Path) -> list:
     return sorted(set(files))
 
 
+def _mini_count_dated(obj) -> int:
+    """G24 分母自证用的**独立**最小遍历器：只数「非空且元素全为带 date 的 dict」的数组。
+
+    刻意不复用 _collect_history_arrays：分子分母用同一套代码算＝同义反复，
+    那是本项目踩过的第一个坑（ssot_check --fix）。这里换一种写法独立数一遍，
+    两边不等就说明收集器漏了数组 → 那些序列从来没被守护过。
+    """
+    if isinstance(obj, dict):
+        return sum(_mini_count_dated(v) for v in obj.values())
+    if isinstance(obj, list):
+        if len(obj) >= 1 and all(isinstance(e, dict) and "date" in e for e in obj):
+            return 1
+        return sum(_mini_count_dated(e) for e in obj if isinstance(e, dict))
+    return 0
+
+
 def _collect_history_arrays(obj, prefix: str = "", inside_confirm=False) -> dict:
     """递归收集「列表且元素为含 date 的 dict」的历史数组，键为点分路径。
 
@@ -287,6 +303,9 @@ def main() -> int:
     warnings = []
     allowed_hits = []
     checked = 0
+    # G24 分母自证：expected 由独立最小遍历器算，checked 由收集器算，两数不等即 FAIL
+    checked_dated = 0
+    expected_dated = 0
 
     for path in files:
         base_doc = _load(_git_show(root, args.baseline_ref, path))
@@ -298,7 +317,11 @@ def main() -> int:
             fp = root / path
             cur_doc = _load(fp.read_text(encoding="utf-8")) if fp.exists() else None
 
+        expected_dated += _mini_count_dated(base_doc)
         base_hists = _collect_history_arrays(base_doc)
+        checked_dated += sum(1 for _h in base_hists.values()
+                             if isinstance(_h, list) and _h
+                             and all(isinstance(e, dict) and "date" in e for e in _h))
         cur_hists = _collect_history_arrays(cur_doc) if cur_doc is not None else {}
         if not base_hists:
             continue
@@ -367,10 +390,16 @@ def main() -> int:
 
     print(f"[history-guard] 基线={args.baseline_ref} 当前={args.current_ref or '工作区'}；"
           f"扫描 {len(files)} 个数据文件 / {checked} 个历史数组")
+    print(f"[history-guard] G24 自证：日期型数组 checked={checked_dated} / expected={expected_dated}"
+          + ("（一致）" if checked_dated == expected_dated else " ⚠ 分母不闭合：收集器漏数组，"
+             "那些序列从未被守护"))
     for w in warnings:
         print(f"  ⚠ {w}")
     for a in allowed_hits:
         print(f"  · 白名单豁免 {a}")
+    if checked_dated != expected_dated:
+        violations.append(f"G24 分母不闭合：独立遍历器数到 {expected_dated} 个日期型数组，"
+                          f"收集器只收了 {checked_dated} 个 → 差额部分从未被守护")
     if violations:
         print(f"[history-guard] FAIL：{len(violations)} 处历史序列被缩减/移除 —— 阻断提交：")
         for v in violations:

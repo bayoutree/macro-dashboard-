@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T14:55:57",
+  "generated_at": "2026-12-03T21:54:06",
   "groups": [
     {
       "id": "us_cpi_yoy",
@@ -60,6 +60,345 @@
           "history_tail": [
             "2026-07",
             6.0157
+          ]
+        }
+      ],
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "id": "hrt_three_copies::全球储蓄-投资缺口",
+      "label": "高利率跟踪器·全球储蓄-投资缺口（v4/v3/兜底副本一致）",
+      "tol": 1e-06,
+      "members": [
+        {
+          "name": "v4.全球储蓄-投资缺口",
+          "status": "OK",
+          "value": 0.43,
+          "date": "2024-12",
+          "history_tail": [
+            "2024",
+            0.43
+          ]
+        },
+        {
+          "name": "v3.全球储蓄-投资缺口",
+          "status": "OK",
+          "value": 0.43,
+          "date": "2024-12",
+          "history_tail": [
+            "2024",
+            0.43
+          ]
+        },
+        {
+          "name": "兜底副本.全球储蓄-投资缺口",
+          "status": "OK",
+          "value": 0.43,
+          "date": "2024-12",
+          "history_tail": [
+            "2024",
+            0.43
+          ]
+        }
+      ],
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "id": "hrt_three_copies::美国利息/财政收入",
+      "label": "高利率跟踪器·美国利息/财政收入（v4/v3/兜底副本一致）",
+      "tol": 1e-06,
+      "members": [
+        {
+          "name": "v4.美国利息/财政收入",
+          "status": "OK",
+          "value": 34.61,
+          "date": "2026-09",
+          "history_tail": [
+            "2026Q3",
+            34.61
+          ]
+        },
+        {
+          "name": "v3.美国利息/财政收入",
+          "status": "OK",
+          "value": 34.61,
+          "date": "2026-09",
+          "history_tail": [
+            "2026Q3",
+            34.61
+          ]
+        },
+        {
+          "name": "兜底副本.美国利息/财政收入",
+          "status": "OK",
+          "value": 34.61,
+          "date": "2026-09",
+          "history_tail": [
+            "2026Q3",
+            34.61
+          ]
+        }
+      ],
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "id": "hrt_three_copies::TFP 5年均值",
+      "label": "高利率跟踪器·TFP 5年均值（v4/v3/兜底副本一致）",
+      "tol": 1e-06,
+      "members": [
+        {
+          "name": "v4.TFP 5年均值",
+          "status": "OK",
+          "value": 1.44,
+          "date": "2025-12",
+          "history_tail": [
+            "2025-01",
+            1.44
+          ]
+        },
+        {
+          "name": "v3.TFP 5年均值",
+          "status": "OK",
+          "value": 1.44,
+          "date": "2025-12",
+          "history_tail": [
+            "2025-01",
+            1.44
+          ]
+        },
+        {
+          "name": "兜底副本.TFP 5年均值",
+          "status": "OK",
+          "value": 1.44,
+          "date": "2025-12",
+          "history_tail": [
+            "2025-01",
+            1.44
+          ]
+        }
+      ],
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "id": "hrt_three_copies::ECI 5年均值",
+      "label": "高利率跟踪器·ECI 5年均值（v4/v3/兜底副本一致）",
+      "tol": 1e-06,
+      "members": [
+        {
+          "name": "v4.ECI 5年均值",
+          "status": "OK",
+          "value": 4.088,
+          "date": "2026-07",
+          "history_tail": [
+            "2026-07",
+            4.088
+          ]
+        },
+        {
+          "name": "v3.ECI 5年均值",
+          "status": "OK",
+          "value": 4.088,
+          "date": "2026-07",
+          "history_tail": [
+            "2026-07",
+            4.088
+          ]
+        },
+        {
+          "name": "兜底副本.ECI 5年均值",
+          "status": "OK",
+          "value": 4.088,
+          "date": "2026-07",
+          "history_tail": [
+            "2026-07",
+            4.088
+          ]
+        }
+      ],
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "id": "hrt_three_copies::10Y实际利率(TIPS)",
+      "label": "高利率跟踪器·10Y实际利率(TIPS)（v4/v3/兜底副本一致）",
+      "tol": 1e-06,
+      "members": [
+        {
+          "name": "v4.10Y实际利率(TIPS)",
+          "status": "OK",
+          "value": 2.78,
+          "date": "2026-11",
+          "history_tail": [
+            "2026-11",
+            2.78
+          ]
+        },
+        {
+          "name": "v3.10Y实际利率(TIPS)",
+          "status": "OK",
+          "value": 2.78,
+          "date": "2026-11",
+          "history_tail": null
+        },
+        {
+          "name": "兜底副本.10Y实际利率(TIPS)",
+          "status": "OK",
+          "value": 2.78,
+          "date": "2026-11",
+          "history_tail": [
+            "2026-11",
+            2.78
+          ]
+        }
+      ],
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "id": "hrt_three_copies::ACM期限溢价",
+      "label": "高利率跟踪器·ACM期限溢价（v4/v3/兜底副本一致）",
+      "tol": 1e-06,
+      "members": [
+        {
+          "name": "v4.ACM期限溢价",
+          "status": "OK",
+          "value": 0.8733,
+          "date": "2026-11",
+          "history_tail": [
+            "2026-11",
+            0.8733
+          ]
+        },
+        {
+          "name": "v3.ACM期限溢价",
+          "status": "OK",
+          "value": 0.8733,
+          "date": "2026-11",
+          "history_tail": null
+        },
+        {
+          "name": "兜底副本.ACM期限溢价",
+          "status": "OK",
+          "value": 0.8733,
+          "date": "2026-11",
+          "history_tail": [
+            "2026-11",
+            0.8733
+          ]
+        }
+      ],
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "id": "hrt_three_copies::30Y盈亏平衡通胀",
+      "label": "高利率跟踪器·30Y盈亏平衡通胀（v4/v3/兜底副本一致）",
+      "tol": 1e-06,
+      "members": [
+        {
+          "name": "v4.30Y盈亏平衡通胀",
+          "status": "OK",
+          "value": 2.27,
+          "date": "2026-10",
+          "history_tail": [
+            "2026-10",
+            2.27
+          ]
+        },
+        {
+          "name": "v3.30Y盈亏平衡通胀",
+          "status": "OK",
+          "value": 2.27,
+          "date": "2026-10",
+          "history_tail": null
+        },
+        {
+          "name": "兜底副本.30Y盈亏平衡通胀",
+          "status": "OK",
+          "value": 2.27,
+          "date": "2026-10",
+          "history_tail": [
+            "2026-10",
+            2.27
+          ]
+        }
+      ],
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "id": "hrt_three_copies::高收益债利差",
+      "label": "高利率跟踪器·高收益债利差（v4/v3/兜底副本一致）",
+      "tol": 1e-06,
+      "members": [
+        {
+          "name": "v4.高收益债利差",
+          "status": "OK",
+          "value": 3.6,
+          "date": "2026-11",
+          "history_tail": [
+            "2026-11",
+            3.6
+          ]
+        },
+        {
+          "name": "v3.高收益债利差",
+          "status": "OK",
+          "value": 3.6,
+          "date": "2026-11",
+          "history_tail": null
+        },
+        {
+          "name": "兜底副本.高收益债利差",
+          "status": "OK",
+          "value": 3.6,
+          "date": "2026-11",
+          "history_tail": [
+            "2026-11",
+            3.6
+          ]
+        }
+      ],
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "id": "hrt_three_copies::核心PCE",
+      "label": "高利率跟踪器·核心PCE（v4/v3/兜底副本一致）",
+      "tol": 1e-06,
+      "members": [
+        {
+          "name": "v4.核心PCE",
+          "status": "OK",
+          "value": 3.26,
+          "date": "2026-10",
+          "history_tail": [
+            "2026-10",
+            3.26
+          ]
+        },
+        {
+          "name": "v3.核心PCE",
+          "status": "OK",
+          "value": 3.26,
+          "date": "2026-10",
+          "history_tail": [
+            "2026-10",
+            3.26
+          ]
+        },
+        {
+          "name": "兜底副本.核心PCE",
+          "status": "OK",
+          "value": 3.26,
+          "date": "2026-10",
+          "history_tail": [
+            "2026-10",
+            3.26
           ]
         }
       ],

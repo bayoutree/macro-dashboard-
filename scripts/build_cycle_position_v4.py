@@ -1382,6 +1382,14 @@ def _period_end_raw(s, freq, today=None):
             mo = q * 3
             return f"{y}-{mo:02d}-{_calendar.monthrange(y, mo)[1]:02d}"
     if freq == "annual":
+        _m2 = _re.match(r"^(\d{4})-01-01$", s)
+        if _m2:
+            # [D-052 附四] 年度序列习惯用 YYYY-01-01 当锚点（画图方便），语义是「该年度值」：
+            # 新鲜度必须按年末算，否则整整早一年 —— TFP 尾点 2025-01-01 会显示成两年前，
+            # 徽标永远像断更，实际源本周才更新。
+            if today and int(_m2.group(1)) >= int(str(today)[:4]):
+                return s
+            return f"{_m2.group(1)}-12-31"
         m = _re.match(r"^(\d{4})$", s)
         if m:
             # 年内未结束的年度值（滚动年频，如 key_ratio / cn_savings_rate）：
@@ -1776,7 +1784,8 @@ def sync_high_rate_tracker_values(out):
         ind["unit"] = "%"
         ind["frequency"] = "annual"
         ind["as_of"] = _tfp[-1]["date"][:4]
-        ind["last_updated"] = _tfp[-1]["date"]
+        # [D-052 附四] 年度值按年末计：源是「2025 年度值」，用 2025-01-01 会让新鲜度整整早一年
+        ind["last_updated"] = _period_end(_tfp[-1]["date"], "annual")
         ind["source"] = ("FRED MPU4910013（BLS 私营非农全要素生产率年度同比，%）"
                          "→ 5 年滚动均值；阈值 <0.5% = 生产率停滞")
         ind["caliber_note"] = ("[D-052 附三] BLS 非农私营部门全要素生产率年度同比（FRED MPU4910013）"
@@ -1958,6 +1967,8 @@ _HRT_V3_FIELDS = (
     "threshold", "threshold_type", "threshold_value",
     "is_breached", "status", "status_label", "status_source",
     "source", "caliber_note", "threshold_caliber", "layer",
+    # [D-052 附四] last_updated 必须一起同步：v3 缺这个字段 → 卡片徽标沉默（G21 变体）
+    "last_updated", "last_updated_raw", "last_updated_from", "decimals",
 )
 
 
