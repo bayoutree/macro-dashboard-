@@ -95,10 +95,10 @@ jobs:
           TODAY=$(date -u +%Y-%m-%d)
           STATE="${{ steps.check.outputs.state }}"
           if [ "$STATE" = "dead" ]; then
-            TITLE="[cron-alert] $TODAY 定时流水线全天未触发（dead）"
+            TITLE="[cron-alert] 定时流水线全天未触发"
             PHEN="全天未检测到任何 \`event=schedule\` 的 Actions run，定时流水线可能已被 GitHub 静默停用/丢弃。"
           else
-            TITLE="[cron-alert] $TODAY 定时流水线严重延迟（late）"
+            TITLE="[cron-alert] 定时流水线严重延迟"
             PHEN="UTC 08:00 的定时任务未在 4h 宽限窗口（08:00~12:00）内触发，当日数据时效性受损。"
           fi
           {
@@ -114,7 +114,15 @@ jobs:
             echo ""
             echo "> 由 Cron Watchdog 自动创建（标题搜 \`[cron-alert]\`；如关闭告警可禁用 cron_watchdog.yml）。"
           } > /tmp/body.md
-          if gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body-file /tmp/body.md; then
+          EXISTING=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --limit 100 \
+            --json number,title \
+            --jq '[.[] | select(.title | startswith("[cron-alert]"))] | max_by(.number) | .number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" -R "$GITHUB_REPOSITORY" \
+              --body "**$TODAY（UTC）** cron 状态再次为 \`$STATE\`。" \
+              || { echo "::error::cron $STATE 且告警评论失败，请人工介入"; exit 1; }
+            echo "::notice::已在 open issue #$EXISTING 追加评论（按问题去重）"
+          elif gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body-file /tmp/body.md; then
             echo "::notice::已创建 cron 告警 issue"
           else
             echo "::error::cron $STATE 且告警 issue 创建失败，请人工介入"

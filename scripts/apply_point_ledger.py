@@ -183,6 +183,10 @@ def main():
                         report.append(f"  DROP {f} {path} {date} value={old}")
                     else:
                         new = ent["new_value"]
+                        if old == new:
+                            # 幂等：值已正确 → 不重写、不重复记账
+                            report.append(f"  SAME {f} {path} {date} = {new}")
+                            continue
                         if args.apply:
                             hist[i] = {**hist[i], "value": new}
                             if isinstance(holder, dict):

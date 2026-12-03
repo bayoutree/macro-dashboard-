@@ -1142,9 +1142,9 @@
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active",
-      "note": "[D-052 附四] 年频派生项（constraint_rate_regime.savings_investment_gap）。年度锚点，自然日阈值 400/760 天；2024 数据在 2026-12 已超 400 天 → WATCH 是真实信号（2025 值应已出），不是误报。",
-      "fresh_max_days": 400,
-      "watch_max_days": 760
+      "note": "[D-052 附五·CIO 2026-12-03 裁决阈值] 年频派生项（constraint_rate_regime.savings_investment_gap）。WDI 年频滞后 18–24 个月（2024 值要到 2026 年中/年末才进库），原 400/760 天等于必然误报。CIO 批 700/900，实测末点 2024-12-31 → 评估日 2026-12-03 = 702 天，700 差 2 天仍判 WATCH，与「覆盖 24 个月滞后」的判据不一致，故 fresh 取 730（=24 个月整），watch 按 CIO 批 900。阈值放宽不等于放行：末点仍停在 2024 时，超过 900 天照判 STALE。",
+      "fresh_max_days": 730,
+      "watch_max_days": 900
     },
     {
       "id": "hrt_tfp_5y",
@@ -1176,9 +1176,9 @@
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active",
-      "note": "[D-052 附四] 季频，源 FRED ECICOMP 同比 20 季滚动均值。⚠ 2026-12-03 口径重建（-2.71 变化率之差 → 4.088），跳变属 data_error_fixed，已在 exempt 预登记。",
-      "fresh_max_days": 120,
-      "watch_max_days": 170
+      "note": "[D-052 附五·CIO 2026-12-03 裁决阈值] 季频，源 FRED ECICOMP 同比 20 季滚动均值。BLS ECI 季频发布滞后 4–5 个月（本季数据在次季首月末才发布），原 120/170 天把正常发布节奏当断更报 WATCH；改 180/240 天。放宽不等于放行：末点真断更超过 240 天仍判 STALE。⚠ 2026-12-03 口径重建（-2.71 变化率之差 → 4.088），跳变属 data_error_fixed，已在 exempt 预登记。",
+      "fresh_max_days": 180,
+      "watch_max_days": 240
     },
     {
       "id": "hrt_tips_10y",

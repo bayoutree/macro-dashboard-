@@ -121,34 +121,71 @@ jobs:
           fi
           exit 0
 
-      # ---- 3) 有 BLOCK 则开 issue 告警（去重：已有 open 同日期 issue 则追加评论）----
+      # ---- 3) 有 BLOCK 则开 issue 告警 ----
+      # [D-052 附五·插单B 2026-12-03] 标题按「问题」去重，不按日期。
+      # 旧写法 TITLE 带 $TODAY → 每天标题都不一样 → --search "$TITLE in:title" 永远搜不到
+      # → 每天新开一条。17 条 open issue 全是同一个 feargreed_qvix 断更，就是这么攒出来的。
+      # 新写法：固定标题 + jq 前缀匹配 + 追加评论（评论里写日期）。
       - name: Open BLOCK alert issue
         if: steps.gate.outputs.exit_code != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TODAY=$(date -u +%Y-%m-%d)
-          TITLE="[freshness-block] $TODAY 数据新鲜度门禁 BLOCK"
+          TITLE="[freshness-block] 数据新鲜度门禁 BLOCK（持续跟踪）"
           {
             echo "## 🚫 Freshness 门禁 BLOCK（数据已正常入库）"
             echo ""
-            echo "**评估日 (UTC)**：$TODAY"
+            echo "**首次登记**：$TODAY（UTC）"
             echo "**说明**：入库策略已改为先 commit 再跑门禁，本次采集的数据**未被阻断、已推送**。以下 BLOCK 为真实数据缺口，须按排期修复："
             echo ""
             echo '```'
             grep -E '🚫|BLOCK|FAIL：' /tmp/gate.log | sed 's/\x1b\[[0-9;]*m//g'
             echo '```'
             echo ""
-            echo "> 由 daily_update 自动创建（搜 \`[freshness-block]\`）。"
+            echo "> 由 daily_update 自动维护。**同一问题只开一条，后续按日期追加评论**（2026-12-03 起按问题去重，不再按日期新建）。"
           } > /tmp/block_body.md
 
-          EXISTING=$(gh issue list -R "$GITHUB_REPOSITORY" --state open \
-            --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          EXISTING=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --limit 100 \
+            --json number,title \
+            --jq '[.[] | select(.title | startswith("[freshness-block]"))] | max_by(.number) | .number // empty')
           if [ -n "$EXISTING" ]; then
             gh issue comment "$EXISTING" -R "$GITHUB_REPOSITORY" \
-            --body "流水线再次确认 BLOCK（$TODAY）：$(grep -c '🚫' /tmp/gate.log || echo 0) 项，详见本次 run 日志。"
-            echo "::notice::已在 open issue #$EXISTING 追加评论（去重）"
+              --body "**$TODAY（UTC）** daily_update 再次确认 BLOCK：$(grep -c '🚫' /tmp/gate.log || echo 0) 项，详见 run \`$GITHUB_RUN_ID\`。"
+            echo "::notice::已在 open issue #$EXISTING 追加评论（按问题去重）"
           else
             gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body-file /tmp/block_body.md
             echo "::notice::已创建 BLOCK 告警 issue"
+          fi
+
+      # ---- 4) 任意 step 失败 → 开 issue 告警 ----
+      # [D-052 附五·插单A 2026-12-03] daily_update.yml 此前**根本没有 failure() 告警 step**
+      # （只有 update-data.yml 有）。2026-12-03 两轮全链失败（board_source NameError +
+      # history_guard 阻断）一条 [ci-failure] 都没开，告警静默失效一整天。
+      # 教训：告警要挂在「所有可能失败的链路」上，不能只挂一条。
+      - name: Open CI failure alert issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          TITLE="[ci-failure] daily_update 全链失败"
+          {
+            echo "## 🚨 daily_update.yml 全链失败"
+            echo ""
+            echo "- **Run**：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "- **Commit**：$GITHUB_SHA"
+            echo "- **触发**：$GITHUB_EVENT_NAME"
+            echo "- **首次登记**：$TODAY（UTC）"
+            echo ""
+            echo "请排查失败 step 日志（G26 未定义名 / history_guard / G27 占位点门禁 均属设计生效，先确认源再处理）。"
+          } > /tmp/ci_fail_body.md
+          EXISTING=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --limit 100 \
+            --json number,title \
+            --jq '[.[] | select(.title | startswith("[ci-failure] daily_update"))] | max_by(.number) | .number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" -R "$GITHUB_REPOSITORY" \
+              --body "**$TODAY（UTC）** 再次失败：run \`$GITHUB_RUN_ID\` / commit \`$GITHUB_SHA\`。"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body-file /tmp/ci_fail_body.md
           fi
