@@ -1,12 +1,12 @@
 {
-  "tested_at": "2026-12-03 12:16:14",
-  "email": {
-    "ok": false,
-    "msg": "未配置 SMTP_HOST/SMTP_USER/SMTP_PASS/收件人"
+  "tested_at": "2026-12-03 14:12:21",
+  "channel_arg": "issue",
+  "channels": {
+    "issue": {
+      "ok": false,
+      "msg": "无 GITHUB_TOKEN/GH_TOKEN：issue 通道需要 Actions 内置 token 或本地 GH_TOKEN"
+    }
   },
-  "webhook": {
-    "ok": false,
-    "msg": "未配置 ALERT_WEBHOOK"
-  },
-  "both_ok": false
+  "all_ok": false,
+  "any_ok": false
 }

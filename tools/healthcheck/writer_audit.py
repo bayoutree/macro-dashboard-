@@ -57,6 +57,48 @@ def analyse(path):
     return lines, funcs, wlines
 
 
+def _selftest() -> int:
+    """AST 归属自检：函数区间切分 + 写盘调用识别（写盘在哪个函数里，责任就归谁）。"""
+    import tempfile
+    ok = total = 0
+    src = (
+        "import json\n"
+        "def collect():\n"
+        "    return {'a': 1}\n"
+        "def build():\n"
+        "    json.dump(collect(), open('data/x.json', 'w'))\n"
+        "def main():\n"
+        "    build()\n"
+    )
+    fp = os.path.join(tempfile.mkdtemp(), "demo.py")
+    open(fp, "w", encoding="utf-8").write(src)
+    lines, funcs, wlines = analyse(fp)
+    names = [f[0] for f in funcs]
+    total += 1
+    if names == ["collect", "build", "main"]:
+        ok += 1; print(f"  [OK] 顶层函数切分：{names}")
+    else:
+        print(f"  [NG] 顶层函数切分：{names}")
+    total += 1
+    if wlines == [5]:
+        ok += 1; print("  [OK] 写盘调用定位到第 5 行（build 内）")
+    else:
+        print(f"  [NG] 写盘调用行号：{wlines}")
+    total += 1
+    owner = [n for n, a, b in funcs if a <= 5 <= b]
+    if owner == ["build"]:
+        ok += 1; print("  [OK] 归属判定：写盘归 build，不归 collect")
+    else:
+        print(f"  [NG] 归属判定：{owner}")
+    total += 1
+    if analyse(os.path.join(tempfile.mkdtemp(), "nope.py")) == ([], [], []):
+        ok += 1; print("  [OK] 文件不存在 → 空结果不抛异常")
+    else:
+        print("  [NG] 文件不存在未兜底")
+    print(f"selftest {ok}/{total}")
+    return 0 if ok == total else 1
+
+
 def main():
     man = json.load(open(MANIFEST, encoding="utf-8"))
     items = [i for i in man["items"] if i.get("status") != "deprecated"]
@@ -161,4 +203,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        raise SystemExit(_selftest())
     sys.exit(main())

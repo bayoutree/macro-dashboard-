@@ -37,6 +37,34 @@ def sha1_8(p: Path) -> str:
     return hashlib.sha1(p.read_bytes()).hexdigest()[:8]
 
 
+def _selftest() -> int:
+    """一致性基元自检：hash 稳定/可区分 + 篡改必变（防止「比了个恒等式」）。"""
+    import tempfile
+    ok = total = 0
+    d = Path(tempfile.mkdtemp())
+    a = d / "a.txt"
+    b = d / "b.txt"
+    a.write_bytes(b"hello")
+    b.write_bytes(b"hello")
+    c = d / "c.txt"
+    c.write_bytes(b"hell0")
+
+    def case(name, got, want):
+        nonlocal ok, total
+        total += 1
+        good = got == want
+        ok += good
+        print(f"  [{'OK' if good else 'NG'}] {name}: {got}（期望 {want}）")
+
+    case("同内容 sha256 相同", sha256(a) == sha256(b), True)
+    case("改一个字节 sha256 不同", sha256(a) != sha256(c), True)
+    case("sha1_8 长度 = 8", len(sha1_8(a)), 8)
+    case("sha1_8 可区分", sha1_8(a) != sha1_8(c), True)
+    case("sha256 长度 = 64", len(sha256(a)), 64)
+    print(f"selftest {ok}/{total}")
+    return 0 if ok == total else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parent.parent))
@@ -140,4 +168,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        raise SystemExit(_selftest())
     sys.exit(main())

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 13:44:39",
+  "generated_at": "2026-12-03 16:58:00",
   "rule": "N < ceil(0.6*M) → 灰灯；critical 子项缺失 → 灰灯；否则 N/M 降级出分",
   "dimensions": [
     {
@@ -68,23 +68,21 @@
     },
     {
       "dimension": "sentiment",
-      "m_total": 5,
-      "n_available": 2,
+      "m_total": 4,
+      "n_available": 3,
       "floor": 3,
-      "coverage": "2/5",
-      "level": "grey",
-      "reason": "关键子项缺失：fear_greed_index",
+      "coverage": "3/4",
+      "level": "degraded",
+      "reason": "降级出分 3/4（缺 1 项，权重已重归一化）",
       "missing": [
-        "fear_greed_index",
-        "margin_buying_ratio",
-        "new_account_opening"
-      ],
-      "critical": [
         "fear_greed_index"
       ],
+      "critical": [
+        "turnover_rate"
+      ],
       "critical_absent": [],
-      "score_usable": false,
-      "source_used": "none"
+      "score_usable": true,
+      "source_used": "degraded"
     },
     {
       "dimension": "micro_structure",
@@ -106,10 +104,8 @@
   "summary": {
     "n_dimensions": 6,
     "full": 5,
-    "degraded": 0,
-    "grey": 1,
-    "grey_list": [
-      "sentiment"
-    ]
+    "degraded": 1,
+    "grey": 0,
+    "grey_list": []
   }
 }

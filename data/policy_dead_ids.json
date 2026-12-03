@@ -1,0 +1,54 @@
+{
+  "updated": "2026-12-03",
+  "note": "策略评分代码里引用、但 data/ 下无任何数据源的指标 id（死 id）。登记后归 info；未登记的死 id 仍阻断，防止新死 id 静默进入。",
+  "items": [
+    {
+      "id": "bill_rate",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "reason": "五层评分保留位，未接采集源",
+      "action": "接数据或从清单删除",
+      "owner": "CIO",
+      "dead_since": "unknown"
+    },
+    {
+      "id": "eia_crude",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "reason": "EIA 原油库存未接采集（现用 fred_raw 原油价格替代）",
+      "action": "接 EIA 或改名",
+      "owner": "CIO",
+      "dead_since": "unknown"
+    },
+    {
+      "id": "fci",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
+      "reason": "芝加哥联储金融条件指数未接采集",
+      "action": "接 FRED NFCI 或删除",
+      "owner": "CIO",
+      "dead_since": "unknown"
+    },
+    {
+      "id": "fiscal_balance",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:120",
+      "reason": "财政收支未接采集",
+      "action": "接数据或删除",
+      "owner": "CIO",
+      "dead_since": "unknown"
+    },
+    {
+      "id": "mba_mortgage",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "reason": "MBA 房贷申请指数需付费源",
+      "action": "换源或删除",
+      "owner": "CIO",
+      "dead_since": "unknown"
+    },
+    {
+      "id": "nfib",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:118",
+      "reason": "NFIB 小企业乐观指数未接采集",
+      "action": "接数据或删除",
+      "owner": "CIO",
+      "dead_since": "unknown"
+    }
+  ]
+}

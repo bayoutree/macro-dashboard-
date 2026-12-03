@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-03T14:03:03+0800",
+  "generated_at": "2026-12-03T16:51:56+0800",
   "summary": {
     "gates_scanned": 20,
-    "with_selftest": 10,
+    "with_selftest": 18,
     "tautology_fail": 0,
     "tautology_mitigated": 0,
-    "tautology_refuted": 3,
-    "unfalsifiable": 9,
+    "tautology_refuted": 5,
+    "unfalsifiable": 1,
     "wrong_target": 0
   },
   "wrong_target_items": [],
@@ -22,20 +22,14 @@
     },
     {
       "file": "tools/healthcheck/code_refs_scan.py",
-      "has_selftest": false,
+      "has_selftest": true,
       "writes": [
         "data/code_refs.json"
       ],
       "reads": [],
       "n_writes": 1,
       "n_reads": 0,
-      "findings": [
-        {
-          "kind": "unfalsifiable",
-          "status": "warn",
-          "reason": "无 --selftest/--self-test 且无故障注入覆盖：没人证明过它会红"
-        }
-      ]
+      "findings": []
     },
     {
       "file": "tools/healthcheck/cross_file_consistency.py",
@@ -82,22 +76,28 @@
     },
     {
       "file": "tools/healthcheck/manifest_diff.py",
-      "has_selftest": false,
+      "has_selftest": true,
       "writes": [
+        "data/code_refs.json",
         "data/manifest_code_diff.json"
       ],
       "reads": [
         "data/code_refs.json",
         "data/freshness_manifest.json",
+        "data/manifest_backfill_class.json",
+        "data/policy_dead_ids.json",
         "data/timing_scores.json"
       ],
-      "n_writes": 1,
-      "n_reads": 3,
+      "n_writes": 2,
+      "n_reads": 5,
       "findings": [
         {
-          "kind": "unfalsifiable",
-          "status": "warn",
-          "reason": "无 --selftest/--self-test 且无故障注入覆盖：没人证明过它会红"
+          "kind": "tautology",
+          "status": "refuted",
+          "reason": "写读重叠来自 --selftest 夹具（临时目录写 code_refs.json 再跑 main() 断言 exit 码），生产路径只写 manifest_code_diff.json / 基线，读 code_refs + manifest，无「写后读回比自己」回路；证明可变红：--selftest 7/7，其中「新序列节点未登记」用例 exit=1",
+          "paths": [
+            "data/code_refs.json"
+          ]
         }
       ]
     },
@@ -126,18 +126,12 @@
     },
     {
       "file": "tools/healthcheck/monthly_audit.py",
-      "has_selftest": false,
+      "has_selftest": true,
       "writes": [],
       "reads": [],
       "n_writes": 0,
       "n_reads": 0,
-      "findings": [
-        {
-          "kind": "unfalsifiable",
-          "status": "warn",
-          "reason": "无 --selftest/--self-test 且无故障注入覆盖：没人证明过它会红"
-        }
-      ]
+      "findings": []
     },
     {
       "file": "tools/healthcheck/qvix_overlap_check.py",
@@ -150,63 +144,56 @@
     },
     {
       "file": "tools/healthcheck/regress_check.py",
-      "has_selftest": false,
+      "has_selftest": true,
       "writes": [],
       "reads": [],
       "n_writes": 0,
       "n_reads": 0,
-      "findings": [
-        {
-          "kind": "unfalsifiable",
-          "status": "warn",
-          "reason": "无 --selftest/--self-test 且无故障注入覆盖：没人证明过它会红"
-        }
-      ]
+      "findings": []
     },
     {
       "file": "tools/healthcheck/regress_vs_git.py",
       "has_selftest": true,
-      "writes": [],
+      "writes": [
+        "data/regress_allowlist.json"
+      ],
       "reads": [
         "data/regress_allowlist.json"
       ],
-      "n_writes": 0,
+      "n_writes": 1,
       "n_reads": 1,
-      "findings": []
+      "findings": [
+        {
+          "kind": "tautology",
+          "status": "refuted",
+          "reason": "写读重叠来自 --selftest 夹具（临时 allowlist 文件用于验证 until 到期失效与 path_prefix 匹配），生产路径只读 data/regress_allowlist.json、写 regress 报告，不写回被比对数据；证明可变红：--selftest 9/9，含「序列缩短」「值超容差」两例 fail",
+          "paths": [
+            "data/regress_allowlist.json"
+          ]
+        }
+      ]
     },
     {
       "file": "tools/healthcheck/source_used_audit.py",
-      "has_selftest": false,
+      "has_selftest": true,
       "writes": [],
       "reads": [],
       "n_writes": 0,
       "n_reads": 0,
-      "findings": [
-        {
-          "kind": "unfalsifiable",
-          "status": "warn",
-          "reason": "无 --selftest/--self-test 且无故障注入覆盖：没人证明过它会红"
-        }
-      ]
+      "findings": []
     },
     {
       "file": "tools/healthcheck/us_cpi_regress.py",
-      "has_selftest": false,
+      "has_selftest": true,
       "writes": [],
       "reads": [],
       "n_writes": 0,
       "n_reads": 0,
-      "findings": [
-        {
-          "kind": "unfalsifiable",
-          "status": "warn",
-          "reason": "无 --selftest/--self-test 且无故障注入覆盖：没人证明过它会红"
-        }
-      ]
+      "findings": []
     },
     {
       "file": "tools/healthcheck/writer_audit.py",
-      "has_selftest": false,
+      "has_selftest": true,
       "writes": [
         "data/writer_audit.json"
       ],
@@ -215,13 +202,7 @@
       ],
       "n_writes": 1,
       "n_reads": 1,
-      "findings": [
-        {
-          "kind": "unfalsifiable",
-          "status": "warn",
-          "reason": "无 --selftest/--self-test 且无故障注入覆盖：没人证明过它会红"
-        }
-      ]
+      "findings": []
     },
     {
       "file": "scripts/freshness_gate.py",
@@ -243,18 +224,12 @@
     },
     {
       "file": "scripts/monthly_consistency_check.py",
-      "has_selftest": false,
+      "has_selftest": true,
       "writes": [],
       "reads": [],
       "n_writes": 0,
       "n_reads": 0,
-      "findings": [
-        {
-          "kind": "unfalsifiable",
-          "status": "warn",
-          "reason": "无 --selftest/--self-test 且无故障注入覆盖：没人证明过它会红"
-        }
-      ]
+      "findings": []
     },
     {
       "file": "scripts/ssot_check.py",

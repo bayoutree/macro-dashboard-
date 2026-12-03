@@ -70,6 +70,26 @@ def classify_provider(primary: str) -> str:
     return "其他"
 
 
+def _selftest() -> int:
+    """来源分级自检：官方/自算/akshare封装/第三方/其他 五档 + 空值兜底。"""
+    ok = total = 0
+    cases = [
+        ("FRED DFF", "官方"), ("美国财政部 Treasury", "官方"), ("BLS 官网", "官方"),
+        ("自算：QVIX 分位", "自算"), ("DERIVE from VIX", "自算"),
+        ("akshare 宏观接口", "akshare封装"),
+        ("乐咕乐股 legulegu", "第三方"), ("东财 choice", "第三方"),
+        ("未知来源", "其他"), ("", "其他"),
+    ]
+    for raw, want in cases:
+        total += 1
+        got = classify_provider(raw)
+        good = got == want
+        ok += good
+        print(f"  [{'OK' if good else 'NG'}] {raw or '<空>'} → {got}（期望 {want}）")
+    print(f"selftest {ok}/{total}")
+    return 0 if ok == total else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="source_used 契约校验")
     ap.add_argument("--backfill", action="store_true")
@@ -135,6 +155,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        raise SystemExit(_selftest())
     try:
         raise SystemExit(main())
     except SystemExit:

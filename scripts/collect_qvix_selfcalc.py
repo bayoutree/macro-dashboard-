@@ -100,7 +100,10 @@ def spot_510050():
 
 def risk_free():
     try:
-        d = json.loads((ROOT / "data" / "indicators.json").read_text(encoding="utf-8"))
+        # [2026-12-03 修] 原路径 data/indicators.json 不存在（真源在 macro-econ-dashboard/data/），
+        # 异常被 except 吞掉 → 永远回落到硬编码 0.02，DR007 真实 1.381% 从未被用上（静默错误读取）
+        d = json.loads((ROOT / "macro-econ-dashboard" / "data" / "indicators.json")
+                       .read_text(encoding="utf-8"))
         v = (d.get("china", {}).get("policy", {}).get("monetary", {})
               .get("dr007", {}).get("value"))
         if isinstance(v, (int, float)) and 0 < v < 20:

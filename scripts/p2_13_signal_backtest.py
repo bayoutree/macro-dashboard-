@@ -18,6 +18,7 @@
   data/p2_13_backtest.json —— 全档统计+门槛逐项 PASS/FAIL+抽查留痕+数据版本
   data/p2_13_state.json —— {status: 已验证/未验证, last_run, fails[]}（页面接入口）
 """
+import sys
 import json
 import math
 import subprocess
@@ -190,6 +191,43 @@ def rank_ic(x, y):
     return float(spearmanr(x[m], y[m])[0]), int(m.sum())
 
 
+def _selftest() -> int:
+    """信号回测基元自检：expanding 分位不偷未来、预热期不出分、NW t 方向、月频判定。"""
+    import datetime as _dt
+    ok = total = 0
+
+    def case(name, got, want, tol=1e-9):
+        nonlocal ok, total
+        total += 1
+        good = (abs(got - want) <= tol) if isinstance(want, (int, float)) else got == want
+        ok += good
+        print(f"  [{'OK' if good else 'NG'}] {name}: {got}（期望 {want}）")
+
+    vals = [1, 2, 3, 4, 5]
+    sc = expanding_score(list(range(5)), vals, 1, min_periods=3)
+    case("预热期前 2 个点不出分", sc[:2], [None, None])
+    case("t=2 分位 = 100（当前最大）", sc[2], 100.0)
+    case("t=4 分位 = 100", sc[4], 100.0)
+    # 不偷未来：把 t 之后的值改成极端值，t 时点分数不变
+    vals2 = vals[:3] + [999, 999]
+    sc2 = expanding_score(list(range(5)), vals2, 1, min_periods=3)
+    case("改未来值不影响 t=2 分数（不偷未来）", sc2[2], sc[2])
+    case("direction=-1 反转", expanding_score(list(range(3)), [1, 2, 3], -1, min_periods=1)[2], 0.0)
+    d = [_dt.date(2026, m, 1) for m in (1, 2, 3, 4)]
+    case("月频日期 → True", is_monthly(d), True)
+    case("日频日期 → False", is_monthly([_dt.date(2026, 1, i) for i in (1, 2, 3, 4)]), False)
+    case("样本太短 → False", is_monthly(d[:2]), False)
+    import random
+    random.seed(0)
+    case("纯噪声 NW t 接近 0（|t|<3）", abs(newey_west_t([random.gauss(0, 1) for _ in range(60)])) < 3, True)
+    strong = [1.0 + (i % 2) * 0.001 for i in range(40)]   # 均值显著>0、方差极小
+    t_strong = newey_west_t(strong)
+    case("强正序列 NW t 显著（>5）", bool(t_strong > 5), True)
+    case("样本过短 → nan", bool(np.isnan(newey_west_t([1.0, 2.0]))), True)
+    print(f"selftest {ok}/{total}")
+    return 0 if ok == total else 1
+
+
 def main():
     comp, cov, series = load_signal_monthly()
     px = load_hs300()
@@ -347,4 +385,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        raise SystemExit(_selftest())
     main()

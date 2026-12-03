@@ -36,7 +36,10 @@ RULES = {
     "liquidity": {"critical": ["social_financing_trend"], "min_ratio": 0.6},
     "equity_bond": {"critical": ["wanda_erp"], "min_ratio": 0.6},
     "capital_flow": {"critical": ["equity_fund_position"], "min_ratio": 0.6},
-    "sentiment": {"critical": ["fear_greed_index"], "min_ratio": 0.6},
+    # critical 语义 =「缺了它这一维度就不成立」。恐贪已按 D-039 下线待恢复，
+    # 若仍列 critical 则情绪维度永久灰灯（CIO 2026-12-03：接受灰灯但不许长期灰）。
+    # 换手率是情绪维度最核心的日频指标，改为它守门。
+    "sentiment": {"critical": ["turnover_rate"], "min_ratio": 0.6},
     "micro_structure": {"critical": ["crowding_ratio"], "min_ratio": 0.6},
 }
 DEFAULT_RULE = {"critical": [], "min_ratio": 0.6}
@@ -60,7 +63,11 @@ def is_available(sub: dict) -> bool:
 def evaluate(dim_name: str, dim: dict, rule: dict | None = None) -> dict:
     rule = rule or RULES.get(dim_name, DEFAULT_RULE)
     subs = dim.get("indicators", {}) or {}
-    total = [k for k in subs]
+    # M 只数「还在维度里、还该出分」的子项：
+    #   retired（永久下线，如 new_account_opening）/ moved（已移到别的维度）不计入 M，
+    #   否则 M 被废子项撑大，覆盖率与出分下限一起失真。
+    total = [k for k in subs
+             if not subs[k].get("retired") and subs[k].get("status") != "moved"]
     avail = [k for k in total if is_available(subs[k])]
     M, N = len(total), len(avail)
     floor = math.ceil(rule["min_ratio"] * M) if M else 0
@@ -104,6 +111,8 @@ def run(apply: bool = False) -> dict:
         dim["source_used"] = r["source_used"]
         dim["score_usable"] = r["score_usable"]
         dim["score_display"] = (dim.get("score") if r["score_usable"] else "数据待恢复")
+        # 降级出分必须带覆盖标签，否则用户以为这是全量读数
+        dim["coverage_badge"] = (f"{r['coverage']} 子项" if r["level"] == "degraded" else None)
     grey = [r for r in rows if r["level"] == "grey"]
     payload = {
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),

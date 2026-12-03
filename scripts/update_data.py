@@ -3034,13 +3034,14 @@ class TimingScoreEngine:
     # ----------------------------------------------------------
     def calc_sentiment(self) -> dict:
         """
-        市场情绪维度 (v4.1)
-        指标:
-          - 恐贪指数: 权重35%
-          - 全A换手率: 权重25%
-          - 偏股基金滚动3年年化: 权重20%
-          - 新增开户数: 权重20%
-          - 融资买入占比: 参考(已移至资金面, 权重0%)
+        市场情绪维度 (v4.2, D-048/D-039)
+        指标（M=4：fear_greed 待恢复占 1 位 + 3 个可用子项，可用 3/4 出分）:
+          - 恐贪指数: offline（QVIX 断更，D-039；不许挂占位分数）
+          - 全A换手率: 权重 38.46%
+          - 偏股基金滚动3年年化: 权重 30.77%（收益指标，非纯情绪，出分时标 3/4）
+          - 涨跌家数比: 权重 30.77%（2026-12-03 新增，日频）
+          - 新增开户数: retired（孤儿+停更 67 交易日，D-040 永久下线，不计入 M）
+          - 融资买入占比: moved（已移至资金面，权重 0%，不计入 M）
         """
         logger.info("  [维度5/6] 市场情绪...")
         ak = self.init_akshare()
@@ -3052,7 +3053,8 @@ class TimingScoreEngine:
             "name": "偏股基金滚动3年年化",
             "value": fund_val or "数据待更新",
             "score": fund_score,
-            "sub_weight": 20,
+            "sub_weight": 30.77,
+            "role": "收益指标（非纯情绪），出分时与换手率/涨跌家数共同标注 3/4 覆盖",
             "bottom_threshold": "<-10%",
             "top_threshold": ">30%",
             "source": "中证偏股型基金指数 930950（csindex 官方）",
@@ -3062,22 +3064,26 @@ class TimingScoreEngine:
         # --- 恐贪指数 (P0-2: 单一真值源 feargreed_pointer.json → score) ---
         fg_score, fg_val = self._calc_fear_greed()
         if fg_val is None:
-            # 降级路径：主源缺失 / 字段为 null / 非法值 → 中性占位并显式标注，不留僵尸值
+            # D-039：QVIX 断更且自算不足以接管 → 子项下线。
+            # 不许给 50 分中性占位：那等于用「假的中性」参与加权（CIO 明确否掉）。
             indicators["fear_greed_index"] = {
                 "name": "恐贪指数",
-                "value": "数据待获取",
-                "score": 50,
-                "sub_weight": 35,
+                "value": None,
+                "score": None,
+                "sub_weight": 0,
+                "status": "offline",
+                "counted": False,
+                "display": "数据待恢复",
+                "degrade_reason": "QVIX 断更 + 自算 61 天不足以覆盖 252 日分位（D-039），子项下线",
                 "bottom_threshold": "<20",
                 "top_threshold": ">85且QVIX<14",
-                "note": "主源 data/feargreed_pointer.json 缺 score，降级中性"
             }
         else:
             indicators["fear_greed_index"] = {
                 "name": "恐贪指数",
                 "value": fg_val,
                 "score": fg_score,
-                "sub_weight": 35,
+                "sub_weight": 30.77,
                 "bottom_threshold": "<20",
                 "top_threshold": ">85且QVIX<14",
                 "source": "data/feargreed_pointer.json#score"
@@ -3089,7 +3095,7 @@ class TimingScoreEngine:
             "name": "全A换手率",
             "value": turnover_val or "数据待更新",
             "score": turnover_score,
-            "sub_weight": 25,
+            "sub_weight": 38.46,
             "bottom_threshold": "<1.5%",
             "top_threshold": ">5%"
         }
@@ -3101,7 +3107,10 @@ class TimingScoreEngine:
             "value": fb_val if fb_val is not None else "数据待更新",
             "score": fb_score,
             "sub_weight": 0,
-            "note": "【已移至资金面】",
+            "status": "moved",
+            "counted": False,
+            "moved_to": "capital_flow.margin_buying_ratio",
+            "note": "【已移至资金面】重复登记残留，不计入情绪维度 M",
             "bottom_threshold": "<7%",
             "top_threshold": ">11%",
             **{k: v for k, v in (fb_extra or {}).items()
@@ -3110,14 +3119,24 @@ class TimingScoreEngine:
 
         # --- 新增开户数 (从资金面移入) ---
         nao_score, nao_val = self._calc_new_account_opening()
+        # D-040：孤儿（全仓无写入方）+ 末点 2026-09，永久下线；不计入 M，不参与加权
         indicators["new_account_opening"] = {
             "name": "新增开户数",
-            "value": nao_val or "数据待更新",
-            "score": nao_score,
-            "sub_weight": 20,
+            "value": None,
+            "score": None,
+            "sub_weight": 0,
+            "status": "offline",
+            "retired": True,
+            "counted": False,
+            "display": "数据待恢复",
+            "degrade_reason": "D-040 永久下线：孤儿指标 + 停更 67 交易日",
+            "last_valid": {"value": nao_val, "score": nao_score},
             "bottom_threshold": "<80万",
             "top_threshold": ">200万"
         }
+
+        # --- 涨跌家数比（D-048 恢复路径，日频，最贴情绪定义） ---
+        indicators["advance_decline_ratio"] = self._calc_advance_decline()
 
         dim_score = self._weighted_score(indicators)
         signal = "极度恐惧" if dim_score < 25 else "偏恐惧" if dim_score < 40 else "中性" if dim_score < 60 else "偏贪婪" if dim_score < 75 else "极度贪婪"
@@ -3130,6 +3149,35 @@ class TimingScoreEngine:
             "signal": signal,
             "indicators": indicators
         }
+
+    def _calc_advance_decline(self) -> dict:
+        """涨跌家数比：score = 上涨/(上涨+下跌)×100（0~100，越高越贪婪）。
+        口径写死在 scripts/collect_market_breadth.py；这里只读产物，不重算，避免两套算法漂移。
+        无产物时返回 offline（不占位、不猜分）。"""
+        base = {
+            "name": "涨跌家数比",
+            "sub_weight": 30.77,
+            "bottom_threshold": "<35",
+            "top_threshold": ">65",
+            "source": "data/market_breadth.json（AKShare 乐咕市场活跃度，交易所日频）",
+        }
+        try:
+            doc = load_json("market_breadth.json") or {}
+            latest = doc.get("latest") or {}
+            score = latest.get("score")
+            if score is None:
+                raise ValueError("latest.score 为空")
+            return {
+                **base,
+                "value": f"{latest.get('ratio')}（涨{latest.get('up')}/跌{latest.get('down')}）",
+                "score": float(score),
+                "as_of": latest.get("date"),
+                "freq": "daily",
+            }
+        except Exception as e:
+            logger.warning(f"      涨跌家数比不可用（子项降级，不占位）: {e}")
+            return {**base, "value": None, "score": None, "status": "offline",
+                    "counted": False, "display": "数据待恢复"}
 
     def _calc_fund_3y(self):
         """偏股基金滚动3年年化 —— [P1-10② 2026-10-18 投资分析裁决]

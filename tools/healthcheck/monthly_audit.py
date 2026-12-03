@@ -201,8 +201,13 @@ def _is_rate_like(item):
 KNOWN_GAPS_PATH = DEFAULT_ROOT / "data" / "known_gaps.json"
 
 
+_KNOWN_GAP_CACHE: dict = {}   # 仅供 --selftest 注入夹具；正常运行为空
+
+
 def _known_gaps() -> dict:
     """id → {期次: 条目}。台账缺文件时返回空（不静默放行，只是没有豁免）。"""
+    if _KNOWN_GAP_CACHE:
+        return _KNOWN_GAP_CACHE
     try:
         doc = json.load(open(KNOWN_GAPS_PATH, encoding="utf-8"))
     except Exception:
@@ -211,6 +216,23 @@ def _known_gaps() -> dict:
     for g in doc.get("gaps", []):
         out.setdefault(g.get("id"), {})[str(g.get("period"))] = g
     return out
+
+
+def _is_offline_node(doc, hist_path):
+    """history 路径的父节点若标了 status=offline/retired/moved 或 counted=False，视为已下线。"""
+    parent = hist_path[:-len(".history")] if hist_path.endswith(".history") else hist_path
+    node = doc
+    for seg in parent.split("."):
+        if isinstance(node, dict):
+            node = node.get(seg)
+        elif isinstance(node, list) and seg.isdigit():
+            node = node[int(seg)]
+        else:
+            node = None
+            break
+    if not isinstance(node, dict):
+        return False
+    return node.get("status") in ("offline", "retired", "moved") or node.get("counted") is False
 
 
 def _period_verdict(item, last, eval_date: dt.date):
@@ -234,7 +256,10 @@ def _period_verdict(item, last, eval_date: dt.date):
     eval_idx = (eval_date.year * 12 + eval_date.month - 1) // span
 
     def period_end(idx):
-        y2, m2 = divmod(idx * span, 12)
+        # [2026-12-03 修] 原实现只取 idx*span 那一个月，季频时算成「季首月月末」
+        # （Q3 → 8-31 而不是 9-30），导致季频指标被系统性多判落后 1 个月（偏严）。
+        # 期次 = 起点月 + (span-1) 的月末。
+        y2, m2 = divmod(idx * span + (span - 1), 12)
         m2 += 1
         nxt = dt.date(y2 + (1 if m2 == 12 else 0), 1 if m2 == 12 else m2 + 1, 1)
         return nxt - dt.timedelta(days=1)
@@ -315,11 +340,17 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
 
         # 分组条目：定位"拖后腿"的子序列。否则 detail 只打印整体末点，
         # 读者会误判成 lag 配置错误（12-02 CIO 复核即如此），掩盖真实断更。
-        laggards = []
+        laggards, off_subs = [], []
         if "*" in (item.get("date_path") or ""):
             for _p in paths:
                 _h = F.deep_get(doc, _p, None)
                 if not isinstance(_h, list) or not _h:
+                    continue
+                # 已下线/已退役/已移走的子项（D-040）不再参与「拖后腿」判定：
+                # 它们不贡献分数，列出来只会把「已知下线」误读成「新断更」。
+                # 但要显式标出来，否则读者看到 STALE 却找不到原因。
+                if _is_offline_node(doc, _p):
+                    off_subs.append(_p.split(".")[-2])
                     continue
                 _seg = _p.split(".")[-2]
                 try:
@@ -350,6 +381,8 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
             detail += " · 拖后腿子序列：" + "、".join(
                 f"{seg}({fmt_key(d)}, {st}{'' if td is None else f', 落后{td}交易日'})"
                 for st, seg, d, td in laggards[:4])
+        if off_subs:
+            detail += " · 已下线子项（不计入判定）：" + "、".join(off_subs[:6])
 
         # 月频/季频以"期次口径"为准（避免期初日期表示导致系统性误报）
         pv = _period_verdict(item, last, eval_date)
@@ -365,7 +398,8 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
         elif base == "WATCH":
             st = R["WARN"]
         else:  # STALE / GAP
-            age = (eval_date - dt.date(*last)).days if last else None
+            # last 可能只有到月（date_key 对月频给 day=0）→ dt.date(y,m,0) 会 ValueError
+            age = (eval_date - dt.date(last[0], last[1] or 1, last[2] or 1)).days if last else None
             overdue = (gap is not None and gap >= 2) or (age is not None and age > 60)
             if critical or overdue:
                 st = R["FAIL"]
@@ -947,6 +981,64 @@ def git_sha(root: Path):
 
 
 # ------------------------------------------------------------------ main
+def _selftest() -> int:
+    """喂坏样自检：期次判定与 KNOWN_GAP 豁免边界（只豁免正好差一期）。"""
+    ok = total = 0
+    ev = dt.date(2026, 12, 3)
+
+    def case(name, item, last, want, kg=None):
+        nonlocal ok, total
+        total += 1
+        old = dict(_KNOWN_GAP_CACHE)
+        _KNOWN_GAP_CACHE.clear()
+        if kg:
+            _KNOWN_GAP_CACHE.update(kg)
+        try:
+            got = _period_verdict(item, last, ev)
+            code = got[0] if got else None
+            if code == want:
+                ok += 1
+                print(f"  PASS {name}（{code}）")
+            else:
+                print(f"  FAIL {name}：期望 {want} 实际 {code}")
+        finally:
+            _KNOWN_GAP_CACHE.clear()
+            _KNOWN_GAP_CACHE.update(old)
+
+    m = {"id": "t_m", "freq": "monthly", "lag_days": 0}
+    case("月频期次对齐 → PASS", m, (2026, 11, 1), R["PASS"])
+    case("落后 1 期 → WARN", m, (2026, 10, 1), R["WARN"])
+    case("落后 3 期 → FAIL", m, (2026, 8, 1), R["FAIL"])
+    case("KNOWN_GAP 正好差 1 期 → PASS", m, (2026, 10, 1), R["PASS"],
+         kg={"t_m": {"2026-11": {"upstream_period": "2025-11"}}})
+    case("KNOWN_GAP 差 2 期 → FAIL（豁免不扩散）", m, (2026, 9, 1), R["FAIL"],
+         kg={"t_m": {"2026-11": {"upstream_period": "2025-11"}}})
+    case("日频不走期次判定 → None", {"id": "t_d", "freq": "daily"}, (2026, 12, 1), None)
+    q = {"id": "t_q", "freq": "quarterly", "lag_days": 0}
+    case("季频对齐 → PASS", q, (2026, 9, 1), R["PASS"])
+    case("季频落后 2 期 → FAIL", q, (2026, 3, 1), R["FAIL"])
+
+    # 已下线子项不该被列成「拖后腿」（D-040：new_account_opening 停更两月仍被点名 → 误导）
+    def off_case(name, node, want):
+        nonlocal ok, total
+        total += 1
+        doc = {"a": {"b": node, "history": [{"date": "2026-01", "value": 1}]}}
+        got = _is_offline_node(doc, "a.b.history")
+        if got == want:
+            ok += 1
+            print(f"  PASS {name}")
+        else:
+            print(f"  FAIL {name} 期望 {want} 实得 {got}")
+
+    off_case("status=offline → 跳过", {"status": "offline"}, True)
+    off_case("status=retired → 跳过", {"status": "retired"}, True)
+    off_case("counted=False → 跳过", {"counted": False}, True)
+    off_case("status=active → 参与", {"status": "active"}, False)
+    off_case("无 status 字段 → 参与", {}, False)
+    print(f"selftest {ok}/{total}")
+    return 0 if ok == total else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description="看板月度数据健康巡检（L1 数据 / L2 发布 / L3 呈现）")
     ap.add_argument("--root", default=str(DEFAULT_ROOT), help="仓库根目录")
@@ -1019,6 +1111,8 @@ def main():
 
 if __name__ == "__main__":
     try:
+        if "--selftest" in sys.argv:
+            raise SystemExit(_selftest())
         raise SystemExit(main())
     except SystemExit:
         raise

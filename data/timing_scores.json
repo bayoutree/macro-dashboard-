@@ -23890,7 +23890,8 @@
       "degrade_reason": "全部子项可用",
       "source_used": "main",
       "score_usable": true,
-      "score_display": 47.9
+      "score_display": 47.9,
+      "coverage_badge": null
     },
     "liquidity": {
       "name": "宏观流动性",
@@ -24761,7 +24762,8 @@
       "degrade_reason": "全部子项可用",
       "source_used": "main",
       "score_usable": true,
-      "score_display": 42.2
+      "score_display": 42.2,
+      "coverage_badge": null
     },
     "equity_bond": {
       "name": "股债性价比",
@@ -66756,7 +66758,8 @@
       "degrade_reason": "全部子项可用",
       "source_used": "main",
       "score_usable": true,
-      "score_display": 29.0
+      "score_display": 29.0,
+      "coverage_badge": null
     },
     "capital_flow": {
       "name": "资金面",
@@ -101432,20 +101435,21 @@
       "degrade_reason": "全部子项可用",
       "source_used": "main",
       "score_usable": true,
-      "score_display": 72.5
+      "score_display": 72.5,
+      "coverage_badge": null
     },
     "sentiment": {
       "name": "市场情绪",
-      "score": 47.2,
+      "score": 51.5,
       "weight": 16,
-      "weighted_score": 7.55,
+      "weighted_score": 8.24,
       "signal": "中性",
       "indicators": {
         "fund_3y_annual": {
           "name": "偏股基金滚动3年年化",
           "value": "6.16%",
           "score": 50,
-          "sub_weight": 44.44,
+          "sub_weight": 30.77,
           "bottom_threshold": "<-10%",
           "top_threshold": ">30%",
           "source": "中证偏股型基金指数 930950（csindex 官方）",
@@ -102167,7 +102171,8 @@
           "source_used_origin": "backfill-2026-12-03",
           "sub_weight_before": 20,
           "renormalized_at": "2026-12-03",
-          "renormalize_note": "fear_greed(35)+new_account(20) 下线后按 20:25 重归一化"
+          "renormalize_note": "fear_greed(35)+new_account(20) 下线后按 20:25 重归一化",
+          "role": "收益指标（非纯情绪），出分时与换手率/涨跌家数共同标注 3/4 覆盖"
         },
         "fear_greed_index": {
           "name": "恐贪指数",
@@ -112585,13 +112590,14 @@
           "status": "offline",
           "display": "数据待恢复",
           "degrade_reason": "D-039：QVIX 上游断更（末点 2026-11-18），该子项为 QVIX 252 日滚动分位单因子，无独立备源；自算序列仅 61 天（需 ≥252 交易日）故不接管。按 D-040 处置：子项下线、权重归零、页面标「数据待恢复」。",
-          "last_value": 83.73
+          "last_value": 83.73,
+          "counted": false
         },
         "turnover_rate": {
           "name": "全A换手率",
           "value": "1.7%",
           "score": 45,
-          "sub_weight": 55.56,
+          "sub_weight": 38.46,
           "bottom_threshold": "<1.5%",
           "top_threshold": ">5%",
           "description": "全A换手率。高换手率意味着交投活跃但可能过热，低换手率常对应底部区域。",
@@ -127672,18 +127678,31 @@
           "counted": false,
           "display": "数据待恢复",
           "degrade_reason": "D-040 下线：孤儿指标（全仓无脚本写入）+ 末点 2026-09，落后 67 交易日；不许拿停更两个月的旧值参与情绪分",
-          "offline_at": "2026-12-03"
+          "offline_at": "2026-12-03",
+          "retired": true
+        },
+        "advance_decline_ratio": {
+          "name": "涨跌家数比",
+          "value": "1.5648（涨3081/跌1969）",
+          "score": 61.0,
+          "sub_weight": 30.77,
+          "bottom_threshold": "<35",
+          "top_threshold": ">65",
+          "source": "data/market_breadth.json（AKShare 乐咕市场活跃度，交易所日频）",
+          "as_of": "2026-12-03",
+          "freq": "daily"
         }
       },
       "degraded": true,
-      "degrade_note": "恐贪(QVIX 断更)+新增开户(孤儿停更) 双子项下线，剩余 2 项权重重归一化 44.44/55.56；覆盖 2/5 低于出分下限 → 灰灯",
-      "coverage": "2/5",
-      "degrade_level": "grey",
-      "degrade_reason": "关键子项缺失：fear_greed_index",
-      "source_used": "none",
-      "score_usable": false,
-      "score_display": "数据待恢复",
-      "sub_weight_sum": 100.0
+      "degrade_note": "M=4（fear_greed 待恢复占 1 位）：可用 3/4 → 降级出分，页面标 3/4 子项；new_account 已 retired、margin 已 moved，均不计入 M",
+      "coverage": "3/4",
+      "degrade_level": "degraded",
+      "degrade_reason": "降级出分 3/4（缺 1 项，权重已重归一化）",
+      "source_used": "degraded",
+      "score_usable": true,
+      "score_display": 51.5,
+      "sub_weight_sum": 100.0,
+      "coverage_badge": "3/4 子项"
     },
     "micro_structure": {
       "name": "微观结构",
@@ -132587,7 +132606,8 @@
       "degrade_reason": "全部子项可用",
       "source_used": "main",
       "score_usable": true,
-      "score_display": 66.0
+      "score_display": 66.0,
+      "coverage_badge": null
     },
     "_style_rotation": {
       "large_small": {
@@ -134996,10 +135016,10 @@
       "source_used": "main"
     },
     "sentiment": {
-      "coverage": "2/5",
-      "level": "grey",
-      "reason": "关键子项缺失：fear_greed_index",
-      "source_used": "none"
+      "coverage": "3/4",
+      "level": "degraded",
+      "reason": "降级出分 3/4（缺 1 项，权重已重归一化）",
+      "source_used": "degraded"
     },
     "micro_structure": {
       "coverage": "4/4",
@@ -135008,5 +135028,5 @@
       "source_used": "main"
     }
   },
-  "degrade_updated_at": "2026-12-03 13:44:39"
+  "degrade_updated_at": "2026-12-03 16:58:00"
 }

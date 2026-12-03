@@ -91,6 +91,61 @@ def yoy_series(cpi: dict, missing: list | None = None) -> dict:
     return dict(sorted(out.items()))
 
 
+def _selftest() -> int:
+    """同比自检：日历月对齐（缺月必须跳过，不许索引位移成 13 个月）。"""
+    ok = total = 0
+    raw = ("observation_date,CPIAUCSL\n"
+           "2025-09-01,300.0\n"
+           "2025-10-01,.\n"        # 上游停发（政府停摆期）→ 必须跳过
+           "2025-11-01,302.0\n"
+           "2026-09-01,311.1519\n"
+           "2026-10-01,313.0\n"
+           "2026-11-01,313.5\n")
+    cpi = _parse(raw)
+    total += 1
+    if len(cpi) == 5 and "2025-10-01" not in cpi:
+        ok += 1; print("  [OK] 缺值行被跳过（5 个有效点）")
+    else:
+        print(f"  [NG] 缺值行处理：{len(cpi)} 点")
+
+    miss = []
+    yoy = yoy_series(cpi, miss)
+    total += 1
+    if "2026-10-01" not in yoy and "2026-10" in miss:
+        ok += 1; print("  [OK] 2025-10 缺值 → 2026-10 同比不可算（进 missing）")
+    else:
+        print(f"  [NG] 2026-10 应不可算，实际 yoy={yoy.get('2026-10-01')}")
+
+    total += 1
+    want = round((311.1519 / 300.0 - 1) * 100, 4)
+    if abs(yoy.get("2026-09-01", 0) - want) < 1e-9:
+        ok += 1; print(f"  [OK] 2026-09 同比按 t-12 配对 = {want}")
+    else:
+        print(f"  [NG] 2026-09 同比 {yoy.get('2026-09-01')}（期望 {want}）")
+
+    # 造 25 个月、中间缺 2025-10 的序列：索引 shift(12) 会错位成 13 个月
+    keys = []
+    y, m = 2024, 7
+    while (y, m) <= (2026, 11):
+        if (y, m) != (2025, 10):
+            keys.append(f"{y:04d}-{m:02d}-01")
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+    long_cpi = {k: 300.0 + i for i, k in enumerate(keys)}
+    good_yoy = yoy_series(long_cpi)
+    vals = list(long_cpi.values())
+    bad = round((vals[keys.index("2026-09-01")] / vals[keys.index("2026-09-01") - 12] - 1) * 100, 4)
+    total += 1
+    if abs(good_yoy["2026-09-01"] - bad) > 1e-6:
+        ok += 1
+        print(f"  [OK] 索引位移会算成 {bad}，日历对齐 {good_yoy['2026-09-01']} → 证明不能用 shift(12)")
+    else:
+        print(f"  [NG] 两种算法结果相同（{bad}），夹具没造出缺月错位")
+    print(f"selftest {ok}/{total}")
+    return 0 if ok == total else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="us_cpi 12 个月回归")
     ap.add_argument("--months", type=int, default=12)
@@ -197,6 +252,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        raise SystemExit(_selftest())
     try:
         raise SystemExit(main())
     except SystemExit:

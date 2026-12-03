@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -110,6 +111,146 @@ def field_token(path: str) -> str:
     if segs and segs[-1] in ("value", "date"):
         segs = segs[:-1]
     return segs[-1] if segs else ""
+
+
+CLASS_FILE = os.path.join(ROOT, "data", "manifest_backfill_class.json")
+
+
+def load_classes() -> dict:
+    """读 backfill_manifest.py 的分类结果（第 5 项口径：只把带 history 的序列算数据依赖）。"""
+    try:
+        doc = json.load(open(CLASS_FILE, encoding="utf-8"))
+    except Exception:
+        return {}
+    out = {}
+    for row in doc.get("rows", []):
+        src = rel(row.get("source") or "")
+        out[(row.get("kind"), src, row.get("path") or row.get("id"))] = row.get("class")
+    return out
+
+
+_ID_INDEX = None
+
+
+def id_index() -> dict:
+    """指标 id → 出现在哪些数据文件（只收键名，深度受限）。用于判「策略引用的 id 到底有没有数据」。"""
+    global _ID_INDEX
+    if _ID_INDEX is not None:
+        return _ID_INDEX
+    idx = {}
+
+    def walk(node, src, depth=0):
+        if depth > 6:
+            return
+        if isinstance(node, dict):
+            for k, v in node.items():
+                idx.setdefault(k, set()).add(src)
+                walk(v, src, depth + 1)
+        elif isinstance(node, list):
+            for x in node[:60]:
+                walk(x, src, depth + 1)
+
+    roots = [os.path.join(ROOT, "data"), os.path.join(ROOT, "macro-econ-dashboard", "data")]
+    for d in roots:
+        if not os.path.isdir(d):
+            continue
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith(".json"):
+                continue
+            fp = os.path.join(d, fn)
+            try:
+                if os.path.getsize(fp) > 40 * 1024 * 1024:
+                    continue
+                walk(json.load(open(fp, encoding="utf-8")),
+                     os.path.relpath(fp, ROOT).replace("\\", "/"))
+            except Exception:
+                continue
+    _ID_INDEX = idx
+    return idx
+
+
+def _selftest() -> int:
+    """喂坏样自检：真序列未登记必须红，派生字段/已登记序列/死 id 台账必须不红。"""
+    import tempfile
+    import shutil
+    global ROOT, REFS, MANIFEST, OUT
+    ok = total = 0
+    base = Path(tempfile.mkdtemp())
+    try:
+        (base / "data").mkdir()
+        (base / "data" / "series.json").write_text(json.dumps({
+            "ind": {"x": {"current": 1.2, "history": [
+                {"date": "2026-09-01", "value": 1.1}, {"date": "2026-10-01", "value": 1.15},
+                {"date": "2026-11-01", "value": 1.2}]}}}), encoding="utf-8")
+        (base / "data" / "derived.json").write_text(json.dumps(
+            {"overall_score": 55, "_meta": {"updated_at": "2026-12-01"}, "state": "up"}), encoding="utf-8")
+        (base / "data" / "timing_scores.json").write_text(json.dumps(
+            {"dimensions": {"sentiment": {"score": 50}}}), encoding="utf-8")
+        (base / "data" / "freshness_manifest.json").write_text(json.dumps({"items": [
+            {"id": "sent", "file": "data/timing_scores.json", "value_path": "dimensions.sentiment.score",
+             "date_path": "dimensions.sentiment.as_of", "status": "active"}]}), encoding="utf-8")
+        old = (ROOT, REFS, MANIFEST, OUT, sys.argv)
+        ROOT = str(base)
+        # backfill_manifest.classify_item 用自己的 ROOT 判「文件是否存在」，夹具里必须一起指过去
+        import backfill_manifest as _bf
+        _bf_old = _bf.ROOT
+        _bf.ROOT = base
+        REFS = str(base / "data" / "code_refs.json")
+        MANIFEST = str(base / "data" / "freshness_manifest.json")
+        OUT = str(base / "data" / "manifest_code_diff.json")
+
+        def case(name, refs, want, dead=None):
+            nonlocal ok, total
+            total += 1
+            json.dump({"refs": refs, "scanned_files": ["scripts/x.py"], "scanned_detail": []},
+                      open(REFS, "w", encoding="utf-8"))
+            if dead is None:
+                try:
+                    os.remove(base / "data" / "policy_dead_ids.json")
+                except OSError:
+                    pass
+            else:
+                (base / "data" / "policy_dead_ids.json").write_text(json.dumps(
+                    {"items": [{"id": x} for x in dead]}), encoding="utf-8")
+            sys.argv = ["manifest_diff.py"]
+            import io
+            from contextlib import redirect_stdout
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = main()
+            if rc == want:
+                ok += 1
+                print(f"  PASS {name}（exit={rc}）")
+            else:
+                print(f"  FAIL {name}：期望 exit={want} 实际 {rc}")
+                print("    " + buf.getvalue().splitlines()[1] if len(buf.getvalue().splitlines()) > 1 else "")
+
+        def rd(src, path, line=10, cat="prod"):
+            return {"file": "scripts/x.py", "source": src, "path": path, "line": line,
+                    "kind": "read", "category": cat}
+
+        case("新序列节点未登记 → 阻断", [rd("data/series.json", "ind.x.current")], 1)
+        case("派生字段 overall_score → 不阻断", [rd("data/derived.json", "overall_score")], 0)
+        case("元数据 _meta.updated_at → 不阻断", [rd("data/derived.json", "_meta.updated_at")], 0)
+        case("读不存在的文件 → 阻断", [rd("data/none.json", "x")], 1)
+        case("死 id 未登记 → 阻断", [{"file": "scripts/x.py", "source": "<policy:P>", "path": "ghost_id",
+                                    "line": 3, "kind": "policy", "category": "prod"}], 1)
+        case("死 id 已在台账 → 不阻断", [{"file": "scripts/x.py", "source": "<policy:P>", "path": "ghost_id",
+                                      "line": 3, "kind": "policy", "category": "prod"}], 0, dead=["ghost_id"])
+        case("维度名当策略 id → 不阻断", [{"file": "scripts/x.py", "source": "<policy:P>", "path": "sentiment",
+                                       "line": 4, "kind": "policy", "category": "prod"}], 0)
+    finally:
+        try:
+            ROOT, REFS, MANIFEST, OUT, sys.argv = old
+        except NameError:
+            pass
+        try:
+            _bf.ROOT = _bf_old
+        except Exception:
+            pass
+        shutil.rmtree(base, ignore_errors=True)
+    print(f"selftest {ok}/{total}")
+    return 0 if ok == total else 1
 
 
 def main():
@@ -267,14 +408,72 @@ def main():
         dims = {"valuation", "liquidity", "equity_bond", "capital_flow", "sentiment",
                 "micro_structure", "_style_rotation"}
 
-    true_reads, meta_reads = [], []
-    for r in uncovered:
-        (meta_reads if classify_read(r) == "meta" else true_reads).append(r)
+    cls = load_classes()
+    covered_files = {rel(i["file"]) for i in items}
 
-    policy_true, policy_struct = [], []
+    # 分类结果里没有的新读取路径 → 现场按同一口径分类（backfill_manifest.classify_item），
+    # 避免「补登记完一次，明天代码动一行又冒出一批 FAIL」
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from backfill_manifest import classify_item as _classify_item
+    except Exception:
+        _classify_item = None
+
+    true_reads, meta_reads, derived_reads, broken_reads = [], [], [], []
+    for r in uncovered:
+        c = cls.get(("read", rel(r["source"]), r["path"]))
+        entry = None
+        if c is None and _classify_item is not None:
+            try:
+                cd = _classify_item({"kind": "read", "source": rel(r["source"]), "path": r["path"]})
+                c, entry = cd.get("class"), cd.get("manifest_entry")
+            except Exception:
+                c = None
+        if c == "series":
+            # 带 history 的序列：只有「节点已在 manifest 里」才算覆盖；否则就是真漏登记（阻断）
+            node = (entry or {}).get("history_path", "").replace(".history", "") or r["path"]
+            src = rel(r["source"])
+            covered = any(rel(i["file"]) == src and (
+                related(node, i.get("value_path")) or related(node, i.get("date_path"))
+                or related(node, i.get("history_path")) or related(i.get("history_path") or "", node))
+                for i in items)
+            if covered:
+                derived_reads.append({**r, "class": "series", "note": f"序列节点已登记：{node}"})
+            else:
+                true_reads.append({**r, "class": "series", "note": f"序列节点未登记：{node}"})
+        elif c == "derived":
+            # 脚本读自己刚算出来的分数/状态：没有「上游发布延迟」概念，登记进 freshness 只会造幻影
+            derived_reads.append({**r, "class": c})
+        elif c == "missing":
+            broken_reads.append({**r, "class": c, "note": "读的文件不存在（静默错误读取）"})
+        elif classify_read(r) == "meta":
+            meta_reads.append(r)
+        else:
+            true_reads.append(r)
+
+    try:
+        dead_reg = {x["id"] for x in json.load(open(os.path.join(ROOT, "data", "policy_dead_ids.json"),
+                                                   encoding="utf-8")).get("items", [])}
+    except Exception:
+        dead_reg = set()
+
+    policy_true, policy_struct, policy_sub, policy_dead = [], [], [], []
+    idx = id_index()
     for r in policy_unreg:
-        # 策略清单里混着维度名（capital_flow/liquidity/sentiment…），那是结构键不是指标
-        (policy_struct if r["id"] in dims else policy_true).append(r)
+        rid = r["id"]
+        if rid in dims:
+            # 策略清单里混着维度名（capital_flow/liquidity/sentiment…），那是结构键不是指标
+            policy_struct.append(r)
+        elif rid not in idx:
+            if rid in dead_reg:   # 已登记的死 id（台账 data/policy_dead_ids.json）→ info，待接源或删除
+                policy_sub.append({**r, "note": "已登记死 id（台账 policy_dead_ids.json），待接源/删除"})
+            else:
+                policy_dead.append({**r, "note": "代码引用的指标 id 在 data/ 里不存在（死 id）"})
+        elif idx.get(rid, set()) & covered_files:
+            policy_sub.append({**r, "files": sorted(idx.get(rid, set()))[:3],
+                               "note": "该 id 所在文件已有 manifest 条目，属子项级引用"})
+        else:
+            policy_true.append(r)
 
     gov_reads = [r for r in reads if rel(r["source"]) in GOVERNANCE | GOV_EXTRA]
 
@@ -300,7 +499,9 @@ def main():
     new_reads = [r for r in true_reads if _key_read(r) not in baseline_keys]
     new_policy = [r for r in policy_true if _key_policy(r) not in baseline_keys]
     known = len(true_reads) - len(new_reads) + len(policy_true) - len(new_policy)
-    fail_true = len(new_reads) + len(new_policy) + len(mismatch)
+    # 分类后仍必须修的两类（不受棘轮豁免）：读不存在的文件、策略引用死 id
+    fail_broken = len(broken_reads) + len(policy_dead)
+    fail_true = len(new_reads) + len(new_policy) + len(mismatch) + fail_broken
     fail_total = fail_true
 
     # ① 超过 20 条说明 manifest 覆盖度本身有问题 → 单列补登记清单
@@ -341,6 +542,10 @@ def main():
             "new_true_unregistered": len(new_reads),
             "new_true_policy": len(new_policy),
             "fail_true_total": fail_true,
+            "info_derived_reads": len(derived_reads),
+            "info_policy_sub": len(policy_sub),
+            "fail_broken_reads": len(broken_reads),
+            "fail_policy_dead": len(policy_dead),
             "info_meta_fields": len(meta_reads),
             "info_gov_registry": len(gov_reads),
             "info_policy_structure_keys": len(policy_struct),
@@ -352,6 +557,10 @@ def main():
         "fail_unregistered": uncovered,
         "fail_true_unregistered": true_reads,
         "fail_true_policy": policy_true,
+        "fail_broken_reads": broken_reads,
+        "fail_policy_dead": policy_dead,
+        "info_derived_reads": derived_reads,
+        "info_policy_sub": policy_sub,
         "info_meta_fields": meta_reads,
         "info_policy_structure_keys": policy_struct,
         "info_tool_unregistered": tool_uncovered,
@@ -368,7 +577,10 @@ def main():
     print(f"扫描 {s['scanned_files']} 个 .py；读取引用 {s['code_reads']} 条 / 文件触碰 {s['file_touches']} 条 / 策略清单 {s['policy_refs']} 条")
     print(f"  FAIL（阻断）合计 {s['fail_true_total']}：新增真指标漏登记 {s['new_true_unregistered']} + 新增策略真指标 {s['new_true_policy']} + 盯错文件 {s['fail_path_mismatch']}")
     print(f"  真指标漏登记总量 {s['fail_true_unregistered'] + s['fail_true_policy']}（其中已知欠账 {s['known_debt']} 条走补登记清单，不阻断；--strict 可强制全阻断）")
-    print(f"  已收敛为 info（不阻断）：元数据/内部字段 {s['info_meta_fields']} + 门禁自身登记表 {s['info_gov_registry']} + 策略清单里的维度名 {s['info_policy_structure_keys']}")
+    print(f"  已收敛为 info（不阻断）：元数据/内部字段 {s['info_meta_fields']} + 门禁自身登记表 {s['info_gov_registry']}"
+          f" + 策略清单里的维度名 {s['info_policy_structure_keys']}"
+          f" + 派生字段/已登记序列 {s.get('info_derived_reads', 0)}"
+          f" + 策略子项引用（所在文件已监控）{s.get('info_policy_sub', 0)}")
     if s["backfill_list_total"] > 20:
         print(f"  ⚠ 真指标漏登记 {s['backfill_list_total']} 条 > 20：manifest 覆盖度本身有问题，补登记清单见 data/manifest_backfill_list.json")
     print(f"  附：工具脚本读自身产物未登记 {s['info_tool_unregistered']} 条（不计 FAIL）；策略别名 {s['warn_policy_naming']} 条（建议统一命名）")
@@ -389,4 +601,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        sys.exit(_selftest())
     sys.exit(main())

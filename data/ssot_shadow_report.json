@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "generated_at": "2026-12-03T13:48:47+0800",
+  "generated_at": "2026-12-03T14:39:36+0800",
   "registry_version": "1.0-20261010",
   "tolerance": {
     "relative": 0.01,
@@ -227,13 +227,5 @@
         }
       ]
     }
-  ],
-  "blocking": {
-    "active": true,
-    "min_resolved_rate": 0.8,
-    "resolved_rate": 1.0,
-    "violation_chains": 0,
-    "caliber_diff_chains": [],
-    "verdict": "阻断生效"
-  }
+  ]
 }

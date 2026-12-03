@@ -128,6 +128,44 @@ def compare(baseline, candidate, tol):
     return checked, issues
 
 
+def _selftest() -> int:
+    """比对面自检：容差分类 / 缺字段 / 日期倒退 / count 严格 / 序列不缩短 / 窗口过滤。"""
+    ok = total = 0
+
+    def case(name, got, want):
+        nonlocal ok, total
+        total += 1
+        good = got == want
+        ok += good
+        print(f"  [{'OK' if good else 'NG'}] {name}: {got}(期望 {want})")
+
+    case("kind_of cpi → ratio", kind_of("us.cpi_yoy.value"), "ratio")
+    case("kind_of score → index", kind_of("timing.composite_score"), "index")
+    case("kind_of count → count", kind_of("payrolls.count"), "count")
+
+    base = {"a": {"yoy": 100.0, "count": 5, "date": "2026-09-01"},
+            "h": [{"date": "2026-01", "value": 1.0}, {"date": "2026-02", "value": 2.0}]}
+    _, iss = compare(base, {"a": {"yoy": 100.2, "count": 5, "date": "2026-09-01"},
+                            "h": base["h"]}, DEFAULT_TOL)
+    case("ratio 容差内 0.2% → 无 issue", len(iss), 0)
+    _, iss = compare(base, {"a": {"yoy": 102.0, "count": 5, "date": "2026-09-01"},
+                            "h": base["h"]}, DEFAULT_TOL)
+    case("ratio 超容差 2% → 1 issue", len(iss), 1)
+    _, iss = compare(base, {"a": {"yoy": 100.0, "count": 6, "date": "2026-09-01"},
+                            "h": base["h"]}, DEFAULT_TOL)
+    case("count 差 1 → 1 issue", [i["type"] for i in iss], ["count_diff"])
+    _, iss = compare(base, {"a": {"yoy": 100.0, "count": 5, "date": "2026-08-01"},
+                            "h": base["h"]}, DEFAULT_TOL)
+    case("日期倒退 → 1 issue", [i["type"] for i in iss], ["date_regress"])
+    _, iss = compare(base, {"a": {"yoy": 100.0, "count": 5, "date": "2026-09-01"}}, DEFAULT_TOL)
+    case("字段缺失 → missing", [i["type"] for i in iss][:1], ["missing"])
+    case("series_map 认序列（父键.日期，逐点）", sorted(series_map(base)), ["h.2026-01", "h.2026-02"])
+    case("窗口内日期 → True", within_window("2026-12", "12m"), True)
+    case("窗口外日期 → False", within_window("2019-01", "12m"), False)
+    print(f"selftest {ok}/{total}")
+    return 0 if ok == total else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--baseline", required=True)
@@ -177,4 +215,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        sys.exit(_selftest())
     sys.exit(main())

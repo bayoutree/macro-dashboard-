@@ -1,0 +1,31 @@
+{
+  "history": [
+    {
+      "date": "2026-12-03",
+      "up": 3081,
+      "down": 1969,
+      "flat": 168,
+      "ratio": 1.5648,
+      "up_share": 0.6101,
+      "score": 61.0
+    }
+  ],
+  "latest": {
+    "date": "2026-12-03",
+    "up": 3081,
+    "down": 1969,
+    "flat": 168,
+    "ratio": 1.5648,
+    "up_share": 0.6101,
+    "score": 61.0
+  },
+  "updated_at": "2026-12-03T14:09:01+08:00",
+  "source": "AKShare stock_market_activity_legu（乐咕乐股·市场活跃度，交易所日频）",
+  "caliber": {
+    "ratio": "上涨家数/下跌家数",
+    "score": "上涨/(上涨+下跌)×100",
+    "excluded": "平盘、停牌不计入分母",
+    "bottom": "<35.0",
+    "top": ">65.0"
+  }
+}

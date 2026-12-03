@@ -431,6 +431,32 @@ def subseq_status(item_id, history: list, eval_key: tuple, cal: str,
     return "STALE"
 
 
+def _is_offline_sub(doc: Any, hist_path: str) -> bool:
+    """分组条目里，子序列节点若显式标了下线，就不参与整维新鲜度判定。
+
+    依据：D-040（2026-12-03）把 new_account_opening 置 status=offline、counted=false，
+    fear_greed_index 标 offline（待恢复）。这类子项**不贡献分数**，拿它们的停更去阻断
+    整维，等于把「已知下线」变成永久红灯 —— 每天红一次，三周后没人看（CIO 裁决口径）。
+    真正的缺项信号由维度自身承载：score_usable/coverage（如 3/4）+ display「数据待恢复」，
+    以及 degrade_matrix 的 degraded 标记，都在页面上可见。
+
+    只认显式标记：status in (offline, retired, moved) 或 counted is False。
+    没有这些字段的子序列照常判定，不放过真断更。
+    """
+    parent = hist_path[:-len(".history")] if hist_path.endswith(".history") else hist_path
+    node = doc
+    for seg in parent.split("."):
+        if isinstance(node, dict):
+            node = node.get(seg)
+        elif isinstance(node, list) and seg.isdigit():
+            node = node[int(seg)]
+        else:
+            return False
+    if not isinstance(node, dict):
+        return False
+    return node.get("status") in ("offline", "retired", "moved") or node.get("counted") is False
+
+
 def compute_status(item: dict, doc: Any, eval_key: tuple, default_cal: str) -> str:
     """
     返回 FRESH / WATCH / STALE / GAP。
@@ -467,6 +493,8 @@ def compute_status(item: dict, doc: Any, eval_key: tuple, default_cal: str) -> s
         h = deep_get(doc, p, default=None)
         if not isinstance(h, list) or not h:
             continue  # 无 history 的占位子序列跳过（裁决 §5）
+        if _is_offline_sub(doc, p):
+            continue  # 已下线/已退役子项不参与判定（见 _is_offline_sub）
         found = True
         seg_name = p.split(".")[-2] if p.endswith(".history") else p.split(".")[-1]
         st = subseq_status(item["id"], h, eval_key, cal, item["freq"],
@@ -1103,6 +1131,27 @@ def _selftest() -> int:
             good_case = got == want
             ok += good_case
             print(f"  [{'OK' if good_case else 'NG'}] {name}: exit {got} 期望 {want}")
+
+        # 分组条目：已下线子项（status=offline / counted=False）不参与整维判定，
+        # 但没有下线标记的子序列必须照常判 STALE（不放过真断更）
+        g_item = {"id": "g", "freq": "daily", "calendar": "CN", "lag_days": 0,
+                  "date_path": "d.indicators.*.history",
+                  "fresh_max_trading_days": 2, "watch_max_trading_days": 5,
+                  "critical": True, "severity_on_gap": "block", "status": "active"}
+        ek = date_key("2026-12-02")
+        fresh_sub = {"history": [{"date": "2026-12-02", "value": 1.0}]}
+        dead_sub = {"history": [{"date": "2026-09-01", "value": 1.0}]}
+        doc_off = {"d": {"indicators": {"live": fresh_sub,
+                                        "dead": dict(dead_sub, status="offline", counted=False)}}}
+        doc_live = {"d": {"indicators": {"live": fresh_sub, "dead": dead_sub}}}
+        for name, got, want in [
+            ("分组·下线子项不拖累整维", compute_status(g_item, doc_off, ek, "CN"), "FRESH"),
+            ("分组·无下线标记的断更仍判 STALE", compute_status(g_item, doc_live, ek, "CN"), "STALE"),
+        ]:
+            total += 1
+            good_case = got == want
+            ok += good_case
+            print(f"  [{'OK' if good_case else 'NG'}] {name}: {got} 期望 {want}")
         print(f"selftest: {ok}/{total}")
         return 0 if ok == total else 1
     finally:

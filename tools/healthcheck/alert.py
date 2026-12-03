@@ -6,7 +6,10 @@
   分级    P0 = S 级（critical+block）指标 FAIL、心跳缺失、通道自测失败 → 当日必达
           P1 = 非 S 级 FAIL / WARN 连续 2 日 / L2-L4 层异常 → 次日汇总
           P2 = 其余 WARN、趋势类 → 周报
-  双通道  邮件（SMTP）+ 群（飞书/钉钉 webhook），任一道成功即记 delivered，双道皆失败 → 退出码 3（作业红）
+  通道    **GitHub Issue（默认，零凭证）**：仓库内自动开 issue、label 分级（alert / alert:P0）、@人；
+          同标题 open issue 已存在则追加评论，不刷屏。邮件（SMTP）/群（webhook）保留但降为**可选**通道
+          （CIO 2026-12-03 裁决：5 个凭证成本太高，改 issue 零凭证可追溯，再叠 undelivered.json 兜底）
+          任一道成功即记 delivered，全道失败 → 退出码 3（作业红）+ 写 undelivered.json
   ack     告警写入 data/health_snapshot/alerts/<date>.json，状态 pending；owner 用
           `--ack <alert_id> --by <name>` 提交 ack.json（或 workflow_dispatch 输入）
   升级    2h 未 ack：`--escalate` 扫 pending，超时则重发并标 escalated（收件人=主人，主题带 [升级]）
@@ -14,7 +17,8 @@
 
 用法：
   python3 tools/healthcheck/alert.py --plan                 # 只算分级与收件人，不发（本地/CI 预演）
-  python3 tools/healthcheck/alert.py --send                 # 实发（需 SMTP_* / ALERT_WEBHOOK 环境变量）
+  python3 tools/healthcheck/alert.py --send                 # 实发（默认 issue 通道，用 GITHUB_TOKEN）
+  python3 tools/healthcheck/alert.py --send --channel email,webhook   # 可选通道（需 SMTP_* / ALERT_WEBHOOK）
   python3 tools/healthcheck/alert.py --ack <id> --by 名字
   python3 tools/healthcheck/alert.py --escalate             # 扫 2h 未 ack
   python3 tools/healthcheck/alert.py --selftest             # 通道自测
@@ -30,6 +34,8 @@ import os
 import smtplib
 import ssl
 import sys
+import urllib.error
+import urllib.parse
 import urllib.request
 from email.message import EmailMessage
 from pathlib import Path
@@ -47,6 +53,10 @@ BUSINESS_P0 = {"timing_right", "timing_composite", "treasury_2y", "cn_m1",
                "cn_m2", "social_financing", "us_cpi", "gdp"}
 P0_HARD_CAP = 10   # P0 超过 10 条 = 分级失效，--plan 直接断言失败
 UNDELIVERED = SNAP / "undelivered.json"
+# GitHub Issue 通道（零凭证方案）：Actions 内置 GITHUB_TOKEN 即可，本地可用 GH_TOKEN
+GH_API = "https://api.github.com"
+GH_REPO = os.environ.get("GITHUB_REPOSITORY") or "bayoutree/macro-dashboard-"
+ISSUE_LABEL = "alert"
 
 
 def _now() -> dt.datetime:
@@ -172,6 +182,85 @@ def send_webhook(subject: str, body: str) -> tuple[bool, str]:
         return False, f"webhook 失败：{type(exc).__name__}: {exc}"
 
 
+def _gh_token() -> str | None:
+    return os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+
+
+def _gh(method: str, path: str, payload=None, timeout: int = 20) -> tuple[dict | list | None, str | None]:
+    """极简 GitHub REST 调用（不依赖 gh CLI / requests，Actions 与本地同构）。"""
+    tok = _gh_token()
+    if not tok:
+        return None, "无 GITHUB_TOKEN/GH_TOKEN：issue 通道需要 Actions 内置 token 或本地 GH_TOKEN"
+    req = urllib.request.Request(f"{GH_API}/repos/{GH_REPO}{path}", method=method)
+    req.add_header("Authorization", f"Bearer {tok}")
+    req.add_header("Accept", "application/vnd.github+json")
+    req.add_header("X-GitHub-Api-Version", "2022-11-28")
+    req.add_header("User-Agent", "macro-dashboard-alert")
+    data = None
+    if payload is not None:
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        req.add_header("Content-Type", "application/json")
+    try:
+        with urllib.request.urlopen(req, data=data, timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8") or "{}"), None
+    except urllib.error.HTTPError as exc:
+        detail = exc.read()[:200].decode("utf-8", "replace")
+        return None, f"HTTP {exc.code}: {detail}"
+    except Exception as exc:
+        return False, f"{type(exc).__name__}: {exc}"
+
+
+def send_issue(subject: str, body: str, sev: str = "P1", targets: list | None = None) -> tuple[bool, str]:
+    """GitHub Issue 投递：同标题 open issue 存在 → 追加评论；否则新建。label 分级 + @人。"""
+    labels = [ISSUE_LABEL, f"alert:{sev}"]
+    who = " ".join(f"@{t}" for t in (targets or []) if t)
+    text = body + (f"\n\n---\n需要关注：{who}" if who else "")
+    q = urllib.parse.quote(",".join(labels))
+    found, err = _gh("GET", f"/issues?state=open&labels={q}&per_page=100")
+    if err:
+        return False, err
+    for it in found or []:
+        if "pull_request" in it:
+            continue
+        if (it.get("title") or "").strip() == subject.strip():
+            res, err2 = _gh("POST", f"/issues/{it['number']}/comments", {"body": text})
+            return (True, f"已追加评论 #{it['number']}") if not err2 else (False, f"评论失败：{err2}")
+    res, err2 = _gh("POST", "/issues", {"title": subject, "body": text, "labels": labels})
+    if err2:
+        return False, err2
+    return True, f"已开 issue #{res.get('number')} {res.get('html_url', '')}"
+
+
+def channels_of(channel: str | None = None) -> list:
+    """通道选择：默认 issue（零凭证）；email/webhook 需显式指定或配好凭证后 auto。"""
+    raw = (channel or os.environ.get("ALERT_CHANNEL") or "issue").strip().lower()
+    if raw in ("auto", "all"):
+        ch = ["issue"]
+        if os.environ.get("SMTP_HOST") and recipients():
+            ch.append("email")
+        if os.environ.get("ALERT_WEBHOOK"):
+            ch.append("webhook")
+        return ch
+    return [c.strip() for c in raw.split(",") if c.strip()]
+
+
+def deliver(subject: str, body: str, sev: str = "P1", targets: list | None = None,
+            channel: str | None = None) -> dict:
+    """投递层（唯一出口）：返回 {通道: {ok, msg}}；调用方只看 any(ok)。"""
+    out: dict = {}
+    for ch in channels_of(channel):
+        if ch == "issue":
+            ok, msg = send_issue(subject, body, sev, targets)
+        elif ch == "email":
+            ok, msg = send_email(subject, body, recipients())
+        elif ch == "webhook":
+            ok, msg = send_webhook(subject, body)
+        else:
+            ok, msg = False, f"未知通道 {ch}（可选 issue/email/webhook/auto）"
+        out[ch] = {"ok": ok, "msg": msg}
+    return out or {"none": {"ok": False, "msg": "未选任何通道"}}
+
+
 def recipients() -> list:
     raw = os.environ.get("ALERT_TO", "")
     return [x.strip() for x in raw.split(",") if x.strip()]
@@ -199,7 +288,7 @@ def cmd_plan() -> int:
     return 0
 
 
-def cmd_send() -> int:
+def cmd_send(channel: str | None = None) -> int:
     snap = _load(SNAP / "latest.json")
     if not snap:
         print("[FAIL] 无 latest.json")
@@ -218,16 +307,15 @@ def cmd_send() -> int:
             print(f"{sev} 已发过 {aid}，跳过重复告警")
             continue
         subj, body = render(sev, items, snap["date"])
-        e_ok, e_msg = send_email(subj, body, recipients())
-        w_ok, w_msg = send_webhook(subj, body)
-        delivered = e_ok or w_ok
+        chans = deliver(subj, body, sev, [i.get("target") for i in items], channel)
+        delivered = any(v["ok"] for v in chans.values())
         rec = {"alert_id": aid, "severity": sev, "created_at": _now().strftime("%Y-%m-%d %H:%M:%S"),
                "subject": subj, "items": items, "status": "pending" if delivered else "undelivered",
-               "channels": {"email": {"ok": e_ok, "msg": e_msg},
-                            "webhook": {"ok": w_ok, "msg": w_msg}},
+               "channels": chans,
                "acked_by": None, "acked_at": None, "escalated": False}
         ledger["alerts"].append(rec)
-        print(f"{sev} {aid} email={e_ok}({e_msg}) webhook={w_ok}({w_msg})")
+        print(f"{sev} {aid} " + " ".join(f"{k}={'ok' if v['ok'] else 'FAIL'}({v['msg']})"
+                                         for k, v in chans.items()))
         if not delivered:
             sent_any_fail = True
     _dump(ledger_path, ledger)
@@ -246,8 +334,8 @@ def cmd_send() -> int:
     _dump(UNDELIVERED, und)
     if und["items"]:
         print(f"[UNDELIVERED] {len(und['items'])} 条未送达，已写 {UNDELIVERED.relative_to(ROOT)}（心跳作业会因此判红）")
-    if not recipients() and not os.environ.get("ALERT_WEBHOOK"):
-        print("[DRY-RUN] 无 SMTP/ALERT_WEBHOOK 凭证：只落台账，未实发（不视为已送达）")
+    if not any(v["ok"] for a in ledger["alerts"] for v in (a.get("channels") or {}).values()):
+        print("[DRY-RUN] 无可用通道（缺 GITHUB_TOKEN / SMTP / ALERT_WEBHOOK）：只落台账，未实发（不视为已送达）")
     return 3 if sent_any_fail else 0
 
 
@@ -267,7 +355,7 @@ def cmd_ack(aid: str, by: str) -> int:
     return 0
 
 
-def cmd_escalate() -> int:
+def cmd_escalate(channel: str | None = None) -> int:
     now = _now()
     escalated = 0
     for p in sorted(ALERTS.glob("*.json")):
@@ -286,39 +374,37 @@ def cmd_escalate() -> int:
                 continue
             subj = "[升级]" + a["subject"]
             body = a["subject"] + f"\n\n已超 {ESCALATE_AFTER_H:.0f}h 未 ack（alert_id={a['alert_id']}），升级给主人。"
-            e_ok, e_msg = send_email(subj, body, recipients())
-            w_ok, w_msg = send_webhook(subj, body)
+            chans = deliver(subj, body, "P0", None, channel)
             a["escalated"] = True
             a["escalated_at"] = now.strftime("%Y-%m-%d %H:%M:%S")
-            a["escalation_channels"] = {"email": {"ok": e_ok, "msg": e_msg},
-                                        "webhook": {"ok": w_ok, "msg": w_msg}}
+            a["escalation_channels"] = chans
             dirty = True
             escalated += 1
-            print(f"[升级] {a['alert_id']} email={e_ok} webhook={w_ok}")
+            print(f"[升级] {a['alert_id']} " + " ".join(f"{k}={'ok' if v['ok'] else 'FAIL'}" for k, v in chans.items()))
         if dirty:
             _dump(p, led)
     print(f"升级完成：{escalated} 条")
     return 0
 
 
-def cmd_selftest() -> int:
+def cmd_selftest(channel: str | None = None) -> int:
     ts = _now().strftime("%Y-%m-%d %H:%M:%S")
     subj = f"【通道自测】看板告警链路 {ts}"
     body = "这是一条通道自测消息。收到即说明该通道可用；未收到请检查凭证与收件人。"
-    e_ok, e_msg = send_email(subj, body, recipients())
-    w_ok, w_msg = send_webhook(subj, body)
-    rec = {"tested_at": ts, "email": {"ok": e_ok, "msg": e_msg},
-           "webhook": {"ok": w_ok, "msg": w_msg},
-           "both_ok": e_ok and w_ok}
+    chans = deliver(subj, body, "P2", None, channel)
+    ok_all = [v["ok"] for v in chans.values()]
+    rec = {"tested_at": ts, "channel_arg": channel or os.environ.get("ALERT_CHANNEL") or "issue",
+           "channels": chans, "all_ok": all(ok_all) and bool(ok_all),
+           "any_ok": any(ok_all)}
     _dump(SELFTEST_FILE, rec)
     print(json.dumps(rec, ensure_ascii=False, indent=2))
-    if not (e_ok or w_ok):
-        print("[FAIL] 双通道均不可用 → 按 P0 处置（告警到不了人）")
+    if not rec["any_ok"]:
+        print("[FAIL] 所有通道均不可用 → 按 P0 处置（告警到不了人）")
         return 3
-    if not (e_ok and w_ok):
-        print("[WARN] 仅单通道可用，另一通道需修")
+    if not rec["all_ok"]:
+        print("[WARN] 部分通道不可用，需修")
         return 0
-    print("[OK] 双通道均通")
+    print("[OK] 通道均通")
     return 0
 
 
@@ -331,15 +417,17 @@ def main() -> int:
     g.add_argument("--selftest", action="store_true")
     g.add_argument("--ack", default=None, help="alert_id")
     ap.add_argument("--by", default=None, help="ack 人")
+    ap.add_argument("--channel", default=None,
+                    help="投递通道：issue（默认，零凭证）/ email / webhook / auto（有凭证就都发）/ 逗号组合")
     args = ap.parse_args()
     if args.plan:
         return cmd_plan()
     if args.send:
-        return cmd_send()
+        return cmd_send(args.channel)
     if args.escalate:
-        return cmd_escalate()
+        return cmd_escalate(args.channel)
     if args.selftest:
-        return cmd_selftest()
+        return cmd_selftest(args.channel)
     if args.ack:
         if not args.by:
             print("[FAIL] --ack 需同时给 --by")

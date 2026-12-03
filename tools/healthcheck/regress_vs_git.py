@@ -143,8 +143,37 @@ def selftest() -> int:
         good = got == want
         ok += good
         print(f"  [{'OK' if good else 'NG'}] {name}: {got}(期望 {want})")
-    print(f"selftest: {ok}/{len(cases)}")
-    return 0 if ok == len(cases) else 1
+    # ---- 有意变更台账（allowlist）：到期自动失效 + file/path_prefix 精确匹配 ----
+    import tempfile
+    global ALLOW_PATH
+    old_allow = ALLOW_PATH
+    tmp = tempfile.mkdtemp()
+    ALLOW_PATH = os.path.join(tmp, "allow.json")
+    today = dt.date.today()
+    json.dump({"allowed": [
+        {"file": "data/x.json", "path_prefix": "a.history", "reason": "有效",
+         "until": (today + dt.timedelta(days=3)).isoformat()},
+        {"file": "data/x.json", "path_prefix": "a.value", "reason": "已过期",
+         "until": (today - dt.timedelta(days=1)).isoformat()},
+        {"file": "data/z.json", "path_prefix": "", "reason": "无到期日（整文件放行）"},
+    ]}, open(ALLOW_PATH, "w", encoding="utf-8"))
+    allow = _allow()
+    allow_cases = [
+        ("未到期条目保留", any(a.get("reason") == "有效" for a in allow), True),
+        ("无 until 条目保留", any(a.get("reason") == "无到期日（整文件放行）" for a in allow), True),
+        ("已到期条目自动失效", any(a.get("reason") == "已过期" for a in allow), False),
+        ("file+path_prefix 命中", bool(_intended("data/x.json", {"path": "a.history.0.value"}, allow)), True),
+        ("file 不同不命中", bool(_intended("data/y.json", {"path": "a.history.0.value"}, allow)), False),
+        ("前缀不匹配不命中", bool(_intended("data/x.json", {"path": "b.history.0.value"}, allow)), False),
+    ]
+    for name, got, want in allow_cases:
+        good = got == want
+        ok += good
+        print(f"  [{'OK' if good else 'NG'}] {name}: {got}(期望 {want})")
+    ALLOW_PATH = old_allow
+    total = len(cases) + len(allow_cases)
+    print(f"selftest: {ok}/{total}")
+    return 0 if ok == total else 1
 
 
 def main() -> int:

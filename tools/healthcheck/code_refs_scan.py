@@ -87,10 +87,47 @@ def is_data_source(s: str) -> bool:
     return s.endswith(".json") and ("/data/" in s or s.startswith("data/"))
 
 
+def div_tail(node):
+    """取 `A / "b" / "c" / "x.json"` 整条 Div 链的常量尾，遇到非常量（DATA_DIR 之类）即停。
+
+    只取 node.right 会丢掉中间段：`ROOT.parent / "macro-econ-dashboard" / "data" / "x.json"`
+    会被误判成 `data/x.json`，凭空制造「文件不存在」的假 FAIL。
+    """
+    segs, cur = [], node
+    while isinstance(cur, ast.BinOp) and isinstance(cur.op, ast.Div):
+        c = const_str(cur.right)
+        if c is None:
+            break
+        segs.insert(0, c)
+        cur = cur.left
+    return "/".join(segs)
+
+
+def data_path_of(tail: str, keep_missing: bool = False):
+    """把常量路径尾落成仓库相对路径。
+
+    裸文件名（"indicators.json"）在仓库里有两个候选位置，只认**真实存在**的那个；
+    keep_missing=True 时都不存在也退回 data/<name>（Div 分支沿用旧行为，避免本次改动
+    顺带改变「哪些读取被记账」，那会一次性打开一批新的未登记项）。
+    """
+    tail = norm_source(tail)
+    if "/" in tail:
+        return tail
+    for alt in ("data/" + tail, "macro-econ-dashboard/data/" + tail):
+        if os.path.exists(os.path.join(ROOT, alt)):
+            return alt
+    return ("data/" + tail) if keep_missing else None
+
+
 def const_str(node):
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
         return node.value
     return None
+
+
+def _src(tail: str):
+    p = data_path_of(tail)
+    return (p, "") if p else None
 
 
 def scan_file(path: str):
@@ -122,9 +159,9 @@ def scan_file(path: str):
             v = st.value
             cand = None
             if isinstance(v, ast.BinOp) and isinstance(v.op, ast.Div):
-                r = const_str(v.right)
-                if r and r.endswith(".json"):
-                    cand = norm_source("data/" + r)
+                tail = div_tail(v)
+                if tail.endswith(".json"):
+                    cand = data_path_of(tail, keep_missing=True)
             elif isinstance(v, ast.Call):
                 # os.path.join(PROJECT_ROOT, "data", "indicators.json") —— 取尾部连续常量拼成相对路径
                 consts = [const_str(a) for a in v.args]
@@ -205,12 +242,10 @@ def scan_file(path: str):
                 return (base[0], f"{base[1]}.{node.attr}" if base[1] else node.attr)
             return None
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
-            r = const_str(node.right)
-            if r and r.endswith(".json"):
-                return (norm_source("data/" + r), "")
-            l = const_str(node.left)
-            if l and l.endswith(".json"):
-                return (norm_source(l), "")
+            # 整条 Div 链取常量尾（见 div_tail 说明）
+            tail = div_tail(node)
+            if tail.endswith(".json"):
+                return (data_path_of(tail, keep_missing=True), "")
             return None
         if isinstance(node, ast.BoolOp):  # (x or {}).get(...)
             for v in node.values:
@@ -349,7 +384,11 @@ def scan_file(path: str):
         v = node.value.strip()
         if not v.endswith(".json"):
             continue
-        cand = norm_source(v if ("/" in v) else "data/" + v)
+        # 裸文件名（"indicators.json"）在 data/ 与 macro-econ-dashboard/data/ 两处都有候选，
+        # 只认真实存在的那个，都不存在就丢弃 —— 否则凭空造出 data/indicators.json 这种假 FAIL
+        cand = norm_source(v) if "/" in v else data_path_of(v)
+        if not cand:
+            continue
         if cand.startswith("data/") and rel.startswith("macro-econ-dashboard/"):
             cand = "macro-econ-dashboard/" + cand
         if not is_data_source(cand):
@@ -365,7 +404,65 @@ def scan_file(path: str):
     return refs, writes
 
 
+def _selftest() -> int:
+    """喂坏样自检：证明扫描器会红，也证明它不再凭空造「文件不存在」。"""
+    ok = fail = 0
+
+    def chk(name, cond, extra=""):
+        nonlocal ok, fail
+        if cond:
+            ok += 1
+            print(f"  PASS {name}")
+        else:
+            fail += 1
+            print(f"  FAIL {name} {extra}")
+
+    # 1-2 整条 Div 链取常量尾
+    t = ast.parse('A = ROOT.parent / "macro-econ-dashboard" / "data" / "indicators.json"')
+    chk("div_tail 多段", div_tail(t.body[0].value) == "macro-econ-dashboard/data/indicators.json",
+        div_tail(t.body[0].value))
+    t = ast.parse('B = DATA / "us_macro.json"')
+    chk("div_tail 单段", div_tail(t.body[0].value) == "us_macro.json", div_tail(t.body[0].value))
+
+    # 3-5 裸文件名落盘：只认真实存在的候选
+    chk("裸名→macro-econ-dashboard", data_path_of("indicators.json") == "macro-econ-dashboard/data/indicators.json",
+        data_path_of("indicators.json"))
+    chk("裸名→data", data_path_of("us_macro.json") == "data/us_macro.json", data_path_of("us_macro.json"))
+    chk("裸名不存在时按旧口径落 data/", data_path_of("no_such_zzz.json", keep_missing=True) == "data/no_such_zzz.json")
+    chk("裸名不存在时严格口径丢弃", data_path_of("no_such_zzz.json") is None)
+
+    # 6-8 端到端：真跑一遍 scan_file
+    fx = os.path.join(ROOT, "_selftest_refs_tmp.py")
+    src = (
+        "import json\n"
+        "from pathlib import Path\n"
+        "DATA = Path(\"data\")\n"
+        "A = DATA.parent / \"macro-econ-dashboard\" / \"data\" / \"indicators.json\"\n"
+        "FREQUENCY_POLICY = {\"daily\": [\"dr007\"]}\n"
+        "def run():\n"
+        "    a = json.loads(A.read_text())\n"
+        "    b = json.loads((DATA / \"us_macro.json\").read_text())\n"
+        "    return a, b, open(\"no_such_file_zzz.json\").read()\n"
+    )
+    try:
+        open(fx, "w", encoding="utf-8").write(src)
+        refs, _w = scan_file(fx)
+        srcs = {r["source"] for r in refs}
+        chk("端到端 宏路径正确", "macro-econ-dashboard/data/indicators.json" in srcs, sorted(srcs))
+        chk("端到端 无假 data/indicators.json", "data/indicators.json" not in srcs, sorted(srcs))
+        chk("端到端 无假缺失文件", "data/no_such_file_zzz.json" not in srcs, sorted(srcs))
+        chk("端到端 策略 id 捕获", any(r["kind"] == "policy" and r["path"] == "dr007" for r in refs))
+    finally:
+        if os.path.exists(fx):
+            os.remove(fx)
+
+    print(f"[code-refs-scan] selftest {ok}/{ok + fail}")
+    return 0 if fail == 0 else 1
+
+
 def main():
+    if "--selftest" in sys.argv or "--self-test" in sys.argv:
+        return _selftest()
     pairs = discover_files()
     files = [p for p, _ in pairs]
     cat_of = {os.path.relpath(p, ROOT).replace("\\", "/"): c for p, c in pairs}

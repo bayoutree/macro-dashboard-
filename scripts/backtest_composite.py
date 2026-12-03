@@ -14,6 +14,7 @@
   主序列输出 含/不含待定组 两版，方向表附报告待投资分析复核
 - 频率：月末采样（月线级执行口径）
 """
+import sys
 import json
 import math
 from pathlib import Path
@@ -67,6 +68,27 @@ def percentile_scores(values, direction):
 
 def month_key(d):
     return d[:7]
+
+
+def _selftest() -> int:
+    """分位打分自检：并列值取平均秩、方向反转、边界（n=1 / 全同值）。"""
+    ok = total = 0
+
+    def case(name, got, want):
+        nonlocal ok, total
+        total += 1
+        good = got == want
+        ok += good
+        print(f"  [{'OK' if good else 'NG'}] {name}: {got}（期望 {want}）")
+
+    case("单调递增 → 0..100", percentile_scores([1, 2, 3], 1), [0.0, 50.0, 100.0])
+    case("direction=-1 反转", percentile_scores([1, 2, 3], -1), [100.0, 50.0, 0.0])
+    case("并列值取平均秩", percentile_scores([1, 2, 2, 3], 1), [0.0, 50.0, 50.0, 100.0])
+    case("n=1 → 50", percentile_scores([7], 1), [50.0])
+    case("全同值 → 全 50", percentile_scores([5, 5, 5], 1), [50.0, 50.0, 50.0])
+    case("month_key 取年月", month_key("2026-12-03"), "2026-12")
+    print(f"selftest {ok}/{total}")
+    return 0 if ok == total else 1
 
 
 def main():
@@ -173,4 +195,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        raise SystemExit(_selftest())
     main()

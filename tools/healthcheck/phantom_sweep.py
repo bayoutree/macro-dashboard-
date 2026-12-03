@@ -62,6 +62,18 @@ ACK = {
                   "data/ssot_shadow_report.json、只读 registry+数据文件；"
                   "证明可变红：--selftest 端到端夹具 2% 差异 → exit 1",
     },
+    "tools/healthcheck/manifest_diff.py": {
+        "kind": "tautology", "status": "refuted",
+        "reason": "写读重叠来自 --selftest 夹具（临时目录写 code_refs.json 再跑 main() 断言 exit 码），"
+                  "生产路径只写 manifest_code_diff.json / 基线，读 code_refs + manifest，无「写后读回比自己」回路；"
+                  "证明可变红：--selftest 7/7，其中「新序列节点未登记」用例 exit=1",
+    },
+    "tools/healthcheck/regress_vs_git.py": {
+        "kind": "tautology", "status": "refuted",
+        "reason": "写读重叠来自 --selftest 夹具（临时 allowlist 文件用于验证 until 到期失效与 path_prefix 匹配），"
+                  "生产路径只读 data/regress_allowlist.json、写 regress 报告，不写回被比对数据；"
+                  "证明可变红：--selftest 9/9，含「序列缩短」「值超容差」两例 fail",
+    },
     "scripts/ssot_check.py": {
         "kind": "tautology",
         "status": "mitigated",
