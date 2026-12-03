@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "update_time": "2026-12-02T13:41:30+08:00",
-    "data_freshness_score": 79,
+    "update_time": "2026-12-03T22:44:05+08:00",
+    "data_freshness_score": 78,
     "assessment_date": "2026-11-11",
     "version": "3.0",
     "next_assessment_date": "2026-12-11",
@@ -35,23 +35,23 @@
     "data_cutoff_date": "2026-11-11",
     "freshness_detail": {
       "method": "min(layer.score); layer.score = max(0, 100 - days_since(last_updated)); 自然日线性衰减（P0-1 修复 2026-11-01，scripts/freshness_score.py 单一真值）",
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "layers": {
         "layer_0_debt_cycle": {
           "last_updated": "2026-11-11",
-          "score": 79
+          "score": 78
         },
         "layer_1_kondratieff": {
           "last_updated": "2026-11-11",
-          "score": 79
+          "score": 78
         },
         "layer_2_perez": {
           "last_updated": "2026-11-11",
-          "score": 79
+          "score": 78
         },
         "layer_3_rate_regime": {
           "last_updated": "2026-11-11",
-          "score": 79
+          "score": 78
         }
       },
       "excluded_no_date": [
@@ -4165,7 +4165,7 @@
               "frequency": "daily"
             },
             "description": "市场隐含的长期通胀预期，锚定央行利率路径",
-            "last_updated": "2026-12-02",
+            "last_updated": "2026-12-03",
             "frequency": "daily",
             "history": [
               {
@@ -5479,10 +5479,14 @@
               {
                 "date": "2026-10-01",
                 "value": 2.27
+              },
+              {
+                "date": "2026-11-01",
+                "value": 2.17
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 2.27
+            "current": 2.17
           },
           "real_rate_forward": {
             "name": "远期实际利率(1Y5Y)",
@@ -6283,7 +6287,7 @@
               "frequency": "daily"
             },
             "description": "1年后开始的5年期远期实际利率，反映市场对长期中性利率的预期",
-            "last_updated": "2026-12-02",
+            "last_updated": "2026-12-03",
             "frequency": "daily",
             "history": [
               {
@@ -18217,10 +18221,14 @@
               {
                 "date": "2026-11-30",
                 "value": 2.78
+              },
+              {
+                "date": "2026-12-01",
+                "value": 2.88
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 2.78
+            "current": 2.88
           },
           "term_premium": {
             "name": "期限溢价(10Y)",
@@ -19021,7 +19029,7 @@
               "frequency": "daily"
             },
             "description": "长债相对于短债的额外补偿，上升=市场要求更高风险补偿",
-            "last_updated": "2026-12-02",
+            "last_updated": "2026-12-03",
             "frequency": "daily",
             "history": [
               {
@@ -31848,7 +31856,7 @@
               "frequency": "daily"
             },
             "description": "倒挂→正常化信号，当前已从深度倒挂恢复正斜率",
-            "last_updated": "2026-12-02",
+            "last_updated": "2026-12-03",
             "frequency": "daily",
             "history": [
               {
@@ -43782,14 +43790,22 @@
               {
                 "date": "2026-11-30",
                 "value": 0.19
+              },
+              {
+                "date": "2026-12-01",
+                "value": 0.22
+              },
+              {
+                "date": "2026-12-02",
+                "value": 0.21
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 0.19
+            "current": 0.21
           },
           "credit_spread_ig": {
             "name": "投资级信用利差",
-            "source": "FRED BAMLC0A0CM（ICE BofA 美国投资级企业债 OAS，%）",
+            "source": "FRED BAMLC0A0CM",
             "us": {
               "current": 0.85,
               "unit": "%",
@@ -44610,7 +44626,7 @@
               "frequency": "daily"
             },
             "description": "ICE BofA 美国投资级企业债 OAS（FRED BAMLC0A0CM），<1% 表示信用环境宽松；2026-09-03 前为错值已按 FRED 重写（见 D-051）",
-            "last_updated": "2026-12-02",
+            "last_updated": "2026-12-03",
             "frequency": "daily",
             "history": [
               {
@@ -47840,11 +47856,15 @@
               {
                 "date": "2026-11-30",
                 "value": 0.96
+              },
+              {
+                "date": "2026-12-01",
+                "value": 0.95
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
             "unit": "%",
-            "current": 0.96,
+            "current": 0.95,
             "repair": {
               "date": "2026-12-03",
               "by": "D-051",
@@ -47853,10 +47873,9 @@
               "guard": "新增 history 相邻点突变>50% 门禁（history_jump_gate.py）"
             },
             "unit_check": {
-              "rule": "0<x<20 (%)",
+              "rule": "0<x<=20 (%)",
               "status": "pass",
-              "max": 2.5,
-              "min": 0.73
+              "checked_at": "2026-12-03"
             }
           },
           "realized_volatility": {
@@ -48678,7 +48697,7 @@
               "frequency": "daily"
             },
             "description": "市场波动率，低波环境=风险偏好稳定",
-            "last_updated": "2026-12-02",
+            "last_updated": "2026-12-03",
             "frequency": "daily",
             "history": [
               {
@@ -49708,10 +49727,18 @@
               {
                 "date": "2026-12-01",
                 "value": 32.09
+              },
+              {
+                "date": "2026-12-02",
+                "value": 32.23
+              },
+              {
+                "date": "2026-12-03",
+                "value": 32.19
               }
             ],
             "source_url": "https://www.cboe.com/",
-            "current": 32.09
+            "current": 32.19
           },
           "cn_real_rate": {
             "name": "实际利率(1Y存款-CPI)",
@@ -51616,7 +51643,7 @@
             "source": "BLS/FRED",
             "unit": "%",
             "current": 4.1,
-            "last_updated": "2026-12-02",
+            "last_updated": "2026-12-03",
             "history": [
               {
                 "date": "2015-01-01",
@@ -55143,7 +55170,7 @@
           },
           "as_of": "2025",
           "last_updated": "2025-12-31",
-          "last_updated_raw": "2025-01-01",
+          "last_updated_raw": "2019",
           "last_updated_from": "history_tail"
         },
         {
@@ -55266,15 +55293,15 @@
             "match": "verified",
             "note": "[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；已按 ECICOMP 真源重建为 ECI 同比 5 年均值。"
           },
-          "last_updated": "2026-07-01",
-          "last_updated_raw": "2026-07-01",
+          "last_updated": "2024",
+          "last_updated_raw": "2024",
           "last_updated_from": "history_tail",
           "decimals": 2
         },
         {
           "name": "10Y实际利率(TIPS)",
           "layer": "forward_looking",
-          "current_value": 2.78,
+          "current_value": 2.88,
           "unit": "%",
           "threshold": "> 1.5%",
           "threshold_type": "greater_than",
@@ -55283,7 +55310,7 @@
           "status_label": "突破阈值",
           "is_breached": true,
           "frequency": "daily",
-          "as_of": "2026-11-30",
+          "as_of": "2026-12-01",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED DFII10（10Y TIPS 实际收益率，%）",
           "caliber_note": "[D-051] 原名「5Y-5Y远期实际利率」与序列不符：该序列是 FRED DFII10（10Y TIPS 实际收益率，2015-01 起日频），5Y5Y 远期实际利率需 5Y/10Y 双点 TIPS 拆分，本仓无该数据源。按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。",
@@ -55296,8 +55323,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-11-30",
-          "last_updated_raw": "2026-11-30",
+          "last_updated": "2026-12-01",
+          "last_updated_raw": "2026-12-01",
           "last_updated_from": "history_tail"
         },
         {
@@ -55332,16 +55359,16 @@
         {
           "name": "30Y盈亏平衡通胀",
           "layer": "forward_looking",
-          "current_value": 2.27,
+          "current_value": 2.17,
           "unit": "%",
           "threshold": "> 2.5%",
           "threshold_type": "greater_than",
           "threshold_value": 2.5,
-          "status": "yellow",
-          "status_label": "接近阈值",
+          "status": "green",
+          "status_label": "安全",
           "is_breached": false,
           "frequency": "monthly",
-          "as_of": "2026-10-01",
+          "as_of": "2026-11-01",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED T30YIE（30Y 盈亏平衡通胀率，%）",
           "caliber_note": "阈值 >2.5% 与序列同为 % 口径",
@@ -55354,23 +55381,23 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-10-01",
-          "last_updated_raw": "2026-10-01",
+          "last_updated": "2026-11-01",
+          "last_updated_raw": "2026-11-01",
           "last_updated_from": "history_tail"
         },
         {
           "name": "高收益债利差",
           "layer": "market_based",
-          "current_value": 3.6,
+          "current_value": 3.51,
           "unit": "%",
           "threshold": "> 4%",
           "threshold_type": "greater_than",
           "threshold_value": 4.0,
-          "status": "yellow",
-          "status_label": "接近阈值",
+          "status": "green",
+          "status_label": "安全",
           "is_breached": false,
           "frequency": "daily",
-          "as_of": "2026-11-30",
+          "as_of": "2026-12-01",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
           "caliber_note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）",
@@ -55383,8 +55410,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-11-30",
-          "last_updated_raw": "2026-11-30",
+          "last_updated": "2026-12-01",
+          "last_updated_raw": "2026-12-01",
           "last_updated_from": "history_tail",
           "decimals": 2
         },
@@ -58630,7 +58657,7 @@
       "forward_looking_breached": 2,
       "market_based_breached": 0,
       "overall_assessment": "高利率时代",
-      "assessment_detail": "9个指标中5个已突破阈值（3个结构性+2个前瞻+0个市场），2个处于观察区间（30Y盈亏平衡通胀、高收益债利差）。突破项：美国利息/财政收入、ECI 5年均值、10Y实际利率(TIPS)、ACM期限溢价、核心PCE。（计数与状态由 G23 单源派生自动重算，不再手写）",
+      "assessment_detail": "9个指标中5个已突破阈值（3个结构性+2个前瞻+0个市场），0个处于观察区间。突破项：美国利息/财政收入、ECI 5年均值、10Y实际利率(TIPS)、ACM期限溢价、核心PCE。（计数与状态由 G23 单源派生自动重算，不再手写）",
       "implication_for_portfolio": "长久期资产持续承压，浮动利率和短久期策略更优；硬资产受益于通胀中枢上移；高股息优于成长股。",
       "scenario_table": [
         {

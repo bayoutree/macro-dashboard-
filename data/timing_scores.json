@@ -2517,7 +2517,7 @@
         },
         "break_net_rate": {
           "name": "破净率",
-          "value": 11.35,
+          "value": 11.31,
           "unit": "%",
           "score": 25,
           "sub_weight": 25,
@@ -23740,14 +23740,20 @@
             {
               "date": "2026-12-01",
               "value": 11.35
+            },
+            {
+              "date": "2026-12-02",
+              "value": 11.31
             }
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
             "synced_at": "2026-12-03"
           },
-          "last_updated": "2026-12-01",
-          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频"
+          "last_updated": "2026-12-02",
+          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
+          "data_source": "sina",
+          "collect_time": "2026-12-03T14:46:05"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -25808,7 +25814,7 @@
         },
         "dividend_bond_spread_red": {
           "name": "股息率利差（上证A股 − 10Y国债）",
-          "value": 1.2574,
+          "value": 1.2622,
           "score": 20,
           "sub_weight": 20,
           "bottom_threshold": ">3%",
@@ -46126,13 +46132,21 @@
             {
               "date": "2026-12-01",
               "value": 1.2574
+            },
+            {
+              "date": "2026-12-02",
+              "value": 1.2591
+            },
+            {
+              "date": "2026-12-03",
+              "value": 1.2622
             }
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
             "synced_at": "2026-12-03"
           },
-          "last_updated": "2026-12-01",
+          "last_updated": "2026-12-03",
           "unit": "%",
           "caliber": "上证A股股息率（非全A）− 中债10年期国债到期收益率；日频",
           "caliber_corrected": true,
@@ -46140,7 +46154,7 @@
         },
         "dividend_bond_spread_hs300": {
           "name": "股息率利差（上证A股 − 10Y国债）",
-          "value": 1.2574,
+          "value": 1.2622,
           "score": 50,
           "sub_weight": 20,
           "bottom_threshold": ">3%",
@@ -66458,13 +66472,21 @@
             {
               "date": "2026-12-01",
               "value": 1.2574
+            },
+            {
+              "date": "2026-12-02",
+              "value": 1.2591
+            },
+            {
+              "date": "2026-12-03",
+              "value": 1.2622
             }
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
             "synced_at": "2026-12-03"
           },
-          "last_updated": "2026-12-01",
+          "last_updated": "2026-12-03",
           "unit": "%",
           "caliber": "上证A股股息率（非全A）− 中债10年期国债到期收益率；日频",
           "caliber_corrected": true,
@@ -127712,9 +127734,9 @@
       "indicators": {
         "crowding_ratio": {
           "name": "交易拥挤度(前5%占比)",
-          "value": "48.56%",
+          "value": "45.42%",
           "percentile": "98.3%",
-          "score": 70,
+          "score": 55,
           "sub_weight": 40,
           "bottom_threshold": "从极端回落至40%以下",
           "top_threshold": ">48%",
@@ -127749,19 +127771,21 @@
               "value": 45.59
             },
             {
-              "date": "2026-12-02",
-              "value": 48.56
+              "date": "2026-12-03",
+              "value": 45.42
             }
           ],
           "_history_meta": {
             "source": "inherited external history (1 pts)",
             "inherited_at": "2026-10-17"
-          }
+          },
+          "data_source": "sina",
+          "collect_time": "2026-12-03T14:46:05"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
-          "value": 1176.3,
-          "score": 55,
+          "value": "HHI=1176@2026-12-02（派生）",
+          "score": 57,
           "sub_weight": 35,
           "bottom_threshold": "前三行业<25%",
           "top_threshold": "前三行业>40%",
@@ -128768,8 +128792,8 @@
         },
         "concentration_trend": {
           "name": "交易集中度趋势",
-          "value": "+26.0%｜加速集中",
-          "score": 75,
+          "value": "集中(+26.0%@2026-12-02)",
+          "score": 60,
           "sub_weight": 25,
           "bottom_signal": "从集中到分散",
           "top_signal": "加速集中",
@@ -129696,7 +129720,9 @@
             "source": "sw_l1_industry_turnover_20w_momentum (申万HHI 20周动量)",
             "restored_at": "2026-10-14",
             "original_count": 228
-          }
+          },
+          "data_source": "derived_from_hhi",
+          "collect_time": "2026-12-03T14:46:05"
         },
         "csi1000_hs300_ratio": {
           "name": "中证1000/沪深300比值",
@@ -132589,15 +132615,17 @@
               "value": 1.6426
             },
             {
-              "date": "2026-12-02",
-              "value": 1.5176
+              "date": "2026-12-03",
+              "value": 1.5556
             }
           ],
           "_history_meta": {
             "source": "baseline history: CSI1000/HS300 ratio weekly",
             "restored_from": "18b49566b5",
             "restored_at": "2026-09-26"
-          }
+          },
+          "data_source": "index_daily_direct",
+          "collect_time": "2026-12-03T14:46:05"
         }
       },
       "coverage": "4/4",
