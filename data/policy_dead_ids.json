@@ -1,54 +1,66 @@
 {
   "updated": "2026-12-03",
-  "note": "策略评分代码里引用、但 data/ 下无任何数据源的指标 id（死 id）。登记后归 info；未登记的死 id 仍阻断，防止新死 id 静默进入。",
+  "note": "策略评分代码里引用、但 data/ 下无任何数据源的指标 id（死 id）。登记后归 info；未登记的死 id 仍阻断，防止新死 id 静默进入。 [CIO 2026-12-03 裁决] 6 条全部标 status=retired：它们是 FREQUENCY_POLICY 的评分保留位，直接删会让遍历该列表的代码 KeyError → 保留 id、不参与门禁、不计 active；清单从此只减不增。",
   "items": [
     {
       "id": "bill_rate",
       "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
       "reason": "五层评分保留位，未接采集源",
-      "action": "接数据或从清单删除",
+      "action": "保留为评分保留位（不删：删了遍历 FREQUENCY_POLICY 的代码会 KeyError）；接源或改名需走裁决；代码侧已加 TODO",
       "owner": "CIO",
-      "dead_since": "unknown"
+      "dead_since": "unknown",
+      "status": "retired",
+      "retired_at": "2026-12-03"
     },
     {
       "id": "eia_crude",
       "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
       "reason": "EIA 原油库存未接采集（现用 fred_raw 原油价格替代）",
-      "action": "接 EIA 或改名",
+      "action": "保留为评分保留位（不删：删了遍历 FREQUENCY_POLICY 的代码会 KeyError）；接源或改名需走裁决；代码侧已加 TODO",
       "owner": "CIO",
-      "dead_since": "unknown"
+      "dead_since": "unknown",
+      "status": "retired",
+      "retired_at": "2026-12-03"
     },
     {
       "id": "fci",
       "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
       "reason": "芝加哥联储金融条件指数未接采集",
-      "action": "接 FRED NFCI 或删除",
+      "action": "保留为评分保留位（不删：删了遍历 FREQUENCY_POLICY 的代码会 KeyError）；接源或改名需走裁决；代码侧已加 TODO",
       "owner": "CIO",
-      "dead_since": "unknown"
+      "dead_since": "unknown",
+      "status": "retired",
+      "retired_at": "2026-12-03"
     },
     {
       "id": "fiscal_balance",
       "where": "macro-econ-dashboard/scripts/build_five_layer.py:120",
       "reason": "财政收支未接采集",
-      "action": "接数据或删除",
+      "action": "保留为评分保留位（不删：删了遍历 FREQUENCY_POLICY 的代码会 KeyError）；接源或改名需走裁决；代码侧已加 TODO",
       "owner": "CIO",
-      "dead_since": "unknown"
+      "dead_since": "unknown",
+      "status": "retired",
+      "retired_at": "2026-12-03"
     },
     {
       "id": "mba_mortgage",
       "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
       "reason": "MBA 房贷申请指数需付费源",
-      "action": "换源或删除",
+      "action": "保留为评分保留位（不删：删了遍历 FREQUENCY_POLICY 的代码会 KeyError）；接源或改名需走裁决；代码侧已加 TODO",
       "owner": "CIO",
-      "dead_since": "unknown"
+      "dead_since": "unknown",
+      "status": "retired",
+      "retired_at": "2026-12-03"
     },
     {
       "id": "nfib",
       "where": "macro-econ-dashboard/scripts/build_five_layer.py:118",
       "reason": "NFIB 小企业乐观指数未接采集",
-      "action": "接数据或删除",
+      "action": "保留为评分保留位（不删：删了遍历 FREQUENCY_POLICY 的代码会 KeyError）；接源或改名需走裁决；代码侧已加 TODO",
       "owner": "CIO",
-      "dead_since": "unknown"
+      "dead_since": "unknown",
+      "status": "retired",
+      "retired_at": "2026-12-03"
     }
   ]
 }

@@ -55,27 +55,11 @@ def get(doc, path):
     return cur
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--apply", action="store_true")
-    a = ap.parse_args()
+def detect_mirrors(items, files):
+    """纯函数：items=manifest 条目，files={相对路径: 文档} → 镜像列表。
 
-    man = load(MANIFEST)
-    items = [i for i in man["items"] if i.get("status") != "deprecated"]
-
-    # 建索引：所有 json 文件的节点
-    files = {}
-    for d in ("data", "macro-econ-dashboard/data"):
-        base = os.path.join(ROOT, d)
-        if not os.path.isdir(base):
-            continue
-        for fn in sorted(os.listdir(base)):
-            if fn.endswith(".json"):
-                rel = f"{d}/{fn}"
-                doc = load(os.path.join(base, fn))
-                if doc is not None:
-                    files[rel] = doc
-
+    抽出来是为了能喂坏样自测（--selftest）：不碰磁盘、不依赖真实数据。
+    """
     index = []  # (file, path, node)
     for rel, doc in files.items():
         for path, node in walk_nodes(doc):
@@ -130,6 +114,108 @@ def main():
                                 "strength": "value+date",
                                 "evidence": f"value={val} date={dt} 与 {f2}#{p2} 一致"})
                 break
+    return mirrors
+
+
+def _selftest() -> int:
+    """喂坏样自测：证明识别器既能抓到镜像，也不会把「数值巧合」判成镜像。"""
+    ok = total = 0
+
+    def case(name, items, files, want_strength):
+        nonlocal ok, total
+        total += 1
+        got = detect_mirrors(items, files)
+        got_s = got[0]["strength"] if got else None
+        if got_s == want_strength:
+            ok += 1
+            print(f"  PASS {name} → {got_s}")
+        else:
+            print(f"  FAIL {name} → {got_s}（期望 {want_strength}）")
+
+    def item(iid, file, vp="latest.value"):
+        return {"id": iid, "file": file, "value_path": vp, "date_path": "latest.date"}
+
+    # 1) explicit：数据自带 ssot_source
+    case("ssot_source 显式镜像",
+         [item("gdp_yoy", "data/a.json")],
+         {"data/a.json": {"latest": {"value": 5.0, "date": "2026-12-01",
+                                     "ssot_source": "macro-econ-dashboard/data/indicators.json#gdp"}}},
+         "explicit")
+
+    # 2) value+date：同值同日、名称有语义关联
+    case("同值同日 + 名称相关 → value+date",
+         [item("cn_gdp_yoy", "data/a.json")],
+         {"data/a.json": {"latest": {"value": 5.0, "date": "2026-12-01"}},
+          "data/b.json": {"macro": {"cn_gdp_yoy": {"name": "中国 GDP 同比", "value": 5.0,
+                                                   "date": "2026-12-01"}}}},
+         "value+date")
+
+    # 3) 数值差超 0.5% → 不是镜像
+    case("数值差 2% → 不判镜像",
+         [item("cn_gdp_yoy", "data/a.json")],
+         {"data/a.json": {"latest": {"value": 5.0, "date": "2026-12-01"}},
+          "data/b.json": {"macro": {"cn_gdp_yoy": {"name": "中国 GDP 同比", "value": 5.1,
+                                                   "date": "2026-12-01"}}}},
+         None)
+
+    # 4) 日期不同 → 不是镜像（旧值拷贝是最危险的一种，必须抓不出来）
+    case("日期不同 → 不判镜像",
+         [item("cn_gdp_yoy", "data/a.json")],
+         {"data/a.json": {"latest": {"value": 5.0, "date": "2026-12-01"}},
+          "data/b.json": {"macro": {"cn_gdp_yoy": {"name": "中国 GDP 同比", "value": 5.0,
+                                                   "date": "2026-11-01"}}}},
+         None)
+
+    # 5) 无语义关联 → 不判镜像（防数值巧合）
+    case("名称/路径无关联 → 不判镜像",
+         [item("cn_gdp_yoy", "data/a.json")],
+         {"data/a.json": {"latest": {"value": 5.0, "date": "2026-12-01"}},
+          "data/b.json": {"other": {"x": {"name": "PMI", "value": 5.0, "date": "2026-12-01"}}}},
+         None)
+
+    # 6) 同文件内 → 不算跨文件镜像
+    case("同文件 → 不判镜像",
+         [item("cn_gdp_yoy", "data/a.json")],
+         {"data/a.json": {"latest": {"value": 5.0, "date": "2026-12-01"},
+                          "other": {"cn_gdp_yoy": {"name": "GDP", "value": 5.0, "date": "2026-12-01"}}}},
+         None)
+
+    # 7) us_macro 是下游镜像，不许反向把 indicators.json 判成镜像
+    case("indicators.json 不被 us_macro 反向判镜像",
+         [item("cn_gdp_yoy", "macro-econ-dashboard/data/indicators.json")],
+         {"macro-econ-dashboard/data/indicators.json": {"latest": {"value": 5.0, "date": "2026-12-01"}},
+          "data/us_macro.json": {"gdp": {"cn_gdp_yoy": {"name": "GDP", "value": 5.0, "date": "2026-12-01"}}}},
+         None)
+
+    print(f"[mirror-scan] selftest {ok}/{total}")
+    return 0 if ok == total else 1
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--selftest", "--self-test", action="store_true", dest="selftest")
+    a = ap.parse_args()
+    if a.selftest:
+        return _selftest()
+
+    man = load(MANIFEST)
+    items = [i for i in man["items"] if i.get("status") != "deprecated"]
+
+    # 建索引：所有 json 文件的节点
+    files = {}
+    for d in ("data", "macro-econ-dashboard/data"):
+        base = os.path.join(ROOT, d)
+        if not os.path.isdir(base):
+            continue
+        for fn in sorted(os.listdir(base)):
+            if fn.endswith(".json"):
+                rel = f"{d}/{fn}"
+                doc = load(os.path.join(base, fn))
+                if doc is not None:
+                    files[rel] = doc
+
+    mirrors = detect_mirrors(items, files)
 
     payload = {
         "generated_at": datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%dT%H:%M:%S+08:00"),

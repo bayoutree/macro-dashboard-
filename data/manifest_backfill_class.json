@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-03T14:37:07+08:00",
+  "generated_at": "2026-12-03T17:26:53+08:00",
   "total": 78,
   "counts": {
-    "series": 19,
+    "series": 15,
     "derived": 27,
+    "fallback": 4,
     "missing": 1,
     "policy": 31
   },
@@ -216,25 +217,8 @@
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
       "id": null,
       "where": "scripts/update_json.py:152",
-      "class": "series",
-      "reason": "节点带 history 12 点",
-      "manifest_entry": {
-        "id": "market_based_cn_real_rate_cn",
-        "file": "data/cycle_position_v3.json",
-        "date_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
-        "value_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
-        "history_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
-        "freq": "monthly",
-        "calendar": "CN",
-        "lag_days": 1,
-        "fresh_max_days": 45,
-        "watch_max_days": 75,
-        "history_count_tolerance": 0.05,
-        "critical": false,
-        "severity_on_gap": "warn",
-        "status": "active",
-        "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/update_json.py:152 的读取路径 cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history 推导（history 12 点）；阈值取保守默认值，需人工复核后收紧。"
-      }
+      "class": "fallback",
+      "reason": "回退/存档子分支：父节点 cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate 自带活 history 55 点，子分支仅作历史存档或顶层缺失时的迁移源，不单独登记"
     },
     {
       "kind": "read",
@@ -346,25 +330,8 @@
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
       "id": null,
       "where": "scripts/update_json.py:79",
-      "class": "series",
-      "reason": "节点带 history 203 点",
-      "manifest_entry": {
-        "id": "market_based_credit_spread_ig_us",
-        "file": "data/cycle_position_v3.json",
-        "date_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
-        "value_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
-        "history_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
-        "freq": "daily",
-        "calendar": "US",
-        "lag_days": 1,
-        "fresh_max_trading_days": 5,
-        "watch_max_trading_days": 10,
-        "history_count_tolerance": 0.05,
-        "critical": false,
-        "severity_on_gap": "warn",
-        "status": "active",
-        "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/update_json.py:79 的读取路径 cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history 推导（history 203 点）；阈值取保守默认值，需人工复核后收紧。"
-      }
+      "class": "fallback",
+      "reason": "回退/存档子分支：父节点 cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig 自带活 history 807 点，子分支仅作历史存档或顶层缺失时的迁移源，不单独登记"
     },
     {
       "kind": "read",
@@ -372,25 +339,8 @@
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history[].value",
       "id": null,
       "where": "scripts/update_json.py:80",
-      "class": "series",
-      "reason": "节点带 history 203 点",
-      "manifest_entry": {
-        "id": "market_based_credit_spread_ig_us",
-        "file": "data/cycle_position_v3.json",
-        "date_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
-        "value_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
-        "history_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
-        "freq": "daily",
-        "calendar": "US",
-        "lag_days": 1,
-        "fresh_max_trading_days": 5,
-        "watch_max_trading_days": 10,
-        "history_count_tolerance": 0.05,
-        "critical": false,
-        "severity_on_gap": "warn",
-        "status": "active",
-        "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/update_json.py:80 的读取路径 cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history 推导（history 203 点）；阈值取保守默认值，需人工复核后收紧。"
-      }
+      "class": "fallback",
+      "reason": "回退/存档子分支：父节点 cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig 自带活 history 807 点，子分支仅作历史存档或顶层缺失时的迁移源，不单独登记"
     },
     {
       "kind": "read",
@@ -502,25 +452,8 @@
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history",
       "id": null,
       "where": "scripts/update_json.py:92",
-      "class": "series",
-      "reason": "节点带 history 202 点",
-      "manifest_entry": {
-        "id": "market_based_realized_volatility_us",
-        "file": "data/cycle_position_v3.json",
-        "date_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history",
-        "value_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history",
-        "history_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history",
-        "freq": "daily",
-        "calendar": "US",
-        "lag_days": 1,
-        "fresh_max_trading_days": 5,
-        "watch_max_trading_days": 10,
-        "history_count_tolerance": 0.05,
-        "critical": false,
-        "severity_on_gap": "warn",
-        "status": "active",
-        "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/update_json.py:92 的读取路径 cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history 推导（history 202 点）；阈值取保守默认值，需人工复核后收紧。"
-      }
+      "class": "fallback",
+      "reason": "回退/存档子分支：父节点 cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility 自带活 history 257 点，子分支仅作历史存档或顶层缺失时的迁移源，不单独登记"
     },
     {
       "kind": "read",

@@ -1059,23 +1059,6 @@
       "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/collect_structural_indicators.py:319 的读取路径 cycle_layers.layer_0_debt_cycle.us.indicators.interest_to_revenue 推导（history 319 点）；阈值取保守默认值，需人工复核后收紧。"
     },
     {
-      "id": "market_based_cn_real_rate_cn",
-      "file": "data/cycle_position_v3.json",
-      "date_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
-      "value_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
-      "history_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
-      "freq": "monthly",
-      "calendar": "CN",
-      "lag_days": 1,
-      "fresh_max_days": 45,
-      "watch_max_days": 75,
-      "history_count_tolerance": 0.05,
-      "critical": false,
-      "severity_on_gap": "warn",
-      "status": "active",
-      "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/update_json.py:152 的读取路径 cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history 推导（history 12 点）；阈值取保守默认值，需人工复核后收紧。"
-    },
-    {
       "id": "layer_3_rate_regime_market_based_cn_real_rate",
       "file": "data/cycle_position_v3.json",
       "date_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history",
@@ -1110,23 +1093,6 @@
       "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/update_json.py:83 的读取路径 cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.history 推导（history 807 点）；阈值取保守默认值，需人工复核后收紧。"
     },
     {
-      "id": "market_based_credit_spread_ig_us",
-      "file": "data/cycle_position_v3.json",
-      "date_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
-      "value_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
-      "history_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
-      "freq": "daily",
-      "calendar": "US",
-      "lag_days": 1,
-      "fresh_max_trading_days": 5,
-      "watch_max_trading_days": 10,
-      "history_count_tolerance": 0.05,
-      "critical": false,
-      "severity_on_gap": "warn",
-      "status": "active",
-      "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/update_json.py:79 的读取路径 cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history 推导（history 203 点）；阈值取保守默认值，需人工复核后收紧。"
-    },
-    {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
       "file": "data/cycle_position_v3.json",
       "date_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history",
@@ -1144,23 +1110,6 @@
       "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/update_json.py:138 的读取路径 cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility 推导（history 257 点）；阈值取保守默认值，需人工复核后收紧。"
     },
     {
-      "id": "market_based_realized_volatility_us",
-      "file": "data/cycle_position_v3.json",
-      "date_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history",
-      "value_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history",
-      "history_path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history",
-      "freq": "daily",
-      "calendar": "US",
-      "lag_days": 1,
-      "fresh_max_trading_days": 5,
-      "watch_max_trading_days": 10,
-      "history_count_tolerance": 0.05,
-      "critical": false,
-      "severity_on_gap": "warn",
-      "status": "active",
-      "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/update_json.py:92 的读取路径 cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history 推导（history 202 点）；阈值取保守默认值，需人工复核后收紧。"
-    },
-    {
       "id": "layer_4_juglar_cn_industrial_capacity_utilization",
       "file": "data/cycle_position_v3.json",
       "date_path": "cycle_layers.layer_4_juglar.cn.indicators.industrial_capacity_utilization.history",
@@ -1176,6 +1125,12 @@
       "severity_on_gap": "warn",
       "status": "active",
       "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/collect_structural_indicators.py:405 的读取路径 cycle_layers.layer_4_juglar.cn.indicators.industrial_capacity_utilization 推导（history 39 点）；阈值取保守默认值，需人工复核后收紧。"
+    }
+  ],
+  "notes": [
+    {
+      "date": "2026-12-03",
+      "note": "删除 3 条误登记：market_based_{cn_real_rate_cn,credit_spread_ig_us,realized_volatility_us} —— 它们指向 cn/us 存档子分支（update_json.py 只在顶层 history 缺失时迁移用），活序列由 layer_3_rate_regime_market_based_* 监控；backfill 已加 fallback 规则防复发。"
     }
   ]
 }

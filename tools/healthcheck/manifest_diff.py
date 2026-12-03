@@ -63,7 +63,9 @@ def rel(p: str) -> str:
 
 
 def related(a: str, b: str) -> bool:
-    a, b = (a or "").strip("."), (b or "").strip(".")
+    # `history[].date` 与 `history` 是同一节点（列表元素取值），去掉 [] 再逐段比，
+    # 否则「读自己刚 append 的序列」会被判成未登记（2026-12-03 假欠账 4 条即此因）
+    a, b = (a or "").replace("[]", "").strip("."), (b or "").replace("[]", "").strip(".")
     if not a or not b or a == "<root>" or b == "<root>":
         return True
     sa, sb = a.split("."), b.split(".")
@@ -182,6 +184,12 @@ def _selftest() -> int:
             "ind": {"x": {"current": 1.2, "history": [
                 {"date": "2026-09-01", "value": 1.1}, {"date": "2026-10-01", "value": 1.15},
                 {"date": "2026-11-01", "value": 1.2}]}}}), encoding="utf-8")
+        (base / "data" / "fallback.json").write_text(json.dumps({
+            "ind": {"y": {"current": 0.96, "history": [
+                {"date": "2026-11-27", "value": 0.97}, {"date": "2026-11-30", "value": 0.96}],
+                "us": {"current": 0.85, "history": [
+                    {"date": "2026-09-01", "value": 3.57}, {"date": "2026-09-02", "value": 3.5722}]}}}}),
+            encoding="utf-8")
         (base / "data" / "derived.json").write_text(json.dumps(
             {"overall_score": 55, "_meta": {"updated_at": "2026-12-01"}, "state": "up"}), encoding="utf-8")
         (base / "data" / "timing_scores.json").write_text(json.dumps(
@@ -230,6 +238,8 @@ def _selftest() -> int:
                     "kind": "read", "category": cat}
 
         case("新序列节点未登记 → 阻断", [rd("data/series.json", "ind.x.current")], 1)
+        case("回退/存档子分支 us.history（父节点有活 history）→ 不阻断",
+             [rd("data/fallback.json", "ind.y.us.history")], 0)
         case("派生字段 overall_score → 不阻断", [rd("data/derived.json", "overall_score")], 0)
         case("元数据 _meta.updated_at → 不阻断", [rd("data/derived.json", "_meta.updated_at")], 0)
         case("读不存在的文件 → 阻断", [rd("data/none.json", "x")], 1)
@@ -444,6 +454,11 @@ def main():
         elif c == "derived":
             # 脚本读自己刚算出来的分数/状态：没有「上游发布延迟」概念，登记进 freshness 只会造幻影
             derived_reads.append({**r, "class": c})
+        elif c == "fallback":
+            # 回退/存档子分支（cn/us/legacy/archive）：父节点自带活 history，子分支只是历史存档或
+            # 「顶层缺失才迁移」的回退源 → 不是上游数据依赖，不阻断也不登记（登记了会永久假断更）
+            derived_reads.append({**r, "class": c,
+                                  "note": "回退/存档子分支，父节点活序列已登记"})
         elif c == "missing":
             broken_reads.append({**r, "class": c, "note": "读的文件不存在（静默错误读取）"})
         elif classify_read(r) == "meta":
@@ -452,6 +467,8 @@ def main():
             true_reads.append(r)
 
     try:
+        # 台账 status=retired（CIO 2026-12-03 裁决）：id 保留、不参与门禁、不计 active；
+        # 未在台账里的新死 id 仍阻断（清单只减不增）
         dead_reg = {x["id"] for x in json.load(open(os.path.join(ROOT, "data", "policy_dead_ids.json"),
                                                    encoding="utf-8")).get("items", [])}
     except Exception:
@@ -466,7 +483,7 @@ def main():
             policy_struct.append(r)
         elif rid not in idx:
             if rid in dead_reg:   # 已登记的死 id（台账 data/policy_dead_ids.json）→ info，待接源或删除
-                policy_sub.append({**r, "note": "已登记死 id（台账 policy_dead_ids.json），待接源/删除"})
+                policy_sub.append({**r, "note": "已登记死 id（台账 policy_dead_ids.json，status=retired 保留位），待接源/改名"})
             else:
                 policy_dead.append({**r, "note": "代码引用的指标 id 在 data/ 里不存在（死 id）"})
         elif idx.get(rid, set()) & covered_files:

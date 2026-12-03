@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03T12:06:38+08:00",
+  "generated_at": "2026-12-03T17:23:58+08:00",
   "summary": {
-    "active": 52,
-    "mirrors": 10,
-    "explicit": 5
+    "active": 65,
+    "mirrors": 9,
+    "explicit": 4
   },
   "mirrors": [
     {
@@ -14,18 +14,11 @@
       "evidence": "value=4.93 date=2026-11-30 与 macro-econ-dashboard/data/indicators.json#us.economic_cycle.liquidity_indicators.ust_10y 一致"
     },
     {
-      "id": "treasury_2y",
-      "file": "data/us_macro.json",
-      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.economic_cycle.liquidity_indicators.fed_funds",
-      "strength": "value+date",
-      "evidence": "value=4.74 date=2026-11-30 与 macro-econ-dashboard/data/indicators.json#us.economic_cycle.liquidity_indicators.fed_funds 一致"
-    },
-    {
       "id": "cpi",
       "file": "data/us_macro.json",
-      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.validation.lagging.cpi",
-      "strength": "explicit",
-      "evidence": "ssot_source=macro-econ-dashboard/data/indicators.json#us.validation.lagging.cpi"
+      "mirror_of": "macro-econ-dashboard/data/indicators.json#us.economic_cycle.quadrant_indicators.cpi",
+      "strength": "value+date",
+      "evidence": "value=3.7173 date=2026-09-01 与 macro-econ-dashboard/data/indicators.json#us.economic_cycle.quadrant_indicators.cpi 一致"
     },
     {
       "id": "ppi",

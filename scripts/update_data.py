@@ -3032,6 +3032,58 @@ class TimingScoreEngine:
     # ----------------------------------------------------------
     # 维度5: 市场情绪 (sentiment)
     # ----------------------------------------------------------
+    # ----------------------------------------------------------
+    # 下线子项的到期锁（CIO 2026-12-03 裁决⑥ / G19）
+    # 下线不能变成万能静音：每条 offline/retired 子项必须带 expires_at（默认 90 天），
+    # 到期未恢复，freshness_gate 自动从「跳过」翻成 WARN 进待处置（不阻断，提醒收口）。
+    # offline_at 一旦落台账就钉住，不随每次重算刷新 —— 否则过期日永远在往后滑，等于永久静音。
+    # ----------------------------------------------------------
+    OFFLINE_TTL_DAYS = 90
+    _OFFLINE_LEDGER = "offline_ledger.json"
+
+    def _offline_ledger(self):
+        if not hasattr(self, "_ol_cache"):
+            try:
+                self._ol_cache = load_json(self._OFFLINE_LEDGER) or {}
+            except Exception:
+                self._ol_cache = {}
+            self._ol_cache.setdefault("items", {})
+        return self._ol_cache
+
+    def _offline_stamp(self, key: str, reason: str) -> dict:
+        """返回该子项的 offline_at / expires_at（首次下线时钉住，之后复用）。"""
+        from datetime import date as _date, timedelta as _td
+        led = self._offline_ledger()
+        ent = led["items"].get(key)
+        if not ent or not ent.get("expires_at"):
+            today = _date.today()
+            ent = {"offline_at": today.isoformat(),
+                   "expires_at": (today + _td(days=self.OFFLINE_TTL_DAYS)).isoformat(),
+                   "reason": reason}
+            led["items"][key] = ent
+            self._ol_dirty = True
+        return {"offline_at": ent["offline_at"], "expires_at": ent["expires_at"]}
+
+    def _online_clear(self, key: str) -> None:
+        """子项恢复可用 → 从台账摘除，到期锁随之消失。"""
+        led = self._offline_ledger()
+        if key in led["items"]:
+            led["items"].pop(key, None)
+            self._ol_dirty = True
+
+    def _offline_ledger_flush(self) -> None:
+        if not getattr(self, "_ol_dirty", False):
+            return
+        from datetime import datetime as _dt
+        led = self._offline_ledger()
+        led["version"] = 1
+        led["updated"] = _dt.now().strftime("%Y-%m-%d")
+        try:
+            save_json(led, self._OFFLINE_LEDGER)
+            self._ol_dirty = False
+        except Exception as e:
+            logger.warning(f"      下线台账写盘失败（不影响本期出分）: {e}")
+
     def calc_sentiment(self) -> dict:
         """
         市场情绪维度 (v4.2, D-048/D-039)
@@ -3077,8 +3129,11 @@ class TimingScoreEngine:
                 "degrade_reason": "QVIX 断更 + 自算 61 天不足以覆盖 252 日分位（D-039），子项下线",
                 "bottom_threshold": "<20",
                 "top_threshold": ">85且QVIX<14",
+                **self._offline_stamp("sentiment.fear_greed_index",
+                                      "D-039 QVIX 断更，自算不足以接管"),
             }
         else:
+            self._online_clear("sentiment.fear_greed_index")
             indicators["fear_greed_index"] = {
                 "name": "恐贪指数",
                 "value": fg_val,
@@ -3109,7 +3164,7 @@ class TimingScoreEngine:
             "sub_weight": 0,
             "status": "moved",
             "counted": False,
-            "moved_to": "capital_flow.margin_buying_ratio",
+            "moved_to": "capital_flow.margin_buying_ratio",  # moved 的放行条件：moved_to 必须非空
             "note": "【已移至资金面】重复登记残留，不计入情绪维度 M",
             "bottom_threshold": "<7%",
             "top_threshold": ">11%",
@@ -3132,7 +3187,9 @@ class TimingScoreEngine:
             "degrade_reason": "D-040 永久下线：孤儿指标 + 停更 67 交易日",
             "last_valid": {"value": nao_val, "score": nao_score},
             "bottom_threshold": "<80万",
-            "top_threshold": ">200万"
+            "top_threshold": ">200万",
+            **self._offline_stamp("sentiment.new_account_opening",
+                                  "D-040 孤儿指标 + 停更 67 交易日"),
         }
 
         # --- 涨跌家数比（D-048 恢复路径，日频，最贴情绪定义） ---
@@ -3141,6 +3198,7 @@ class TimingScoreEngine:
         dim_score = self._weighted_score(indicators)
         signal = "极度恐惧" if dim_score < 25 else "偏恐惧" if dim_score < 40 else "中性" if dim_score < 60 else "偏贪婪" if dim_score < 75 else "极度贪婪"
 
+        self._offline_ledger_flush()
         return {
             "name": "市场情绪",
             "score": dim_score,
@@ -3167,6 +3225,7 @@ class TimingScoreEngine:
             score = latest.get("score")
             if score is None:
                 raise ValueError("latest.score 为空")
+            self._online_clear("sentiment.advance_decline_ratio")
             return {
                 **base,
                 "value": f"{latest.get('ratio')}（涨{latest.get('up')}/跌{latest.get('down')}）",
@@ -3177,7 +3236,9 @@ class TimingScoreEngine:
         except Exception as e:
             logger.warning(f"      涨跌家数比不可用（子项降级，不占位）: {e}")
             return {**base, "value": None, "score": None, "status": "offline",
-                    "counted": False, "display": "数据待恢复"}
+                    "counted": False, "display": "数据待恢复",
+                    **self._offline_stamp("sentiment.advance_decline_ratio",
+                                          f"采集失败：{e}")}
 
     def _calc_fund_3y(self):
         """偏股基金滚动3年年化 —— [P1-10② 2026-10-18 投资分析裁决]

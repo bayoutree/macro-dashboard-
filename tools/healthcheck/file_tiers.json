@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "updated": "2026-12-03",
-  "note": "数据文件分级登记。Tier A = 呈现指标，必须在 data/freshness_manifest.json 登记并受门禁；Tier B = 中间产物/派生（有下游消费者，可无 as_of，只查文件存在与可解析）；Tier C = 回测/日志/历史归档（不巡检）。未登记文件由 monthly_audit 报 UNREGISTERED（strict 下 FAIL）。 [12-01] 新增 data/collector_health.json（采集器自检台账，Tier B）。 [12-03] 新增 phantom_sweep / selftest_all / alert_weekly 三份门禁自检台账（Tier B）。",
+  "note": "数据文件分级登记。Tier A = 呈现指标，必须在 data/freshness_manifest.json 登记并受门禁；Tier B = 中间产物/派生（有下游消费者，可无 as_of，只查文件存在与可解析）；Tier C = 回测/日志/历史归档（不巡检）。未登记文件由 monthly_audit 报 UNREGISTERED（strict 下 FAIL）。 [12-01] 新增 data/collector_health.json（采集器自检台账，Tier B）。 [12-03] 新增 phantom_sweep / selftest_all / alert_weekly 三份门禁自检台账（Tier B）。 [12-03] 新增 data/offline_ledger.json（下线子项到期台账，Tier B；与 G19 到期锁配套）。",
   "tier_b": [
     "data/alert_weekly.json",
     "data/asset_prices_monthly.json",
@@ -34,6 +34,7 @@
     "data/mirror_map.json",
     "data/nbs_high_tech_raw.json",
     "data/nbs_inventory_raw.json",
+    "data/offline_ledger.json",
     "data/phantom_sweep.json",
     "data/policy_dead_ids.json",
     "data/qvix_selfcalc.json",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T14:55:44+08:00",
+  "generated_at": "2026-12-03T17:27:35+08:00",
   "scanned_files": [
     "macro-econ-dashboard/scripts/build_five_layer.py",
     "macro-econ-dashboard/scripts/fetch_china.py",
@@ -662,7 +662,7 @@
     {
       "file": "scripts/update_data.py",
       "category": "prod",
-      "reads": 53,
+      "reads": 54,
       "writes": 0,
       "data_files": [
         "<policy:_CRITICAL_HISTORY_INDICATORS>",
@@ -679,6 +679,7 @@
         "data/fx_rates_em.json",
         "data/fx_rates_sina.json",
         "data/market_breadth.json",
+        "data/offline_ledger.json",
         "data/signal_log.json",
         "data/timing_history.json",
         "data/timing_right_scores.json",
@@ -898,12 +899,13 @@
     {
       "file": "tools/healthcheck/manifest_diff.py",
       "category": "tool",
-      "reads": 19,
+      "reads": 20,
       "writes": 0,
       "data_files": [
         "data/code_refs.json",
         "data/cross_file_consistency.json",
         "data/derived.json",
+        "data/fallback.json",
         "data/file_tiers.json",
         "data/freshness_manifest.json",
         "data/manifest_backfill_class.json",
@@ -925,9 +927,11 @@
     {
       "file": "tools/healthcheck/mirror_scan.py",
       "category": "tool",
-      "reads": 7,
+      "reads": 9,
       "writes": 2,
       "data_files": [
+        "data/a.json",
+        "data/b.json",
         "data/freshness_manifest.json",
         "data/mirror_map.json",
         "data/us_macro.json",
@@ -1049,14 +1053,14 @@
       ]
     }
   ],
-  "n_refs": 544,
+  "n_refs": 548,
   "n_writes": 51,
   "refs": [
     {
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "bill_rate",
-      "line": 117,
+      "line": 121,
       "kind": "policy",
       "category": "prod"
     },
@@ -1064,7 +1068,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "cn_10y_yield",
-      "line": 115,
+      "line": 119,
       "kind": "policy",
       "category": "prod"
     },
@@ -1072,7 +1076,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "cpi",
-      "line": 119,
+      "line": 123,
       "kind": "policy",
       "category": "prod"
     },
@@ -1080,7 +1084,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "credit_impulse",
-      "line": 121,
+      "line": 125,
       "kind": "policy",
       "category": "prod"
     },
@@ -1088,7 +1092,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "dgorder_yoy",
-      "line": 120,
+      "line": 124,
       "kind": "policy",
       "category": "prod"
     },
@@ -1096,7 +1100,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "dr007",
-      "line": 115,
+      "line": 119,
       "kind": "policy",
       "category": "prod"
     },
@@ -1104,14 +1108,6 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "eia_crude",
-      "line": 117,
-      "kind": "policy",
-      "category": "prod"
-    },
-    {
-      "file": "macro-econ-dashboard/scripts/build_five_layer.py",
-      "source": "<policy:FREQUENCY_POLICY>",
-      "path": "fci",
       "line": 121,
       "kind": "policy",
       "category": "prod"
@@ -1119,8 +1115,16 @@
     {
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
+      "path": "fci",
+      "line": 125,
+      "kind": "policy",
+      "category": "prod"
+    },
+    {
+      "file": "macro-econ-dashboard/scripts/build_five_layer.py",
+      "source": "<policy:FREQUENCY_POLICY>",
       "path": "fiscal_balance",
-      "line": 120,
+      "line": 124,
       "kind": "policy",
       "category": "prod"
     },
@@ -1128,7 +1132,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "gdp",
-      "line": 119,
+      "line": 123,
       "kind": "policy",
       "category": "prod"
     },
@@ -1136,7 +1140,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "hy_spread",
-      "line": 115,
+      "line": 119,
       "kind": "policy",
       "category": "prod"
     },
@@ -1144,7 +1148,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "industrial_production",
-      "line": 120,
+      "line": 124,
       "kind": "policy",
       "category": "prod"
     },
@@ -1152,7 +1156,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "mba_mortgage",
-      "line": 117,
+      "line": 121,
       "kind": "policy",
       "category": "prod"
     },
@@ -1160,7 +1164,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "nfib",
-      "line": 117,
+      "line": 121,
       "kind": "policy",
       "category": "prod"
     },
@@ -1168,7 +1172,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "nonfarm",
-      "line": 119,
+      "line": 123,
       "kind": "policy",
       "category": "prod"
     },
@@ -1176,7 +1180,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "pmi",
-      "line": 119,
+      "line": 123,
       "kind": "policy",
       "category": "prod"
     },
@@ -1184,7 +1188,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "ppi",
-      "line": 119,
+      "line": 123,
       "kind": "policy",
       "category": "prod"
     },
@@ -1192,7 +1196,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "social_financing",
-      "line": 119,
+      "line": 123,
       "kind": "policy",
       "category": "prod"
     },
@@ -1200,7 +1204,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "sp500",
-      "line": 115,
+      "line": 119,
       "kind": "policy",
       "category": "prod"
     },
@@ -1208,7 +1212,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "trade_balance",
-      "line": 120,
+      "line": 124,
       "kind": "policy",
       "category": "prod"
     },
@@ -1216,7 +1220,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "usdcny",
-      "line": 115,
+      "line": 119,
       "kind": "policy",
       "category": "prod"
     },
@@ -1224,7 +1228,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "ust_10y",
-      "line": 115,
+      "line": 119,
       "kind": "policy",
       "category": "prod"
     },
@@ -1232,7 +1236,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "ust_2y",
-      "line": 115,
+      "line": 119,
       "kind": "policy",
       "category": "prod"
     },
@@ -1240,7 +1244,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "<policy:FREQUENCY_POLICY>",
       "path": "vix",
-      "line": 115,
+      "line": 119,
       "kind": "policy",
       "category": "prod"
     },
@@ -1557,6 +1561,14 @@
       "category": "prod"
     },
     {
+      "file": "tools/healthcheck/mirror_scan.py",
+      "source": "data/a.json",
+      "path": "<root>",
+      "line": 141,
+      "kind": "file_touch",
+      "category": "tool"
+    },
+    {
       "file": "tools/healthcheck/alert.py",
       "source": "data/ack.json",
       "path": "acks",
@@ -1672,7 +1684,7 @@
       "file": "scripts/update_data.py",
       "source": "data/asset_prices.json",
       "path": "<root>",
-      "line": 5340,
+      "line": 5401,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -1832,7 +1844,7 @@
       "file": "scripts/update_data.py",
       "source": "data/asset_valuation.json",
       "path": "<root>",
-      "line": 5340,
+      "line": 5401,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -1843,6 +1855,14 @@
       "line": 437,
       "kind": "file_touch",
       "category": "prod"
+    },
+    {
+      "file": "tools/healthcheck/mirror_scan.py",
+      "source": "data/b.json",
+      "path": "<root>",
+      "line": 149,
+      "kind": "file_touch",
+      "category": "tool"
     },
     {
       "file": "scripts/collect_microstructure.py",
@@ -1960,7 +1980,7 @@
       "file": "scripts/update_data.py",
       "source": "data/cn_macro.json",
       "path": "<root>",
-      "line": 5339,
+      "line": 5400,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -1992,7 +2012,7 @@
       "file": "scripts/update_data.py",
       "source": "data/cn_macro_supplement.json",
       "path": "<root>",
-      "line": 4030,
+      "line": 4091,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -2808,7 +2828,7 @@
       "file": "scripts/freshness_gate.py",
       "source": "data/cycle_position_v4.json",
       "path": "_meta",
-      "line": 892,
+      "line": 969,
       "kind": "read",
       "category": "prod"
     },
@@ -2832,7 +2852,7 @@
       "file": "scripts/freshness_gate.py",
       "source": "data/cycle_position_v4.json",
       "path": "_meta.v4_built_at",
-      "line": 892,
+      "line": 969,
       "kind": "read",
       "category": "prod"
     },
@@ -2904,7 +2924,7 @@
       "file": "scripts/freshness_gate.py",
       "source": "data/cycle_position_v4.json",
       "path": "cycle_layers",
-      "line": 910,
+      "line": 987,
       "kind": "read",
       "category": "prod"
     },
@@ -2936,7 +2956,7 @@
       "file": "scripts/update_data.py",
       "source": "data/dashboard_summary.json",
       "path": "<root>",
-      "line": 5340,
+      "line": 5401,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -2960,7 +2980,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/derived.json",
       "path": "<root>",
-      "line": 233,
+      "line": 241,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -2971,6 +2991,14 @@
       "line": 156,
       "kind": "file_touch",
       "category": "prod"
+    },
+    {
+      "file": "tools/healthcheck/manifest_diff.py",
+      "source": "data/fallback.json",
+      "path": "<root>",
+      "line": 240,
+      "kind": "file_touch",
+      "category": "tool"
     },
     {
       "file": "scripts/fallback_sources.py",
@@ -3000,7 +3028,7 @@
       "file": "scripts/update_data.py",
       "source": "data/feargreed_pointer.json",
       "path": "<root>",
-      "line": 3237,
+      "line": 3298,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3072,7 +3100,7 @@
       "file": "scripts/update_data.py",
       "source": "data/fed_watch.json",
       "path": "<root>",
-      "line": 4084,
+      "line": 4145,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3216,7 +3244,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "calendar",
-      "line": 313,
+      "line": 346,
       "kind": "read",
       "category": "tool"
     },
@@ -3240,7 +3268,7 @@
       "file": "tools/healthcheck/backfill_manifest.py",
       "source": "data/freshness_manifest.json",
       "path": "items",
-      "line": 222,
+      "line": 234,
       "kind": "read",
       "category": "tool"
     },
@@ -3264,7 +3292,7 @@
       "file": "tools/healthcheck/mirror_scan.py",
       "source": "data/freshness_manifest.json",
       "path": "items",
-      "line": 64,
+      "line": 203,
       "kind": "read",
       "category": "tool"
     },
@@ -3272,7 +3300,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items",
-      "line": 292,
+      "line": 325,
       "kind": "read",
       "category": "tool"
     },
@@ -3312,7 +3340,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].date_path",
-      "line": 603,
+      "line": 650,
       "kind": "read",
       "category": "tool"
     },
@@ -3328,7 +3356,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].file",
-      "line": 468,
+      "line": 515,
       "kind": "read",
       "category": "tool"
     },
@@ -3344,7 +3372,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].history_path",
-      "line": 464,
+      "line": 511,
       "kind": "read",
       "category": "tool"
     },
@@ -3360,7 +3388,7 @@
       "file": "tools/healthcheck/mirror_scan.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].id",
-      "line": 146,
+      "line": 232,
       "kind": "read",
       "category": "tool"
     },
@@ -3368,7 +3396,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].id",
-      "line": 482,
+      "line": 529,
       "kind": "read",
       "category": "tool"
     },
@@ -3376,7 +3404,7 @@
       "file": "tools/healthcheck/mirror_scan.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].mirror_of",
-      "line": 154,
+      "line": 240,
       "kind": "read",
       "category": "tool"
     },
@@ -3384,7 +3412,7 @@
       "file": "tools/healthcheck/mirror_scan.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].role",
-      "line": 146,
+      "line": 232,
       "kind": "read",
       "category": "tool"
     },
@@ -3400,7 +3428,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].status",
-      "line": 462,
+      "line": 509,
       "kind": "read",
       "category": "tool"
     },
@@ -3416,7 +3444,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].value_history_tol",
-      "line": 479,
+      "line": 526,
       "kind": "read",
       "category": "tool"
     },
@@ -3424,7 +3452,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].value_path",
-      "line": 464,
+      "line": 511,
       "kind": "read",
       "category": "tool"
     },
@@ -3432,7 +3460,7 @@
       "file": "scripts/update_data.py",
       "source": "data/fx_rates_em.json",
       "path": "<root>",
-      "line": 4111,
+      "line": 4172,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3448,7 +3476,7 @@
       "file": "scripts/update_data.py",
       "source": "data/fx_rates_sina.json",
       "path": "<root>",
-      "line": 4113,
+      "line": 4174,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3560,7 +3588,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/manifest_backfill_list.json",
       "path": "<root>",
-      "line": 483,
+      "line": 498,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -3568,7 +3596,7 @@
       "file": "tools/healthcheck/backfill_manifest.py",
       "source": "data/manifest_backfill_list.json",
       "path": "items",
-      "line": 210,
+      "line": 222,
       "kind": "read",
       "category": "tool"
     },
@@ -3608,7 +3636,7 @@
       "file": "scripts/update_data.py",
       "source": "data/market_breadth.json",
       "path": "<root>",
-      "line": 3165,
+      "line": 3223,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3672,9 +3700,17 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/none.json",
       "path": "<root>",
-      "line": 235,
+      "line": 243,
       "kind": "file_touch",
       "category": "tool"
+    },
+    {
+      "file": "scripts/update_data.py",
+      "source": "data/offline_ledger.json",
+      "path": "<root>",
+      "line": 3042,
+      "kind": "file_touch",
+      "category": "prod"
     },
     {
       "file": "scripts/p2_13_signal_backtest.py",
@@ -3712,7 +3748,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/policy_dead_ids.json",
       "path": "<root>",
-      "line": 209,
+      "line": 215,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -3792,7 +3828,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/series.json",
       "path": "<root>",
-      "line": 232,
+      "line": 238,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -4160,7 +4196,7 @@
       "file": "scripts/update_data.py",
       "source": "data/timing_history.json",
       "path": "<root>",
-      "line": 5130,
+      "line": 5191,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -4256,7 +4292,7 @@
       "file": "scripts/update_data.py",
       "source": "data/timing_right_scores.json",
       "path": "<root>",
-      "line": 4633,
+      "line": 4694,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -4448,7 +4484,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/timing_scores.json",
       "path": "<root>",
-      "line": 187,
+      "line": 193,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -4704,7 +4740,7 @@
       "file": "scripts/update_data.py",
       "source": "data/us_macro.json",
       "path": "<root>",
-      "line": 5339,
+      "line": 5400,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -4728,7 +4764,7 @@
       "file": "tools/healthcheck/mirror_scan.py",
       "source": "data/us_macro.json",
       "path": "<root>",
-      "line": 112,
+      "line": 187,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -4776,7 +4812,7 @@
       "file": "scripts/freshness_gate.py",
       "source": "data/x.json",
       "path": "<root>",
-      "line": 1062,
+      "line": 1139,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -4832,7 +4868,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "macro-econ-dashboard/data/asset_prices.json",
       "path": "<root>",
-      "line": 1375,
+      "line": 1379,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -4848,7 +4884,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "macro-econ-dashboard/data/cn_macro_supplement.json",
       "path": "<root>",
-      "line": 1288,
+      "line": 1292,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -4864,7 +4900,7 @@
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
       "source": "macro-econ-dashboard/data/fed_watch.json",
       "path": "<root>",
-      "line": 741,
+      "line": 745,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -4960,7 +4996,7 @@
       "file": "tools/healthcheck/mirror_scan.py",
       "source": "macro-econ-dashboard/data/indicators.json",
       "path": "<root>",
-      "line": 112,
+      "line": 186,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -5770,7 +5806,7 @@
       "file": "tools/healthcheck/mirror_scan.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].mirror_of",
-      "line": 156,
+      "line": 242,
       "kind": "write",
       "category": "tool"
     },
@@ -5778,7 +5814,7 @@
       "file": "tools/healthcheck/mirror_scan.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].role",
-      "line": 155,
+      "line": 241,
       "kind": "write",
       "category": "tool"
     },
@@ -5786,7 +5822,7 @@
       "file": "tools/healthcheck/backfill_manifest.py",
       "source": "data/freshness_manifest.json",
       "path": "updated",
-      "line": 244,
+      "line": 256,
       "kind": "write",
       "category": "tool"
     },
@@ -5909,7 +5945,7 @@
       ]
     },
     "data/a.json": {
-      "read": 1,
+      "read": 2,
       "write": 0,
       "paths": [
         "<root>"
@@ -5975,7 +6011,7 @@
       ]
     },
     "data/b.json": {
-      "read": 1,
+      "read": 2,
       "write": 0,
       "paths": [
         "<root>"
@@ -6206,6 +6242,13 @@
         "<root>"
       ]
     },
+    "data/fallback.json": {
+      "read": 1,
+      "write": 0,
+      "paths": [
+        "<root>"
+      ]
+    },
     "data/fallback_probe.json": {
       "read": 1,
       "write": 0,
@@ -6405,6 +6448,13 @@
       ]
     },
     "data/none.json": {
+      "read": 1,
+      "write": 0,
+      "paths": [
+        "<root>"
+      ]
+    },
+    "data/offline_ledger.json": {
       "read": 1,
       "write": 0,
       "paths": [

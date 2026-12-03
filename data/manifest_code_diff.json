@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T16:52:00+08:00",
+  "generated_at": "2026-12-03T17:27:53+08:00",
   "scanned_files": [
     "macro-econ-dashboard/scripts/build_five_layer.py",
     "macro-econ-dashboard/scripts/fetch_china.py",
@@ -662,7 +662,7 @@
     {
       "file": "scripts/update_data.py",
       "category": "prod",
-      "reads": 53,
+      "reads": 54,
       "writes": 0,
       "data_files": [
         "<policy:_CRITICAL_HISTORY_INDICATORS>",
@@ -679,6 +679,7 @@
         "data/fx_rates_em.json",
         "data/fx_rates_sina.json",
         "data/market_breadth.json",
+        "data/offline_ledger.json",
         "data/signal_log.json",
         "data/timing_history.json",
         "data/timing_right_scores.json",
@@ -898,12 +899,13 @@
     {
       "file": "tools/healthcheck/manifest_diff.py",
       "category": "tool",
-      "reads": 19,
+      "reads": 20,
       "writes": 0,
       "data_files": [
         "data/code_refs.json",
         "data/cross_file_consistency.json",
         "data/derived.json",
+        "data/fallback.json",
         "data/file_tiers.json",
         "data/freshness_manifest.json",
         "data/manifest_backfill_class.json",
@@ -925,9 +927,11 @@
     {
       "file": "tools/healthcheck/mirror_scan.py",
       "category": "tool",
-      "reads": 7,
+      "reads": 9,
       "writes": 2,
       "data_files": [
+        "data/a.json",
+        "data/b.json",
         "data/freshness_manifest.json",
         "data/mirror_map.json",
         "data/us_macro.json",
@@ -1050,44 +1054,36 @@
     }
   ],
   "summary": {
-    "active_items": 65,
+    "active_items": 62,
     "scanned_files": 88,
     "code_reads": 262,
-    "file_touches": 221,
+    "file_touches": 225,
     "policy_refs": 61,
-    "files_read": 89,
-    "fail_unregistered": 40,
+    "files_read": 91,
+    "fail_unregistered": 38,
     "info_tool_unregistered": 31,
     "warn_policy_naming": 9,
     "fail_policy_unregistered": 42,
     "fail_path_mismatch": 0,
-    "fail_true_unregistered": 7,
+    "fail_true_unregistered": 1,
     "fail_true_policy": 0,
-    "known_debt": 7,
+    "known_debt": 1,
     "new_true_unregistered": 0,
     "new_true_policy": 0,
     "fail_true_total": 0,
-    "info_derived_reads": 33,
+    "info_derived_reads": 37,
     "info_policy_sub": 31,
     "fail_broken_reads": 0,
     "fail_policy_dead": 0,
     "info_meta_fields": 0,
     "info_gov_registry": 65,
     "info_policy_structure_keys": 11,
-    "backfill_list_total": 7,
+    "backfill_list_total": 1,
     "fail_total": 0,
     "warn_registered_not_read": 21,
     "na_true_consumer": 0
   },
   "fail_unregistered": [
-    {
-      "file": "scripts/build_asset_prices_monthly.py",
-      "source": "data/asset_prices_monthly_gold.json",
-      "path": "prices.gold[].date",
-      "line": 216,
-      "kind": "read",
-      "category": "prod"
-    },
     {
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
@@ -1171,16 +1167,16 @@
     {
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].date",
-      "line": 166,
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
+      "line": 152,
       "kind": "read",
       "category": "prod"
     },
     {
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].value",
-      "line": 163,
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
+      "line": 79,
       "kind": "read",
       "category": "prod"
     },
@@ -1195,16 +1191,8 @@
     {
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history[].date",
-      "line": 138,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history[].value",
-      "line": 135,
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history",
+      "line": 92,
       "kind": "read",
       "category": "prod"
     },
@@ -1236,7 +1224,7 @@
       "file": "scripts/freshness_gate.py",
       "source": "data/cycle_position_v4.json",
       "path": "_meta.v4_built_at",
-      "line": 892,
+      "line": 969,
       "kind": "read",
       "category": "prod"
     },
@@ -1268,7 +1256,7 @@
       "file": "scripts/freshness_gate.py",
       "source": "data/cycle_position_v4.json",
       "path": "cycle_layers",
-      "line": 910,
+      "line": 987,
       "kind": "read",
       "category": "prod"
     },
@@ -1403,16 +1391,6 @@
   ],
   "fail_true_unregistered": [
     {
-      "file": "scripts/build_asset_prices_monthly.py",
-      "source": "data/asset_prices_monthly_gold.json",
-      "path": "prices.gold[].date",
-      "line": 216,
-      "kind": "read",
-      "category": "prod",
-      "class": "series",
-      "note": "序列节点未登记：prices.gold[].date"
-    },
-    {
       "file": "scripts/collect_structural_indicators.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_0_debt_cycle.us.indicators.interest_to_revenue.percentile.current_rank",
@@ -1421,56 +1399,6 @@
       "category": "prod",
       "class": "series",
       "note": "序列节点未登记：cycle_layers.layer_0_debt_cycle.us.indicators.interest_to_revenue.percentile.current_rank"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].date",
-      "line": 166,
-      "kind": "read",
-      "category": "prod",
-      "class": "series",
-      "note": "序列节点未登记：cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].date"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].value",
-      "line": 163,
-      "kind": "read",
-      "category": "prod",
-      "class": "series",
-      "note": "序列节点未登记：cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].value"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history[].value",
-      "line": 80,
-      "kind": "read",
-      "category": "prod",
-      "class": "series",
-      "note": "序列节点未登记：cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history[].value"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history[].date",
-      "line": 138,
-      "kind": "read",
-      "category": "prod",
-      "class": "series",
-      "note": "序列节点未登记：cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history[].date"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history[].value",
-      "line": 135,
-      "kind": "read",
-      "category": "prod",
-      "class": "series",
-      "note": "序列节点未登记：cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history[].value"
     }
   ],
   "fail_true_policy": [],
@@ -1559,6 +1487,46 @@
       "class": "derived"
     },
     {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
+      "line": 152,
+      "kind": "read",
+      "category": "prod",
+      "class": "fallback",
+      "note": "回退/存档子分支，父节点活序列已登记"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
+      "line": 79,
+      "kind": "read",
+      "category": "prod",
+      "class": "fallback",
+      "note": "回退/存档子分支，父节点活序列已登记"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history[].value",
+      "line": 80,
+      "kind": "read",
+      "category": "prod",
+      "class": "fallback",
+      "note": "回退/存档子分支，父节点活序列已登记"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history",
+      "line": 92,
+      "kind": "read",
+      "category": "prod",
+      "class": "fallback",
+      "note": "回退/存档子分支，父节点活序列已登记"
+    },
+    {
       "file": "scripts/collect_structural_indicators.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.structural.indicators.income_inequality",
@@ -1589,7 +1557,7 @@
       "file": "scripts/freshness_gate.py",
       "source": "data/cycle_position_v4.json",
       "path": "_meta.v4_built_at",
-      "line": 892,
+      "line": 969,
       "kind": "read",
       "category": "prod",
       "class": "derived"
@@ -1625,7 +1593,7 @@
       "file": "scripts/freshness_gate.py",
       "source": "data/cycle_position_v4.json",
       "path": "cycle_layers",
-      "line": 910,
+      "line": 987,
       "kind": "read",
       "category": "prod",
       "class": "derived"
@@ -1778,13 +1746,13 @@
   "info_policy_sub": [
     {
       "id": "bill_rate",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
       "policy": "policy:FREQUENCY_POLICY",
-      "note": "已登记死 id（台账 policy_dead_ids.json），待接源/删除"
+      "note": "已登记死 id（台账 policy_dead_ids.json，status=retired 保留位），待接源/改名"
     },
     {
       "id": "credit_impulse",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:125",
       "policy": "policy:FREQUENCY_POLICY",
       "files": [
         "data/cycle_position.json",
@@ -1795,33 +1763,33 @@
     },
     {
       "id": "eia_crude",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
       "policy": "policy:FREQUENCY_POLICY",
-      "note": "已登记死 id（台账 policy_dead_ids.json），待接源/删除"
+      "note": "已登记死 id（台账 policy_dead_ids.json，status=retired 保留位），待接源/改名"
     },
     {
       "id": "fci",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:125",
       "policy": "policy:FREQUENCY_POLICY",
-      "note": "已登记死 id（台账 policy_dead_ids.json），待接源/删除"
+      "note": "已登记死 id（台账 policy_dead_ids.json，status=retired 保留位），待接源/改名"
     },
     {
       "id": "fiscal_balance",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:120",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:124",
       "policy": "policy:FREQUENCY_POLICY",
-      "note": "已登记死 id（台账 policy_dead_ids.json），待接源/删除"
+      "note": "已登记死 id（台账 policy_dead_ids.json，status=retired 保留位），待接源/改名"
     },
     {
       "id": "mba_mortgage",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
       "policy": "policy:FREQUENCY_POLICY",
-      "note": "已登记死 id（台账 policy_dead_ids.json），待接源/删除"
+      "note": "已登记死 id（台账 policy_dead_ids.json，status=retired 保留位），待接源/改名"
     },
     {
       "id": "nfib",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
       "policy": "policy:FREQUENCY_POLICY",
-      "note": "已登记死 id（台账 policy_dead_ids.json），待接源/删除"
+      "note": "已登记死 id（台账 policy_dead_ids.json，status=retired 保留位），待接源/改名"
     },
     {
       "id": "cn_us_spread",
@@ -2209,7 +2177,7 @@
       "file": "tools/healthcheck/backfill_manifest.py",
       "source": "data/manifest_backfill_list.json",
       "path": "items",
-      "line": 210,
+      "line": 222,
       "kind": "read",
       "category": "tool"
     },
@@ -2353,56 +2321,56 @@
   "warn_policy_naming": [
     {
       "id": "cn_10y_yield",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:115",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:119",
       "policy": "policy:FREQUENCY_POLICY",
       "manifest_id": "treasury_10y",
       "note": "命名不一致（同一字段在代码清单里用了别名）"
     },
     {
       "id": "hy_spread",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:115",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:119",
       "policy": "policy:FREQUENCY_POLICY",
       "manifest_id": "us_hy_spread",
       "note": "命名不一致（同一字段在代码清单里用了别名）"
     },
     {
       "id": "nonfarm",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:119",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:123",
       "policy": "policy:FREQUENCY_POLICY",
       "manifest_id": "us_nonfarm",
       "note": "命名不一致（同一字段在代码清单里用了别名）"
     },
     {
       "id": "pmi",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:119",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:123",
       "policy": "policy:FREQUENCY_POLICY",
       "manifest_id": "cn_pmi",
       "note": "命名不一致（同一字段在代码清单里用了别名）"
     },
     {
       "id": "trade_balance",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:120",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:124",
       "policy": "policy:FREQUENCY_POLICY",
       "manifest_id": "cn_trade_balance",
       "note": "命名不一致（同一字段在代码清单里用了别名）"
     },
     {
       "id": "usdcny",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:115",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:119",
       "policy": "policy:FREQUENCY_POLICY",
       "manifest_id": "usdcny_market",
       "note": "命名不一致（同一字段在代码清单里用了别名）"
     },
     {
       "id": "ust_10y",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:115",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:119",
       "policy": "policy:FREQUENCY_POLICY",
       "manifest_id": "treasury_10y",
       "note": "命名不一致（同一字段在代码清单里用了别名）"
     },
     {
       "id": "ust_2y",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:115",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:119",
       "policy": "policy:FREQUENCY_POLICY",
       "manifest_id": "treasury_2y",
       "note": "命名不一致（同一字段在代码清单里用了别名）"
@@ -2418,37 +2386,37 @@
   "fail_policy_unregistered": [
     {
       "id": "bill_rate",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
       "policy": "policy:FREQUENCY_POLICY"
     },
     {
       "id": "credit_impulse",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:125",
       "policy": "policy:FREQUENCY_POLICY"
     },
     {
       "id": "eia_crude",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
-      "policy": "policy:FREQUENCY_POLICY"
-    },
-    {
-      "id": "fci",
       "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
       "policy": "policy:FREQUENCY_POLICY"
     },
     {
+      "id": "fci",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:125",
+      "policy": "policy:FREQUENCY_POLICY"
+    },
+    {
       "id": "fiscal_balance",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:120",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:124",
       "policy": "policy:FREQUENCY_POLICY"
     },
     {
       "id": "mba_mortgage",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
       "policy": "policy:FREQUENCY_POLICY"
     },
     {
       "id": "nfib",
-      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
       "policy": "policy:FREQUENCY_POLICY"
     },
     {
@@ -2767,7 +2735,7 @@
       "policy": [
         {
           "file": "macro-econ-dashboard/scripts/build_five_layer.py",
-          "line": 115,
+          "line": 119,
           "policy": "<policy:FREQUENCY_POLICY>"
         }
       ],
@@ -2782,7 +2750,7 @@
       "policy": [
         {
           "file": "macro-econ-dashboard/scripts/build_five_layer.py",
-          "line": 115,
+          "line": 119,
           "policy": "<policy:FREQUENCY_POLICY>"
         }
       ],
@@ -2797,7 +2765,7 @@
       "policy": [
         {
           "file": "macro-econ-dashboard/scripts/build_five_layer.py",
-          "line": 119,
+          "line": 123,
           "policy": "<policy:FREQUENCY_POLICY>"
         }
       ],
@@ -2812,7 +2780,7 @@
       "policy": [
         {
           "file": "macro-econ-dashboard/scripts/build_five_layer.py",
-          "line": 119,
+          "line": 123,
           "policy": "<policy:FREQUENCY_POLICY>"
         }
       ],

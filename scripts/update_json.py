@@ -76,6 +76,8 @@ def update_v3_json(fred_raw):
             for _h in (_csi.get(_hk) or []):
                 if isinstance(_h, dict) and _h.get('value', 0) >= 100:
                     _h['value'] = round(_h['value'] / 1000, 4); _fixed += 1
+        # us.history 是 FRED 原始存档：仅当顶层 history 缺失时作迁移源（下方 83-85 行），
+        # 顶层有活序列后它不再更新 → 不是监测对象（manifest 已删误登记）
         for _h in ((_csi.get('us') or {}).get('history') or []):
             if isinstance(_h, dict) and _h.get('value', 0) >= 100:
                 _h['value'] = round(_h['value'] / 1000, 4); _fixed += 1
@@ -149,6 +151,9 @@ def update_v3_json(fred_raw):
         _cpi = {d['date']: d['value'] for d in _cn.get('history', {}).get('cpi_yoy') or []
                 if isinstance(d, dict) and d.get('value') is not None}
         _crr = _mb.get('cn_real_rate')
+        # .cn.history 是 2020-01～2026-01 的半年频**冻结存档**（只作口径对照，不参与计算）。
+        # 活序列是顶层 .history（本段自算追加）。manifest 不得把 .cn/.us 存档当监测序列，
+        # 否则活序列在父节点、子分支永远停在冻结点 → 永久假断更（2026-12-03 已修，见 backfill fallback 规则）
         _crrh = (_crr.get('cn') or {}).get('history') if _crr else None
         if _crr is not None:
             _tgt = _crr.setdefault('history', [])

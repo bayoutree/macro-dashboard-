@@ -431,6 +431,49 @@ def subseq_status(item_id, history: list, eval_key: tuple, cal: str,
     return "STALE"
 
 
+OFFLINE_DEFAULT_TTL_DAYS = 90
+
+
+def _offline_state(doc: Any, hist_path: str, eval_key: tuple) -> str:
+    """分组条目里子序列的下线状态：live / skip / expired。
+
+    - live：没有下线标记，或标记不成立（无 expires_at、moved 但缺 moved_to）→ 照常判定；
+    - skip：下线且未到期 → 不参与整维判定；
+    - expired：下线但已过期 → 判 WATCH（WARN 进待处置，不阻断），提醒「该收口了」。
+    """
+    parent = hist_path[:-len(".history")] if hist_path.endswith(".history") else hist_path
+    node = doc
+    for seg in parent.split("."):
+        if isinstance(node, dict):
+            node = node.get(seg)
+        elif isinstance(node, list) and seg.isdigit():
+            node = node[int(seg)]
+        else:
+            return "live"
+    if not isinstance(node, dict):
+        return "live"
+
+    status = node.get("status")
+    moved = status == "moved"
+    if not (status in ("offline", "retired", "moved") or node.get("counted") is False):
+        return "live"
+    if moved:
+        # moved = 同指标已在别处计权（如 margin → capital_flow），不算缺项；
+        # 但必须写明 moved_to，否则无法核对，按未下线处理
+        return "skip" if str(node.get("moved_to") or "").strip() else "live"
+
+    exp = node.get("expires_at")
+    if not exp:
+        # 没有 expires_at 的下线标记视为无效 —— 不许拿「offline」当万能静音
+        return "live"
+    try:
+        y, m, d = [int(x) for x in str(exp).replace("/", "-").split("-")[:3]]
+        exp_key = (y, m, d)
+    except Exception:
+        return "live"
+    return "skip" if exp_key >= tuple(eval_key) else "expired"
+
+
 def _is_offline_sub(doc: Any, hist_path: str) -> bool:
     """分组条目里，子序列节点若显式标了下线，就不参与整维新鲜度判定。
 
@@ -493,9 +536,15 @@ def compute_status(item: dict, doc: Any, eval_key: tuple, default_cal: str) -> s
         h = deep_get(doc, p, default=None)
         if not isinstance(h, list) or not h:
             continue  # 无 history 的占位子序列跳过（裁决 §5）
-        if _is_offline_sub(doc, p):
-            continue  # 已下线/已退役子项不参与判定（见 _is_offline_sub）
+        _st_off = _offline_state(doc, p, eval_key)
+        if _st_off == "skip":
+            continue  # 已下线且未到期：不参与判定（见 _offline_state）
         found = True
+        if _st_off == "expired":
+            # 到期未恢复 → WARN（进待处置），不阻断
+            if worst is None or order["WATCH"] > order[worst]:
+                worst = "WATCH"
+            continue
         seg_name = p.split(".")[-2] if p.endswith(".history") else p.split(".")[-1]
         st = subseq_status(item["id"], h, eval_key, cal, item["freq"],
                            seg_name=seg_name,
@@ -1142,11 +1191,20 @@ def _selftest() -> int:
         fresh_sub = {"history": [{"date": "2026-12-02", "value": 1.0}]}
         dead_sub = {"history": [{"date": "2026-09-01", "value": 1.0}]}
         doc_off = {"d": {"indicators": {"live": fresh_sub,
-                                        "dead": dict(dead_sub, status="offline", counted=False)}}}
+                                        "dead": dict(dead_sub, status="offline", counted=False,
+                                                     expires_at="2027-03-03")}}}
         doc_live = {"d": {"indicators": {"live": fresh_sub, "dead": dead_sub}}}
+        # 到期锁（CIO 裁决⑥ / G19）：offline 必须带 expires_at，到期翻 WARN；没写就视为无效标记
+        doc_exp = {"d": {"indicators": {"live": fresh_sub,
+                                        "dead": dict(dead_sub, status="offline", counted=False,
+                                                     expires_at="2026-11-01")}}}
+        doc_noexp = {"d": {"indicators": {"live": fresh_sub,
+                                          "dead": dict(dead_sub, status="offline", counted=False)}}}
         for name, got, want in [
             ("分组·下线子项不拖累整维", compute_status(g_item, doc_off, ek, "CN"), "FRESH"),
             ("分组·无下线标记的断更仍判 STALE", compute_status(g_item, doc_live, ek, "CN"), "STALE"),
+            ("分组·下线已到期 → WATCH 不阻断", compute_status(g_item, doc_exp, ek, "CN"), "WATCH"),
+            ("分组·offline 缺 expires_at → 照常判 STALE", compute_status(g_item, doc_noexp, ek, "CN"), "STALE"),
         ]:
             total += 1
             good_case = got == want

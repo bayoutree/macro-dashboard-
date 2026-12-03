@@ -218,8 +218,13 @@ def _known_gaps() -> dict:
     return out
 
 
-def _is_offline_node(doc, hist_path):
-    """history 路径的父节点若标了 status=offline/retired/moved 或 counted=False，视为已下线。"""
+def _offline_state(doc, hist_path, eval_key):
+    """子序列下线状态：live / skip / expired（与 freshness_gate._offline_state 同口径）。
+
+    skip  = 下线且未到期（不参与「拖后腿」点名）
+    expired = 下线但已过期 → 必须点名（该收口了）
+    live  = 无有效下线标记 → 照常判定
+    """
     parent = hist_path[:-len(".history")] if hist_path.endswith(".history") else hist_path
     node = doc
     for seg in parent.split("."):
@@ -228,11 +233,22 @@ def _is_offline_node(doc, hist_path):
         elif isinstance(node, list) and seg.isdigit():
             node = node[int(seg)]
         else:
-            node = None
-            break
+            return "live"
     if not isinstance(node, dict):
-        return False
-    return node.get("status") in ("offline", "retired", "moved") or node.get("counted") is False
+        return "live"
+    status = node.get("status")
+    if not (status in ("offline", "retired", "moved") or node.get("counted") is False):
+        return "live"
+    if status == "moved":
+        return "skip" if str(node.get("moved_to") or "").strip() else "live"
+    exp = node.get("expires_at")
+    if not exp:
+        return "live"
+    try:
+        y, m, d = [int(x) for x in str(exp).replace("/", "-").split("-")[:3]]
+    except Exception:
+        return "live"
+    return "skip" if (y, m, d) >= tuple(eval_key) else "expired"
 
 
 def _period_verdict(item, last, eval_date: dt.date):
@@ -349,8 +365,14 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
                 # 已下线/已退役/已移走的子项（D-040）不再参与「拖后腿」判定：
                 # 它们不贡献分数，列出来只会把「已知下线」误读成「新断更」。
                 # 但要显式标出来，否则读者看到 STALE 却找不到原因。
-                if _is_offline_node(doc, _p):
+                _off_st = _offline_state(doc, _p, eval_key)
+                if _off_st == "skip":
                     off_subs.append(_p.split(".")[-2])
+                    continue
+                if _off_st == "expired":
+                    # 下线到期未恢复：必须点名（该收口了），不当成「已知下线」放过
+                    _d = last_date_of(_h)
+                    laggards.append(("WATCH", _p.split(".")[-2] + "(下线到期)", _d, None))
                     continue
                 _seg = _p.split(".")[-2]
                 try:
@@ -1023,18 +1045,21 @@ def _selftest() -> int:
         nonlocal ok, total
         total += 1
         doc = {"a": {"b": node, "history": [{"date": "2026-01", "value": 1}]}}
-        got = _is_offline_node(doc, "a.b.history")
+        got = _offline_state(doc, "a.b.history", (2026, 12, 3))
         if got == want:
             ok += 1
             print(f"  PASS {name}")
         else:
             print(f"  FAIL {name} 期望 {want} 实得 {got}")
 
-    off_case("status=offline → 跳过", {"status": "offline"}, True)
-    off_case("status=retired → 跳过", {"status": "retired"}, True)
-    off_case("counted=False → 跳过", {"counted": False}, True)
-    off_case("status=active → 参与", {"status": "active"}, False)
-    off_case("无 status 字段 → 参与", {}, False)
+    off_case("offline+未到期 → 跳过", {"status": "offline", "expires_at": "2027-03-03"}, "skip")
+    off_case("retired+未到期 → 跳过", {"status": "retired", "expires_at": "2027-03-03"}, "skip")
+    off_case("offline+已到期 → expired", {"status": "offline", "expires_at": "2026-11-01"}, "expired")
+    off_case("offline 无 expires_at → 照常判定", {"status": "offline"}, "live")
+    off_case("moved+有 moved_to → 跳过", {"status": "moved", "moved_to": "x.y"}, "skip")
+    off_case("moved 缺 moved_to → 照常判定", {"status": "moved"}, "live")
+    off_case("status=active → 照常判定", {"status": "active"}, "live")
+    off_case("无 status 字段 → 照常判定", {}, "live")
     print(f"selftest {ok}/{total}")
     return 0 if ok == total else 1
 

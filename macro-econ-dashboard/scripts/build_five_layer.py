@@ -111,6 +111,10 @@ ASSET_NAMES = {
 # ============================================================================
 # 框架模板（作为 indicators.json 不可用时的兜底；优先从 indicators.json 读取）
 # ============================================================================
+# TODO(retired, 2026-12-03, CIO 裁决)：下面 6 个 id 在 data/ 下没有数据源，已标 retired 保留为评分保留位：
+#   bill_rate / eia_crude / fci / fiscal_balance / mba_mortgage / nfib
+# 不许直接删 —— 本模块和其它脚本会遍历 FREQUENCY_POLICY 的列表，删 id 会让遍历方 KeyError。
+# 台账见 data/policy_dead_ids.json（status=retired）；接源或改名走裁决，清单只减不增。
 FREQUENCY_POLICY = {
     "daily": ["dr007", "cn_10y_yield", "ust_2y", "ust_10y", "usdcny", "sp500", "vix", "hy_spread"],
     # ig_spread(BAA−AAA) 为 FRED 月频；hy_spread(HY OAS BAMLH0A0HYM2) 为日频

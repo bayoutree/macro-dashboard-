@@ -112591,7 +112591,9 @@
           "display": "数据待恢复",
           "degrade_reason": "D-039：QVIX 上游断更（末点 2026-11-18），该子项为 QVIX 252 日滚动分位单因子，无独立备源；自算序列仅 61 天（需 ≥252 交易日）故不接管。按 D-040 处置：子项下线、权重归零、页面标「数据待恢复」。",
           "last_value": 83.73,
-          "counted": false
+          "counted": false,
+          "offline_at": "2026-12-03",
+          "expires_at": "2027-03-03"
         },
         "turnover_rate": {
           "name": "全A换手率",
@@ -127679,7 +127681,8 @@
           "display": "数据待恢复",
           "degrade_reason": "D-040 下线：孤儿指标（全仓无脚本写入）+ 末点 2026-09，落后 67 交易日；不许拿停更两个月的旧值参与情绪分",
           "offline_at": "2026-12-03",
-          "retired": true
+          "retired": true,
+          "expires_at": "2027-03-03"
         },
         "advance_decline_ratio": {
           "name": "涨跌家数比",
