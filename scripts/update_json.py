@@ -145,6 +145,58 @@ def update_v3_json(fred_raw):
             _rv['history'] = list(_uh)
             print(f"  🔧 realized_volatility 顶层history建立: {len(_uh)}点")
 
+    # ------------------------------------------------------------------
+    # [D-052 附六·CIO 2026-12-04 裁决②走A] 信用环境第二口径：Moody's Baa（BAA10Y）
+    # 背景：IG OAS（BAMLC0A0CM）上游起点 2023-12-04，2020-01~2023-11 物理不可得
+    # （四条通道互证，见 data/rejected_points.json 的 ig_* 条目）。CIO 裁决：
+    #   · IG OAS 主序列该区间**留白**，页面标注「ICE BofA 序列未覆盖，见 Moody's Baa 参照」
+    #   · BAA10Y 作为**独立参照序列**单列，不拼接、不换算
+    # 为什么不拼接：重叠期 2023-11-30 Baa=1.67 vs 2023-12-04 IG OAS=1.10，差 0.57（约 52%）；
+    # 用重叠期算 k 硬拼等于假设 k 恒定，而信用压力期 Baa 先恶化、k 会漂，
+    # 拼出来是「看起来连续、实际断层」的假象，比留白更糟。
+    # 写法：全量重写 history（上游是完整历史，合并语义「只增不改」在这里只会留下错值）。
+    # ------------------------------------------------------------------
+    _baa = series.get('baa10y')
+    if _baa:
+        _mbi = v3.setdefault('cycle_layers', {}).setdefault('layer_3_rate_regime', {}).setdefault(
+            'market_based', {}).setdefault('indicators', {})
+        _node = _mbi.get('credit_spread_baa') or {}
+        _hist = sorted(({'date': d['date'], 'value': d['value']} for d in _baa
+                        if isinstance(d, dict) and d.get('value') is not None), key=lambda x: x['date'])
+        _node.update({
+            'name': "Moody's Baa 企业债利差",
+            'source': 'FRED BAA10Y',
+            'source_url': 'https://fred.stlouisfed.org/series/BAA10Y',
+            'unit': '%',
+            'frequency': 'daily',
+            'last_updated': datetime.now().strftime('%Y-%m-%d'),
+            'history': _hist,
+            'current': _hist[-1]['value'] if _hist else None,
+            'description': ("Moody's Seasoned Baa 企业债收益率 − 10Y 国债收益率（FRED BAA10Y），1986 年起日频。"
+                            "**口径与「投资级信用利差」（ICE BofA OAS，BAMLC0A0CM）不同，不可直接比较数值**："
+                            "OAS 是期权调整后利差、成分是投资级指数；Baa 是最低档投资级单评级、未做期权调整，"
+                            "同日常高 0.3~0.6pct（2023-11-30 Baa=1.67 vs 2023-12-04 IG OAS=1.10，差 0.57）。"
+                            "价值在**历史分位**：IG OAS 只有 2023-12 起三年，Baa 有 40 年，判断「当前利差在历史上什么位置」靠它。"),
+            'caliber_note': ('与 credit_spread_ig 不是同一条序列，禁止拼接/换算/取均值。'
+                             '两者只允许做「分位对比」：各自在自己历史上算分位，再比「谁更紧」。'),
+            'is_reference_series': True,
+        })
+        _mbi['credit_spread_baa'] = _node
+        print(f"  ✅ credit_spread_baa 全量重写 {len(_hist)} 点（{_hist[0]['date']} → {_hist[-1]['date']}）")
+
+    # IG OAS 覆盖缺口声明：留白不是「没采到」，是上游没有。写进节点，页面与门禁都看得到。
+    _csi2 = _mb.get('credit_spread_ig')
+    if _csi2 is not None:
+        _csi2['coverage_gaps'] = [{
+            'from': '2020-01-02', 'to': '2023-11-06',
+            'reason': 'ICE BofA BAMLC0A0CM 上游序列起点为 2023-12-04，该区间无任何观测（四条通道互证）；'
+                      '不插值、不换算拼接。参照序列见 credit_spread_baa（Moody\'s Baa，1986 起）。',
+            'decided_by': 'CIO 2026-12-04（裁决②走 A：留白 + 独立参照序列）',
+        }]
+        _csi2['description'] = ('ICE BofA 美国投资级企业债 OAS（FRED BAMLC0A0CM），<1% 表示信用环境宽松。'
+                                '⚠ 2020-01~2023-11 未覆盖：ICE BofA 序列起点 2023-12-04，该区间见「Moody\'s Baa 企业债利差」参照'
+                                '（口径不同，只能比分位不能比数值）。')
+
     updated = 0
     for path, fred_key in mappings:
         if fred_key not in series:

@@ -1,7 +1,7 @@
 {
-  "_comment": "点位处置台账（D-052 附五）。action=drop 删点 / set 改值 / review 仅登记待裁。status=applied 已执行，pending 只 WARN（expires_at 到期转阻断），exempt 结构性合法。执行器：scripts/apply_point_ledger.py；门禁：tools/healthcheck/anchor_placeholder_gate.py。 2026-12-03 附五：按 CIO 裁决把 2s10s 5 点、30Y 2026-01-01 1 点转 applied/drop；IG 5 点标 backfill_blocked（上游 BAMLC0A0CM 起点 2023-12-04，回填物理不可行），等 CIO 二次裁决。",
+  "_comment": "点位处置台账（D-052 附五）。action=drop 删点 / set 改值 / review 仅登记待裁。status=applied 已执行，pending 只 WARN（expires_at 到期转阻断），exempt 结构性合法。执行器：scripts/apply_point_ledger.py；门禁：tools/healthcheck/anchor_placeholder_gate.py。 2026-12-03 附五：按 CIO 裁决把 2s10s 5 点、30Y 2026-01-01 1 点转 applied/drop；IG 5 点标 backfill_blocked（上游 BAMLC0A0CM 起点 2023-12-04，回填物理不可行），等 CIO 二次裁决。 2026-12-04：IG 5 点按 CIO 裁决②走 A 删除（留白），台账标 applied+disposition=exempt（结构性不可得，非欠账）；新增参照序列 credit_spread_baa（BAA10Y，1986 起）不参与本台账。",
   "version": 1,
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "rule": "按频率判不按日期形态判：日频（邻近 ±10 日有 ≥5 个点且周末缺位）序列出现 01-01 = 不可能观测（美股休市）→ 异常；月频/年频序列日期为 X-01-01 = 正常锚点，值必须等于上游当月真值。24/7 市场（连续日无缺口）不在此列。",
   "entries": [
     {
@@ -372,15 +372,16 @@
       ],
       "date": "2020-01-01",
       "value": 2.5,
-      "action": "backfill_blocked",
-      "status": "pending",
+      "action": "drop",
+      "status": "applied",
       "expected_targets": 6,
       "reason": "同一批年度锚点；2020-01~2023-01 期间该序列只有这 5 个点（日频真数据 2023-11-07 才开始），删了会留下三年空档，不能按「删点」处理。建议按 FRED BAMLC0A0CM 逐日真值回填 2020–2023 整段（口径一致、日频），待 CIO 裁。",
       "evidence": "序列在此区间仅有 5 个 1/1 点，下一真实点 2023-11-07=1.29；2024-01-01 0.9 与前后 1.04/1.06 不连续",
       "source_commit": "909aa12",
-      "decided_by": "CIO 2026-12-03（裁决②：要求按 FRED 逐日真值回填 2020–2023）",
-      "expires_at": "2027-03-31",
-      "blocked_reason": "上游不可得：FRED BAMLC0A0CM 该系列起点就是 2023-12-04，2020–2023 无任何观测。2026-12-03 用三条独立通道验证：① fredgraph.csv?cosd=2015-01-01 仍只返回 795 行（2023-12-04 起）；② series 页面 dcterms:PeriodOfTime = start:2023-12-04；③ /data/BAMLC0A0CM.txt 全表 795 行同起点；另测 BAMLC0A1CAAA / BAMLC0A2CAA / BAMLC0A3CA / BAMLC0A4CBBB / BAMLC1A0C13YEY / BAMLC0A0CMEY 全部同起点。同批 HY（BAMLH0A0HYM2）也一样从 2023-12-04 起 —— 这就是日频数据 2023-11-07 才开始的真实原因。不插值、不造数。等 CIO 二选一：A 删这 5 点并显式声明 2020-01~2023-11 缺口；B 另找有该区间真值的源（需新授权）。"
+      "decided_by": "CIO 2026-12-04（裁决②走 A）",
+      "disposition": "exempt",
+      "exempt_type": "structural_unavailable",
+      "exempt_reason": "上游序列 ICE BofA BAMLC0A0CM 起点 2023-12-04，2020–2023 物理不可得（四条通道互证）。CIO 2026-12-04 裁决走 A：主序列该区间留白并显式声明缺口，另立 Moody's Baa（BAA10Y，1986 起）作独立参照序列，不拼接、不换算。故本条不是「欠账」而是「结构性不可得」——删除伪造值后豁免的是回填义务，不是保留错值。"
     },
     {
       "id": "ig_2021",
@@ -390,15 +391,16 @@
       ],
       "date": "2021-01-01",
       "value": 0.9,
-      "action": "backfill_blocked",
-      "status": "pending",
+      "action": "drop",
+      "status": "applied",
       "expected_targets": 6,
       "reason": "同一批年度锚点；2020-01~2023-01 期间该序列只有这 5 个点（日频真数据 2023-11-07 才开始），删了会留下三年空档，不能按「删点」处理。建议按 FRED BAMLC0A0CM 逐日真值回填 2020–2023 整段（口径一致、日频），待 CIO 裁。",
       "evidence": "序列在此区间仅有 5 个 1/1 点，下一真实点 2023-11-07=1.29；2024-01-01 0.9 与前后 1.04/1.06 不连续",
       "source_commit": "909aa12",
-      "decided_by": "CIO 2026-12-03（裁决②：要求按 FRED 逐日真值回填 2020–2023）",
-      "expires_at": "2027-03-31",
-      "blocked_reason": "上游不可得：FRED BAMLC0A0CM 该系列起点就是 2023-12-04，2020–2023 无任何观测。2026-12-03 用三条独立通道验证：① fredgraph.csv?cosd=2015-01-01 仍只返回 795 行（2023-12-04 起）；② series 页面 dcterms:PeriodOfTime = start:2023-12-04；③ /data/BAMLC0A0CM.txt 全表 795 行同起点；另测 BAMLC0A1CAAA / BAMLC0A2CAA / BAMLC0A3CA / BAMLC0A4CBBB / BAMLC1A0C13YEY / BAMLC0A0CMEY 全部同起点。同批 HY（BAMLH0A0HYM2）也一样从 2023-12-04 起 —— 这就是日频数据 2023-11-07 才开始的真实原因。不插值、不造数。等 CIO 二选一：A 删这 5 点并显式声明 2020-01~2023-11 缺口；B 另找有该区间真值的源（需新授权）。"
+      "decided_by": "CIO 2026-12-04（裁决②走 A）",
+      "disposition": "exempt",
+      "exempt_type": "structural_unavailable",
+      "exempt_reason": "上游序列 ICE BofA BAMLC0A0CM 起点 2023-12-04，2020–2023 物理不可得（四条通道互证）。CIO 2026-12-04 裁决走 A：主序列该区间留白并显式声明缺口，另立 Moody's Baa（BAA10Y，1986 起）作独立参照序列，不拼接、不换算。故本条不是「欠账」而是「结构性不可得」——删除伪造值后豁免的是回填义务，不是保留错值。"
     },
     {
       "id": "ig_2022",
@@ -408,15 +410,16 @@
       ],
       "date": "2022-01-01",
       "value": 1.5,
-      "action": "backfill_blocked",
-      "status": "pending",
+      "action": "drop",
+      "status": "applied",
       "expected_targets": 6,
       "reason": "同一批年度锚点；2020-01~2023-01 期间该序列只有这 5 个点（日频真数据 2023-11-07 才开始），删了会留下三年空档，不能按「删点」处理。建议按 FRED BAMLC0A0CM 逐日真值回填 2020–2023 整段（口径一致、日频），待 CIO 裁。",
       "evidence": "序列在此区间仅有 5 个 1/1 点，下一真实点 2023-11-07=1.29；2024-01-01 0.9 与前后 1.04/1.06 不连续",
       "source_commit": "909aa12",
-      "decided_by": "CIO 2026-12-03（裁决②：要求按 FRED 逐日真值回填 2020–2023）",
-      "expires_at": "2027-03-31",
-      "blocked_reason": "上游不可得：FRED BAMLC0A0CM 该系列起点就是 2023-12-04，2020–2023 无任何观测。2026-12-03 用三条独立通道验证：① fredgraph.csv?cosd=2015-01-01 仍只返回 795 行（2023-12-04 起）；② series 页面 dcterms:PeriodOfTime = start:2023-12-04；③ /data/BAMLC0A0CM.txt 全表 795 行同起点；另测 BAMLC0A1CAAA / BAMLC0A2CAA / BAMLC0A3CA / BAMLC0A4CBBB / BAMLC1A0C13YEY / BAMLC0A0CMEY 全部同起点。同批 HY（BAMLH0A0HYM2）也一样从 2023-12-04 起 —— 这就是日频数据 2023-11-07 才开始的真实原因。不插值、不造数。等 CIO 二选一：A 删这 5 点并显式声明 2020-01~2023-11 缺口；B 另找有该区间真值的源（需新授权）。"
+      "decided_by": "CIO 2026-12-04（裁决②走 A）",
+      "disposition": "exempt",
+      "exempt_type": "structural_unavailable",
+      "exempt_reason": "上游序列 ICE BofA BAMLC0A0CM 起点 2023-12-04，2020–2023 物理不可得（四条通道互证）。CIO 2026-12-04 裁决走 A：主序列该区间留白并显式声明缺口，另立 Moody's Baa（BAA10Y，1986 起）作独立参照序列，不拼接、不换算。故本条不是「欠账」而是「结构性不可得」——删除伪造值后豁免的是回填义务，不是保留错值。"
     },
     {
       "id": "ig_2023",
@@ -426,15 +429,16 @@
       ],
       "date": "2023-01-01",
       "value": 1.2,
-      "action": "backfill_blocked",
-      "status": "pending",
+      "action": "drop",
+      "status": "applied",
       "expected_targets": 6,
       "reason": "同一批年度锚点；2020-01~2023-01 期间该序列只有这 5 个点（日频真数据 2023-11-07 才开始），删了会留下三年空档，不能按「删点」处理。建议按 FRED BAMLC0A0CM 逐日真值回填 2020–2023 整段（口径一致、日频），待 CIO 裁。",
       "evidence": "序列在此区间仅有 5 个 1/1 点，下一真实点 2023-11-07=1.29；2024-01-01 0.9 与前后 1.04/1.06 不连续",
       "source_commit": "909aa12",
-      "decided_by": "CIO 2026-12-03（裁决②：要求按 FRED 逐日真值回填 2020–2023）",
-      "expires_at": "2027-03-31",
-      "blocked_reason": "上游不可得：FRED BAMLC0A0CM 该系列起点就是 2023-12-04，2020–2023 无任何观测。2026-12-03 用三条独立通道验证：① fredgraph.csv?cosd=2015-01-01 仍只返回 795 行（2023-12-04 起）；② series 页面 dcterms:PeriodOfTime = start:2023-12-04；③ /data/BAMLC0A0CM.txt 全表 795 行同起点；另测 BAMLC0A1CAAA / BAMLC0A2CAA / BAMLC0A3CA / BAMLC0A4CBBB / BAMLC1A0C13YEY / BAMLC0A0CMEY 全部同起点。同批 HY（BAMLH0A0HYM2）也一样从 2023-12-04 起 —— 这就是日频数据 2023-11-07 才开始的真实原因。不插值、不造数。等 CIO 二选一：A 删这 5 点并显式声明 2020-01~2023-11 缺口；B 另找有该区间真值的源（需新授权）。"
+      "decided_by": "CIO 2026-12-04（裁决②走 A）",
+      "disposition": "exempt",
+      "exempt_type": "structural_unavailable",
+      "exempt_reason": "上游序列 ICE BofA BAMLC0A0CM 起点 2023-12-04，2020–2023 物理不可得（四条通道互证）。CIO 2026-12-04 裁决走 A：主序列该区间留白并显式声明缺口，另立 Moody's Baa（BAA10Y，1986 起）作独立参照序列，不拼接、不换算。故本条不是「欠账」而是「结构性不可得」——删除伪造值后豁免的是回填义务，不是保留错值。"
     },
     {
       "id": "ig_2024",
@@ -444,15 +448,16 @@
       ],
       "date": "2024-01-01",
       "value": 0.9,
-      "action": "backfill_blocked",
-      "status": "pending",
+      "action": "drop",
+      "status": "applied",
       "expected_targets": 6,
       "reason": "同一批年度锚点；2020-01~2023-01 期间该序列只有这 5 个点（日频真数据 2023-11-07 才开始），删了会留下三年空档，不能按「删点」处理。建议按 FRED BAMLC0A0CM 逐日真值回填 2020–2023 整段（口径一致、日频），待 CIO 裁。",
       "evidence": "序列在此区间仅有 5 个 1/1 点，下一真实点 2023-11-07=1.29；2024-01-01 0.9 与前后 1.04/1.06 不连续",
       "source_commit": "909aa12",
-      "decided_by": "CIO 2026-12-03（裁决②：要求按 FRED 逐日真值回填 2020–2023）",
-      "expires_at": "2027-03-31",
-      "blocked_reason": "上游不可得：FRED BAMLC0A0CM 该系列起点就是 2023-12-04，2020–2023 无任何观测。2026-12-03 用三条独立通道验证：① fredgraph.csv?cosd=2015-01-01 仍只返回 795 行（2023-12-04 起）；② series 页面 dcterms:PeriodOfTime = start:2023-12-04；③ /data/BAMLC0A0CM.txt 全表 795 行同起点；另测 BAMLC0A1CAAA / BAMLC0A2CAA / BAMLC0A3CA / BAMLC0A4CBBB / BAMLC1A0C13YEY / BAMLC0A0CMEY 全部同起点。同批 HY（BAMLH0A0HYM2）也一样从 2023-12-04 起 —— 这就是日频数据 2023-11-07 才开始的真实原因。不插值、不造数。等 CIO 二选一：A 删这 5 点并显式声明 2020-01~2023-11 缺口；B 另找有该区间真值的源（需新授权）。"
+      "decided_by": "CIO 2026-12-04（裁决②走 A）",
+      "disposition": "exempt",
+      "exempt_type": "structural_unavailable",
+      "exempt_reason": "上游序列 ICE BofA BAMLC0A0CM 起点 2023-12-04，2020–2023 物理不可得（四条通道互证）。CIO 2026-12-04 裁决走 A：主序列该区间留白并显式声明缺口，另立 Moody's Baa（BAA10Y，1986 起）作独立参照序列，不拼接、不换算。故本条不是「欠账」而是「结构性不可得」——删除伪造值后豁免的是回填义务，不是保留错值。"
     },
     {
       "id": "be30_2026",

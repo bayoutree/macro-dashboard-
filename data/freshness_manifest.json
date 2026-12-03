@@ -1264,6 +1264,23 @@
       "note": "[D-052 附四] 月频，PCEPILFE 同比。",
       "fresh_max_days": 40,
       "watch_max_days": 60
+    },
+    {
+      "id": "credit_spread_baa",
+      "file": "data/cycle_position_v4.json",
+      "date_path": "cycle_layers.constraint_rate_regime.market_based.indicators.credit_spread_baa.history",
+      "freq": "daily",
+      "calendar": "US",
+      "lag_days": 1,
+      "history_path": "cycle_layers.constraint_rate_regime.market_based.indicators.credit_spread_baa.history",
+      "value_path": "cycle_layers.constraint_rate_regime.market_based.indicators.credit_spread_baa.current",
+      "history_count_tolerance": 0.05,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "note": "[D-052 附六 2026-12-04] Moody's Baa 企业债利差（FRED BAA10Y），1986 起日频约 1 万点。CIO 裁决②走 A 新增的**独立参照序列**：IG OAS 上游 2023-12-04 才起，2020–2023 留白，这条补 40 年历史视角。口径与 credit_spread_ig 不同（Baa 单评级、未做期权调整，同日常高 0.3~0.6pct），只允许比分位、不允许比数值或拼接。",
+      "fresh_max_trading_days": 3,
+      "watch_max_trading_days": 7
     }
   ],
   "notes": [
