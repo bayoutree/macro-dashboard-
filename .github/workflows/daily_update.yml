@@ -74,6 +74,13 @@ jobs:
       - name: History deletion guard (pre-commit)
         run: python scripts/history_guard.py --baseline-ref HEAD
 
+      # ---- G27 占位点门禁（pre-commit，阻断）：日频序列出现 01-01 = 不可能观测 ----
+      # 2026-09-03 那次「补年度数据」给 5 条序列插了 2020–2024 的 1/1 锚点，
+      # 错值在库里躺了 3 个月（ACM 2022-01-01 0.8 vs 前值 -0.0588）没人发现：
+      # jump_gate 只看跳变，值碰巧贴近真值就不报；freshness 只看末点新旧。
+      - name: Anchor placeholder gate (blocking, G27)
+        run: python tools/healthcheck/anchor_placeholder_gate.py
+
       # ---- 1) 先 commit/push 入库 ----
       - name: Commit and push data changes
         id: commit
