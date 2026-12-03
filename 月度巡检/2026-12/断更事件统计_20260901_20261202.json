@@ -1,0 +1,312 @@
+{
+  "window": [
+    "2026-09-01",
+    "2026-12-02"
+  ],
+  "rows": [
+    {
+      "id": "us_cpi",
+      "seg": "-",
+      "src": "FRED CPIAUCSL（卡片链，非自算）",
+      "type": "官方API",
+      "start": "2026-10-01",
+      "end": "进行中",
+      "days": 63,
+      "cause": "我方脚本错",
+      "disc": "巡检",
+      "lag": 62,
+      "basis": "卡片 as_of 停 2026-09，FRED CPIAUCSL 已到 2026-10；卡片值 3.7173 四口径均不符（D-044 归因）"
+    },
+    {
+      "id": "usdcny_market",
+      "seg": "-",
+      "src": "FRED DEXCHUS（H.10 周频）",
+      "type": "官方API",
+      "start": "2026-11-24",
+      "end": "2026-12-01",
+      "days": 8,
+      "cause": "上游停更",
+      "disc": "巡检",
+      "lag": 7,
+      "basis": "FRED H.10 周频正常滞后；当前环境 FRED 间歇不可达（curl 超时）"
+    },
+    {
+      "id": "pe_percentile",
+      "seg": "-",
+      "src": "akshare stock_index_pe_lg（乐咕）",
+      "type": "akshare封装",
+      "start": "2026-09-04",
+      "end": "2026-11-05",
+      "days": 63,
+      "cause": "接口改版",
+      "disc": "巡检",
+      "lag": 64,
+      "basis": "乐咕 stock_index_pe_lg 月频化，13 点停 9/4，V22-3 续点"
+    },
+    {
+      "id": "us_federal_debt",
+      "seg": "-",
+      "src": "FRED GFDEGDQ188S / Treasury",
+      "type": "官方API",
+      "start": "2026-09-01",
+      "end": "2026-11-30",
+      "days": 91,
+      "cause": "上游停更",
+      "disc": "巡检",
+      "lag": 153,
+      "basis": "FRED GFDEGDQ188S 序列本身停更（季频）"
+    },
+    {
+      "id": "timing_liquidity",
+      "seg": "fed_policy/interest_rate",
+      "src": "社融/M1M2(央行) + 利率(FRED) + 美联储(FRED)",
+      "type": "自算",
+      "start": "2026-09-01",
+      "end": "2026-10-31",
+      "days": 61,
+      "cause": "未定性",
+      "disc": "未定性",
+      "lag": null,
+      "basis": ""
+    },
+    {
+      "id": "timing_micro_structure",
+      "seg": "concentration_trend/csi1000_hs300_ratio/industry_concentration",
+      "src": "行业成交集中度(东财板块) + 破净率(东财全A) + 小盘比值(自算)",
+      "type": "自算",
+      "start": "2026-10-19",
+      "end": "2026-12-01",
+      "days": 44,
+      "cause": "限流403",
+      "disc": "巡检",
+      "lag": 43,
+      "basis": "东财 push2 限流（Push2RateLimitError），行业板块采集单次失败即静默跳过，旧值停 10-18"
+    },
+    {
+      "id": "timing_sentiment",
+      "seg": "turnover_rate",
+      "src": "换手率(东财) + 新开户(无源) + 恐贪(QVIX) + 融资买入占比(上交所)",
+      "type": "自算",
+      "start": "2026-11-14",
+      "end": "2026-11-18",
+      "days": 5,
+      "cause": "上游停更",
+      "disc": "巡检",
+      "lag": 17,
+      "basis": "子序列 fear_greed_index 同源 QVIX 停更"
+    },
+    {
+      "id": "timing_sentiment",
+      "seg": "fund_3y_annual/new_account_opening",
+      "src": "换手率(东财) + 新开户(无源) + 恐贪(QVIX) + 融资买入占比(上交所)",
+      "type": "自算",
+      "start": "2026-10-01",
+      "end": "2026-11-10",
+      "days": 41,
+      "cause": "未定性",
+      "disc": "未定性",
+      "lag": null,
+      "basis": ""
+    },
+    {
+      "id": "timing_equity_bond",
+      "seg": "cn_us_spread",
+      "src": "ERP/股债利差(自算) + 中美利差(FRED)",
+      "type": "自算",
+      "start": "2026-09-07",
+      "end": "2026-11-10",
+      "days": 65,
+      "cause": "未定性",
+      "disc": "未定性",
+      "lag": null,
+      "basis": ""
+    },
+    {
+      "id": "cn_exports_imports",
+      "seg": "-",
+      "src": "海关总署/NBS 进出口",
+      "type": "官方网页",
+      "start": "2026-09-01",
+      "end": "2026-10-10",
+      "days": 40,
+      "cause": "上游停更",
+      "disc": "人工",
+      "lag": 314,
+      "basis": "#12 换源：jin10 系停更 → 改 NBS 进出口"
+    },
+    {
+      "id": "feargreed_qvix",
+      "seg": "-",
+      "src": "optbbs 期权论坛 QVIX（akshare index_option_50etf_qvix）",
+      "type": "akshare封装",
+      "start": "2026-11-03",
+      "end": "2026-11-06",
+      "days": 4,
+      "cause": "上游停更",
+      "disc": "自动告警",
+      "lag": 4,
+      "basis": "V22-1 实测：QVIX 发布滞后无 SLA，CI 拉到尾 11-02"
+    },
+    {
+      "id": "feargreed_qvix",
+      "seg": "-",
+      "src": "optbbs 期权论坛 QVIX（akshare index_option_50etf_qvix）",
+      "type": "akshare封装",
+      "start": "2026-11-19",
+      "end": "进行中",
+      "days": 14,
+      "cause": "上游停更",
+      "disc": "巡检",
+      "lag": 12,
+      "basis": "optbbs k.csv 末行 2026/11/19 起 86 列全空；akshare 5 个 QVIX 接口同一末点 11-18"
+    },
+    {
+      "id": "fund_3y_annual",
+      "seg": "fund_3y_annual",
+      "src": "东财 偏股基金指数",
+      "type": "第三方爬取",
+      "start": "2026-10-23",
+      "end": "2026-11-10",
+      "days": 19,
+      "cause": "未定性",
+      "disc": "未定性",
+      "lag": null,
+      "basis": ""
+    },
+    {
+      "id": "timing_valuation",
+      "seg": "median_pe_all_a",
+      "src": "PE/PB分位(乐咕) + 巴菲特指标(自算) + 破净率(东财全A)",
+      "type": "自算",
+      "start": "2026-09-01",
+      "end": "2026-11-05",
+      "days": 66,
+      "cause": "接口改版",
+      "disc": "巡检",
+      "lag": 67,
+      "basis": "乐咕 PE 分位接口月频化改造，V22-3 已续点；期间末点停 9/4"
+    },
+    {
+      "id": "cpi",
+      "seg": "-",
+      "src": "FRED CPIAUCSL / BLS",
+      "type": "官方API",
+      "start": "2026-10-01",
+      "end": "进行中",
+      "days": 63,
+      "cause": "我方脚本错",
+      "disc": "巡检",
+      "lag": 62,
+      "basis": "同上，us_macro.lagging.cpi_yoy.date 停 2026-09-01"
+    },
+    {
+      "id": "timing_valuation",
+      "seg": "buffett_ratio",
+      "src": "PE/PB分位(乐咕) + 巴菲特指标(自算) + 破净率(东财全A)",
+      "type": "自算",
+      "start": "2026-10-03",
+      "end": "2026-10-07",
+      "days": 5,
+      "cause": "口径误报（国庆休市）",
+      "disc": "巡检",
+      "lag": 60,
+      "basis": ""
+    },
+    {
+      "id": "timing_capital_flow",
+      "seg": "margin_balance",
+      "src": "基金仓位(legulegu) + 融资余额(上交所) + 新基金(东财)",
+      "type": "自算",
+      "start": "2026-10-03",
+      "end": "2026-10-07",
+      "days": 5,
+      "cause": "口径误报（国庆休市）",
+      "disc": "巡检",
+      "lag": 60,
+      "basis": "基金仓位 legulegu 源在海外 runner 常年 ConnectTimeout，降级 OPTIONAL 不阻断"
+    },
+    {
+      "id": "cn_trade_balance",
+      "seg": "-",
+      "src": "海关总署/NBS 货物贸易",
+      "type": "官方网页",
+      "start": "2026-09-01",
+      "end": "2026-10-10",
+      "days": 40,
+      "cause": "上游停更",
+      "disc": "人工",
+      "lag": 314,
+      "basis": "#12 换源：jin10 系停更 → 改 NBS 货物贸易"
+    },
+    {
+      "id": "timing_sentiment",
+      "seg": "turnover_rate",
+      "src": "换手率(东财) + 新开户(无源) + 恐贪(QVIX) + 融资买入占比(上交所)",
+      "type": "自算",
+      "start": "2026-10-03",
+      "end": "2026-10-07",
+      "days": 5,
+      "cause": "口径误报（国庆休市）",
+      "disc": "巡检",
+      "lag": 60,
+      "basis": ""
+    },
+    {
+      "id": "timing_capital_flow",
+      "seg": "industrial_capital/margin_ratio/new_fund",
+      "src": "基金仓位(legulegu) + 融资余额(上交所) + 新基金(东财)",
+      "type": "自算",
+      "start": "2026-10-01",
+      "end": "进行中",
+      "days": 63,
+      "cause": "限流403",
+      "disc": "自动告警",
+      "lag": 19,
+      "basis": "基金仓位 legulegu 源在海外 runner 常年 ConnectTimeout，降级 OPTIONAL 不阻断"
+    }
+  ],
+  "by_type": {
+    "官方API": {
+      "n": 4,
+      "days": 225
+    },
+    "akshare封装": {
+      "n": 3,
+      "days": 81
+    },
+    "自算": {
+      "n": 10,
+      "days": 360
+    },
+    "官方网页": {
+      "n": 2,
+      "days": 80
+    },
+    "第三方爬取": {
+      "n": 1,
+      "days": 19
+    }
+  },
+  "by_discovery": {
+    "巡检": {
+      "n": 9,
+      "lag": 487,
+      "known": 9
+    },
+    "未记录（无告警/无台账）": {
+      "n": 4,
+      "lag": 0,
+      "known": 0
+    },
+    "人工": {
+      "n": 2,
+      "lag": 628,
+      "known": 2
+    },
+    "自动告警": {
+      "n": 2,
+      "lag": 23,
+      "known": 2
+    }
+  }
+}

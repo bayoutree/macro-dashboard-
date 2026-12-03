@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T12:00:55+08:00",
+  "generated_at": "2026-12-03T12:04:27+08:00",
   "scanned_files": [
     "scripts/build_asset_prices_monthly.py",
     "scripts/build_composite_reference.py",

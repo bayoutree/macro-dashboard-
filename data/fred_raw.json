@@ -49462,6 +49462,8 @@
         "date": "2026-07-01",
         "value": 121.922
       }
-    ]
+    ],
+    "source_used": "FRED GFDEGDQ188S",
+    "source_used_origin": "backfill-2026-12-03"
   }
 }

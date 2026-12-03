@@ -1036,7 +1036,9 @@
             "source": "ak.stock_index_pe_lg 月频全量 expanding 分位（接口月频化后 V22-3 续点）",
             "synced_at": "2026-12-02"
           },
-          "frequency": "monthly"
+          "frequency": "monthly",
+          "source_used": "akshare stock_index_pe_lg（乐咕）",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "hs300_pb_percentile": {
           "name": "沪深300 PB分位",
@@ -102136,7 +102138,9 @@
             "backfilled_from": "csindex.com.cn/csindex-home/perf/index-perf?indexCode=930950",
             "backfilled_at": "2026-10-18",
             "replaces": "885001 万得偏股混合型基金指数（付费源不可得，重叠段差0.40pp）"
-          }
+          },
+          "source_used": "东财 偏股基金指数",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "fear_greed_index": {
           "name": "恐贪指数",
@@ -134898,5 +134902,7 @@
     "disclose_min_n": 20,
     "cite_min_n": 50,
     "note": "P2-13 样本外信号统计（2026-10-18起累积；n<10只显示累积中，n≥20显示百分比，n≥50方可研报引用）"
-  }
+  },
+  "source_used": "12 维子项加权自算",
+  "source_used_origin": "backfill-2026-12-03"
 }

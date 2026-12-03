@@ -1,0 +1,283 @@
+{
+  "schema": "source_registry/v1",
+  "generated_at": "2026-12-03 12:17:52",
+  "note": "primary/backup/degrade 三元组；source_used 契约校验的唯一真源",
+  "items": {
+    "feargreed_qvix": {
+      "primary": "optbbs k.csv（akshare index_option_50etf_qvix）",
+      "backup": "自算 ATM 隐波（上证50ETF 期权链 akshare option_finance_board → 近月平值 IV）",
+      "degrade": "DERIVE：自算链接管；过渡期剩余子项降级合成并标 N/M",
+      "provider_type": "akshare封装"
+    },
+    "timing_composite": {
+      "primary": "12 维子项加权自算",
+      "backup": "无（聚合层不设备源）",
+      "degrade": "DERIVE：任一维灰灯则该维权重剔除并重新归一化，页面标「M 维中 N 维可用」",
+      "provider_type": "自算"
+    },
+    "timing_valuation": {
+      "primary": "乐咕 PE/PB + 巴菲特指标 + 东财破净率",
+      "backup": "中证官网 PE/PB + 自算破净率",
+      "degrade": "DERIVE：缺失子项剔除，按剩余子项归一化出分并标 N/M",
+      "provider_type": "第三方"
+    },
+    "timing_liquidity": {
+      "primary": "社融（央行）+ M1/M2（央行）+ 利率（FRED）+ 美联储（FRED）",
+      "backup": "央行官网 xlsx 直取 + 中债收益率曲线",
+      "degrade": "DERIVE：缺利率子项则按社融/M1M2 归一化，标 N/M",
+      "provider_type": "官方"
+    },
+    "timing_equity_bond": {
+      "primary": "ERP/股债利差（自算）+ 中美利差（FRED）",
+      "backup": "中债/美债官网 CSV + 中证股息率",
+      "degrade": "DERIVE：缺一子项按剩余归一化，标 N/M；中美利差缺失时该子项置空不参与",
+      "provider_type": "自算"
+    },
+    "timing_capital_flow": {
+      "primary": "基金仓位（legulegu）+ 融资余额（上交所）+ 新基金（东财）",
+      "backup": "上交所/深交所融资融券日汇总（官网）+ 东财基金仓位",
+      "degrade": "DERIVE：legulegu 断则剔除仓位子项，按剩余归一化出分标 N/M",
+      "provider_type": "第三方"
+    },
+    "timing_sentiment": {
+      "primary": "换手率（东财）+ 恐贪（QVIX）+ 融资买入占比（上交所）+ 新开户（无源）",
+      "backup": "恐贪→自算 ATM IV；换手率→交易所官网成交额/流通市值自算",
+      "degrade": "DERIVE：新开户永久剔除（孤儿项，D-040 下线），剩余归一化标 N/M",
+      "provider_type": "第三方"
+    },
+    "timing_micro_structure": {
+      "primary": "东财 push2 行业板块（stock_board_industry_name_em）",
+      "backup": "同花顺 stock_board_industry_summary_ths（90 行业）",
+      "degrade": "DERIVE：切备源重算 HHI，打 source_used=ths，标记不可与东财历史直接比较",
+      "provider_type": "第三方"
+    },
+    "cycle_position_v4": {
+      "primary": "人工月更评估",
+      "backup": "无（人工）",
+      "degrade": "FWD：超期即页面标「评估日期 X，已过期 Y 天」",
+      "provider_type": "其他"
+    },
+    "treasury_2y": {
+      "primary": "FRED DGS2",
+      "backup": "美国财政部每日收益率曲线 CSV",
+      "degrade": "FWD",
+      "provider_type": "官方"
+    },
+    "treasury_3m": {
+      "primary": "FRED DGS3MO",
+      "backup": "美国财政部每日收益率曲线 CSV",
+      "degrade": "FWD",
+      "provider_type": "官方"
+    },
+    "sp500": {
+      "primary": "FRED SP500",
+      "backup": "Stooq/东财美股指数（第三方）",
+      "degrade": "FWD",
+      "provider_type": "官方"
+    },
+    "vix": {
+      "primary": "FRED VIXCLS",
+      "backup": "CBOE 官网 VIX 历史 CSV（官方网页）",
+      "degrade": "FWD",
+      "provider_type": "官方"
+    },
+    "usdcny_market": {
+      "primary": "FRED DEXCHUS（H.10 周频）",
+      "backup": "新浪 fx_susdcny（已在用）",
+      "degrade": "DERIVE：切新浪，标 source_used=sina",
+      "provider_type": "官方"
+    },
+    "fed_funds": {
+      "primary": "FRED FEDFUNDS",
+      "backup": "美联储 H.15 官网 CSV",
+      "degrade": "FWD",
+      "provider_type": "官方"
+    },
+    "gold": {
+      "primary": "伦敦金现货（第三方行情）",
+      "backup": "LBMA 官网定盘价",
+      "degrade": "FWD",
+      "provider_type": "其他"
+    },
+    "oil": {
+      "primary": "WTI 原油现货（第三方行情）",
+      "backup": "EIA 官网 WTI 现货价（官方）",
+      "degrade": "DERIVE：切 EIA，标 source_used=eia",
+      "provider_type": "其他"
+    },
+    "payrolls_nonfarm": {
+      "primary": "FRED PAYEMS / BLS",
+      "backup": "BLS 官网 API",
+      "degrade": "GRAY",
+      "provider_type": "官方"
+    },
+    "unemployment": {
+      "primary": "FRED UNRATE / BLS",
+      "backup": "BLS 官网 API",
+      "degrade": "GRAY",
+      "provider_type": "官方"
+    },
+    "retail_sales": {
+      "primary": "FRED RSAFS / 普查局",
+      "backup": "普查局 MARTS 官网",
+      "degrade": "FWD",
+      "provider_type": "官方"
+    },
+    "industrial_production": {
+      "primary": "FRED INDPRO / 美联储",
+      "backup": "美联储 G.17 官网",
+      "degrade": "FWD",
+      "provider_type": "官方"
+    },
+    "dgorder_yoy": {
+      "primary": "FRED DGORDER / 普查局",
+      "backup": "普查局 M3 官网",
+      "degrade": "FWD",
+      "provider_type": "官方"
+    },
+    "timing_right": {
+      "primary": "右侧择时规则自算（价格序列）",
+      "backup": "无（规则层）",
+      "degrade": "FWD：输入序列缺失即冻结上一评分并标 stale",
+      "provider_type": "自算"
+    },
+    "social_financing": {
+      "primary": "中国人民银行 社融存量 xlsx",
+      "backup": "央行调查统计司月度新闻稿",
+      "degrade": "FWD",
+      "provider_type": "其他"
+    },
+    "legulegu_gxl_spread": {
+      "primary": "legulegu 全A股息率",
+      "backup": "中证指数官网股息率（000985/000300）",
+      "degrade": "GRAY：已 deprecated，不再出值（替代链见 timing_equity_bond）",
+      "provider_type": "第三方"
+    },
+    "legulegu_break_net": {
+      "primary": "legulegu 破净率",
+      "backup": "东财全A破净率自算（已在跑）",
+      "degrade": "DERIVE：切自算链，打 source_used=derived",
+      "provider_type": "第三方"
+    },
+    "pe_percentile": {
+      "primary": "akshare stock_index_pe_lg（乐咕）",
+      "backup": "中证指数官网 PE（000300 月度披露）",
+      "degrade": "FWD：用最近一次乐咕值冻结 + 标 stale；月频官网值到达后回填",
+      "provider_type": "akshare封装"
+    },
+    "fund_3y_annual": {
+      "primary": "东财 偏股基金指数",
+      "backup": "中证偏股基金指数（官网）",
+      "degrade": "FWD",
+      "provider_type": "第三方"
+    },
+    "cn_trade_balance": {
+      "primary": "海关总署/NBS 货物贸易",
+      "backup": "海关总署月度快讯",
+      "degrade": "FWD",
+      "provider_type": "其他"
+    },
+    "cn_exports_imports": {
+      "primary": "海关总署/NBS 进出口",
+      "backup": "海关总署月度快讯",
+      "degrade": "FWD",
+      "provider_type": "其他"
+    },
+    "us_federal_debt": {
+      "primary": "FRED GFDEGDQ188S",
+      "backup": "Treasury FiscalData（债务）+ BEA GDP 自算比率",
+      "degrade": "DERIVE：自算 debt/GDP 并标 source_used=derived（口径与 FRED 不同，需标）",
+      "provider_type": "官方"
+    },
+    "cn_house_price": {
+      "primary": "国家统计局 70 城房价",
+      "backup": "统计局月度新闻稿",
+      "degrade": "FWD",
+      "provider_type": "官方"
+    },
+    "cn_retail": {
+      "primary": "国家统计局 社零",
+      "backup": "统计局月度新闻稿",
+      "degrade": "FWD",
+      "provider_type": "官方"
+    },
+    "cn_fiscal_revenue": {
+      "primary": "财政部 财政收入",
+      "backup": "财政部月度财政收支情况",
+      "degrade": "FWD",
+      "provider_type": "其他"
+    },
+    "cn_m1": {
+      "primary": "中国人民银行 M1",
+      "backup": "央行官网 M1 月度表",
+      "degrade": "FWD",
+      "provider_type": "其他"
+    },
+    "us_hy_spread": {
+      "primary": "FRED BAMLH0A0HYM2",
+      "backup": "ICE BofA 官网（需授权）→ 无公开备源",
+      "degrade": "FWD",
+      "provider_type": "官方"
+    },
+    "us_nonfarm": {
+      "primary": "FRED PAYEMS / BLS",
+      "backup": "BLS 官网 API",
+      "degrade": "GRAY",
+      "provider_type": "官方"
+    },
+    "us_unemployment": {
+      "primary": "FRED UNRATE / BLS",
+      "backup": "BLS 官网 API",
+      "degrade": "GRAY",
+      "provider_type": "官方"
+    },
+    "us_cpi": {
+      "primary": "FRED CPIAUCSL（卡片链）",
+      "backup": "BLS 官网 API + 自算同比链",
+      "degrade": "DERIVE：切自算链（D-044 结论），标 source_used=selfcalc",
+      "provider_type": "官方"
+    },
+    "us_dxy": {
+      "primary": "FRED DTWEXBGS",
+      "backup": "ICE 官网（无公开 CSV）→ 备源=新浪美元指数",
+      "degrade": "DERIVE：切新浪，标 source_used=sina",
+      "provider_type": "官方"
+    },
+    "cross_cn_us_10y_spread": {
+      "primary": "中美 10Y 利差（自算）",
+      "backup": "中债/美债官网 CSV",
+      "degrade": "FWD：缺一侧冻结并标 stale，不参与下游打分",
+      "provider_type": "自算"
+    },
+    "timing_history_gaps": {
+      "primary": "台账项（history_guard 产物）",
+      "backup": "无",
+      "degrade": "GRAY：台账缺失即告警",
+      "provider_type": "其他"
+    },
+    "micro_boards_health": {
+      "primary": "台账项（collect_microstructure 写入）",
+      "backup": "无",
+      "degrade": "GRAY：无成功记录即 P0",
+      "provider_type": "其他"
+    },
+    "dr007": {
+      "primary": "FRED DFF 近似 / 官方银行间质押回购（待接）",
+      "backup": "银行间同业拆借 7 天（待接）",
+      "degrade": "FWD：冻结上一有效值并标 stale",
+      "provider_type": "官方"
+    },
+    "quadrant_gdp": {
+      "primary": "FRED GDP（BEA 季调）",
+      "backup": "国家统计局 GDP 同比（备源）",
+      "degrade": "DERIVE：用工业增加值+社零加权估算并标 N/M",
+      "provider_type": "官方"
+    },
+    "quadrant_cpi": {
+      "primary": "FRED CPIAUCSL",
+      "backup": "国家统计局 CPI 同比（备源）",
+      "degrade": "DERIVE：用 PPI+食品分项推算并标 N/M",
+      "provider_type": "官方"
+    }
+  }
+}

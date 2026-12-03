@@ -746,7 +746,9 @@
           "date": "2026-12-02",
           "value": 3630.7
         }
-      ]
+      ],
+      "source_used": "伦敦金现货（第三方行情）",
+      "source_used_origin": "backfill-2026-12-03"
     },
     "copper": {
       "latest": 12392.1686,
@@ -1246,7 +1248,9 @@
           "date": "2026-12-02",
           "value": 87.56
         }
-      ]
+      ],
+      "source_used": "WTI 原油现货（第三方行情）",
+      "source_used_origin": "backfill-2026-12-03"
     },
     "usd_index": {
       "latest": 104.632,

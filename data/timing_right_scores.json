@@ -206,5 +206,7 @@
       "value": null,
       "signal": "--"
     }
-  }
+  },
+  "source_used": "右侧择时规则自算（价格序列）",
+  "source_used_origin": "backfill-2026-12-03"
 }

@@ -9,7 +9,9 @@
     "social_financing": {
       "value": 11429.0,
       "date": "2026-10",
-      "unit": "亿元"
+      "unit": "亿元",
+      "source_used": "中国人民银行 社融存量 xlsx",
+      "source_used_origin": "backfill-2026-12-03"
     },
     "social_financing_stock": {
       "value": 469.16,

@@ -2091,7 +2091,9 @@
             "note": "利差=M1同比−名义GDP同比（现价累计同比，季频线性插值到月）；2025-01 前 M1 为旧口径、之后为新口径（新旧口径差约1.5-2pp，估算待复核；满12个月新口径样本后复核锚值）"
           },
           "source": "NBS 货币供应量 M1（akshare macro_china_money_supply）",
-          "caliber": "同比 %、月末"
+          "caliber": "同比 %、月末",
+          "source_used": "中国人民银行 M1",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "shrzgm": {
           "value": 7.2,
@@ -3254,7 +3256,9 @@
           ],
           "name": "社零同比",
           "source": "NBS 社会消费品零售总额（akshare macro_china_consumer_goods_retail）",
-          "caliber": "当月同比 %"
+          "caliber": "当月同比 %",
+          "source_used": "国家统计局 社零",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "house_price": {
           "value": 0.05,
@@ -3747,7 +3751,9 @@
           ],
           "name": "70城房价同比",
           "source": "NBS 70 城新建商品住宅价格指数（akshare macro_china_new_house_price）",
-          "caliber": "同比 %、70 城均值"
+          "caliber": "同比 %、70 城均值",
+          "source_used": "国家统计局 70 城房价",
+          "source_used_origin": "backfill-2026-12-03"
         }
       },
       "corporate": {
@@ -6344,7 +6350,9 @@
           ],
           "name": "财政收入增速",
           "source": "财政部 公共财政收入（akshare macro_china_czsr）",
-          "caliber": "当月同比 %"
+          "caliber": "当月同比 %",
+          "source_used": "财政部 财政收入",
+          "source_used_origin": "backfill-2026-12-03"
         }
       },
       "external": {
@@ -6839,7 +6847,9 @@
           ],
           "source": "海关总署·NBS 对外经济>货物进出口总额（东财 RPT_ECONOMY_CUSTOMS 降级）",
           "name": "出口同比",
-          "caliber": "当月同比 %、自然月"
+          "caliber": "当月同比 %、自然月",
+          "source_used": "海关总署/NBS 进出口",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "import": {
           "value": 41.6,
@@ -7825,7 +7835,9 @@
           ],
           "source": "海关总署·NBS 进出口差额_当期值（东财 RPT_ECONOMY_CUSTOMS 降级）",
           "name": "贸易差额",
-          "caliber": "当月差额 亿美元"
+          "caliber": "当月差额 亿美元",
+          "source_used": "海关总署/NBS 货物贸易",
+          "source_used_origin": "backfill-2026-12-03"
         }
       }
     },
@@ -8322,7 +8334,9 @@
           ],
           "name": "DR007",
           "source": "akshare：银行间质押式回购加权利率 DR007（中国货币网）",
-          "caliber": "7 天期、加权平均、%"
+          "caliber": "7 天期、加权平均、%",
+          "source_used": "FRED DFF 近似 / 官方银行间质押回购（待接）",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "m2": {
           "value": 7.1,
@@ -15663,7 +15677,9 @@
           ],
           "name": "GDP同比",
           "source": "FRED GDP",
-          "caliber": "实际 GDP 同比 %、4 季滚动（消除季调噪声）"
+          "caliber": "实际 GDP 同比 %、4 季滚动（消除季调噪声）",
+          "source_used": "FRED GDP（BEA 季调）",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "cpi": {
           "value": 3.7173,
@@ -16156,7 +16172,9 @@
           ],
           "name": "CPI同比",
           "source": "FRED CPIAUCSL",
-          "caliber": "同比 %、季调"
+          "caliber": "同比 %、季调",
+          "source_used": "FRED CPIAUCSL",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "ppi": {
           "value": 6.5242,
@@ -21279,7 +21297,9 @@
           ],
           "name": "HY信用利差(HY OAS)",
           "source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS）",
-          "caliber": "OAS %（非 BAA−AAA；两口径禁止对齐）"
+          "caliber": "OAS %（非 BAA−AAA；两口径禁止对齐）",
+          "source_used": "FRED BAMLH0A0HYM2",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "ig_spread": {
           "value": 45.0,
@@ -22858,7 +22878,9 @@
           ],
           "name": "制造商新订单同比(DGORDER)",
           "source": "FRED DGORDER",
-          "caliber": "耐用品新订单同比 %"
+          "caliber": "耐用品新订单同比 %",
+          "source_used": "FRED DGORDER / 普查局",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "industrial_prod": {
           "value": 1.6594,
@@ -23844,7 +23866,9 @@
           ],
           "name": "非农就业同比",
           "source": "FRED PAYEMS",
-          "caliber": "非农就业人数同比 %"
+          "caliber": "非农就业人数同比 %",
+          "source_used": "FRED PAYEMS / BLS",
+          "source_used_origin": "backfill-2026-12-03"
         }
       },
       "government": {
@@ -25789,7 +25813,9 @@
           ],
           "name": "2Y美债",
           "source": "FRED DGS2",
-          "caliber": "2Y 美债收益率 %"
+          "caliber": "2Y 美债收益率 %",
+          "source_used": "FRED DGS2",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "dxy": {
           "value": 104.72,
@@ -30842,7 +30868,9 @@
           ],
           "name": "美元指数DXY",
           "source": "DXY 洲际交易所美元指数（yfinance DX-Y.NYB）",
-          "caliber": "ICE 六货币篮子 EUR57.6/JPY13.6/GBP11.9/CAD9.1/SEK4.2/CHF3.6、不含 CNY/MXN、1973 起、日频；主屏口径（P0-2 裁决 2026-11-01）"
+          "caliber": "ICE 六货币篮子 EUR57.6/JPY13.6/GBP11.9/CAD9.1/SEK4.2/CHF3.6、不含 CNY/MXN、1973 起、日频；主屏口径（P0-2 裁决 2026-11-01）",
+          "source_used": "FRED DTWEXBGS",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "usd_broad": {
           "value": 123.9881,
@@ -40485,7 +40513,9 @@
           ],
           "name": "CPI同比",
           "source": "FRED CPIAUCSL",
-          "caliber": "同比 %、季调"
+          "caliber": "同比 %、季调",
+          "source_used": "FRED CPIAUCSL（卡片链）",
+          "source_used_origin": "backfill-2026-12-03"
         },
         "core_cpi": {
           "value": 2.5658,
@@ -41964,7 +41994,9 @@
           ],
           "name": "失业率",
           "source": "FRED UNRATE",
-          "caliber": "失业率 %、季调"
+          "caliber": "失业率 %、季调",
+          "source_used": "FRED UNRATE / BLS",
+          "source_used_origin": "backfill-2026-12-03"
         }
       }
     },
@@ -42559,7 +42591,9 @@
         }
       ],
       "source": "中债 10Y 国债 − FRED DGS10",
-      "caliber": "利差 bps（pp ×100）"
+      "caliber": "利差 bps（pp ×100）",
+      "source_used": "中美 10Y 利差（自算）",
+      "source_used_origin": "backfill-2026-12-03"
     },
     "usdcny": {
       "value": 6.7079,

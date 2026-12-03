@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-03 12:18:43",
+  "registry_items": 46,
+  "active_checked": 46,
+  "pass": 36,
+  "fail": 0,
+  "warn": 10,
+  "fails": [],
+  "warns": [
+    {
+      "id": "timing_valuation",
+      "check": "B",
+      "detail": "通配/标量路径，节点级 source_used 不适用"
+    },
+    {
+      "id": "timing_liquidity",
+      "check": "B",
+      "detail": "通配/标量路径，节点级 source_used 不适用"
+    },
+    {
+      "id": "timing_equity_bond",
+      "check": "B",
+      "detail": "通配/标量路径，节点级 source_used 不适用"
+    },
+    {
+      "id": "timing_capital_flow",
+      "check": "B",
+      "detail": "通配/标量路径，节点级 source_used 不适用"
+    },
+    {
+      "id": "timing_sentiment",
+      "check": "B",
+      "detail": "通配/标量路径，节点级 source_used 不适用"
+    },
+    {
+      "id": "timing_micro_structure",
+      "check": "B",
+      "detail": "通配/标量路径，节点级 source_used 不适用"
+    },
+    {
+      "id": "legulegu_gxl_spread",
+      "check": "B",
+      "detail": "通配/标量路径，节点级 source_used 不适用"
+    },
+    {
+      "id": "legulegu_break_net",
+      "check": "B",
+      "detail": "通配/标量路径，节点级 source_used 不适用"
+    },
+    {
+      "id": "timing_history_gaps",
+      "check": "B",
+      "detail": "通配/标量路径，节点级 source_used 不适用"
+    },
+    {
+      "id": "micro_boards_health",
+      "check": "B",
+      "detail": "通配/标量路径，节点级 source_used 不适用"
+    }
+  ]
+}

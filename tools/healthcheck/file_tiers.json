@@ -27,7 +27,9 @@
     "data/nbs_inventory_raw.json",
     "data/ssot_shadow_report.json",
     "data/timing_history.json",
-    "data/writer_audit.json"
+    "data/writer_audit.json",
+    "data/source_registry.json",
+    "data/source_used_audit.json"
   ],
   "tier_c": [
     "data/composite_backtest.json",
