@@ -56,11 +56,17 @@ jobs:
             echo "心跳/快照见 \`data/health_snapshot/\`；artifact \`daily-snapshot-${GITHUB_RUN_NUMBER}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Boards overlap regression (主备源值级回归，累积重叠窗口)
+        continue-on-error: true
+        run: |
+          python tools/healthcheck/boards_overlap_regress.py | tee boards.log || true
+          { echo "### 行业板块主备源重叠回归"; echo ""; sed -n '1,10p' boards.log; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit snapshot + heartbeat
         run: |
           git config user.name  "health-bot"
           git config user.email "health-bot@users.noreply.github.com"
-          git add data/health_snapshot
+          git add data/health_snapshot data/boards_overlap.json
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"
           else

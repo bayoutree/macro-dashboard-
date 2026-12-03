@@ -284,7 +284,7 @@ def fetch_industry_boards_sw():
     是「申万一级 31 行业 HHI×10000」口径，申万一级 2026-12-02 实测 1131，落在历史分布内；
     新浪 49 行业实测 686，粗分类必然更分散，直接续接会让读数突降约 26%，属口径跳变。
 
-    返回: (boards, source)
+    返回: (boards, source, comparable)
     """
     logger.info("📡 [行业] 申万一级 31 行业成交额 index_spot_sw()...")
     try:
@@ -303,11 +303,117 @@ def fetch_industry_boards_sw():
             raise ValueError(f"行业数异常: {len(boards)}（申万一级应 31 个）")
         logger.info(f"  ✅ 行业板块(申万一级): {len(boards)} 个")
         _write_boards_health(ok=True, boards=len(boards))
-        return boards, "sw_level1"
+        return boards, "sw_level1", True
     except Exception as e:
         logger.warning(f"  ❌ 申万一级行业失败: {e}（本次跳过，行业集中度保持旧值）")
         _write_boards_health(ok=False, err=str(e)[:200])
-        return [], None
+        return [], None, None
+
+
+def fetch_industry_boards_ths():
+    """备源：同花顺 90 行业成交额（stock_board_industry_summary_ths）
+
+    口径与申万一级 31 行业**不同**（90 vs 31 个分类，粗细分不一致），HHI 不可直接续接。
+    是否可换算由 tools/healthcheck/boards_overlap_regress.py 的重叠窗口回归给出：
+    换算系数 CV<=10% 才允许换算，否则只做「有值但灰灯」。
+    返回: (boards, "ths_90", False)
+    """
+    logger.info("📡 [行业·备源] 同花顺 90 行业 stock_board_industry_summary_ths()...")
+    import akshare as ak
+    import ak_compat  # noqa: F401
+    df = ak.stock_board_industry_summary_ths()
+    if df is None or df.empty:
+        raise ValueError("返回空数据")
+    boards = []
+    for _, row in df.iterrows():
+        name = str(row.get("板块", ""))
+        amount = safe_float(row.get("总成交额", 0))
+        if amount and amount > 0:
+            boards.append({"name": name, "amount": amount})
+    if len(boards) < 60:
+        raise ValueError(f"行业数异常: {len(boards)}（同花顺应 90 个）")
+    logger.info(f"  ✅ 行业板块(同花顺): {len(boards)} 个（口径不可比，需换算或灰灯）")
+    return boards, "ths_90", False
+
+
+def fetch_industry_boards_em():
+    """第三顺位：东财 push2 原口径（同申万 31 类不可比，但属原始 HHI 口径）
+
+    CI runner IP 长期被限流，仅在本地/非限流 IP 上作为兜底；失败不计入主流程错误。
+    返回: (boards, "em_push2", True)
+    """
+    logger.info("📡 [行业·第三顺位] 东财 push2 stock_board_industry_name_em()...")
+    import akshare as ak
+    import ak_compat  # noqa: F401
+    df = ak.stock_board_industry_name_em()
+    if df is None or df.empty:
+        raise ValueError("返回空数据")
+    boards = []
+    for _, row in df.iterrows():
+        name = str(row.get("板块名称", ""))
+        amount = safe_float(row.get("成交额", 0))
+        if amount and amount > 0:
+            boards.append({"name": name, "amount": amount})
+    if len(boards) < 40:
+        raise ValueError(f"行业数异常: {len(boards)}")
+    logger.info(f"  ✅ 行业板块(东财): {len(boards)} 个")
+    return boards, "em_push2", True
+
+
+def _load_overlap_coef():
+    """读重叠窗口回归结果，返回 (k, cv, n)：sw_hhi ≈ k × ths_hhi"""
+    import json as _json, os as _os
+    path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
+                         "data", "boards_overlap.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = _json.load(f)
+        st = d.get("stats") or {}
+        return st.get("k"), st.get("cv"), st.get("n", 0)
+    except Exception:
+        return None, None, 0
+
+
+def fetch_industry_boards():
+    """主/备/降级链：申万一级（同口径）→ 同花顺 90（口径不同）→ 东财 push2（原口径）
+
+    返回: (boards, source, comparable)
+    失败链全程留痕：切备源时写 collector_health 的 source_used / fallback_reason。
+    """
+    errors = []
+    for fn in (fetch_industry_boards_sw, fetch_industry_boards_ths, fetch_industry_boards_em):
+        try:
+            boards, src, comparable = fn()
+            if boards:
+                if src != "sw_level1":
+                    logger.warning(f"  ⚠️ 主源不可用，已切备源 {src}（不可比={not comparable}）")
+                    _write_boards_health(ok=True, boards=len(boards))
+                    _record_fallback(src, errors)
+                return boards, src, comparable
+        except Exception as e:
+            errors.append(f"{fn.__name__}: {type(e).__name__}: {e}")
+            logger.warning(f"  ❌ {fn.__name__} 失败: {e}")
+    _write_boards_health(ok=False, err="; ".join(errors)[:200])
+    logger.error("❌ 行业板块三个源全失败")
+    return [], None, None
+
+
+def _record_fallback(src, errors):
+    """把「切了备源」写进 collector_health，禁止静默兜底"""
+    import json as _json, os as _os
+    path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
+                         "data", "collector_health.json")
+    try:
+        data = {}
+        if _os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                data = _json.load(f) or {}
+        data.setdefault("micro_structure_boards", {})["source_used"] = src
+        data["micro_structure_boards"]["fallback_reason"] = "; ".join(errors)[:300]
+        with open(path, "w", encoding="utf-8") as f:
+            _json.dump(data, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        logger.warning(f"  ⚠️ fallback 留痕写入失败: {e}")
 
 
 # ============================================================
@@ -403,7 +509,20 @@ def calc_break_net_rate(stocks):
     return rate_pct, score
 
 
-def calc_industry_concentration(boards):
+def hhi_score_of(hhi_rounded):
+    """HHI×10000 → 0-100 评分（切点等价于原 0.05/0.08/0.12/0.18）"""
+    if hhi_rounded < 500:
+        return 30
+    if hhi_rounded < 800:
+        return 45
+    if hhi_rounded < 1200:
+        return 55
+    if hhi_rounded < 1800:
+        return 70
+    return 80
+
+
+def calc_industry_concentration(boards, guard=True):
     """
     行业成交集中度：HHI = Σ(占比²)
     返回: (hhi_value, score, top3_names, top3_pcts)
@@ -433,6 +552,8 @@ def calc_industry_concentration(boards):
     # [2026-12-02 HC-D-041] 统一到 HHI×10000 尺度。既有 history（247 点）即该尺度（末点 933.4）；
     # 原实现返回 0-1 小数，一旦真采集成功就会往 933 量级的序列里塞 0.02，属口径冲突。
     hhi_rounded = round(hhi * 10000, 1)
+    if not guard:
+        return hhi_rounded, hhi_score_of(hhi_rounded), top3_names, top3_pcts
     
     # 评分逻辑（HHI×10000 尺度，切点等价于原 0.05/0.08/0.12/0.18）：
     # <500: 30分（分散） / 500-800: 45 / 800-1200: 55 / 1200-1800: 70 / >1800: 80（高度集中）
@@ -456,6 +577,29 @@ def calc_industry_concentration(boards):
     logger.info(f"  📊 前三行业: {top3_names} ({top3_pcts}%, 合计{top3_sum:.1f}%)")
     
     return hhi_rounded, score, top3_names, top3_pcts
+
+
+def resolve_hhi(boards, board_source, board_comparable):
+    """由「板块成交额 + 源标识 + 是否同口径」得到最终 HHI（含备源换算/灰灯判定）
+
+    主源同口径 → 直接算（带值域守卫）
+    备源不同口径 → 仅在重叠窗口回归证明系数稳定（n>=5 且 CV<=10%）时换算，否则灰灯（不写值）
+    """
+    if not boards:
+        return None, None, [], []
+    if board_comparable is False:
+        k, cv, n = _load_overlap_coef()
+        raw, _s, t3n, t3p = calc_industry_concentration(boards, guard=False)
+        if k and cv is not None and cv <= 0.10 and n >= 5:
+            hhi_val = round(raw * k, 1)
+            logger.warning(f"  ⚠️ 备源 HHI {raw} × 换算系数 {k:.3f}（CV={cv:.1%}, n={n}）→ {hhi_val}")
+            if not (300 <= hhi_val <= 2500):
+                logger.error(f"  ❌ 换算后 HHI {hhi_val} 仍越界 → 灰灯")
+                return None, None, [], []
+            return hhi_val, hhi_score_of(hhi_val), t3n, t3p
+        logger.error(f"  ❌ 备源口径不可比且换算系数不可用（k={k}, CV={cv}, n={n}）→ HHI 本轮灰灯")
+        return None, None, [], []
+    return calc_industry_concentration(boards)
 
 
 def calc_csi1000_hs300():
@@ -621,13 +765,13 @@ def main():
     
     # ---- Step 4: 获取行业板块数据，计算集中度 ----
     logger.info("\n--- [3/4] 行业成交集中度 ---")
-    boards, board_source = fetch_industry_boards_sw()
+    boards, board_source, board_comparable = fetch_industry_boards()
     
     hhi_val, hhi_score = None, None
     top3_names, top3_pcts = [], []
     
     if boards:
-        hhi_val, hhi_score, top3_names, top3_pcts = calc_industry_concentration(boards)
+        hhi_val, hhi_score, top3_names, top3_pcts = resolve_hhi(boards, board_source, board_comparable)
     else:
         logger.warning("  ⚠️ 行业板块数据不可用，行业集中度本次跳过置灰")
     
@@ -847,7 +991,15 @@ def _update_timing_scores(ts, source,
         ic["top3_names"] = top3_names
         ic["top3_pcts"] = top3_pcts
         ic["score"] = hhi_score
-        ic["data_source"] = "sw_level1"
+        ic["data_source"] = board_source or "sw_level1"
+        try:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+            from source_used import stamp as _stamp
+            _stamp(ic, f"akshare:{board_source or 'sw_level1'}",
+                   primary="akshare:sw_level1" if (board_source or "sw_level1") != "sw_level1" else None,
+                   reason=f"主源失败，切 {board_source}")
+        except Exception as _e:
+            logger.warning(f"  ⚠️ source_used 打标失败: {_e}")
         ic["collect_time"] = datetime.now().isoformat(timespec="seconds")
         if "history" not in ic or not isinstance(ic["history"], list):
             ic["history"] = []

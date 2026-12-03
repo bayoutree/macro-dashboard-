@@ -29,7 +29,8 @@
     "data/timing_history.json",
     "data/writer_audit.json",
     "data/source_registry.json",
-    "data/source_used_audit.json"
+    "data/source_used_audit.json",
+    "data/boards_overlap.json"
   ],
   "tier_c": [
     "data/composite_backtest.json",
