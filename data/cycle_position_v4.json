@@ -62,7 +62,7 @@
     },
     "assessment_overdue": false,
     "v4_builder": "scripts/build_cycle_position_v4.py",
-    "v4_built_at": "2026-12-03T20:11:43+08:00"
+    "v4_built_at": "2026-12-03T21:03:07+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
