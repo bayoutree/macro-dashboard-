@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T18:21:05+08:00",
+  "generated_at": "2026-12-03T19:22:22+08:00",
   "scanned_files": [
     "macro-econ-dashboard/scripts/build_five_layer.py",
     "macro-econ-dashboard/scripts/fetch_china.py",
@@ -76,6 +76,7 @@
     "tools/healthcheck/gen_immunity_plan.py",
     "tools/healthcheck/gen_source_registry.py",
     "tools/healthcheck/heartbeat_check.py",
+    "tools/healthcheck/history_jump_gate.py",
     "tools/healthcheck/immunity_gate.py",
     "tools/healthcheck/manifest_diff.py",
     "tools/healthcheck/mirror_scan.py",
@@ -212,8 +213,8 @@
     {
       "file": "scripts/build_cycle_position_v4.py",
       "category": "prod",
-      "reads": 11,
-      "writes": 4,
+      "reads": 25,
+      "writes": 14,
       "data_files": [
         "data/cycle_position_v3.json",
         "data/cycle_position_v4.json",
@@ -885,6 +886,20 @@
       ]
     },
     {
+      "file": "tools/healthcheck/history_jump_gate.py",
+      "category": "tool",
+      "reads": 7,
+      "writes": 0,
+      "data_files": [
+        "data/d.json",
+        "data/freshness_manifest.json",
+        "data/history_jump_baseline.json",
+        "data/history_jump_exempt.json",
+        "data/history_jump_report.json",
+        "data/sparse.json"
+      ]
+    },
+    {
       "file": "tools/healthcheck/immunity_gate.py",
       "category": "tool",
       "reads": 6,
@@ -941,11 +956,12 @@
     {
       "file": "tools/healthcheck/monthly_audit.py",
       "category": "tool",
-      "reads": 19,
+      "reads": 20,
       "writes": 0,
       "data_files": [
         "data/asset_prices.json",
         "data/cn_macro.json",
+        "data/cycle_position_v3.json",
         "data/cycle_position_v4.json",
         "data/dashboard_summary.json",
         "data/feargreed_pointer.json",
@@ -1053,8 +1069,8 @@
       ]
     }
   ],
-  "n_refs": 547,
-  "n_writes": 54,
+  "n_refs": 569,
+  "n_writes": 64,
   "refs": [
     {
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
@@ -2169,6 +2185,14 @@
       "category": "tool"
     },
     {
+      "file": "tools/healthcheck/monthly_audit.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "<root>",
+      "line": 546,
+      "kind": "file_touch",
+      "category": "tool"
+    },
+    {
       "file": "tools/healthcheck/regress_vs_git.py",
       "source": "data/cycle_position_v3.json",
       "path": "<root>",
@@ -2268,7 +2292,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_consensus",
-      "line": 1856,
+      "line": 2153,
       "kind": "read",
       "category": "prod"
     },
@@ -2276,7 +2300,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_consensus.dimension_scores",
-      "line": 1861,
+      "line": 2158,
       "kind": "read",
       "category": "prod"
     },
@@ -2284,7 +2308,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_consensus.overall_score",
-      "line": 1871,
+      "line": 2168,
       "kind": "read",
       "category": "prod"
     },
@@ -2921,6 +2945,14 @@
       "category": "prod"
     },
     {
+      "file": "tools/healthcheck/history_jump_gate.py",
+      "source": "data/d.json",
+      "path": "<root>",
+      "line": 289,
+      "kind": "file_touch",
+      "category": "tool"
+    },
+    {
       "file": "scripts/bridge_data_to_frontend.py",
       "source": "data/dashboard_summary.json",
       "path": "<root>",
@@ -3124,7 +3156,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/fred_raw.json",
       "path": "<root>",
-      "line": 755,
+      "line": 777,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3197,6 +3229,14 @@
       "source": "data/freshness_manifest.json",
       "path": "<root>",
       "line": 40,
+      "kind": "file_touch",
+      "category": "tool"
+    },
+    {
+      "file": "tools/healthcheck/history_jump_gate.py",
+      "source": "data/freshness_manifest.json",
+      "path": "<root>",
+      "line": 37,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -3332,7 +3372,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].date_path",
-      "line": 650,
+      "line": 736,
       "kind": "read",
       "category": "tool"
     },
@@ -3348,7 +3388,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].file",
-      "line": 515,
+      "line": 517,
       "kind": "read",
       "category": "tool"
     },
@@ -3364,7 +3404,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].history_path",
-      "line": 511,
+      "line": 513,
       "kind": "read",
       "category": "tool"
     },
@@ -3388,7 +3428,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].id",
-      "line": 529,
+      "line": 531,
       "kind": "read",
       "category": "tool"
     },
@@ -3420,7 +3460,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].status",
-      "line": 509,
+      "line": 511,
       "kind": "read",
       "category": "tool"
     },
@@ -3436,7 +3476,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].value_history_tol",
-      "line": 526,
+      "line": 528,
       "kind": "read",
       "category": "tool"
     },
@@ -3444,7 +3484,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "source": "data/freshness_manifest.json",
       "path": "items[].value_path",
-      "line": 511,
+      "line": 513,
       "kind": "read",
       "category": "tool"
     },
@@ -3505,6 +3545,38 @@
       "category": "tool"
     },
     {
+      "file": "tools/healthcheck/history_jump_gate.py",
+      "source": "data/history_jump_baseline.json",
+      "path": "<root>",
+      "line": 39,
+      "kind": "file_touch",
+      "category": "tool"
+    },
+    {
+      "file": "tools/healthcheck/history_jump_gate.py",
+      "source": "data/history_jump_exempt.json",
+      "path": "items",
+      "line": 152,
+      "kind": "read",
+      "category": "tool"
+    },
+    {
+      "file": "tools/healthcheck/history_jump_gate.py",
+      "source": "data/history_jump_exempt.json",
+      "path": "jumps",
+      "line": 205,
+      "kind": "read",
+      "category": "tool"
+    },
+    {
+      "file": "tools/healthcheck/history_jump_gate.py",
+      "source": "data/history_jump_report.json",
+      "path": "<root>",
+      "line": 354,
+      "kind": "file_touch",
+      "category": "tool"
+    },
+    {
       "file": "tools/healthcheck/code_refs_scan.py",
       "source": "data/indicators.json",
       "path": "<root>",
@@ -3524,7 +3596,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/ism_pmi.json",
       "path": "<root>",
-      "line": 904,
+      "line": 926,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3644,7 +3716,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/nbs_high_tech_raw.json",
       "path": "<root>",
-      "line": 756,
+      "line": 778,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3660,7 +3732,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/nbs_inventory_raw.json",
       "path": "<root>",
-      "line": 757,
+      "line": 779,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3869,6 +3941,14 @@
       "source": "data/source_used_audit.json",
       "path": "<root>",
       "line": 27,
+      "kind": "file_touch",
+      "category": "tool"
+    },
+    {
+      "file": "tools/healthcheck/history_jump_gate.py",
+      "source": "data/sparse.json",
+      "path": "<root>",
+      "line": 290,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -5017,6 +5097,14 @@
       "category": "tool"
     },
     {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "[]",
+      "line": 1891,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
       "file": "scripts/build_direction_signals.py",
       "source": "macro-econ-dashboard/data/indicators.json",
       "path": "_meta",
@@ -5029,6 +5117,14 @@
       "source": "macro-econ-dashboard/data/indicators.json",
       "path": "_meta.update_time",
       "line": 69,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "caliber_note",
+      "line": 1837,
       "kind": "read",
       "category": "prod"
     },
@@ -5323,8 +5419,56 @@
     {
       "file": "scripts/build_cycle_position_v4.py",
       "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "current_value",
+      "line": 1668,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "current_value[]",
+      "line": 1800,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
       "path": "history",
-      "line": 1256,
+      "line": 1281,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "history[]",
+      "line": 1897,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "history[].value",
+      "line": 1897,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "is_breached",
+      "line": 1793,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "layer",
+      "line": 1802,
       "kind": "read",
       "category": "prod"
     },
@@ -5332,7 +5476,55 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "macro-econ-dashboard/data/indicators.json",
       "path": "name",
-      "line": 1252,
+      "line": 1277,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "source",
+      "line": 1830,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "status",
+      "line": 1793,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "threshold",
+      "line": 1801,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "threshold_type",
+      "line": 1668,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "threshold_value",
+      "line": 1668,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "unit",
+      "line": 1831,
       "kind": "read",
       "category": "prod"
     },
@@ -5838,7 +6030,15 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "macro-econ-dashboard/data/indicators.json",
       "path": "as_of",
-      "line": 1271,
+      "line": 1296,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "caliber_note",
+      "line": 1731,
       "kind": "write",
       "category": "prod"
     },
@@ -5846,7 +6046,15 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "macro-econ-dashboard/data/indicators.json",
       "path": "current_value",
-      "line": 1270,
+      "line": 1295,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "frequency",
+      "line": 1749,
       "kind": "write",
       "category": "prod"
     },
@@ -5854,7 +6062,23 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "macro-econ-dashboard/data/indicators.json",
       "path": "history",
-      "line": 1269,
+      "line": 1294,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "is_breached",
+      "line": 1794,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "name",
+      "line": 1730,
       "kind": "write",
       "category": "prod"
     },
@@ -5862,7 +6086,55 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "macro-econ-dashboard/data/indicators.json",
       "path": "source",
-      "line": 1272,
+      "line": 1297,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "status",
+      "line": 1795,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "status_check",
+      "line": 1790,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "status_label",
+      "line": 1796,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "status_source",
+      "line": 1797,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "threshold_caliber",
+      "line": 1833,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "unit",
+      "line": 1748,
       "kind": "write",
       "category": "prod"
     }
@@ -6118,7 +6390,7 @@
       ]
     },
     "data/cycle_position_v3.json": {
-      "read": 76,
+      "read": 77,
       "write": 42,
       "paths": [
         "<root>",
@@ -6230,6 +6502,13 @@
         "cycle_layers"
       ]
     },
+    "data/d.json": {
+      "read": 1,
+      "write": 0,
+      "paths": [
+        "<root>"
+      ]
+    },
     "data/dashboard_summary.json": {
       "read": 5,
       "write": 0,
@@ -6311,7 +6590,7 @@
       ]
     },
     "data/freshness_manifest.json": {
-      "read": 37,
+      "read": 38,
       "write": 3,
       "paths": [
         "<root>",
@@ -6362,6 +6641,28 @@
         "assertion_version",
         "date",
         "execution_id"
+      ]
+    },
+    "data/history_jump_baseline.json": {
+      "read": 1,
+      "write": 0,
+      "paths": [
+        "<root>"
+      ]
+    },
+    "data/history_jump_exempt.json": {
+      "read": 2,
+      "write": 0,
+      "paths": [
+        "items",
+        "jumps"
+      ]
+    },
+    "data/history_jump_report.json": {
+      "read": 1,
+      "write": 0,
+      "paths": [
+        "<root>"
       ]
     },
     "data/indicators.json": {
@@ -6569,6 +6870,13 @@
         "<root>"
       ]
     },
+    "data/sparse.json": {
+      "read": 1,
+      "write": 0,
+      "paths": [
+        "<root>"
+      ]
+    },
     "data/ssot_registry.json": {
       "read": 35,
       "write": 0,
@@ -6767,13 +7075,15 @@
       ]
     },
     "macro-econ-dashboard/data/indicators.json": {
-      "read": 66,
-      "write": 4,
+      "read": 80,
+      "write": 14,
       "paths": [
         "<root>",
+        "[]",
         "_meta",
         "_meta.update_time",
         "as_of",
+        "caliber_note",
         "china",
         "china.economic_cycle",
         "china.economic_cycle.credit",
@@ -6810,9 +7120,24 @@
         "cross.cn_us_10y_spread.unit",
         "cross.cn_us_10y_spread.value",
         "current_value",
+        "current_value[]",
+        "frequency",
         "history",
+        "history[]",
+        "history[].value",
+        "is_breached",
+        "layer",
         "name",
         "source",
+        "status",
+        "status_check",
+        "status_label",
+        "status_source",
+        "threshold",
+        "threshold_caliber",
+        "threshold_type",
+        "threshold_value",
+        "unit",
         "update_time",
         "us",
         "us.economic_cycle",

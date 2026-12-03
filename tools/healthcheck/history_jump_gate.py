@@ -36,6 +36,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 MANIFEST = ROOT / "data" / "freshness_manifest.json"
 EXEMPT = ROOT / "data" / "history_jump_exempt.json"
+BASELINE = ROOT / "data" / "history_jump_baseline.json"   # 首见日台账（区分「新出现」与「存量」）
 
 THRESHOLD = 0.50
 MAX_GAP_DAYS = {"daily": 7, "weekly": 14, "monthly": 50, "quarterly": 120}
@@ -195,8 +196,19 @@ def is_exempt(jump: dict, item: dict, rows: list, today: dt.date) -> tuple:
     return False, ""
 
 
+def _jump_key(j: dict, item: dict) -> str:
+    return f"{item.get('file')}|{j['to']}|{j['from']}"
+
+
+def load_baseline(path: Path) -> dict:
+    doc = _load(path, {}) or {}
+    rows = doc.get("jumps") if isinstance(doc, dict) else doc
+    return rows if isinstance(rows, dict) else {}
+
+
 def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
-         root: Path = ROOT, today: dt.date | None = None) -> dict:
+         root: Path = ROOT, today: dt.date | None = None,
+         baseline_path: Path | None = None) -> dict:
     today = today or dt.date.today()
     man = _load(manifest_path, {}) or {}
     items = man.get("items") if isinstance(man, dict) else man
@@ -208,6 +220,8 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
         rows = load_exempt()
     finally:
         EXEMPT = old_exempt
+    baseline_path = baseline_path or (root / "data" / "history_jump_baseline.json")
+    base = load_baseline(baseline_path)
     fails, exempted, skipped = [], [], []
     for it in items:
         if not isinstance(it, dict):
@@ -232,11 +246,30 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
             continue
         for j in find_jumps(pts, gap):
             hit, why = is_exempt(j, it, rows, today)
-            row = {**j, "id": it.get("id"), "file": it.get("file"), "why": why}
+            key = _jump_key(j, it)
+            seen = base.get(key)
+            row = {**j, "id": it.get("id"), "file": it.get("file"), "why": why,
+                   "key": key,
+                   "first_seen": (seen or {}).get("first_seen") or today.isoformat(),
+                   "is_new": seen is None}
             (exempted if hit else fails).append(row)
+            base[key] = {"first_seen": row["first_seen"], "last_seen": today.isoformat(),
+                         "item": it.get("id"), "triaged": bool(hit),
+                         "change_pct": j["change_pct"]}
+    new_fails = [x for x in fails if x["is_new"]]
+    try:
+        baseline_path.parent.mkdir(parents=True, exist_ok=True)
+        baseline_path.write_text(json.dumps(
+            {"schema": "history_jump_baseline/v1", "updated_at": today.isoformat(),
+             "note": "序列内部突变首见日台账：is_new=True（首次出现）的未定性断崖立即阻断；"
+                     "存量未定性项列入观察清单，一周后按误报率裁决是否升级阻断。",
+             "jumps": base}, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception as exc:
+        print(f"[jump-gate] baseline 写入失败：{exc}", file=sys.stderr)
     return {"generated_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
             "scanned": len(items), "threshold": THRESHOLD,
-            "fail": fails, "exempted": exempted, "skipped": len(skipped)}
+            "fail": fails, "exempted": exempted, "skipped": len(skipped),
+            "new_fail": new_fails, "persisted_fail": [x for x in fails if not x["is_new"]]}
 
 
 def _selftest() -> int:
@@ -280,6 +313,22 @@ def _selftest() -> int:
     case("豁免缺 expires_at → 无效", 2, [{"id": "dense", "date": "2026-01-06", "reason": "测试"}])
     case("两条豁免 → 0", 0, [{"id": "dense", "date": "2026-01-06", "reason": "a", "expires_at": "2026-12-31"},
                             {"id": "dense", "date": "2026-01-07", "reason": "b", "expires_at": "2026-12-31"}])
+    # 新出现 vs 存量：同一份数据连跑两次，第二次两处断崖都应判为「存量」（观察期，不阻断）
+    total += 1
+    ep = tmp / "data" / "exempt.json"
+    ep.write_text(json.dumps({"items": []}), encoding="utf-8")
+    bp = tmp / "data" / "base_fresh.json"
+    if bp.exists():
+        bp.unlink()
+    r1 = scan(tmp / "data" / "m.json", ep, tmp, dt.date(2026, 6, 1), baseline_path=bp)
+    r2 = scan(tmp / "data" / "m.json", ep, tmp, dt.date(2026, 6, 2), baseline_path=bp)
+    if len(r1.get("new_fail") or []) == 2 and len(r2.get("new_fail") or []) == 0 \
+            and len(r2.get("persisted_fail") or []) == 2:
+        ok += 1
+        print("  PASS 首见分级：首跑 2 条新出现（立即阻断）→ 二跑 0 新 / 2 存量（观察期）")
+    else:
+        print(f"  FAIL 首见分级: r1.new={len(r1.get('new_fail') or [])} "
+              f"r2.new={len(r2.get('new_fail') or [])} r2.persist={len(r2.get('persisted_fail') or [])}")
     # 阈值边界：正好 50% 不报，50.1% 报
     total += 1
     flat = [{"date": f"2026-02-{d:02d}", "value": 2.0 + (0.01 if d % 2 else 0)} for d in range(1, 21)]
@@ -313,15 +362,21 @@ def main(argv=None) -> int:
     except Exception as exc:
         print(f"[jump-gate] 报告写入失败：{exc}", file=sys.stderr)
     print(f"[jump-gate] 扫描 {r['scanned']} 条 · 阈值 ±{int(THRESHOLD*100)}% · "
-          f"FAIL {len(r['fail'])} · 已豁免 {len(r['exempted'])} · 跳过下线/退休 {r['skipped']}")
+          f"FAIL {len(r['fail'])}（新出现 {len(r.get('new_fail') or [])} / 存量 {len(r.get('persisted_fail') or [])}）"
+          f" · 已豁免 {len(r['exempted'])} · 跳过下线/退休 {r['skipped']}")
     for x in r["fail"]:
         print(f"  ✗ {x['id']:38s} {x['from']}({x['from_value']}) → {x['to']}({x['to_value']}) "
               f"{x['change_pct']}%  gap={x['gap_days']}d {x['why']}")
     for x in r["exempted"]:
         print(f"  · {x['id']:38s} {x['to']} {x['change_pct']}%  {x['why']}")
-    if r["fail"]:
-        print("[jump-gate] FAIL：序列内部存在 >50% 断崖，先定性再放行（豁免需登记 data/history_jump_exempt.json）")
+    if r.get("new_fail"):
+        print("[jump-gate] FAIL（立即阻断）：出现**新**的未定性断崖——未知风险必须红，"
+              "先定性再放行（豁免登记 data/history_jump_exempt.json）")
         return 1
+    if r["fail"]:
+        print(f"[jump-gate] WARN（观察期）：{len(r['fail'])} 处存量未定性断崖已在基线，"
+              "按 CIO 裁决观察 1 周后按误报率决定是否升级阻断")
+        return 0
     print("[jump-gate] PASS：无未定性的序列内部断崖")
     return 0
 

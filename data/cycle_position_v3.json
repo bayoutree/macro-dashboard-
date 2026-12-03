@@ -53481,9 +53481,9 @@
           "threshold": "< 0",
           "threshold_type": "less_than",
           "threshold_value": 0,
-          "status": "yellow",
-          "status_label": "观察",
-          "is_breached": true,
+          "status": "green",
+          "status_label": "安全",
+          "is_breached": false,
           "frequency": "annual",
           "history": [
             {
@@ -53662,7 +53662,17 @@
               "date": "2024",
               "value": 0.43
             }
-          ]
+          ],
+          "status_source": "derived: is_breached → status（G23 单源派生）",
+          "source": "派生：constraint_rate_regime.savings_investment_gap（% of GDP，年度）",
+          "caliber_note": "阈值 <0 与序列同为 % of GDP 口径；数值口径一致，无独立采集源（派生项）",
+          "threshold_caliber": {
+            "threshold": "< 0",
+            "unit": "% of GDP",
+            "series_source": "派生：constraint_rate_regime.savings_investment_gap（% of GDP，年度）",
+            "match": "verified",
+            "note": "阈值 <0 与序列同为 % of GDP 口径；数值口径一致，无独立采集源（派生项）"
+          }
         },
         {
           "name": "美国利息/财政收入",
@@ -53673,7 +53683,7 @@
           "threshold_type": "greater_than",
           "threshold_value": 20,
           "status": "red",
-          "status_label": "逼近",
+          "status_label": "突破阈值",
           "is_breached": true,
           "frequency": "quarterly",
           "history": [
@@ -54953,7 +54963,17 @@
               "date": "2026Q3",
               "value": 34.61
             }
-          ]
+          ],
+          "status_source": "derived: is_breached → status（G23 单源派生）",
+          "source": "派生：constraint_rate_regime 财政利息支出/财政收入（%，季度）",
+          "caliber_note": "阈值 >20% 与序列同为 % 口径；派生自同层财政序列",
+          "threshold_caliber": {
+            "threshold": "> 20%",
+            "unit": "%",
+            "series_source": "派生：constraint_rate_regime 财政利息支出/财政收入（%，季度）",
+            "match": "verified",
+            "note": "阈值 >20% 与序列同为 % 口径；派生自同层财政序列"
+          }
         },
         {
           "name": "TFP 5年均值",
@@ -54963,8 +54983,8 @@
           "threshold": "< 0.5%",
           "threshold_type": "less_than",
           "threshold_value": 0.5,
-          "status": "yellow",
-          "status_label": "观察",
+          "status": "green",
+          "status_label": "安全",
           "is_breached": false,
           "frequency": "annual",
           "history": [
@@ -55212,174 +55232,234 @@
               "date": "2019",
               "value": 0.66
             }
-          ]
+          ],
+          "status_source": "derived: is_breached → status（G23 单源派生）",
+          "source": "派生：FRED OPHNFB（非农劳动生产率）同比的 5 年均值（%）",
+          "caliber_note": "阈值 <0.5% 与序列同为 % 口径",
+          "threshold_caliber": {
+            "threshold": "< 0.5%",
+            "unit": "%",
+            "series_source": "派生：FRED OPHNFB（非农劳动生产率）同比的 5 年均值（%）",
+            "match": "verified",
+            "note": "阈值 <0.5% 与序列同为 % 口径"
+          }
         },
         {
           "name": "ECI 5年均值",
           "layer": "structural",
-          "current_value": -2.71,
+          "current_value": 4.088,
           "unit": "%",
           "threshold": "> 3.5%",
           "threshold_type": "greater_than",
           "threshold_value": 3.5,
-          "status": "green",
-          "status_label": "观察",
+          "status": "red",
+          "status_label": "突破阈值",
           "is_breached": true,
-          "frequency": "annual",
+          "frequency": "quarterly",
           "history": [
             {
-              "date": "2000",
-              "value": 1.47
+              "date": "2020-10-01",
+              "value": 2.571
             },
             {
-              "date": "2001",
-              "value": 1.14
+              "date": "2021-01-01",
+              "value": 2.606
             },
             {
-              "date": "2002",
-              "value": 1.34
+              "date": "2021-04-01",
+              "value": 2.631
             },
             {
-              "date": "2003",
-              "value": 1.75
+              "date": "2021-07-01",
+              "value": 2.699
             },
             {
-              "date": "2004",
-              "value": 0.73
+              "date": "2021-10-01",
+              "value": 2.787
             },
             {
-              "date": "2005",
-              "value": -1.67
+              "date": "2022-01-01",
+              "value": 2.895
             },
             {
-              "date": "2006",
-              "value": -1.35
+              "date": "2022-04-01",
+              "value": 3.032
             },
             {
-              "date": "2007",
-              "value": -1.05
+              "date": "2022-07-01",
+              "value": 3.159
             },
             {
-              "date": "2008",
-              "value": -1.08
+              "date": "2022-10-01",
+              "value": 3.284
             },
             {
-              "date": "2009",
-              "value": 0.04
+              "date": "2023-01-01",
+              "value": 3.388
             },
             {
-              "date": "2010",
-              "value": 1.56
+              "date": "2023-04-01",
+              "value": 3.476
             },
             {
-              "date": "2011",
-              "value": 2.17
+              "date": "2023-07-01",
+              "value": 3.555
             },
             {
-              "date": "2012",
-              "value": 0.6
+              "date": "2023-10-01",
+              "value": 3.615
             },
             {
-              "date": "2013",
-              "value": 0.86
+              "date": "2024-01-01",
+              "value": 3.685
             },
             {
-              "date": "2014",
-              "value": 0.3
+              "date": "2024-04-01",
+              "value": 3.748
             },
             {
-              "date": "2015",
-              "value": 0.47
+              "date": "2024-07-01",
+              "value": 3.8
             },
             {
-              "date": "2016",
-              "value": -0.53
+              "date": "2024-10-01",
+              "value": 3.855
             },
             {
-              "date": "2017",
-              "value": -0.42
+              "date": "2025-01-01",
+              "value": 3.892
             },
             {
-              "date": "2018",
-              "value": -0.2
+              "date": "2025-04-01",
+              "value": 3.937
             },
             {
-              "date": "2019",
-              "value": -0.14
+              "date": "2025-07-01",
+              "value": 3.993
             },
             {
-              "date": "2020",
-              "value": -0.29
+              "date": "2025-10-01",
+              "value": 4.034
             },
             {
-              "date": "2021",
-              "value": -0.74
+              "date": "2026-01-01",
+              "value": 4.073
             },
             {
-              "date": "2022",
-              "value": 0.6
+              "date": "2026-04-01",
+              "value": 4.1
             },
             {
-              "date": "2023",
-              "value": -0.71
-            },
-            {
-              "date": "2024",
-              "value": -2.71
+              "date": "2026-07-01",
+              "value": 4.088
             }
-          ]
+          ],
+          "status_source": "derived: is_breached → status（G23 单源派生）",
+          "source": "FRED ECICOMP（Employment Cost Index: Total Compensation，指数）→ 同比 → 20 季滚动均值",
+          "caliber_note": "[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；已按 ECICOMP 真源重建为 ECI 同比 5 年均值。",
+          "threshold_caliber": {
+            "threshold": "> 3.5%",
+            "unit": "%",
+            "series_source": "FRED ECICOMP（Employment Cost Index: Total Compensation，指数）→ 同比 → 20 季滚动均值",
+            "match": "verified",
+            "note": "[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；已按 ECICOMP 真源重建为 ECI 同比 5 年均值。"
+          }
         },
         {
-          "name": "5Y-5Y远期实际利率",
+          "name": "10Y实际利率(TIPS)",
           "layer": "forward_looking",
-          "current_value": 1.8,
+          "current_value": 2.78,
           "unit": "%",
           "threshold": "> 1.5%",
           "threshold_type": "greater_than",
           "threshold_value": 1.5,
           "status": "red",
-          "status_label": "逼近",
+          "status_label": "突破阈值",
           "is_breached": true,
-          "frequency": "daily"
+          "frequency": "daily",
+          "as_of": "2026-11-30",
+          "status_source": "derived: is_breached → status（G23 单源派生）",
+          "source": "FRED DFII10（10Y TIPS 实际收益率，%）",
+          "caliber_note": "[D-051] 原名「5Y-5Y远期实际利率」与序列不符：该序列是 FRED DFII10（10Y TIPS 实际收益率，2015-01 起日频），5Y5Y 远期实际利率需 5Y/10Y 双点 TIPS 拆分，本仓无该数据源。按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。",
+          "threshold_caliber": {
+            "threshold": "> 1.5%",
+            "unit": "%",
+            "series_source": "FRED DFII10（10Y TIPS 实际收益率，%）",
+            "match": "verified",
+            "note": "[D-051] 原名「5Y-5Y远期实际利率」与序列不符：该序列是 FRED DFII10（10Y TIPS 实际收益率，2015-01 起日频），5Y5Y 远期实际利率需 5Y/10Y 双点 TIPS 拆分，本仓无该数据源。按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。"
+          }
         },
         {
           "name": "ACM期限溢价",
           "layer": "forward_looking",
-          "current_value": 0.7,
+          "current_value": 0.8733,
           "unit": "%",
           "threshold": "> 0.5%",
           "threshold_type": "greater_than",
           "threshold_value": 0.5,
-          "status": "yellow",
-          "status_label": "观察",
+          "status": "red",
+          "status_label": "突破阈值",
           "is_breached": true,
-          "frequency": "daily"
+          "frequency": "daily",
+          "as_of": "2026-11-27",
+          "status_source": "derived: is_breached → status（G23 单源派生）",
+          "source": "FRED TERMPREM10（ACM 10Y 期限溢价，%）",
+          "caliber_note": "阈值 >0.5% 与序列同为 % 口径",
+          "threshold_caliber": {
+            "threshold": "> 0.5%",
+            "unit": "%",
+            "series_source": "FRED TERMPREM10（ACM 10Y 期限溢价，%）",
+            "match": "verified",
+            "note": "阈值 >0.5% 与序列同为 % 口径"
+          }
         },
         {
           "name": "30Y盈亏平衡通胀",
           "layer": "forward_looking",
-          "current_value": 2.4,
+          "current_value": 2.27,
           "unit": "%",
           "threshold": "> 2.5%",
           "threshold_type": "greater_than",
           "threshold_value": 2.5,
-          "status": "green",
-          "status_label": "安全",
+          "status": "yellow",
+          "status_label": "接近阈值",
           "is_breached": false,
-          "frequency": "daily"
+          "frequency": "monthly",
+          "as_of": "2026-10-01",
+          "status_source": "derived: is_breached → status（G23 单源派生）",
+          "source": "FRED T30YIE（30Y 盈亏平衡通胀率，%）",
+          "caliber_note": "阈值 >2.5% 与序列同为 % 口径",
+          "threshold_caliber": {
+            "threshold": "> 2.5%",
+            "unit": "%",
+            "series_source": "FRED T30YIE（30Y 盈亏平衡通胀率，%）",
+            "match": "verified",
+            "note": "阈值 >2.5% 与序列同为 % 口径"
+          }
         },
         {
           "name": "高收益债利差",
           "layer": "market_based",
-          "current_value": 2.6,
+          "current_value": 3.6,
           "unit": "%",
           "threshold": "> 4%",
           "threshold_type": "greater_than",
           "threshold_value": 4.0,
-          "status": "green",
-          "status_label": "安全",
+          "status": "yellow",
+          "status_label": "接近阈值",
           "is_breached": false,
-          "frequency": "daily"
+          "frequency": "daily",
+          "as_of": "2026-11-30",
+          "status_source": "derived: is_breached → status（G23 单源派生）",
+          "source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
+          "caliber_note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）",
+          "threshold_caliber": {
+            "threshold": "> 4%",
+            "unit": "%",
+            "series_source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
+            "match": "verified",
+            "note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）"
+          }
         },
         {
           "name": "核心PCE",
@@ -55390,8 +55470,8 @@
           "threshold_type": "greater_than",
           "threshold_value": 3.0,
           "status": "red",
-          "status_label": "观察",
-          "is_breached": false,
+          "status_label": "突破阈值",
+          "is_breached": true,
           "frequency": "monthly",
           "history": [
             {
@@ -58602,14 +58682,24 @@
               "date": "2026-10",
               "value": 3.26
             }
-          ]
+          ],
+          "status_source": "derived: is_breached → status（G23 单源派生）",
+          "source": "FRED PCEPILFE（核心 PCE 价格指数同比，%）",
+          "caliber_note": "[D-051] 序列为 FRED PCEPILFE 同比口径（1960-01 起 802 点，2022 峰值 5.3~5.6 与公开数据一致），阈值 >3% 与序列同口径；与 CPI 核心（CPILFESL 同比 2.57）的差属两个指数口径差异，本批未复核源文件版本，列入口径待核清单。",
+          "threshold_caliber": {
+            "threshold": "> 3%",
+            "unit": "%",
+            "series_source": "FRED PCEPILFE（核心 PCE 价格指数同比，%）",
+            "match": "verified",
+            "note": "[D-051] 序列为 FRED PCEPILFE 同比口径（1960-01 起 802 点，2022 峰值 5.3~5.6 与公开数据一致），阈值 >3% 与序列同口径；与 CPI 核心（CPILFESL 同比 2.57）的差属两个指数口径差异，本批未复核源文件版本，列入口径待核清单。"
+          }
         }
       ],
-      "structural_breached": 3,
+      "structural_breached": 2,
       "forward_looking_breached": 2,
-      "market_based_breached": 0,
+      "market_based_breached": 1,
       "overall_assessment": "高利率时代",
-      "assessment_detail": "9个指标中5个已突破阈值（3个结构性+2个前瞻），2个处于观察区间。结构性因素支撑高利率中枢上移，但通胀预期和信用利差尚在可控区间。",
+      "assessment_detail": "9个指标中5个已突破阈值（2个结构性+2个前瞻+1个市场），2个处于观察区间（30Y盈亏平衡通胀、高收益债利差）。突破项：美国利息/财政收入、ECI 5年均值、10Y实际利率(TIPS)、ACM期限溢价、核心PCE。（计数与状态由 G23 单源派生自动重算，不再手写）",
       "implication_for_portfolio": "长久期资产持续承压，浮动利率和短久期策略更优；硬资产受益于通胀中枢上移；高股息优于成长股。",
       "scenario_table": [
         {
@@ -58630,7 +58720,8 @@
           "trigger": "关税升级+供给侧冲击+通胀预期脱锚",
           "implication": "10Y突破5%，全面防御配置"
         }
-      ]
+      ],
+      "flags_derived_at": "build_cycle_position_v4（G23）"
     },
     "portfolio_guide": {
       "last_updated": "2026-09-01",

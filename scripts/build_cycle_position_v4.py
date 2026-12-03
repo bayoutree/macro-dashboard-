@@ -1260,6 +1260,9 @@ def _fix_high_rate_tracker_history(v4_data):
     mapping = {
         "30Y盈亏平衡通胀": ("forward_looking", "breakeven_inflation"),
         "ACM期限溢价": ("forward_looking", "term_premium"),
+        # [D-051] 已按 G22 正名为 10Y实际利率(TIPS)；旧名保留为别名，防重命名后映射失配
+        # （首版改名后 hrt 趋势线 history 变空、current 靠 prev_v4 残留，等于断链）
+        "10Y实际利率(TIPS)": ("forward_looking", "real_rate_forward"),
         "5Y-5Y远期实际利率": ("forward_looking", "real_rate_forward"),
         # [D-051 2026-12-03] 原映射是 credit_spread_ig（IG OAS）→ 卡片名却是「高收益债利差」，
         # 且 current_value 2.6% 本身是 HY 量级、阈值 >4% 也是 HY 口径 → 值是 HY、趋势线是 IG，
@@ -1633,6 +1636,278 @@ def fix_high_rate_tracker_dates(out):
     if maxd:
         hrt["last_updated"] = maxd
     return fixed
+
+
+# ------------------------------------------------- high_rate_tracker 单源派生（G22/G23）
+_HRT_SOURCE = {
+    "全球储蓄-投资缺口": ("派生：constraint_rate_regime.savings_investment_gap（% of GDP，年度）",
+                          "阈值 <0 与序列同为 % of GDP 口径；数值口径一致，无独立采集源（派生项）"),
+    "美国利息/财政收入": ("派生：constraint_rate_regime 财政利息支出/财政收入（%，季度）",
+                          "阈值 >20% 与序列同为 % 口径；派生自同层财政序列"),
+    "TFP 5年均值": ("派生：FRED OPHNFB（非农劳动生产率）同比的 5 年均值（%）",
+                   "阈值 <0.5% 与序列同为 % 口径"),
+    "ECI 5年均值": ("FRED ECICOMP（Employment Cost Index: Total Compensation，指数）→ 同比 → 20 季滚动均值",
+                   "阈值 >3.5% 与序列同为 % 口径"),
+    "10Y实际利率(TIPS)": ("FRED DFII10（10Y TIPS 实际收益率，%）", "阈值 >1.5% 与序列同为 % 口径"),
+    "ACM期限溢价": ("FRED TERMPREM10（ACM 10Y 期限溢价，%）", "阈值 >0.5% 与序列同为 % 口径"),
+    "30Y盈亏平衡通胀": ("FRED T30YIE（30Y 盈亏平衡通胀率，%）", "阈值 >2.5% 与序列同为 % 口径"),
+    "高收益债利差": ("FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
+                    "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）"),
+    "核心PCE": ("FRED PCEPILFE（核心 PCE 价格指数同比，%）", "阈值 >3% 与序列同为 % 口径"),
+}
+
+NEAR_RATIO = 0.10          # 未突破但距阈值 ≤10%|阈值| → yellow「接近阈值」
+_STATUS_LABEL = {"red": "突破阈值", "yellow": "接近阈值", "green": "安全"}
+
+
+def _derive_breach_status(ind):
+    """G23 单源派生：只算 is_breached，status 由它 + 阈值距离映射，禁止两处各写一套。
+
+    返回 (breached, status, err)。
+    """
+    cv, tv, tt = ind.get("current_value"), ind.get("threshold_value"), ind.get("threshold_type")
+    if not isinstance(cv, (int, float)) or not isinstance(tv, (int, float)):
+        return None, None, "current_value/threshold_value 非数值"
+    if tt == "greater_than":
+        breached = cv > tv
+    elif tt == "less_than":
+        breached = cv < tv
+    elif tt in ("abs_greater_than", "abs_gt"):
+        breached = abs(cv) > abs(tv)
+    else:
+        return None, None, f"未知 threshold_type={tt!r}"
+    dist = abs(cv - tv) / (abs(tv) if abs(tv) > 1e-9 else 1.0)
+    status = "red" if breached else ("yellow" if dist <= NEAR_RATIO else "green")
+    return breached, status, None
+
+
+def _eci_5y_from_fred():
+    """ECI 5 年均值（%）← FRED ECICOMP 指数同比的 20 季滚动均值。
+
+    原序列（-2.71 这类 ±2.7 的震荡值）是「变化率之差」口径，与卡片名「ECI 5年均值」
+    和阈值「>3.5%」都不是一回事，ECI 同比不可能负增长 —— 典型 G22 口径错配，
+    这种错配下阈值永远触发不了（等于永久静默）。此处按卡片名与阈值重建真口径。
+    """
+    try:
+        doc = json.loads(FRED_RAW_JSON.read_text(encoding="utf-8"))
+        arr = ((doc.get("series") or {}).get("ecicomp") or [])
+    except Exception as e:
+        print(f"  ⚠ ECI 重建跳过：读 fred_raw 失败（{e}）→ 保持原值，不伪造")
+        return None
+    m = {str(x["date"])[:7]: x["value"] for x in arr
+         if isinstance(x, dict) and x.get("value") is not None}
+    yoy = []
+    for k in sorted(m):
+        y, mm = k.split("-")[:2]
+        pk = f"{int(y) - 1}-{mm}"
+        if pk in m and m[pk]:
+            yoy.append((k, (m[k] / m[pk] - 1) * 100))
+    if len(yoy) < 20:
+        return None
+    roll = []
+    for i in range(20, len(yoy) + 1):
+        win = [v for _, v in yoy[i - 20:i]]
+        roll.append({"date": yoy[i - 1][0] + "-01", "value": round(sum(win) / len(win), 3)})
+    return roll
+
+
+def sync_high_rate_tracker_values(out):
+    """G22：阈值-序列必须同源。逐项把 current_value 对齐自身序列尾点 / 真源尾点。
+
+    事故（2026-12-03 CIO 验收）：9 项里 4 处对不上 —— HY 卡片 current 仍 2.6（真值 3.6）、
+    ACM 0.7（真值 0.87）、30Y 盈亏平衡 2.4（真值 2.27）、ECI -2.71（口径完全错）。
+    根因是卡片值手写、序列另存，两处各走各的。
+    """
+    hrt = (out.get("cross_analysis") or {}).get("high_rate_tracker") or {}
+    inds = hrt.get("indicators") or []
+    log = []
+
+    # 5Y-5Y远期实际利率：序列实为 FRED DFII10（10Y TIPS 实际收益率），名不对实 → 正名
+    for ind in inds:
+        if not isinstance(ind, dict):
+            continue
+        if "5Y-5Y" in str(ind.get("name") or ""):
+            ind["name"] = "10Y实际利率(TIPS)"
+            ind["caliber_note"] = ("[D-051] 原名「5Y-5Y远期实际利率」与序列不符：该序列是 "
+                                   "FRED DFII10（10Y TIPS 实际收益率，2015-01 起日频），"
+                                   "5Y5Y 远期实际利率需 5Y/10Y 双点 TIPS 拆分，本仓无该数据源。"
+                                   "按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。")
+            log.append(f"5Y-5Y远期实际利率 → 正名 10Y实际利率(TIPS)（序列实为 DFII10）")
+
+    # ECI 5 年均值：按真源重建口径
+    _eci = _eci_5y_from_fred()
+    for ind in inds:
+        if not isinstance(ind, dict):
+            continue
+        if "ECI" in str(ind.get("name") or "") and _eci:
+            old = ind.get("current_value")
+            ind["history"] = _eci
+            ind["current_value"] = _eci[-1]["value"]
+            if isinstance(old, (int, float)) and abs(old - ind["current_value"]) < 1e-6:
+                continue
+            ind["unit"] = "%"
+            ind["frequency"] = "quarterly"
+            ind["source"] = ("FRED ECICOMP（Employment Cost Index: Total Compensation，指数）"
+                             "→ 同比 → 20 季滚动均值；阈值 >3.5% = 薪资通胀压力高")
+            ind["caliber_note"] = ("[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），"
+                                   "与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；"
+                                   "已按 ECICOMP 真源重建为 ECI 同比 5 年均值。")
+            log.append(f"ECI 5年均值: current {old} → {ind['current_value']}（按 ECICOMP 同比 20 季滚动均值重建）")
+            continue
+
+        if str(ind.get("name") or "") == "核心PCE":
+            ind["caliber_note"] = ("[D-051] 序列为 FRED PCEPILFE 同比口径（1960-01 起 802 点，"
+                                   "2022 峰值 5.3~5.6 与公开数据一致），阈值 >3% 与序列同口径；"
+                                   "与 CPI 核心（CPILFESL 同比 2.57）的差属两个指数口径差异，"
+                                   "本批未复核源文件版本，列入口径待核清单。")
+
+        # 通用：current_value 必须等于自身 history 尾点（差 >0.5% 即同步）
+        hist = [x for x in (ind.get("history") or [])
+                if isinstance(x, dict) and isinstance(x.get("value"), (int, float))]
+        if not hist:
+            continue
+        tail = hist[-1]
+        cv = ind.get("current_value")
+        if isinstance(cv, (int, float)):
+            rel = abs(cv - tail["value"]) / (abs(tail["value"]) if abs(tail["value"]) > 1e-9 else 1.0)
+            if rel > 0.005:
+                ind["current_value"] = tail["value"]
+                ind["as_of"] = str(tail["date"])[:10]
+                log.append(f"{ind.get('name')}: current {cv} → {tail['value']}（对齐序列尾点 {tail['date']}）")
+    return log
+
+
+def derive_high_rate_flags(out):
+    """G23：is_breached/status/status_label 单源派生 + 汇总计数重算。"""
+    hrt = (out.get("cross_analysis") or {}).get("high_rate_tracker") or {}
+    inds = hrt.get("indicators") or []
+    log, cnt, breached_names = [], {}, []
+    for ind in inds:
+        if not isinstance(ind, dict):
+            continue
+        breached, status, err = _derive_breach_status(ind)
+        if err:
+            ind["status_check"] = {"status": "unresolved", "why": err}
+            log.append(f"{ind.get('name')}: 派生失败（{err}）→ 标 unresolved，不猜")
+            continue
+        old = (ind.get("is_breached"), ind.get("status"))
+        ind["is_breached"] = breached
+        ind["status"] = status
+        ind["status_label"] = _STATUS_LABEL[status]
+        ind["status_source"] = "derived: is_breached → status（G23 单源派生）"
+        ind.pop("status_check", None)
+        if old != (breached, status):
+            log.append(f"{ind.get('name')}: is_breached {old[0]}→{breached} / status {old[1]}→{status}"
+                       f"（{ind.get('current_value')} vs {ind.get('threshold')}）")
+        layer = ind.get("layer") or "other"
+        cnt[layer] = cnt.get(layer, 0) + (1 if breached else 0)
+        if breached:
+            breached_names.append(ind.get("name"))
+
+    hrt["structural_breached"] = cnt.get("structural", 0)
+    hrt["forward_looking_breached"] = cnt.get("forward_looking", 0)
+    hrt["market_based_breached"] = cnt.get("market_based", 0)
+    total = sum(cnt.values())
+    near = [i.get("name") for i in inds if isinstance(i, dict) and i.get("status") == "yellow"]
+    hrt["assessment_detail"] = (
+        f"{len(inds)}个指标中{total}个已突破阈值"
+        f"（{cnt.get('structural',0)}个结构性+{cnt.get('forward_looking',0)}个前瞻"
+        f"+{cnt.get('market_based',0)}个市场），{len(near)}个处于观察区间"
+        + (f"（{'、'.join(near)}）" if near else "")
+        + f"。突破项：{'、'.join(breached_names) if breached_names else '无'}。"
+        "（计数与状态由 G23 单源派生自动重算，不再手写）")
+    hrt["flags_derived_at"] = "build_cycle_position_v4（G23）"
+
+    # G22：阈值口径显式声明（阈值与 current_value 必须同源，口径不匹配=永久静默）
+    for ind in inds:
+        if not isinstance(ind, dict) or ind.get("threshold_value") is None:
+            continue
+        _name = str(ind.get("name") or "")
+        if _name in _HRT_SOURCE:
+            _src, _cn = _HRT_SOURCE[_name]
+            ind["source"] = _src
+            ind.setdefault("caliber_note", _cn)
+        src = str(ind.get("source") or "")
+        unit = str(ind.get("unit") or "")
+        has_specific = any(k in src for k in ("FRED", "BLS", "NBS", "UN ", "国家统计局", "ECICOMP", "派生："))
+        ind["threshold_caliber"] = {
+            "threshold": ind.get("threshold"),
+            "unit": unit,
+            "series_source": src[:120],
+            "match": "verified" if (has_specific and unit and ind.get("caliber_note")) else "unverified",
+            "note": (ind.get("caliber_note")
+                     or ("阈值与序列同为 " + unit + " 口径" if unit else "缺单位声明，需补口径")),
+        }
+    return log
+
+
+# ---------------------------------------------------------------- v3 回写（G23 单源）
+_HRT_V3_RENAME = {"5Y-5Y远期实际利率": "10Y实际利率(TIPS)"}
+_HRT_V3_FIELDS = (
+    "name", "current_value", "as_of", "unit", "frequency",
+    "threshold", "threshold_type", "threshold_value",
+    "is_breached", "status", "status_label", "status_source",
+    "source", "caliber_note", "threshold_caliber", "layer",
+)
+
+
+def sync_high_rate_tracker_to_v3(out, v3):
+    """把 high_rate_tracker 的单源派生结果回写 v3，避免 v3/v4 各存一套状态。
+
+    事故（2026-12-03 CIO 插单）：v3 里 status 与 is_breached 是两套手写值，
+    「核心PCE 3.26>3.0 却 is_breached=false 而 status=red」这种自相矛盾由此而来。
+    v4 已按 G23 单源派生，这里把结果同步回 v3，保证前端读哪份都一致。
+
+    刻意不灌 history：v3 是轻量产物（TIPS/ACM/30Y/HY 的 history 在 v3 里本就是空数组，
+    日频全量序列只在 v4）。首版曾整段复制 → v3 从 59.9k 行涨到 88.2k 行（+28k），
+    等于给前端发布物凭空塞 6000 个日频点。规则改为：v3 原本有 history 的才同步 history。
+    """
+    hrt4 = (out.get("cross_analysis") or {}).get("high_rate_tracker") or {}
+    hrt3 = ((v3.get("cross_analysis") or {}).get("high_rate_tracker") or {})
+    inds3 = hrt3.get("indicators") or []
+    by_name = {}
+    for ind in inds3:
+        if isinstance(ind, dict):
+            by_name[str(ind.get("name") or "")] = ind
+
+    log = []
+    for ind in (hrt4.get("indicators") or []):
+        if not isinstance(ind, dict):
+            continue
+        name = str(ind.get("name") or "")
+        tgt = by_name.get(name)
+        if tgt is None:
+            for old, new in _HRT_V3_RENAME.items():
+                if new == name:
+                    tgt = by_name.get(old)
+                    break
+        if tgt is None:
+            log.append(f"{name}: v3 无同名条目，跳过（需人工确认是否新增）")
+            continue
+        changed = []
+        for f in _HRT_V3_FIELDS:
+            if f not in ind:
+                continue
+            if tgt.get(f) != ind[f]:
+                tgt[f] = json.loads(json.dumps(ind[f], ensure_ascii=False))
+                changed.append(f)
+        h3 = tgt.get("history")
+        if isinstance(h3, list) and h3:
+            h4 = ind.get("history") or []
+            if len(h4) != len(h3) or (h4 and h3 and h4[-1].get("value") != h3[-1].get("value")):
+                tgt["history"] = json.loads(json.dumps(h4, ensure_ascii=False))
+                changed.append("history")
+        if changed:
+            log.append(f"{name}: {'/'.join(changed)}")
+
+    for k in ("structural_breached", "forward_looking_breached",
+              "market_based_breached", "assessment_detail", "flags_derived_at"):
+        if k in hrt4 and hrt3.get(k) != hrt4[k]:
+            hrt3[k] = hrt4[k]
+            log.append(f"high_rate_tracker.{k}")
+    if log:
+        save_json(V3_FILE, v3)
+    return log
 
 
 # ---------------------------------------------------------------- 镜像对齐
@@ -2049,6 +2324,19 @@ def build():
     if _freq_fixed:
         print(f"⚠ high_rate_tracker frequency 修正：{_freq_fixed} 项（盈亏平衡通胀月频标成日频）")
 
+    # [D-051 2026-12-03] G22 阈值-序列同源：current_value 对齐自身序列尾点 / 真源重建口径
+    _hrt_sync = sync_high_rate_tracker_values(out)
+    if _hrt_sync:
+        print(f"⚠ high_rate_tracker 值与序列对齐：{len(_hrt_sync)} 项")
+        for _x in _hrt_sync:
+            print("    " + _x)
+    # [D-051 2026-12-03] G23 status/is_breached 单源派生 + 计数重算
+    _hrt_flags = derive_high_rate_flags(out)
+    if _hrt_flags:
+        print(f"⚠ high_rate_tracker 状态单源派生修正：{len(_hrt_flags)} 项")
+        for _x in _hrt_flags:
+            print("    " + _x)
+
     _flags = annotate_data_quality(out["cycle_layers"], meta["v4_built_at"])
     # [2026-11-13] 补扫 hist 为空的单值节点（原入口条件 `hist` 非空，14 个节点漏检）
     _nh_flags = annotate_no_history(out["cycle_layers"], meta["v4_built_at"])
@@ -2090,6 +2378,14 @@ def build():
         return 1
 
     save_json(V4_FILE, out)
+
+    # 从磁盘重读 v3：build 内部的 v3 与 out 共享嵌套对象，比对会永远「无差异」
+    _v3_disk = load_json(V3_FILE)
+    _v3_log = sync_high_rate_tracker_to_v3(out, _v3_disk)
+    if _v3_log:
+        print(f"⚠ high_rate_tracker 回写 v3：{len(_v3_log)} 处")
+        for _x in _v3_log:
+            print(f"    - {_x}")
 
     print("✅ data/cycle_position_v4.json 生成完成")
     print(

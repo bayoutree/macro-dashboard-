@@ -488,6 +488,7 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
     _check_file_registry(root, manifest, results, coverage, strict)
     _check_value_history(root, manifest, results, coverage, strict)
     _check_history_jump(root, results, coverage, strict)
+    _check_threshold_caliber(root, results, coverage, strict)
 
 
 def _check_value_history(root: Path, manifest, results: list, coverage: dict, strict: bool):
@@ -535,6 +536,55 @@ def _check_value_history(root: Path, manifest, results: list, coverage: dict, st
                           {"mismatch": bad}))
 
 
+def _check_threshold_caliber(root: Path, results: list, coverage: dict, strict: bool):
+    """G22 阈值-序列同源：带 threshold_value 的条目必须声明阈值口径且判定为 verified。
+
+    事故（D-051）：`high_rate_tracker` 的「高收益债利差」阈值 >4%（HY OAS 口径）
+    却挂 IG 序列（长期 0.8~1.0）→ 阈值永远触发不了，卡片等于永久静默。
+    口径不匹配的告警不是"没响"，是"响不了"。
+    """
+    files = ["data/cycle_position_v4.json", "data/cycle_position_v3.json"]
+    checked, bad = 0, []
+    for rel in files:
+        p = root / rel
+        if not p.exists():
+            continue
+        try:
+            doc = load_json(p)
+        except (OSError, ValueError):
+            continue
+
+        def walk(o):
+            nonlocal checked
+            if isinstance(o, dict):
+                if o.get("threshold_value") is not None:
+                    checked += 1
+                    tc = o.get("threshold_caliber") or {}
+                    if tc.get("match") != "verified":
+                        bad.append(f"{rel}:{o.get('name') or '?'}"
+                                   f"({tc.get('match') or '无声明'})")
+                for v in o.values():
+                    walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+
+        walk(doc)
+    coverage["l1_threshold_checked"] = checked
+    if checked == 0:
+        # 门禁检出 0 条 = 空转，不是"全部合规"。D-051 事故：except 吞掉 NameError
+        # 导致本检查长期静默通过，正是"幻影门禁"形态，故 0 条直接判 FAIL。
+        results.append(Result("HC-D-THR", "L1", "threshold_caliber", R["FAIL"],
+                              "阈值条目 0 个（检查空转：未检出任何 threshold_value，门禁失效）",
+                              {"unverified": bad, "vacuous": True}))
+        return
+    st = R["PASS"] if not bad else (R["FAIL"] if strict else R["WARN"])
+    results.append(Result("HC-D-THR", "L1", "threshold_caliber", st,
+                          f"阈值条目 {checked} 个；口径未验证 {len(bad)} 个"
+                          + (f"：{'；'.join(bad[:5])}" if bad else ""),
+                          {"unverified": bad}))
+
+
 def _check_history_jump(root: Path, results: list, coverage: dict, strict: bool):
     """序列内部突变（G20 扩展 / D-051）：相邻点 >50% 且离群于自身噪声 → FAIL。
 
@@ -551,12 +601,22 @@ def _check_history_jump(root: Path, results: list, coverage: dict, strict: bool)
         results.append(Result("HC-D-JUMP", "L1", "history_jump", R["SKIP"], f"门禁不可用：{exc}"))
         return
     fails = r.get("fail") or []
+    new_fails = r.get("new_fail") or []
+    persisted = r.get("persisted_fail") or []
     coverage["l1_jump_fail"] = len(fails)
+    coverage["l1_jump_new"] = len(new_fails)
+    coverage["l1_jump_persisted"] = len(persisted)
     coverage["l1_jump_exempted"] = len(r.get("exempted") or [])
     detail = (f"扫描 {r.get('scanned')} 条；未定性断崖 {len(fails)} 处"
-              f"（已定性 {len(r.get('exempted') or [])} 处）"
+              f"（新出现 {len(new_fails)} / 存量观察 {len(persisted)}；已定性 {len(r.get('exempted') or [])} 处）"
               + (f"：{'；'.join(f'{x['id']} {x['to']} {x['change_pct']}%' for x in fails[:4])}" if fails else ""))
-    st = R["PASS"] if not fails else (R["FAIL"] if strict else R["WARN"])
+    # CIO 2026-12-03 裁决：新出现的未定性断崖立即阻断；存量未定性项观察 1 周后按误报率再定
+    if new_fails:
+        st = R["FAIL"]
+    elif persisted:
+        st = R["FAIL"] if strict else R["WARN"]
+    else:
+        st = R["PASS"]
     results.append(Result("HC-D-JUMP", "L1", "history_jump", st, detail, {"fails": fails[:20]}))
 
 
