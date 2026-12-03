@@ -1,0 +1,45 @@
+name: Daily Heartbeat (independent readback)
+
+# 独立心跳：与 Daily Health Snapshot 完全解耦（不同 workflow、不同触发、不同凭证用途）。
+# 09:00 CST（UTC 01:00）从**线上 raw** 回读 heartbeat.json，校验：
+#   execution_id 存在 / assertion_version 一致 / date=今天 / generated_at <=6h
+# 任一不满足 → 作业红。快照作业挂掉、没提交、跑了旧代码，这里都会红。
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/healthcheck
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Readback heartbeat
+        id: hb
+        continue-on-error: true
+        run: |
+          python tools/healthcheck/heartbeat_check.py --max-age-hours 6 | tee hb.log
+          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          {
+            echo "## 独立心跳回读"
+            echo ""
+            sed -n '1,20p' hb.log
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Gate (心跳缺失/过期/版本漂移即红)
+        if: ${{ steps.hb.outputs.exit != '0' }}
+        run: |
+          echo "::error::独立心跳失败（exit=${{ steps.hb.outputs.exit }}）：快照作业未产出或口径漂移"
+          exit 1

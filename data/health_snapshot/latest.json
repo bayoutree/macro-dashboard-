@@ -1,0 +1,219 @@
+{
+  "execution_id": "20261203T121401-77e58022",
+  "assertion_version": "DHS-2026.12.03.1",
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03 12:14:01",
+  "verdict": "FAIL",
+  "counts": {
+    "PASS": 43,
+    "WARN": 11,
+    "FAIL": 3,
+    "SKIP": 2
+  },
+  "layers": {
+    "L1": {
+      "ok": true,
+      "error": "",
+      "secs": 6.7
+    },
+    "L2": {
+      "ok": null,
+      "skipped": "offline"
+    },
+    "L3": {
+      "ok": null,
+      "skipped": "offline/no-render"
+    },
+    "L4": {
+      "ok": true,
+      "files": {
+        "index.html": "2574ee130874b6b3dd0c24994aadbd6db3b83eaa06270d8b35c8332daf6c0bce",
+        "data/all_a_gxl_spread.json": "ebda0a98d1e090f2a9ff9c950f9ede10deba4e7ae824bdb64f1db47ca61ddf18",
+        "data/asset_prices.json": "ba2deb7e2d7d6d2827c9f40b42af6095b7ea2a8e45250da03ec5f3a81afd7d8c",
+        "data/asset_prices_monthly.json": "76429e34de85ea3296ed144a6b93e3bf595d420df92464810c1e7774f59e44c6",
+        "data/asset_prices_monthly_gold.json": "79bde0f20bfb4519fac16c18b4879e532a74fc3c01866a431aa358fe7423bd94",
+        "data/asset_valuation.json": "4d93d001325118f70a967a163f14ddaca750a58680f64034331f3598c99f6bb5",
+        "data/break_net_asset_rate.json": "e8ea648f1121ca7221eaf3d10accc69a0c191e5a25d9bcde50295cfd8601debb",
+        "data/cn_macro.json": "339a2b78d1016530bbd71fb090eac08c814002848ba145680ee06ce456820c16",
+        "data/cn_macro_supplement.json": "d5e1cd1c1250db08ac5b6e6d8a4df636e12aac0886a64562fafc3a775e3dbae9",
+        "data/cn_macro_v2.json": "32a3a32c880041420955628030f8058cff99d6309c56800124da832b35234733",
+        "data/code_refs.json": "973ee0c4e2a284e00e6f76d0c574fd729c67d1debf5064a4b873c27f0a2e2fc3",
+        "data/collector_health.json": "c06ec3050a2ae389da5b6f141180c73adcb796de2fe337a714e0d261829b8006",
+        "data/commodity_index_monthly.json": "90b5121a90b7b21b8cdd3f20995913bc9e3bbeba6d1c1ce1d4d7d5c0efde28d1",
+        "data/composite_backtest.json": "df1f901ecbc3cf4b99707c92c779e04d23ab99fe9c49e5500027c7cb2ebae933",
+        "data/composite_reference_dist.json": "fa4a1b44f7df692e9bb3a423ced7693874cb366a86eae8b9e84fa13c9773105e",
+        "data/conflict_flags.json": "2c3d9f23be8f4c763b3d8f369ef0999dfbea0fa913c95097f3951453f90d3130",
+        "data/cycle_position.json": "1f880b2d39720031d85ba4c17105093a13686f5137b41b2e8b4d9ef242a7939e",
+        "data/cycle_position_v3.json": "94ace81562c68d8841aa5f699a21c2e2c3c7e2f1bb801eeb7dcb326ec3b9adce",
+        "data/cycle_position_v4.json": "3ffd97c6c440c60cc9e252387ab02860b03900d3b470169b029eb40fe7f7744b",
+        "data/dashboard_summary.json": "53b96aa3f5a09eed0f22e6eed8f18149bb7f929b50a6f12ad30cc49311641ff1",
+        "data/direction_signals.json": "756abaa09f7017c21c2bfa3801cf4d45bbb31529896fd7a8ba42d26fd5a5e4d7",
+        "data/feargreed_pointer.json": "2c0f40602f345edf0c669a30f15a2602b3ab0b2b046f501885082b9bfce7e10f",
+        "data/fed_watch.json": "d4b9b4f9ab6f4426f7399f661143b9b6bbb414a98f43562f014e9b2f7f4ddfcb",
+        "data/fomc_calendar.json": "772d243a63aa3d91ebe1ceda763bf16f6f3bf2a88faf25e13929548bcbf37447",
+        "data/fred_raw.json": "a8a7ac24ad667f3c75e5ad6370b65825d84728904c31d501fd66c349d60bcbfe",
+        "data/freshness_manifest.json": "feb33679a9c61609bedd710ef8958e365e6ed30e52e00c2d3740d3fbf45812ab",
+        "data/fx_rates_em.json": "438715591c71d0a56272c0d8c359a7bf4629cfbce808d41162c7786804c9417b",
+        "data/fx_rates_sina.json": "4b157b69956ec9e884f539a2887a915e5ad583e596aeb3ed7982056637d52603",
+        "data/guard_margin_buying_ratio_daily_2010_2026.json": "8b0375fa6f4e6cda62a1252772cb13918162a206c02dd624ac04afe963961061",
+        "data/ism_pmi.json": "1c3be057539b61ff98203b0408c9b4fde36bf375fb14ad578c614b4c9440dcc4",
+        "data/manifest_code_diff.json": "8a01a922bfaf931f70feb9924e4ab74009423bf9a9983d2d9c687d0b5cec0040",
+        "data/margin_sentiment.json": "7c74c37ba3e21bb2d4a82d4bd58c627b4d18ace28a21cd7df2ea1c7d4cb98e96",
+        "data/mirror_map.json": "e7e812e5b2f53e0e163c504b34f5f669d5195ac21ceca86c5fe52261a22760ea",
+        "data/nbs_high_tech_raw.json": "5c2fcfcbdd328d0d0081e1ea69e857df73dca4347122bf383b10aced9ce5ea8a",
+        "data/nbs_inventory_raw.json": "3a18342e68da2f22144c48a0fa822f5c095bfae093c12a0bce0eed19ed56d5ed",
+        "data/p2_13_backtest.json": "2aa89d346ca5ec5c51fa570d64229d9bd12994816f683c4e2174d277ca39c589",
+        "data/p2_13_state.json": "ab51cac960d183291c3372f7b7343db22d3d700eec04e59cdbaa47d6c483db0a",
+        "data/signal_log.json": "d53390809bd23a7d6d52c7a3458abb138c05973e7b22f890ce22d2335b09940d",
+        "data/ssot_shadow_report.json": "e2b7d7640c73860cc6354ab173e40cc7ef9f031c2a68fa24f0af98ba703f26e1",
+        "data/timing_history.json": "ed8b5918b245baaa8ed35135eaf0a567dc0620857a16a903c56c98d5b6ab9c96",
+        "data/timing_history_gaps.json": "b0a897ebc4fb8a60f5866b5421c048c6699749ebdf1f768dc3dcb6eb76638ecf",
+        "data/timing_right_scores.json": "0e3667ac473fe531d91abb081a77f498339af6a67c3f3d040093b752fd168adb",
+        "data/timing_scores.json": "f1d0c737714a3ad6d1063548b365579856fd9cdc16b7bc8beeccdd2bceaf5bcd",
+        "data/us_macro.json": "c336fb97e99d9956ab39c42e24310af9a3e8d785321c6682ff4a3520acbff220",
+        "data/v4_stub_flags.json": "a615f916120b6b1ac1aeb1c5f58476748568db8bf0b0201cacfa55000597806e",
+        "data/writer_audit.json": "a68b88816806419eac45b4c20dff8589d42ed2e0129c9b23c1a12a22b17d4248"
+      },
+      "changed": [],
+      "new": [
+        "data/all_a_gxl_spread.json",
+        "data/asset_prices.json",
+        "data/asset_prices_monthly.json",
+        "data/asset_prices_monthly_gold.json",
+        "data/asset_valuation.json",
+        "data/break_net_asset_rate.json",
+        "data/cn_macro.json",
+        "data/cn_macro_supplement.json",
+        "data/cn_macro_v2.json",
+        "data/code_refs.json",
+        "data/collector_health.json",
+        "data/commodity_index_monthly.json",
+        "data/composite_backtest.json",
+        "data/composite_reference_dist.json",
+        "data/conflict_flags.json",
+        "data/cycle_position.json",
+        "data/cycle_position_v3.json",
+        "data/cycle_position_v4.json",
+        "data/dashboard_summary.json",
+        "data/direction_signals.json",
+        "data/feargreed_pointer.json",
+        "data/fed_watch.json",
+        "data/fomc_calendar.json",
+        "data/fred_raw.json",
+        "data/freshness_manifest.json",
+        "data/fx_rates_em.json",
+        "data/fx_rates_sina.json",
+        "data/guard_margin_buying_ratio_daily_2010_2026.json",
+        "data/ism_pmi.json",
+        "data/manifest_code_diff.json",
+        "data/margin_sentiment.json",
+        "data/mirror_map.json",
+        "data/nbs_high_tech_raw.json",
+        "data/nbs_inventory_raw.json",
+        "data/p2_13_backtest.json",
+        "data/p2_13_state.json",
+        "data/signal_log.json",
+        "data/ssot_shadow_report.json",
+        "data/timing_history.json",
+        "data/timing_history_gaps.json",
+        "data/timing_right_scores.json",
+        "data/timing_scores.json",
+        "data/us_macro.json",
+        "data/v4_stub_flags.json",
+        "data/writer_audit.json",
+        "index.html"
+      ],
+      "missing": [],
+      "file_count": 46,
+      "changed_count": 0,
+      "secs": 2.3
+    },
+    "L5": {
+      "ok": true,
+      "secs": 0.0,
+      "readback_execution_id": "20261203T121401-77e58022"
+    }
+  },
+  "coverage": {
+    "l1_active_items": 55,
+    "l1_manifest_items": 57,
+    "l1_data_files": 46,
+    "l1_registered_files": 46,
+    "l1_orphan_files": 0,
+    "l1_value_history_checked": 39
+  },
+  "fail_items": [
+    {
+      "code": "HC-D-001",
+      "target": "feargreed_qvix",
+      "detail": "STALE | daily · 末点 2026-11-18 · lag=1d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-007",
+      "target": "timing_sentiment",
+      "detail": "STALE | daily · 末点 2026-12-02 · lag=1d · critical=True · sev=block · 拖后腿子序列：new_account_opening(2026-09, STALE, 落后67交易日)、fear_greed_index(2026-11-18, STALE, 落后11交易日)"
+    },
+    {
+      "code": "HC-D-055",
+      "target": "dr007",
+      "detail": "STALE | daily · 末点 2026-11-13 · lag=0d · critical=True · sev=block"
+    }
+  ],
+  "warn_items": [
+    {
+      "code": "HC-D-010",
+      "target": "treasury_10y",
+      "detail": "WATCH | daily · 末点 2026-11-30 · lag=1d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-011",
+      "target": "treasury_2y",
+      "detail": "WATCH | daily · 末点 2026-11-30 · lag=1d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-012",
+      "target": "treasury_3m",
+      "detail": "WATCH | daily · 末点 2026-11-30 · lag=1d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-013",
+      "target": "sp500",
+      "detail": "WATCH | daily · 末点 2026-11-30 · lag=1d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-014",
+      "target": "vix",
+      "detail": "WATCH | daily · 末点 2026-11-30 · lag=1d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-026",
+      "target": "gdp",
+      "detail": "FRESH | 期次落后 1 期：数据期 2026-09，应已发布至 2026-10（发布窗口内） | 自然日口径=FRESH · quarterly · 末点 2026-09 · lag=28d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-030",
+      "target": "cn_gdp",
+      "detail": "FRESH | 期次落后 1 期：数据期 2026-09，应已发布至 2026-10（发布窗口内） | 自然日口径=FRESH · quarterly · 末点 2026-09 · lag=17d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-037",
+      "target": "us_federal_debt",
+      "detail": "STALE | 期次落后 1 期：数据期 2026-04，应已发布至 2026-07（发布窗口内） | 自然日口径=STALE · quarterly · 末点 2026-04-01 · lag=90d · critical=False · sev=warn"
+    },
+    {
+      "code": "HC-D-050",
+      "target": "us_cpi",
+      "detail": "STALE | 期次落后 1 期：数据期 2026-09，应已发布至 2026-10（发布窗口内） | 自然日口径=STALE · monthly · 末点 2026-09-01 · lag=13d · critical=False · sev=warn"
+    },
+    {
+      "code": "HC-D-056",
+      "target": "quadrant_gdp",
+      "detail": "FRESH | 期次落后 1 期：数据期 2026-07，应已发布至 2026-10（发布窗口内） | 自然日口径=FRESH · quarterly · 末点 2026-07-01 · lag=28d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-057",
+      "target": "quadrant_cpi",
+      "detail": "FRESH | 期次落后 1 期：数据期 2026-09，应已发布至 2026-10（发布窗口内） | 自然日口径=FRESH · monthly · 末点 2026-09-01 · lag=13d · critical=True · sev=block"
+    }
+  ]
+}

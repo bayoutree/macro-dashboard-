@@ -1,0 +1,86 @@
+{
+  "execution_id": "20261203T121401-77e58022",
+  "assertion_version": "DHS-2026.12.03.1",
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03 12:14:01",
+  "verdict": "FAIL",
+  "counts": {
+    "PASS": 43,
+    "WARN": 11,
+    "FAIL": 3,
+    "SKIP": 2
+  },
+  "layers": {
+    "L1": {
+      "ok": true,
+      "error": "",
+      "secs": 6.7
+    },
+    "L2": {
+      "ok": null,
+      "skipped": "offline"
+    },
+    "L3": {
+      "ok": null,
+      "skipped": "offline/no-render"
+    },
+    "L4": {
+      "ok": true,
+      "changed": [],
+      "new": [
+        "data/all_a_gxl_spread.json",
+        "data/asset_prices.json",
+        "data/asset_prices_monthly.json",
+        "data/asset_prices_monthly_gold.json",
+        "data/asset_valuation.json",
+        "data/break_net_asset_rate.json",
+        "data/cn_macro.json",
+        "data/cn_macro_supplement.json",
+        "data/cn_macro_v2.json",
+        "data/code_refs.json",
+        "data/collector_health.json",
+        "data/commodity_index_monthly.json",
+        "data/composite_backtest.json",
+        "data/composite_reference_dist.json",
+        "data/conflict_flags.json",
+        "data/cycle_position.json",
+        "data/cycle_position_v3.json",
+        "data/cycle_position_v4.json",
+        "data/dashboard_summary.json",
+        "data/direction_signals.json",
+        "data/feargreed_pointer.json",
+        "data/fed_watch.json",
+        "data/fomc_calendar.json",
+        "data/fred_raw.json",
+        "data/freshness_manifest.json",
+        "data/fx_rates_em.json",
+        "data/fx_rates_sina.json",
+        "data/guard_margin_buying_ratio_daily_2010_2026.json",
+        "data/ism_pmi.json",
+        "data/manifest_code_diff.json",
+        "data/margin_sentiment.json",
+        "data/mirror_map.json",
+        "data/nbs_high_tech_raw.json",
+        "data/nbs_inventory_raw.json",
+        "data/p2_13_backtest.json",
+        "data/p2_13_state.json",
+        "data/signal_log.json",
+        "data/ssot_shadow_report.json",
+        "data/timing_history.json",
+        "data/timing_history_gaps.json",
+        "data/timing_right_scores.json",
+        "data/timing_scores.json",
+        "data/us_macro.json",
+        "data/v4_stub_flags.json",
+        "data/writer_audit.json",
+        "index.html"
+      ],
+      "missing": [],
+      "file_count": 46,
+      "changed_count": 0,
+      "secs": 2.3
+    }
+  },
+  "git_sha": "2238750",
+  "elapsed_secs": 12.4
+}
