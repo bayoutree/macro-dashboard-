@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T13:10:19+08:00",
+  "generated_at": "2026-12-03T13:46:52+08:00",
   "scanned_files": [
     "macro-econ-dashboard/scripts/build_five_layer.py",
     "macro-econ-dashboard/scripts/fetch_china.py",
@@ -944,12 +944,22 @@
     "file_touches": 201,
     "policy_refs": 61,
     "files_read": 82,
-    "fail_unregistered": 70,
+    "fail_unregistered": 52,
     "info_tool_unregistered": 29,
     "warn_policy_naming": 9,
     "fail_policy_unregistered": 42,
     "fail_path_mismatch": 0,
-    "fail_total": 112,
+    "fail_true_unregistered": 47,
+    "fail_true_policy": 31,
+    "known_debt": 78,
+    "new_true_unregistered": 0,
+    "new_true_policy": 0,
+    "fail_true_total": 0,
+    "info_meta_fields": 5,
+    "info_gov_registry": 59,
+    "info_policy_structure_keys": 11,
+    "backfill_list_total": 78,
+    "fail_total": 0,
     "warn_registered_not_read": 20,
     "na_true_consumer": 0
   },
@@ -1251,150 +1261,6 @@
       "category": "prod"
     },
     {
-      "file": "scripts/freshness_gate.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators",
-      "line": 933,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_check.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators",
-      "line": 369,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_history_shadow.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators",
-      "line": 172,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/freshness_gate.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators[].id",
-      "line": 935,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_check.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators[].id",
-      "line": 385,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_history_shadow.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators[].id",
-      "line": 173,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_history_shadow.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators[].master.history_path",
-      "line": 178,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_history_shadow.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators[].master.path",
-      "line": 176,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/freshness_gate.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators[].secondaries",
-      "line": 934,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_check.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators[].secondaries",
-      "line": 371,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_history_shadow.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators[].secondaries",
-      "line": 182,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_history_shadow.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators[].secondaries[].history_path",
-      "line": 190,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/freshness_gate.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators[].secondaries[].path",
-      "line": 935,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_history_shadow.py",
-      "source": "data/ssot_registry.json",
-      "path": "indicators[].secondaries[].path",
-      "line": 184,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_history_shadow.py",
-      "source": "data/ssot_registry.json",
-      "path": "tolerance.absolute",
-      "line": 168,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_history_shadow.py",
-      "source": "data/ssot_registry.json",
-      "path": "tolerance.relative",
-      "line": 167,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_check.py",
-      "source": "data/ssot_registry.json",
-      "path": "unit_rules",
-      "line": 373,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/ssot_history_shadow.py",
-      "source": "data/ssot_registry.json",
-      "path": "version",
-      "line": 220,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
       "file": "scripts/build_direction_signals.py",
       "source": "data/timing_right_scores.json",
       "path": "bull_score",
@@ -1513,6 +1379,640 @@
       "line": 79,
       "kind": "read",
       "category": "prod"
+    }
+  ],
+  "fail_true_unregistered": [
+    {
+      "file": "scripts/build_asset_prices_monthly.py",
+      "source": "data/asset_prices_monthly_gold.json",
+      "path": "prices.gold",
+      "line": 196,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_asset_prices_monthly.py",
+      "source": "data/asset_prices_monthly_gold.json",
+      "path": "prices.gold[].date",
+      "line": 216,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cross_analysis.high_rate_tracker.indicators",
+      "line": 289,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cross_analysis.high_rate_tracker.indicators[].current_value",
+      "line": 335,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cross_analysis.high_rate_tracker.indicators[].status",
+      "line": 336,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cross_analysis.high_rate_tracker.indicators[].threshold_type",
+      "line": 335,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cross_analysis.high_rate_tracker.indicators[].threshold_value",
+      "line": 335,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_consensus.dimension_scores",
+      "line": 1853,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_consensus.overall_score",
+      "line": 1863,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_0_debt_cycle.us.indicators.interest_to_revenue.current",
+      "line": 319,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_0_debt_cycle.us.indicators.interest_to_revenue.history",
+      "line": 315,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_0_debt_cycle.us.indicators.interest_to_revenue.percentile.current_rank",
+      "line": 327,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_0_debt_cycle.us.interest_to_revenue",
+      "line": 319,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
+      "line": 152,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.current",
+      "line": 166,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].date",
+      "line": 166,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].value",
+      "line": 163,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.history",
+      "line": 83,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
+      "line": 79,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history[].value",
+      "line": 80,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.current",
+      "line": 138,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history",
+      "line": 91,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history[].date",
+      "line": 138,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history[].value",
+      "line": 135,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history",
+      "line": 92,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.structural.indicators.income_inequality",
+      "line": 341,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.structural.indicators.income_inequality[]",
+      "line": 345,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_4_juglar.cn.indicators.industrial_capacity_utilization.current",
+      "line": 405,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/collect_structural_indicators.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_4_juglar.cn.indicators.industrial_capacity_utilization.history",
+      "line": 404,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "data/cycle_position_v4.json",
+      "path": "cycle_consensus.overall_assessment",
+      "line": 103,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "data/cycle_position_v4.json",
+      "path": "cycle_consensus.overall_score",
+      "line": 102,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "data/cycle_position_v4.json",
+      "path": "cycle_consensus.overall_signal",
+      "line": 101,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/freshness_gate.py",
+      "source": "data/cycle_position_v4.json",
+      "path": "cycle_layers",
+      "line": 910,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "data/indicators.json",
+      "path": "history",
+      "line": 1266,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "data/timing_right_scores.json",
+      "path": "bull_score",
+      "line": 130,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "data/timing_right_scores.json",
+      "path": "signal_direction",
+      "line": 129,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "data/timing_right_scores.json",
+      "path": "signal_light",
+      "line": 128,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "data/timing_right_scores.json",
+      "path": "trend_bias",
+      "line": 132,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/sync_timing_scores_history.py",
+      "source": "data/timing_scores.json",
+      "path": "history",
+      "line": 706,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "data/timing_scores.json",
+      "path": "market_status",
+      "line": 127,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "data/timing_scores.json",
+      "path": "position_range",
+      "line": 126,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "data/timing_scores.json",
+      "path": "stage",
+      "line": 125,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "china.economic_cycle.credit.state",
+      "line": 78,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "china.economic_cycle.monetary.state",
+      "line": 77,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "china.economic_cycle.phase",
+      "line": 76,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "us.economic_cycle.liquidity.state",
+      "line": 80,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "us.economic_cycle.phase",
+      "line": 79,
+      "kind": "read",
+      "category": "prod"
+    }
+  ],
+  "fail_true_policy": [
+    {
+      "id": "bill_rate",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "policy": "policy:FREQUENCY_POLICY"
+    },
+    {
+      "id": "credit_impulse",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
+      "policy": "policy:FREQUENCY_POLICY"
+    },
+    {
+      "id": "eia_crude",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "policy": "policy:FREQUENCY_POLICY"
+    },
+    {
+      "id": "fci",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:121",
+      "policy": "policy:FREQUENCY_POLICY"
+    },
+    {
+      "id": "fiscal_balance",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:120",
+      "policy": "policy:FREQUENCY_POLICY"
+    },
+    {
+      "id": "mba_mortgage",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "policy": "policy:FREQUENCY_POLICY"
+    },
+    {
+      "id": "nfib",
+      "where": "macro-econ-dashboard/scripts/build_five_layer.py:117",
+      "policy": "policy:FREQUENCY_POLICY"
+    },
+    {
+      "id": "cn_us_spread",
+      "where": "scripts/update_data.py:103",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "concentration_trend",
+      "where": "scripts/update_data.py:98",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "csi1000_hs300_ratio",
+      "where": "scripts/update_data.py:99",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "equity_fund_position",
+      "where": "scripts/update_data.py:88",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "fed_policy",
+      "where": "scripts/update_data.py:100",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "fiscal_expenditure",
+      "where": "scripts/update_data.py:93",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "flexible_fund_position",
+      "where": "scripts/update_data.py:89",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "industrial_capital",
+      "where": "scripts/update_data.py:92",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "industry_concentration",
+      "where": "scripts/update_data.py:97",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "interest_rate",
+      "where": "scripts/update_data.py:101",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "margin_buying_ratio",
+      "where": "scripts/update_data.py:96",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "margin_ratio",
+      "where": "scripts/update_data.py:90",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "new_account_opening",
+      "where": "scripts/update_data.py:95",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "new_fund",
+      "where": "scripts/update_data.py:91",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "crowding_ratio",
+      "where": "scripts/update_data.py:154",
+      "policy": "policy:_EXTERNAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "turnover_rate",
+      "where": "scripts/update_data.py:153",
+      "policy": "policy:_EXTERNAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "break_net_rate",
+      "where": "scripts/update_data.py:144",
+      "policy": "policy:_VERIFIED_HISTORY_INDICATORS"
+    },
+    {
+      "id": "buffett_ratio",
+      "where": "scripts/update_data.py:143",
+      "policy": "policy:_VERIFIED_HISTORY_INDICATORS"
+    },
+    {
+      "id": "dividend_bond_spread_hs300",
+      "where": "scripts/update_data.py:145",
+      "policy": "policy:_VERIFIED_HISTORY_INDICATORS"
+    },
+    {
+      "id": "dividend_bond_spread_red",
+      "where": "scripts/update_data.py:146",
+      "policy": "policy:_VERIFIED_HISTORY_INDICATORS"
+    },
+    {
+      "id": "hs300_erp",
+      "where": "scripts/update_data.py:147",
+      "policy": "policy:_VERIFIED_HISTORY_INDICATORS"
+    },
+    {
+      "id": "hs300_pb_percentile",
+      "where": "scripts/update_data.py:142",
+      "policy": "policy:_VERIFIED_HISTORY_INDICATORS"
+    },
+    {
+      "id": "m1_m2_scissors",
+      "where": "scripts/update_data.py:141",
+      "policy": "policy:_VERIFIED_HISTORY_INDICATORS"
+    },
+    {
+      "id": "social_financing_trend",
+      "where": "scripts/update_data.py:140",
+      "policy": "policy:_VERIFIED_HISTORY_INDICATORS"
+    }
+  ],
+  "info_meta_fields": [
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "_meta.next_assessment_date",
+      "line": 179,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "data/cycle_position_v4.json",
+      "path": "_meta.data_cutoff_date",
+      "line": 105,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/freshness_gate.py",
+      "source": "data/cycle_position_v4.json",
+      "path": "_meta.v4_built_at",
+      "line": 892,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "_meta.update_time",
+      "line": 69,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_direction_signals.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "update_time",
+      "line": 69,
+      "kind": "read",
+      "category": "prod"
+    }
+  ],
+  "info_policy_structure_keys": [
+    {
+      "id": "capital_flow",
+      "where": "scripts/update_data.py:88",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "equity_bond",
+      "where": "scripts/update_data.py:103",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "liquidity",
+      "where": "scripts/update_data.py:100",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "micro_structure",
+      "where": "scripts/update_data.py:97",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "sentiment",
+      "where": "scripts/update_data.py:94",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "valuation",
+      "where": "scripts/update_data.py:102",
+      "policy": "policy:_CRITICAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "micro_structure",
+      "where": "scripts/update_data.py:154",
+      "policy": "policy:_EXTERNAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "sentiment",
+      "where": "scripts/update_data.py:153",
+      "policy": "policy:_EXTERNAL_HISTORY_INDICATORS"
+    },
+    {
+      "id": "equity_bond",
+      "where": "scripts/update_data.py:145",
+      "policy": "policy:_VERIFIED_HISTORY_INDICATORS"
+    },
+    {
+      "id": "liquidity",
+      "where": "scripts/update_data.py:140",
+      "policy": "policy:_VERIFIED_HISTORY_INDICATORS"
+    },
+    {
+      "id": "valuation",
+      "where": "scripts/update_data.py:142",
+      "policy": "policy:_VERIFIED_HISTORY_INDICATORS"
     }
   ],
   "info_tool_unregistered": [

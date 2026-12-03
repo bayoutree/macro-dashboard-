@@ -17,6 +17,7 @@ CI 里没有「旧代码」可跑，但**有旧数据**：把 HEAD~1 提交里�
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import os
 import subprocess
@@ -50,6 +51,30 @@ def git_show(rev: str, path: str):
         return None
 
 
+ALLOW_PATH = os.path.join(ROOT, "data", "regress_allowlist.json")
+
+
+def _allow() -> list:
+    """人工登记的有意变更（带原因/到期日）。没有台账就一条都不放行。"""
+    try:
+        items = json.load(open(ALLOW_PATH, encoding="utf-8")).get("allowed", [])
+    except Exception:
+        return []
+    # 到期自动失效：until 之后不再豁免（条目保留，便于追溯）
+    today = dt.date.today().isoformat()
+    return [a for a in items if not a.get("until") or str(a["until"]) >= today]
+
+
+def _intended(file: str, issue: dict, allow: list) -> dict | None:
+    for a in allow:
+        if a.get("file") != file:
+            continue
+        pre = a.get("path_prefix") or ""
+        if not pre or str(issue.get("path", "")).startswith(pre):
+            return a
+    return None
+
+
 def run(rev: str = "HEAD~1", targets=None) -> dict:
     targets = targets or TARGETS
     rows = []
@@ -74,13 +99,23 @@ def run(rev: str = "HEAD~1", targets=None) -> dict:
             n2 = sum(1 for k in sc if k.rsplit(".", 1)[0] == grp)
             if n2 < n:
                 issues.append({"path": grp, "type": "length_shrink", "base": n, "new": n2})
+        allow = _allow()
+        intended = []
+        if allow:
+            keep = []
+            for it in issues:
+                a = _intended(rel, it, allow)
+                (intended if a else keep).append({**it, "reason": a.get("reason"), "until": a.get("until")} if a else it)
+            issues = keep
         rows.append({"file": rel, "status": "fail" if issues else "pass",
-                     "checked": checked, "issues": issues[:40], "n_issues": len(issues)})
+                     "checked": checked, "issues": issues[:40], "n_issues": len(issues),
+                     "intended": intended[:20], "n_intended": len(intended)})
     return {"rev": rev, "rows": rows,
             "summary": {"files": len(rows),
                         "pass": sum(1 for r in rows if r["status"] == "pass"),
                         "fail": sum(1 for r in rows if r["status"] == "fail"),
-                        "skip": sum(1 for r in rows if r["status"] == "skip")}}
+                        "skip": sum(1 for r in rows if r["status"] == "skip"),
+                        "intended": sum(r.get("n_intended", 0) for r in rows)}}
 
 
 def selftest() -> int:

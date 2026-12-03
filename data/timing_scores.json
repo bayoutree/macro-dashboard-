@@ -101436,16 +101436,16 @@
     },
     "sentiment": {
       "name": "市场情绪",
-      "score": 57.6,
+      "score": 47.2,
       "weight": 16,
-      "weighted_score": 9.22,
+      "weighted_score": 7.55,
       "signal": "中性",
       "indicators": {
         "fund_3y_annual": {
           "name": "偏股基金滚动3年年化",
           "value": "6.16%",
           "score": 50,
-          "sub_weight": 30.77,
+          "sub_weight": 44.44,
           "bottom_threshold": "<-10%",
           "top_threshold": ">30%",
           "source": "中证偏股型基金指数 930950（csindex 官方）",
@@ -102165,7 +102165,9 @@
           },
           "source_used": "东财 偏股基金指数",
           "source_used_origin": "backfill-2026-12-03",
-          "sub_weight_before": 20
+          "sub_weight_before": 20,
+          "renormalized_at": "2026-12-03",
+          "renormalize_note": "fear_greed(35)+new_account(20) 下线后按 20:25 重归一化"
         },
         "fear_greed_index": {
           "name": "恐贪指数",
@@ -112589,7 +112591,7 @@
           "name": "全A换手率",
           "value": "1.7%",
           "score": 45,
-          "sub_weight": 38.46,
+          "sub_weight": 55.56,
           "bottom_threshold": "<1.5%",
           "top_threshold": ">5%",
           "description": "全A换手率。高换手率意味着交投活跃但可能过热，低换手率常对应底部区域。",
@@ -112979,7 +112981,9 @@
             "source": "inherited external history (60 pts)",
             "inherited_at": "2026-10-17"
           },
-          "sub_weight_before": 25
+          "sub_weight_before": 25,
+          "renormalized_at": "2026-12-03",
+          "renormalize_note": "fear_greed(35)+new_account(20) 下线后按 20:25 重归一化"
         },
         "margin_buying_ratio": {
           "name": "融资买入占比",
@@ -127073,13 +127077,17 @@
           "_history_meta": {
             "source": "backfill_margin_buying_ratio (沪市stock_margin_sse 2010起 / 全A成交额腾讯sh000985, 分子仅沪市口径)",
             "backfilled_at": "2026-10-18"
-          }
+          },
+          "status": "moved",
+          "moved_to": "capital_flow.margin_buying_ratio",
+          "counted": false,
+          "display_note": "重复登记残留：本指标已归资金面（capital_flow.sub_weight=20，as_of 2026-11-10 新鲜），此处不参与情绪分加权"
         },
         "new_account_opening": {
           "name": "新增开户数",
-          "value": 191.19,
-          "score": 35.0,
-          "sub_weight": 30.77,
+          "value": null,
+          "score": null,
+          "sub_weight": 0,
           "bottom_threshold": "<80万",
           "top_threshold": ">200万",
           "description": "新增股票账户数(月频)。开户潮=散户跑步进场的经典顶部信号，开户冰点=底部特征。",
@@ -127654,17 +127662,28 @@
             "restored_from": "18b49566b5",
             "restored_at": "2026-09-26"
           },
-          "sub_weight_before": 20
+          "sub_weight_before": 20,
+          "last_valid": {
+            "value": 191.19,
+            "date": "2026-09",
+            "score": 35.0
+          },
+          "status": "offline",
+          "counted": false,
+          "display": "数据待恢复",
+          "degrade_reason": "D-040 下线：孤儿指标（全仓无脚本写入）+ 末点 2026-09，落后 67 交易日；不许拿停更两个月的旧值参与情绪分",
+          "offline_at": "2026-12-03"
         }
       },
       "degraded": true,
-      "degrade_note": "恐贪子项下线（QVIX 断更），剩余子项权重重归一化",
-      "coverage": "4/5",
+      "degrade_note": "恐贪(QVIX 断更)+新增开户(孤儿停更) 双子项下线，剩余 2 项权重重归一化 44.44/55.56；覆盖 2/5 低于出分下限 → 灰灯",
+      "coverage": "2/5",
       "degrade_level": "grey",
       "degrade_reason": "关键子项缺失：fear_greed_index",
       "source_used": "none",
       "score_usable": false,
-      "score_display": "数据待恢复"
+      "score_display": "数据待恢复",
+      "sub_weight_sum": 100.0
     },
     "micro_structure": {
       "name": "微观结构",
@@ -134977,7 +134996,7 @@
       "source_used": "main"
     },
     "sentiment": {
-      "coverage": "4/5",
+      "coverage": "2/5",
       "level": "grey",
       "reason": "关键子项缺失：fear_greed_index",
       "source_used": "none"
@@ -134989,5 +135008,5 @@
       "source_used": "main"
     }
   },
-  "degrade_updated_at": "2026-12-03 13:20:37"
+  "degrade_updated_at": "2026-12-03 13:44:39"
 }

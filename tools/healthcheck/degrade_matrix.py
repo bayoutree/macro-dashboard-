@@ -43,7 +43,11 @@ DEFAULT_RULE = {"critical": [], "min_ratio": 0.6}
 
 
 def is_available(sub: dict) -> bool:
-    if sub.get("status") in ("offline", "degraded", "error"):
+    if sub.get("status") in ("offline", "degraded", "error", "moved"):
+        return False
+    # counted=False：该节点不参与本维度加权（典型：已移至别的维度的重复登记残留），
+    # 有值也不算本维度的可用子项，否则覆盖率会被虚高
+    if sub.get("counted") is False:
         return False
     v = sub.get("value")
     if v is None:

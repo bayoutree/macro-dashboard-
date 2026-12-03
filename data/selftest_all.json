@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-03T13:36:28+0800",
+  "generated_at": "2026-12-03T14:03:01+0800",
   "summary": {
     "scanned": 22,
-    "with_selftest": 11,
-    "passed": 11,
+    "with_selftest": 13,
+    "passed": 13,
     "failed": 0,
-    "no_selftest": 11,
+    "no_selftest": 9,
     "total_secs": 9.7
   },
   "results": [
@@ -25,7 +25,7 @@
       "file": "tools/healthcheck/cross_file_consistency.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 1.0,
+      "secs": 0.8,
       "ok": true,
       "tail": [
         "  [OK] hist: expect FAIL got FAIL",
@@ -61,7 +61,7 @@
       "file": "tools/healthcheck/heartbeat_check.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.4,
+      "secs": 0.3,
       "ok": true,
       "tail": [
         "  [OK] 版本漂移: exit=1 期望=1",
@@ -85,11 +85,11 @@
       "file": "tools/healthcheck/phantom_sweep.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 3.5,
+      "secs": 2.1,
       "ok": true,
       "tail": [
         "== 幻影门禁普查",
-        "门禁脚本 20 个 · 有自测 8 · 同义反复待裁 0（已缓解 0 / 已否证 3）· 无法变红 11 · 盯错文件 0",
+        "门禁脚本 20 个 · 有自测 10 · 同义反复待裁 0（已缓解 0 / 已否证 3）· 无法变红 9 · 盯错文件 0",
         "报告：data/phantom_sweep.json"
       ]
     },
@@ -97,7 +97,7 @@
       "file": "tools/healthcheck/qvix_overlap_check.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.4,
+      "secs": 0.3,
       "ok": true,
       "tail": [
         "  ✓ 低相关 25 点→拒绝: n=25 r=0.0 → approved=False（r=0.000 < 0.9，自算口径不足以接管）",
@@ -109,7 +109,7 @@
       "file": "tools/healthcheck/regress_vs_git.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.5,
+      "secs": 0.4,
       "ok": true,
       "tail": [
         "  [OK] 序列缩短: fail(期望 fail)",
@@ -118,10 +118,34 @@
       ]
     },
     {
+      "file": "scripts/freshness_gate.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 1.2,
+      "ok": true,
+      "tail": [
+        "  [OK] history 点数截断 30→22: exit 1 期望 1",
+        "  [OK] value 变 null: exit 1 期望 1",
+        "selftest: 4/4"
+      ]
+    },
+    {
+      "file": "scripts/history_guard.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 1.0,
+      "ok": true,
+      "tail": [
+        "  [OK] 历史整段移除: exit 1 期望 1",
+        "  [OK] 新增序列: exit 0 期望 0",
+        "selftest: 4/4"
+      ]
+    },
+    {
       "file": "scripts/ssot_check.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 1.7,
+      "secs": 1.5,
       "ok": true,
       "tail": [
         "✅ 回写后通过",
@@ -133,7 +157,7 @@
       "file": "scripts/ssot_history_shadow.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.7,
+      "secs": 0.6,
       "ok": true,
       "tail": [
         "  [OK] 端到端 差异0% → exit 0 期望 0",
@@ -150,8 +174,6 @@
     "tools/healthcheck/us_cpi_regress.py",
     "tools/healthcheck/writer_audit.py",
     "scripts/backtest_composite.py",
-    "scripts/freshness_gate.py",
-    "scripts/history_guard.py",
     "scripts/monthly_consistency_check.py",
     "scripts/p2_13_signal_backtest.py"
   ]

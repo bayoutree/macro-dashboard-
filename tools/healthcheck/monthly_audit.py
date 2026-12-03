@@ -198,6 +198,21 @@ def _is_rate_like(item):
     return bool(RATE_LIKE.search(name))
 
 
+KNOWN_GAPS_PATH = DEFAULT_ROOT / "data" / "known_gaps.json"
+
+
+def _known_gaps() -> dict:
+    """id → {期次: 条目}。台账缺文件时返回空（不静默放行，只是没有豁免）。"""
+    try:
+        doc = json.load(open(KNOWN_GAPS_PATH, encoding="utf-8"))
+    except Exception:
+        return {}
+    out = {}
+    for g in doc.get("gaps", []):
+        out.setdefault(g.get("id"), {})[str(g.get("period"))] = g
+    return out
+
+
 def _period_verdict(item, last, eval_date: dt.date):
     """月频/季频指标的"期次口径"判定：以"应已发布的最新期"为基准，而非自然日差。
 
@@ -231,6 +246,14 @@ def _period_verdict(item, last, eval_date: dt.date):
     while expected > start_idx and publish(expected) > eval_date:
         expected -= 1
     gap = expected - start_idx
+    # KNOWN_GAP：登记过的永久空洞期次，允许停在上一期；但只豁免「正好差这一期」，
+    # 差 2 期以上说明连可算的期次也没更新，照常按断更判。
+    kg = _known_gaps().get(str(item.get("id") or ""), {})
+    exp_label = period_end(expected).strftime("%Y-%m")
+    if gap == 1 and exp_label in kg:
+        g = kg[exp_label]
+        return R["PASS"], (f"KNOWN_GAP：{exp_label} 为上游永久空洞（{g.get('upstream_period')} 缺值），"
+                           f"数据停在前一期 {y}-{m:02d} 属预期；下一期必须正常"), 0
     if gap <= 0:
         return R["PASS"], f"期次对齐：数据期 {y}-{m:02d}，应已发布最新期 {period_end(expected).strftime('%Y-%m')}", 0
     if gap == 1:

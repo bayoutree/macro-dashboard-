@@ -336,7 +336,7 @@
       "critical": true,
       "severity_on_gap": "block",
       "status": "active",
-      "note": "CPI同比(CPILFES为核心CPI采集源)；BLS常规发布约10-12日",
+      "note": "CPI同比(CPILFES为核心CPI采集源)；BLS常规发布约10-12日；2026-10 为 KNOWN_GAP（同 us_cpi，见 data/known_gaps.json）",
       "role": "mirror",
       "mirror_of": "macro-econ-dashboard/data/indicators.json#us.validation.lagging.cpi"
     },
@@ -891,7 +891,7 @@
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active",
-      "note": "CPI月频~13日发布"
+      "note": "CPI月频~13日发布；2026-10 为 KNOWN_GAP（上游 2025-10 BLS 停发、永久不可算，见 data/known_gaps.json），门禁不计 WARN；2026-11 起必须正常"
     },
     {
       "id": "us_dxy",

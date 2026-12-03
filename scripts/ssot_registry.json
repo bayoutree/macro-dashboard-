@@ -66,12 +66,15 @@
       "secondaries": [
         {
           "file": "data/cn_macro.json",
-          "path": "coincident.gdp_growth"
+          "path": "coincident.gdp_growth",
+          "ref_only": true,
+          "ref_only_reason": "CIO 2026-12-03 裁决：副源为「最终核实」版本、主源为「初步核算」，决策读主源；把修订后的旧值回写主源 = 用过去改现在，方向错。故副源降级 ref_only：保留登记与差异台账（caliber_diff），不参与阻断性比对。"
         }
       ],
       "home_dimension": "china.validation.coincident",
       "caliber_diff": true,
-      "caliber_note": "主源 china.validation.coincident.gdp 与副源 data/cn_macro.json history.gdp_growth 为同一 NBS 季度 GDP 的不同版本/口径：48 个可比季度中 30 个超容差（1%），主源系统性高 0.1pp（最大 0.4pp，2018Q4 6.8 vs 6.5），形态为「初步核算 vs 最终核实」修订差而非采集错误。2026-12-03 由 ssot_history_shadow --strict 首次全量比对发现，按 caliber_diff 登记为待裁决项：要么统一到主源回写副源，要么副源降级为 ref_only。裁决前不计入阻断。"
+      "caliber_note": "主源 china.validation.coincident.gdp 与副源 data/cn_macro.json history.gdp_growth 为同一 NBS 季度 GDP 的不同版本/口径：48 个可比季度中 30 个超容差（1%），主源系统性高 0.1pp（最大 0.4pp，2018Q4 6.8 vs 6.5），形态为「初步核算 vs 最终核实」修订差而非采集错误。2026-12-03 由 ssot_history_shadow --strict 首次全量比对发现，按 caliber_diff 登记为待裁决项：要么统一到主源回写副源，要么副源降级为 ref_only。裁决前不计入阻断。",
+      "decision": "ref_only 副源（CIO 2026-12-03），caliber_diff 保留"
     },
     {
       "id": "cn_m2_yoy",

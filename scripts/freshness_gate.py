@@ -1042,6 +1042,73 @@ def _today_str() -> str:
     return dt.date.today().isoformat()
 
 
+def _selftest() -> int:
+    """一键自测（G16）：临时目录造 manifest + 数据 + 基线，四个场景各断言一次。
+    正例 0；日期倒退 / 点数截断 / 值变 null 必须 1（critical 条目）。"""
+    import subprocess as sp
+    import tempfile
+    import shutil
+
+    tmp = Path(tempfile.mkdtemp(prefix="fg_selftest_"))
+    ok = total = 0
+    try:
+        cur = tmp / "cur"
+        base = tmp / "base"
+        (cur / "data").mkdir(parents=True)
+        (base / "data").mkdir(parents=True)
+        manifest = {
+            "version": "selftest", "updated": "2026-12-03", "calendar": "CN",
+            "items": [{
+                "id": "t", "file": "data/x.json", "date_path": "a.history",
+                "history_path": "a.history", "value_path": "a.value",
+                "freq": "daily", "calendar": "CN", "lag_days": 0,
+                "fresh_max_trading_days": 5, "watch_max_trading_days": 10,
+                "critical": True, "severity_on_gap": "block", "status": "active",
+            }],
+        }
+        mpath = tmp / "manifest.json"
+        mpath.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+
+        hist = [{"date": f"2026-11-{d:02d}", "value": 1.0} for d in range(1, 31)]
+        good = {"a": {"value": 1.0, "history": hist}}
+        (base / "data" / "x.json").write_text(json.dumps(good), encoding="utf-8")
+
+        def run_gate():
+            return sp.run([sys.executable, str(Path(__file__).resolve()),
+                           "--manifest", str(mpath), "--current-root", str(cur),
+                           "--baseline-root", str(base), "--eval-date", "2026-12-02"],
+                          capture_output=True, text=True).returncode
+
+        def write(doc):
+            (cur / "data" / "x.json").write_text(json.dumps(doc), encoding="utf-8")
+
+        cases = []
+        write(good)
+        cases.append(("正例（与基线一致）", run_gate(), 0))
+
+        regressed = {"a": {"value": 1.0, "history": hist[:20]}}
+        write(regressed)
+        cases.append(("末点日期倒退", run_gate(), 1))
+
+        truncated = {"a": {"value": 1.0, "history": hist[:22]}}
+        write(truncated)
+        cases.append(("history 点数截断 30→22", run_gate(), 1))
+
+        nulled = {"a": {"value": None, "history": hist}}
+        write(nulled)
+        cases.append(("value 变 null", run_gate(), 1))
+
+        for name, got, want in cases:
+            total += 1
+            good_case = got == want
+            ok += good_case
+            print(f"  [{'OK' if good_case else 'NG'}] {name}: exit {got} 期望 {want}")
+        print(f"selftest: {ok}/{total}")
+        return 0 if ok == total else 1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Freshness & structural regression gate")
     p.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
@@ -1060,6 +1127,8 @@ def parse_args() -> argparse.Namespace:
 
 
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        raise SystemExit(_selftest())
     try:
         rc = evaluate(parse_args())
     except Exception as exc:

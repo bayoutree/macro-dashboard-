@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "generated_at": "2026-12-03T13:37:22+0800",
+  "generated_at": "2026-12-03T13:48:47+0800",
   "registry_version": "1.0-20261010",
   "tolerance": {
     "relative": 0.01,
@@ -12,20 +12,12 @@
     "resolved_chains": 7,
     "unresolved_chains": 0,
     "chains_with_diff": 0,
-    "chains_caliber_diff_registered": 1,
+    "chains_caliber_diff_registered": 0,
     "chains_no_history_skipped": 1,
     "resolved_rate": 1.0
   },
   "note": "strict 模式：命中率 < 80% 视为门禁空转（exit 2）；阻断性差异 exit 1。caliber_diff 链为 registry 人工登记的口径差异（带证据），单列不阻断；no_history 链为只存标量的指标，不参与序列比对。",
-  "caliber_diff_chains": [
-    {
-      "id": "cn_gdp_yoy",
-      "file": "data/cn_macro.json",
-      "violation_count": 30,
-      "max_rel_diff": 6.0,
-      "caliber_note": "主源 china.validation.coincident.gdp 与副源 data/cn_macro.json history.gdp_growth 为同一 NBS 季度 GDP 的不同版本/口径：48 个可比季度中 30 个超容差（1%），主源系统性高 0.1pp（最大 0.4pp，2018Q4 6.8 vs 6.5），形态为「初步核算 vs 最终核实」修订差而非采集错误。2026-12-03 由 ssot_history_shadow --strict 首次全量比对发现，按 caliber_diff 登记为待裁决项：要么统一到主源回写副源，要么副源降级为 ref_only。裁决前不计入阻断。"
-    }
-  ],
+  "caliber_diff_chains": [],
   "no_history_indicators": [
     {
       "id": "cycle_consensus",
@@ -124,85 +116,12 @@
           "file": "data/cn_macro.json",
           "path": "coincident.gdp_growth",
           "resolved": true,
-          "master_series": "china.validation.coincident.gdp.history",
-          "secondary_series": "history.gdp_growth",
-          "common_dates": 48,
-          "max_rel_diff": 6.0,
-          "violations": [
-            {
-              "date": "2014Q4",
-              "master_date": "2014-12",
-              "master": 7.5,
-              "secondary": 7.4,
-              "rel": 0.013333
-            },
-            {
-              "date": "2015Q4",
-              "master_date": "2015-12",
-              "master": 7.0,
-              "secondary": 6.9,
-              "rel": 0.014286
-            },
-            {
-              "date": "2016Q2",
-              "master_date": "2016-06",
-              "master": 6.8,
-              "secondary": 6.7,
-              "rel": 0.014706
-            },
-            {
-              "date": "2016Q3",
-              "master_date": "2016-09",
-              "master": 6.8,
-              "secondary": 6.7,
-              "rel": 0.014706
-            },
-            {
-              "date": "2017Q4",
-              "master_date": "2017-12",
-              "master": 6.9,
-              "secondary": 6.8,
-              "rel": 0.014493
-            },
-            {
-              "date": "2018Q3",
-              "master_date": "2018-09",
-              "master": 6.8,
-              "secondary": 6.7,
-              "rel": 0.014706
-            },
-            {
-              "date": "2018Q4",
-              "master_date": "2018-12",
-              "master": 6.8,
-              "secondary": 6.5,
-              "rel": 0.044118
-            },
-            {
-              "date": "2019Q2",
-              "master_date": "2019-06",
-              "master": 6.2,
-              "secondary": 6.1,
-              "rel": 0.016129
-            },
-            {
-              "date": "2019Q3",
-              "master_date": "2019-09",
-              "master": 6.1,
-              "secondary": 6.0,
-              "rel": 0.016393
-            },
-            {
-              "date": "2019Q4",
-              "master_date": "2019-12",
-              "master": 6.1,
-              "secondary": 5.9,
-              "rel": 0.032787
-            }
-          ],
-          "violation_count": 30,
-          "caliber_diff": true,
-          "caliber_note": "主源 china.validation.coincident.gdp 与副源 data/cn_macro.json history.gdp_growth 为同一 NBS 季度 GDP 的不同版本/口径：48 个可比季度中 30 个超容差（1%），主源系统性高 0.1pp（最大 0.4pp，2018Q4 6.8 vs 6.5），形态为「初步核算 vs 最终核实」修订差而非采集错误。2026-12-03 由 ssot_history_shadow --strict 首次全量比对发现，按 caliber_diff 登记为待裁决项：要么统一到主源回写副源，要么副源降级为 ref_only。裁决前不计入阻断。"
+          "ref_only": true,
+          "ref_only_reason": "CIO 2026-12-03 裁决：副源为「最终核实」版本、主源为「初步核算」，决策读主源；把修订后的旧值回写主源 = 用过去改现在，方向错。故副源降级 ref_only：保留登记与差异台账（caliber_diff），不参与阻断性比对。",
+          "common_dates": 0,
+          "max_rel_diff": null,
+          "violations": [],
+          "violation_count": 0
         }
       ]
     },
@@ -314,9 +233,7 @@
     "min_resolved_rate": 0.8,
     "resolved_rate": 1.0,
     "violation_chains": 0,
-    "caliber_diff_chains": [
-      "cn_gdp_yoy"
-    ],
+    "caliber_diff_chains": [],
     "verdict": "阻断生效"
   }
 }

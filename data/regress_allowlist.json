@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "note": "计算层回归的有意变更登记（regress_vs_git.py）。每条必须写原因+到期日；到期后自动失效（只是不再豁免，不会删条目）。没有台账就一条都不放行。",
+  "allowed": [
+    {
+      "file": "data/timing_scores.json",
+      "path_prefix": "dimensions.sentiment",
+      "reason": "D-048：情绪维度权重倒挂修复（new_account_opening 下线、margin_buying_ratio 标 moved、剩余 44.44/55.56 重归一化、score 57.6→47.2），属有意变更非回归",
+      "at": "2026-12-03",
+      "by": "松子",
+      "until": "2026-12-10"
+    }
+  ]
+}

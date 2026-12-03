@@ -271,6 +271,15 @@ def main(strict: bool = False):
 
         sec_rows = []
         for sec in ind.get("secondaries", []) or []:
+            if sec.get("ref_only"):
+                # 参考源：只登记、只记差异，不参与阻断（CIO 2026-12-03 裁决：cn_gdp 副源）
+                sec_rows.append({
+                    "file": sec.get("file"), "path": sec.get("path"), "resolved": True,
+                    "ref_only": True, "ref_only_reason": sec.get("ref_only_reason"),
+                    "common_dates": 0, "max_rel_diff": None, "violations": [],
+                    "violation_count": 0,
+                })
+                continue
             s_file = sec.get("file")
             s_path = sec.get("path")
             try:
@@ -347,7 +356,10 @@ def main(strict: bool = False):
         for s in r["secondaries"]:
             if not s.get("resolved"):
                 continue
-            if s.get("violation_count") and s.get("caliber_diff"):
+            if s.get("ref_only"):
+                print(f"  ○ {r['id']:24s} {s['file']}  ← 参考源（ref_only）：只登记不比数值，差异见 caliber 台账")
+                continue
+            elif s.get("violation_count") and s.get("caliber_diff"):
                 flag, tail = "⚠", f"  ← 已登记口径差异（{s['violation_count']} 期超容差，不阻断，待裁决统一口径）"
             elif s.get("violation_count"):
                 flag, tail = "✗", "  ← 阻断"

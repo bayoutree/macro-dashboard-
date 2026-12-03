@@ -184,7 +184,57 @@ def _check_duplicate_compute(root: Path) -> list:
     return problems
 
 
+def _selftest() -> int:
+    """一键自测（G16）：造临时 git 仓，四个场景各断言一次退出码。
+    正例必须 0；删史/整段移除必须 1；新增序列不得误报。"""
+    import subprocess as sp
+    import tempfile
+    import shutil
+
+    tmp = Path(tempfile.mkdtemp(prefix="hg_selftest_"))
+    ok = total = 0
+    try:
+        (tmp / "data").mkdir()
+        f = tmp / "data" / "x.json"
+        hist = [{"date": f"2025-{(i % 12) + 1:02d}-01", "value": i} for i in range(96)]
+        f.write_text(json.dumps({"a": {"history": hist}}), encoding="utf-8")
+        env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+               "GIT_COMMITTER_EMAIL": "t@t", "PATH": "/usr/bin:/bin:/usr/local/bin"}
+        for cmd in (["git", "init", "-q"], ["git", "add", "-A"], ["git", "commit", "-qm", "base"]):
+            sp.run(cmd, cwd=tmp, check=True, env={**__import__("os").environ, **env},
+                   capture_output=True)
+
+        def run_guard():
+            return sp.run([sys.executable, str(Path(__file__).resolve()), "--root", str(tmp),
+                           "--baseline-ref", "HEAD"], capture_output=True, text=True).returncode
+
+        cases = []
+        # ① 正例：无改动 → 0
+        cases.append(("未改动", run_guard(), 0))
+        # ② 删史：96 → 40（超容差）→ 1
+        f.write_text(json.dumps({"a": {"history": hist[:40]}}), encoding="utf-8")
+        cases.append(("历史截断 96→40", run_guard(), 1))
+        # ③ 整段移除 → 1
+        f.write_text(json.dumps({"a": {}}), encoding="utf-8")
+        cases.append(("历史整段移除", run_guard(), 1))
+        # ④ 新增序列不得误报 → 0
+        f.write_text(json.dumps({"a": {"history": hist}, "b": {"history": hist[:5]}}), encoding="utf-8")
+        cases.append(("新增序列", run_guard(), 0))
+
+        for name, got, want in cases:
+            total += 1
+            good = got == want
+            ok += good
+            print(f"  [{'OK' if good else 'NG'}] {name}: exit {got} 期望 {want}")
+        print(f"selftest: {ok}/{total}")
+        return 0 if ok == total else 1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main() -> int:
+    if "--selftest" in sys.argv:
+        return _selftest()
     ap = argparse.ArgumentParser(description="历史序列删史防线（pre-commit 阻断门禁）")
     ap.add_argument("--baseline-ref", default="HEAD", help="基线 ref（默认 HEAD）")
     ap.add_argument("--current-ref", default=None,
