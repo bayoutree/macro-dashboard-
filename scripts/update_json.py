@@ -21,14 +21,53 @@ def save_json(path, data):
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-def update_indicator_history(indicator, history_data):
+_REJECTED_CACHE = None
+
+
+def _rejected_dates():
+    """从 data/rejected_points.json 取「已裁决删除」的 (序列别名 -> 日期集合)。
+
+    [D-052 附五·插单 2026-12-03] 为什么采集端要读台账：
+    30Y 2026-01-01=2.25 删掉之后，下一轮 update_json 又按 T30YIEM 月频观测把它写回来了
+    （CI run 47163008447 的 G27 门禁当场抓到「台账标 applied 但点还在」）。
+    台账只在 build 里重放不够——采集端才是「灌回来」的源头。CIO 原话：
+    「不查清，下次采集又灌回来」。这里就是那个「下次」。
+    """
+    global _REJECTED_CACHE
+    if _REJECTED_CACHE is not None:
+        return _REJECTED_CACHE
+    out = {}
+    try:
+        led = load_json(DATA_DIR / 'rejected_points.json')
+    except Exception:
+        _REJECTED_CACHE = out
+        return out
+    for ent in led.get('entries', []):
+        if ent.get('status') != 'applied' or ent.get('action') != 'drop':
+            continue
+        for alias in (ent.get('keys') or []) + [ent.get('series')]:
+            if alias:
+                out.setdefault(alias, set()).add(ent['date'])
+    _REJECTED_CACHE = out
+    return out
+
+
+def update_indicator_history(indicator, history_data, alias=None):
     """用新数据更新指标的history"""
     if not history_data:
         return
     # 转换为dict方便查找
     existing = {h['date']: h['value'] for h in indicator.get('history', [])}
+    # 台账已裁决删除的点不许再写回（见 _rejected_dates 注释）
+    rej = _rejected_dates()
+    skip = set()
+    for a in (alias, indicator.get('name'), indicator.get('key'), indicator.get('id')):
+        if a:
+            skip |= rej.get(a, set())
     for item in history_data:
         date = item['date']
+        if date in skip:
+            continue
         # 只保留年度或月度数据点（去重）
         if date not in existing:
             existing[date] = item['value']
@@ -117,7 +156,7 @@ def update_v3_json(fred_raw):
             if obj is None:
                 break
         if obj is not None and 'history' in obj:
-            update_indicator_history(obj, series[fred_key])
+            update_indicator_history(obj, series[fred_key], alias=path[-1])
             updated += 1
             print(f"  ✅ Updated {path[-1]} ({len(series[fred_key])} points)")
     

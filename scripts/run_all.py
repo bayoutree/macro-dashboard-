@@ -36,6 +36,12 @@ SCRIPTS = [
     ("collect_qvix.py", "QVIX恐贪指针-日频更新"),
     # 12 个无趋势图指标的真源历史采集（达里奥/HRT/基尼/产能利用率）
     ("collect_structural_indicators.py", "结构性指标-真源历史采集"),
+    # [D-052 附五 2026-12-03] 点位台账重放，必须排在 build 之前、采集之后。
+    # 事故：30Y 2026-01-01 删掉后，下一轮 update_json 又按 T30YIEM 月频观测写回，
+    # CI run 47163008447 的 G27 门禁当场抓到「台账标 applied 但点还在」。
+    # 采集端已改为读台账跳过（update_json._rejected_dates），这里再兜一道：
+    # 台账是**输入**，每一轮流水线都要重放，不是一次性补丁。
+    ("apply_point_ledger.py", "点位台账-重放删点/改值（台账是输入）"),
     # v4 前端契约文件：以 v3 为底座生成，补回 united_states/china 兼容分键
     ("build_cycle_position_v4.py", "V4周期-生成v4前端契约JSON"),
     # ---- v3.4.6 第三步：微观结构+估值真采集 ----

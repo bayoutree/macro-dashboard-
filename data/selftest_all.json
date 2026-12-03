@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-04T01:17:51+0800",
+  "generated_at": "2026-12-04T01:47:25+0800",
   "summary": {
     "scanned": 25,
     "with_selftest": 25,
     "passed": 25,
     "failed": 0,
     "no_selftest": 0,
-    "total_secs": 26.0
+    "total_secs": 21.1
   },
   "results": [
     {
       "file": "tools/healthcheck/anchor_placeholder_gate.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.3,
+      "secs": 0.4,
       "ok": true,
       "tail": [
         "  ✓ 台账按 keys+date 命中",
@@ -37,7 +37,7 @@
       "file": "tools/healthcheck/cross_file_consistency.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 4.0,
+      "secs": 3.0,
       "ok": true,
       "tail": [
         "  [OK] hist: expect FAIL got FAIL",
@@ -61,7 +61,7 @@
       "file": "tools/healthcheck/fault_injection_test.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 1.0,
+      "secs": 0.8,
       "ok": true,
       "tail": [
         "SF-15  文件损坏被静默跳过                    PASS   基线绿 + 注入红 ✓",
@@ -73,7 +73,7 @@
       "file": "tools/healthcheck/heartbeat_check.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.6,
+      "secs": 0.5,
       "ok": true,
       "tail": [
         "  [OK] 版本漂移: exit=1 期望=1",
@@ -85,7 +85,7 @@
       "file": "tools/healthcheck/history_jump_gate.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 0.5,
+      "secs": 0.4,
       "ok": true,
       "tail": [
         "  PASS 首见分级：首跑 2 条新出现（立即阻断）→ 二跑 0 新 / 2 存量（观察期）",
@@ -97,7 +97,7 @@
       "file": "tools/healthcheck/immunity_gate.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.8,
+      "secs": 0.6,
       "ok": true,
       "tail": [
         "  [OK] CORRUPT_SILENT       命中=['NO_DATA_WRITTEN', 'CORRUPT_SILENT']",
@@ -109,7 +109,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 1.4,
+      "secs": 1.1,
       "ok": true,
       "tail": [
         "  PASS 死 id 已在台账 → 不阻断（exit=0）",
@@ -121,7 +121,7 @@
       "file": "tools/healthcheck/monthly_audit.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.9,
+      "secs": 0.7,
       "ok": true,
       "tail": [
         "  PASS status=active → 照常判定",
@@ -133,7 +133,7 @@
       "file": "tools/healthcheck/phantom_sweep.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 4.3,
+      "secs": 3.4,
       "ok": true,
       "tail": [
         "== 幻影门禁普查",
@@ -157,7 +157,7 @@
       "file": "tools/healthcheck/regress_check.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.4,
+      "secs": 0.3,
       "ok": true,
       "tail": [
         "  [OK] 窗口内日期 → True: True(期望 True)",
@@ -169,7 +169,7 @@
       "file": "tools/healthcheck/regress_vs_git.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.6,
+      "secs": 0.4,
       "ok": true,
       "tail": [
         "  [OK] file 不同不命中: False(期望 False)",
@@ -181,7 +181,7 @@
       "file": "tools/healthcheck/source_used_audit.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.4,
+      "secs": 0.3,
       "ok": true,
       "tail": [
         "  [OK] 未知来源 → 其他（期望 其他）",
@@ -193,7 +193,7 @@
       "file": "tools/healthcheck/undefined_name_gate.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 2.0,
+      "secs": 1.4,
       "ok": true,
       "tail": [
         "✓ 未定义名应被抓（命中 1 条）",
@@ -205,7 +205,7 @@
       "file": "tools/healthcheck/us_cpi_regress.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.4,
+      "secs": 0.3,
       "ok": true,
       "tail": [
         "  [OK] 2026-09 同比按 t-12 配对 = 3.7173",
@@ -217,7 +217,7 @@
       "file": "tools/healthcheck/writer_audit.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.4,
+      "secs": 0.3,
       "ok": true,
       "tail": [
         "  [OK] 归属判定：写盘归 build，不归 collect",
@@ -229,7 +229,7 @@
       "file": "scripts/backtest_composite.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.3,
+      "secs": 0.2,
       "ok": true,
       "tail": [
         "  [OK] 全同值 → 全 50: [50.0, 50.0, 50.0]（期望 [50.0, 50.0, 50.0]）",
@@ -241,7 +241,7 @@
       "file": "scripts/freshness_gate.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 1.4,
+      "secs": 1.1,
       "ok": true,
       "tail": [
         "  [OK] 分组·下线已到期 → WATCH 不阻断: WATCH 期望 WATCH",
@@ -253,7 +253,7 @@
       "file": "scripts/history_guard.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 1.6,
+      "secs": 1.3,
       "ok": true,
       "tail": [
         "  [OK] 历史整段移除: exit 1 期望 1",
@@ -277,7 +277,7 @@
       "file": "scripts/p2_13_signal_backtest.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.7,
+      "secs": 0.6,
       "ok": true,
       "tail": [
         "  [OK] 强正序列 NW t 显著（>5）: True（期望 True）",
