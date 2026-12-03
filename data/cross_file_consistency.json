@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T22:14:32",
+  "generated_at": "2026-12-03T23:08:27",
   "groups": [
     {
       "id": "us_cpi_yoy",
@@ -192,7 +192,7 @@
           "name": "v4.ECI 5年均值",
           "status": "OK",
           "value": 4.088,
-          "date": "2026-07",
+          "date": "2024",
           "history_tail": [
             "2026-07",
             4.088
@@ -202,7 +202,7 @@
           "name": "v3.ECI 5年均值",
           "status": "OK",
           "value": 4.088,
-          "date": "2026-07",
+          "date": "2024",
           "history_tail": [
             "2026-07",
             4.088
@@ -212,7 +212,7 @@
           "name": "兜底副本.ECI 5年均值",
           "status": "OK",
           "value": 4.088,
-          "date": "2026-07",
+          "date": "2024",
           "history_tail": [
             "2026-07",
             4.088
@@ -230,28 +230,28 @@
         {
           "name": "v4.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.78,
-          "date": "2026-11",
+          "value": 2.88,
+          "date": "2026-12",
           "history_tail": [
-            "2026-11",
-            2.78
+            "2026-12",
+            2.88
           ]
         },
         {
           "name": "v3.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.78,
-          "date": "2026-11",
+          "value": 2.88,
+          "date": "2026-12",
           "history_tail": null
         },
         {
           "name": "兜底副本.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.78,
-          "date": "2026-11",
+          "value": 2.88,
+          "date": "2026-12",
           "history_tail": [
-            "2026-11",
-            2.78
+            "2026-12",
+            2.88
           ]
         }
       ],
@@ -302,28 +302,28 @@
         {
           "name": "v4.30Y盈亏平衡通胀",
           "status": "OK",
-          "value": 2.27,
-          "date": "2026-10",
+          "value": 2.17,
+          "date": "2026-11",
           "history_tail": [
-            "2026-10",
-            2.27
+            "2026-11",
+            2.17
           ]
         },
         {
           "name": "v3.30Y盈亏平衡通胀",
           "status": "OK",
-          "value": 2.27,
-          "date": "2026-10",
+          "value": 2.17,
+          "date": "2026-11",
           "history_tail": null
         },
         {
           "name": "兜底副本.30Y盈亏平衡通胀",
           "status": "OK",
-          "value": 2.27,
-          "date": "2026-10",
+          "value": 2.17,
+          "date": "2026-11",
           "history_tail": [
-            "2026-10",
-            2.27
+            "2026-11",
+            2.17
           ]
         }
       ],
@@ -338,28 +338,28 @@
         {
           "name": "v4.高收益债利差",
           "status": "OK",
-          "value": 3.6,
-          "date": "2026-11",
+          "value": 3.51,
+          "date": "2026-12",
           "history_tail": [
-            "2026-11",
-            3.6
+            "2026-12",
+            3.51
           ]
         },
         {
           "name": "v3.高收益债利差",
           "status": "OK",
-          "value": 3.6,
-          "date": "2026-11",
+          "value": 3.51,
+          "date": "2026-12",
           "history_tail": null
         },
         {
           "name": "兜底副本.高收益债利差",
           "status": "OK",
-          "value": 3.6,
-          "date": "2026-11",
+          "value": 3.51,
+          "date": "2026-12",
           "history_tail": [
-            "2026-11",
-            3.6
+            "2026-12",
+            3.51
           ]
         }
       ],

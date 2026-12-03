@@ -4209,7 +4209,7 @@
                 },
                 {
                   "date": "2020-01-01",
-                  "value": 1.5
+                  "value": 1.79
                 },
                 {
                   "date": "2020-02-01",
@@ -4257,7 +4257,7 @@
                 },
                 {
                   "date": "2021-01-01",
-                  "value": 2.4
+                  "value": 2.1
                 },
                 {
                   "date": "2021-02-01",
@@ -4305,7 +4305,7 @@
                 },
                 {
                   "date": "2022-01-01",
-                  "value": 2.8
+                  "value": 2.24
                 },
                 {
                   "date": "2022-02-01",
@@ -4353,7 +4353,7 @@
                 },
                 {
                   "date": "2023-01-01",
-                  "value": 2.3
+                  "value": 2.24
                 },
                 {
                   "date": "2023-02-01",
@@ -4401,7 +4401,7 @@
                 },
                 {
                   "date": "2024-01-01",
-                  "value": 2.2
+                  "value": 2.24
                 },
                 {
                   "date": "2024-02-01",
@@ -5288,7 +5288,64 @@
               "source": "FRED T30YIEM / T10YIE（通胀预期，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
               "last_updated": "2026-11-01",
-              "last_updated_inherited_from": "breakeven_inflation"
+              "last_updated_inherited_from": "breakeven_inflation",
+              "corrected_points": [
+                {
+                  "date": "2020-01-01",
+                  "old_value": 1.5,
+                  "new_value": 1.79,
+                  "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+                  "evidence": "FRED T30YIEM 2020-01-01=1.79（原值 1.5）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2021-01-01",
+                  "old_value": 2.4,
+                  "new_value": 2.1,
+                  "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+                  "evidence": "FRED T30YIEM 2021-01-01=2.1（原值 2.4）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2022-01-01",
+                  "old_value": 2.8,
+                  "new_value": 2.24,
+                  "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+                  "evidence": "FRED T30YIEM 2022-01-01=2.24（原值 2.8）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2023-01-01",
+                  "old_value": 2.3,
+                  "new_value": 2.24,
+                  "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+                  "evidence": "FRED T30YIEM 2023-01-01=2.24（原值 2.3）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2024-01-01",
+                  "old_value": 2.2,
+                  "new_value": 2.24,
+                  "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+                  "evidence": "FRED T30YIEM 2024-01-01=2.24（原值 2.2）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                }
+              ]
             },
             "cn": {
               "current": 2.1,
@@ -5558,7 +5615,7 @@
               },
               {
                 "date": "2020-01-01",
-                "value": 1.5
+                "value": 1.79
               },
               {
                 "date": "2020-02-01",
@@ -5606,7 +5663,7 @@
               },
               {
                 "date": "2021-01-01",
-                "value": 2.4
+                "value": 2.1
               },
               {
                 "date": "2021-02-01",
@@ -5654,7 +5711,7 @@
               },
               {
                 "date": "2022-01-01",
-                "value": 2.8
+                "value": 2.24
               },
               {
                 "date": "2022-02-01",
@@ -5702,7 +5759,7 @@
               },
               {
                 "date": "2023-01-01",
-                "value": 2.3
+                "value": 2.24
               },
               {
                 "date": "2023-02-01",
@@ -5750,7 +5807,7 @@
               },
               {
                 "date": "2024-01-01",
-                "value": 2.2
+                "value": 2.24
               },
               {
                 "date": "2024-02-01",
@@ -6634,7 +6691,64 @@
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 2.17
+            "current": 2.17,
+            "corrected_points": [
+              {
+                "date": "2020-01-01",
+                "old_value": 1.5,
+                "new_value": 1.79,
+                "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+                "evidence": "FRED T30YIEM 2020-01-01=1.79（原值 1.5）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2021-01-01",
+                "old_value": 2.4,
+                "new_value": 2.1,
+                "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+                "evidence": "FRED T30YIEM 2021-01-01=2.1（原值 2.4）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2022-01-01",
+                "old_value": 2.8,
+                "new_value": 2.24,
+                "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+                "evidence": "FRED T30YIEM 2022-01-01=2.24（原值 2.8）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2023-01-01",
+                "old_value": 2.3,
+                "new_value": 2.24,
+                "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+                "evidence": "FRED T30YIEM 2023-01-01=2.24（原值 2.3）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2024-01-01",
+                "old_value": 2.2,
+                "new_value": 2.24,
+                "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+                "evidence": "FRED T30YIEM 2024-01-01=2.24（原值 2.2）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              }
+            ]
           },
           "real_rate_forward": {
             "name": "远期实际利率(1Y5Y)",
@@ -11644,10 +11758,6 @@
                   "value": 0.15
                 },
                 {
-                  "date": "2020-01-01",
-                  "value": 0.2
-                },
-                {
                   "date": "2020-01-02",
                   "value": 0.08
                 },
@@ -12650,10 +12760,6 @@
                 {
                   "date": "2020-12-31",
                   "value": -1.06
-                },
-                {
-                  "date": "2021-01-01",
-                  "value": 0.5
                 },
                 {
                   "date": "2021-01-04",
@@ -13660,10 +13766,6 @@
                   "value": -1.04
                 },
                 {
-                  "date": "2022-01-01",
-                  "value": 1.2
-                },
-                {
                   "date": "2022-01-03",
                   "value": -0.97
                 },
@@ -14658,10 +14760,6 @@
                 {
                   "date": "2022-12-30",
                   "value": 1.58
-                },
-                {
-                  "date": "2023-01-01",
-                  "value": 1.5
                 },
                 {
                   "date": "2023-01-03",
@@ -15662,10 +15760,6 @@
                 {
                   "date": "2023-12-29",
                   "value": 1.72
-                },
-                {
-                  "date": "2024-01-01",
-                  "value": 1.6
                 },
                 {
                   "date": "2024-01-02",
@@ -18584,7 +18678,59 @@
               "source": "FRED DFII10（10 年期 TIPS 实际利率，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
               "last_updated": "2026-12-01",
-              "last_updated_inherited_from": "real_rate_forward"
+              "last_updated_inherited_from": "real_rate_forward",
+              "rejected_points": [
+                {
+                  "date": "2020-01-01",
+                  "value": 0.2,
+                  "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+                  "evidence": "FRED DFII10 无该日观测；原值 0.2",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2021-01-01",
+                  "value": 0.5,
+                  "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+                  "evidence": "FRED DFII10 无该日观测；原值 0.5",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2022-01-01",
+                  "value": 1.2,
+                  "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+                  "evidence": "FRED DFII10 无该日观测；原值 1.2",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2023-01-01",
+                  "value": 1.5,
+                  "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+                  "evidence": "FRED DFII10 无该日观测；原值 1.5",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2024-01-01",
+                  "value": 1.6,
+                  "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+                  "evidence": "FRED DFII10 无该日观测；原值 1.6",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                }
+              ]
             },
             "description": "1年后开始的5年期远期实际利率，反映市场对长期中性利率的预期",
             "last_updated": "2026-12-01",
@@ -23591,10 +23737,6 @@
                 "value": 0.15
               },
               {
-                "date": "2020-01-01",
-                "value": 0.2
-              },
-              {
                 "date": "2020-01-02",
                 "value": 0.08
               },
@@ -24597,10 +24739,6 @@
               {
                 "date": "2020-12-31",
                 "value": -1.06
-              },
-              {
-                "date": "2021-01-01",
-                "value": 0.5
               },
               {
                 "date": "2021-01-04",
@@ -25607,10 +25745,6 @@
                 "value": -1.04
               },
               {
-                "date": "2022-01-01",
-                "value": 1.2
-              },
-              {
                 "date": "2022-01-03",
                 "value": -0.97
               },
@@ -26605,10 +26739,6 @@
               {
                 "date": "2022-12-30",
                 "value": 1.58
-              },
-              {
-                "date": "2023-01-01",
-                "value": 1.5
               },
               {
                 "date": "2023-01-03",
@@ -27609,10 +27739,6 @@
               {
                 "date": "2023-12-29",
                 "value": 1.72
-              },
-              {
-                "date": "2024-01-01",
-                "value": 1.6
               },
               {
                 "date": "2024-01-02",
@@ -30528,7 +30654,59 @@
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 2.88
+            "current": 2.88,
+            "rejected_points": [
+              {
+                "date": "2020-01-01",
+                "value": 0.2,
+                "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+                "evidence": "FRED DFII10 无该日观测；原值 0.2",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2021-01-01",
+                "value": 0.5,
+                "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+                "evidence": "FRED DFII10 无该日观测；原值 0.5",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2022-01-01",
+                "value": 1.2,
+                "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+                "evidence": "FRED DFII10 无该日观测；原值 1.2",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2023-01-01",
+                "value": 1.5,
+                "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+                "evidence": "FRED DFII10 无该日观测；原值 1.5",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2024-01-01",
+                "value": 1.6,
+                "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+                "evidence": "FRED DFII10 无该日观测；原值 1.6",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              }
+            ]
           },
           "term_premium": {
             "name": "期限溢价(10Y)",
@@ -35538,10 +35716,6 @@
                   "value": -0.1876
                 },
                 {
-                  "date": "2020-01-01",
-                  "value": -0.5
-                },
-                {
                   "date": "2020-01-02",
                   "value": -0.1979
                 },
@@ -36544,10 +36718,6 @@
                 {
                   "date": "2020-12-31",
                   "value": -0.4849
-                },
-                {
-                  "date": "2021-01-01",
-                  "value": -0.3
                 },
                 {
                   "date": "2021-01-04",
@@ -37554,10 +37724,6 @@
                   "value": -0.0588
                 },
                 {
-                  "date": "2022-01-01",
-                  "value": 0.8
-                },
-                {
                   "date": "2022-01-03",
                   "value": -0.0167
                 },
@@ -38552,10 +38718,6 @@
                 {
                   "date": "2022-12-30",
                   "value": 0.2801
-                },
-                {
-                  "date": "2023-01-01",
-                  "value": 0.5
                 },
                 {
                   "date": "2023-01-03",
@@ -39556,10 +39718,6 @@
                 {
                   "date": "2023-12-29",
                   "value": 0.0917
-                },
-                {
-                  "date": "2024-01-01",
-                  "value": 0.4
                 },
                 {
                   "date": "2024-01-02",
@@ -42470,7 +42628,59 @@
               "source": "FRED ACMTP10（ACM 10 年期期限溢价，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
               "last_updated": "2026-11-27",
-              "last_updated_inherited_from": "term_premium"
+              "last_updated_inherited_from": "term_premium",
+              "rejected_points": [
+                {
+                  "date": "2020-01-01",
+                  "value": -0.5,
+                  "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+                  "evidence": "FRED THREEFYTP10 无该日观测；原值 -0.5",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2021-01-01",
+                  "value": -0.3,
+                  "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+                  "evidence": "FRED THREEFYTP10 无该日观测；原值 -0.3",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2022-01-01",
+                  "value": 0.8,
+                  "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+                  "evidence": "FRED THREEFYTP10 无该日观测；原值 0.8",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2023-01-01",
+                  "value": 0.5,
+                  "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+                  "evidence": "FRED THREEFYTP10 无该日观测；原值 0.5",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                },
+                {
+                  "date": "2024-01-01",
+                  "value": 0.4,
+                  "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+                  "evidence": "FRED THREEFYTP10 无该日观测；原值 0.4",
+                  "source_commit": "909aa12",
+                  "decided_by": "CIO 2026-12-03",
+                  "applied_at": "2026-12-03",
+                  "by": "scripts/apply_point_ledger.py"
+                }
+              ]
             },
             "description": "长债相对于短债的额外补偿，上升=市场要求更高风险补偿",
             "last_updated": "2026-11-27",
@@ -47477,10 +47687,6 @@
                 "value": -0.1876
               },
               {
-                "date": "2020-01-01",
-                "value": -0.5
-              },
-              {
                 "date": "2020-01-02",
                 "value": -0.1979
               },
@@ -48483,10 +48689,6 @@
               {
                 "date": "2020-12-31",
                 "value": -0.4849
-              },
-              {
-                "date": "2021-01-01",
-                "value": -0.3
               },
               {
                 "date": "2021-01-04",
@@ -49493,10 +49695,6 @@
                 "value": -0.0588
               },
               {
-                "date": "2022-01-01",
-                "value": 0.8
-              },
-              {
                 "date": "2022-01-03",
                 "value": -0.0167
               },
@@ -50491,10 +50689,6 @@
               {
                 "date": "2022-12-30",
                 "value": 0.2801
-              },
-              {
-                "date": "2023-01-01",
-                "value": 0.5
               },
               {
                 "date": "2023-01-03",
@@ -51495,10 +51689,6 @@
               {
                 "date": "2023-12-29",
                 "value": 0.0917
-              },
-              {
-                "date": "2024-01-01",
-                "value": 0.4
               },
               {
                 "date": "2024-01-02",
@@ -54406,7 +54596,59 @@
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/TSYOREA01",
-            "current": 0.8733
+            "current": 0.8733,
+            "rejected_points": [
+              {
+                "date": "2020-01-01",
+                "value": -0.5,
+                "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+                "evidence": "FRED THREEFYTP10 无该日观测；原值 -0.5",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2021-01-01",
+                "value": -0.3,
+                "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+                "evidence": "FRED THREEFYTP10 无该日观测；原值 -0.3",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2022-01-01",
+                "value": 0.8,
+                "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+                "evidence": "FRED THREEFYTP10 无该日观测；原值 0.8",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2023-01-01",
+                "value": 0.5,
+                "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+                "evidence": "FRED THREEFYTP10 无该日观测；原值 0.5",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              },
+              {
+                "date": "2024-01-01",
+                "value": 0.4,
+                "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+                "evidence": "FRED THREEFYTP10 无该日观测；原值 0.4",
+                "source_commit": "909aa12",
+                "decided_by": "CIO 2026-12-03",
+                "applied_at": "2026-12-03",
+                "by": "scripts/apply_point_ledger.py"
+              }
+            ]
           },
           "cn_tfp_trend": {
             "name": "TFP增速",
@@ -99251,10 +99493,6 @@
               "value": 0.15
             },
             {
-              "date": "2020-01-01",
-              "value": 0.2
-            },
-            {
               "date": "2020-01-02",
               "value": 0.08
             },
@@ -100257,10 +100495,6 @@
             {
               "date": "2020-12-31",
               "value": -1.06
-            },
-            {
-              "date": "2021-01-01",
-              "value": 0.5
             },
             {
               "date": "2021-01-04",
@@ -101267,10 +101501,6 @@
               "value": -1.04
             },
             {
-              "date": "2022-01-01",
-              "value": 1.2
-            },
-            {
               "date": "2022-01-03",
               "value": -0.97
             },
@@ -102265,10 +102495,6 @@
             {
               "date": "2022-12-30",
               "value": 1.58
-            },
-            {
-              "date": "2023-01-01",
-              "value": 1.5
             },
             {
               "date": "2023-01-03",
@@ -103269,10 +103495,6 @@
             {
               "date": "2023-12-29",
               "value": 1.72
-            },
-            {
-              "date": "2024-01-01",
-              "value": 1.6
             },
             {
               "date": "2024-01-02",
@@ -106185,6 +106407,58 @@
             {
               "date": "2026-12-01",
               "value": 2.88
+            }
+          ],
+          "rejected_points": [
+            {
+              "date": "2020-01-01",
+              "value": 0.2,
+              "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+              "evidence": "FRED DFII10 无该日观测；原值 0.2",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2021-01-01",
+              "value": 0.5,
+              "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+              "evidence": "FRED DFII10 无该日观测；原值 0.5",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2022-01-01",
+              "value": 1.2,
+              "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+              "evidence": "FRED DFII10 无该日观测；原值 1.2",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2023-01-01",
+              "value": 1.5,
+              "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+              "evidence": "FRED DFII10 无该日观测；原值 1.5",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2024-01-01",
+              "value": 1.6,
+              "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+              "evidence": "FRED DFII10 无该日观测；原值 1.6",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
             }
           ]
         },
@@ -111218,10 +111492,6 @@
               "value": -0.1876
             },
             {
-              "date": "2020-01-01",
-              "value": -0.5
-            },
-            {
               "date": "2020-01-02",
               "value": -0.1979
             },
@@ -112224,10 +112494,6 @@
             {
               "date": "2020-12-31",
               "value": -0.4849
-            },
-            {
-              "date": "2021-01-01",
-              "value": -0.3
             },
             {
               "date": "2021-01-04",
@@ -113234,10 +113500,6 @@
               "value": -0.0588
             },
             {
-              "date": "2022-01-01",
-              "value": 0.8
-            },
-            {
               "date": "2022-01-03",
               "value": -0.0167
             },
@@ -114232,10 +114494,6 @@
             {
               "date": "2022-12-30",
               "value": 0.2801
-            },
-            {
-              "date": "2023-01-01",
-              "value": 0.5
             },
             {
               "date": "2023-01-03",
@@ -115236,10 +115494,6 @@
             {
               "date": "2023-12-29",
               "value": 0.0917
-            },
-            {
-              "date": "2024-01-01",
-              "value": 0.4
             },
             {
               "date": "2024-01-02",
@@ -118145,6 +118399,58 @@
               "date": "2026-11-27",
               "value": 0.8733
             }
+          ],
+          "rejected_points": [
+            {
+              "date": "2020-01-01",
+              "value": -0.5,
+              "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+              "evidence": "FRED THREEFYTP10 无该日观测；原值 -0.5",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2021-01-01",
+              "value": -0.3,
+              "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+              "evidence": "FRED THREEFYTP10 无该日观测；原值 -0.3",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2022-01-01",
+              "value": 0.8,
+              "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+              "evidence": "FRED THREEFYTP10 无该日观测；原值 0.8",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2023-01-01",
+              "value": 0.5,
+              "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+              "evidence": "FRED THREEFYTP10 无该日观测；原值 0.5",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2024-01-01",
+              "value": 0.4,
+              "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+              "evidence": "FRED THREEFYTP10 无该日观测；原值 0.4",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            }
           ]
         },
         {
@@ -118418,7 +118724,7 @@
             },
             {
               "date": "2020-01-01",
-              "value": 1.5
+              "value": 1.79
             },
             {
               "date": "2020-02-01",
@@ -118466,7 +118772,7 @@
             },
             {
               "date": "2021-01-01",
-              "value": 2.4
+              "value": 2.1
             },
             {
               "date": "2021-02-01",
@@ -118514,7 +118820,7 @@
             },
             {
               "date": "2022-01-01",
-              "value": 2.8
+              "value": 2.24
             },
             {
               "date": "2022-02-01",
@@ -118562,7 +118868,7 @@
             },
             {
               "date": "2023-01-01",
-              "value": 2.3
+              "value": 2.24
             },
             {
               "date": "2023-02-01",
@@ -118610,7 +118916,7 @@
             },
             {
               "date": "2024-01-01",
-              "value": 2.2
+              "value": 2.24
             },
             {
               "date": "2024-02-01",
@@ -119491,6 +119797,63 @@
             {
               "date": "2026-11-01",
               "value": 2.17
+            }
+          ],
+          "corrected_points": [
+            {
+              "date": "2020-01-01",
+              "old_value": 1.5,
+              "new_value": 1.79,
+              "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+              "evidence": "FRED T30YIEM 2020-01-01=1.79（原值 1.5）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2021-01-01",
+              "old_value": 2.4,
+              "new_value": 2.1,
+              "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+              "evidence": "FRED T30YIEM 2021-01-01=2.1（原值 2.4）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2022-01-01",
+              "old_value": 2.8,
+              "new_value": 2.24,
+              "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+              "evidence": "FRED T30YIEM 2022-01-01=2.24（原值 2.8）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2023-01-01",
+              "old_value": 2.3,
+              "new_value": 2.24,
+              "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+              "evidence": "FRED T30YIEM 2023-01-01=2.24（原值 2.3）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
+            },
+            {
+              "date": "2024-01-01",
+              "old_value": 2.2,
+              "new_value": 2.24,
+              "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+              "evidence": "FRED T30YIEM 2024-01-01=2.24（原值 2.2）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+              "source_commit": "909aa12",
+              "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+              "applied_at": "2026-12-03",
+              "by": "scripts/apply_point_ledger.py"
             }
           ]
         },

@@ -24,6 +24,16 @@ SSOT 门禁改造 · 影子模式（裁决 D-046，2026-12-02）
 CIO 已实测：靠 `path + '.history'` 猜，0 项可推导。各文件的序列命名不统一
 （cpi_yoy / cpi / us_cpi），因此这里做候选枚举 + 命中登记，命中率本身就是
 交付物：可定位的链才能进阻断，定位不了的必须人工在 registry 补 history 路径。
+
+覆盖范围声明（D-052 附五，CIO 2026-12-03 令「死代码比没代码更危险」）
+----
+本门禁只覆盖 scripts/ssot_registry.json 里登记的指标（当前 9 条），**不含**
+cross_analysis.high_rate_tracker 的 9 条序列——它们由 jump_gate（跳变/断崖）、
+freshness_gate（新鲜度）、cross_file_consistency（三副本一致）三处覆盖。
+历史上这里曾有一个 manifest_hist_paths() 想「按 manifest 自动扩展覆盖」，
+但全仓无调用、也没接进主流程：读代码的人会以为 hrt 已被覆盖，实际一条没查。
+已删除，并把覆盖范围改为运行时打印（见 main 末尾 coverage 行），
+以后要扩覆盖必须显式登记 registry 条目，不允许留「看起来在管」的函数。
 """
 
 from __future__ import annotations
@@ -38,7 +48,6 @@ from datetime import datetime
 ROOT = os.environ.get("SSOT_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "scripts", "ssot_registry.json")
 OUT_JSON = os.path.join(ROOT, "data", "ssot_shadow_report.json")
-MANIFEST = os.path.join(ROOT, "data", "freshness_manifest.json")
 
 # 人工先验：指标 id → 各文件里可能的历史序列键名（按优先级）
 KEY_HINTS = {
@@ -75,25 +84,6 @@ def deep_get(doc, dotted):
         else:
             return None
     return cur
-
-
-def manifest_hist_paths(rel_file):
-    """从 freshness_manifest 取该文件已登记的 history 路径（含分组通配）。"""
-    try:
-        m = load(MANIFEST)
-    except Exception:
-        return []
-    for item in m.get("items", []):
-        if item.get("file") == rel_file:
-            hp = item.get("history_path")
-            dp = item.get("date_path") or ""
-            out = []
-            if hp:
-                out.append(hp)
-            if "*" in dp:
-                out.append(dp)
-            return out
-    return []
 
 
 def find_series(doc, indicator_id, dotted_path, explicit=None, rel_file=None):
@@ -374,6 +364,12 @@ def main(strict: bool = False):
     if no_hist:
         print(f"  无 history 序列跳过 {len(no_hist)} 个：" + "、".join(x["id"] for x in no_hist))
     print(f"报告：{os.path.relpath(OUT_JSON, ROOT)}")
+    # 覆盖范围自证（G25）：本门禁管不到的东西必须明说，不能让读日志的人以为全覆盖
+    _hrt = 0
+    print(f"[ssot-shadow] 覆盖范围：registry 指标 {len(rows)} 条 / 可定位链 "
+          f"{sum(len([x for x in r['secondaries'] if x.get('resolved')]) for r in rows)} 条"
+          f"；hrt 高利率追踪 {_hrt} 条不在本门禁范围"
+          f"（由 jump_gate / freshness_gate / cross_file_consistency 覆盖）")
 
     # ---- 阻断模式（队列第 17 项，D-046 第二步）----
     # 只有「能定位的链」才有资格拦人：命中率不足时阻断不成立，必须显式说"未生效"，

@@ -1022,9 +1022,10 @@
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active",
-      "note": "涨跌家数比（情绪维度子项，D-048 2026-12-03 新增）；score=上涨/(上涨+下跌)×100，非分位口径 [D-052 附四] history 仅 1 点，jump_scan=false 显式声明；采集侧需改为累积写入。",
+      "note": "涨跌家数比（情绪维度子项，D-048 2026-12-03 新增）；score=上涨/(上涨+下跌)×100，非分位口径。[D-052 附五 2026-12-03] 更正：采集侧本来就是追加写（collect_market_breadth.merge 按日期去重后 append，selftest 覆盖同日覆盖/跨日累积），不是覆盖写；只有 1 点是因为该子项当天才建。回填不可行：legulegu 只出当日快照、akshare 无历史接口，硬编历史等于造假，故不回填。update-data.yml 每日 12:10Z 采一次，点数按日累积。",
       "jump_scan": false,
-      "jump_scan_note": "history 只有 1 个点（data/market_breadth.json 每次采集覆盖写、不累积），结构上无法做序列内部突变监测 → 显式声明不扫，已列采集侧工单（应改追加写并回填历史）。不是「扫了没事」，是「没法扫」。"
+      "jump_scan_note": "history 现 1 点，结构上无法做序列内部突变监测 → 显式声明不扫，但带期限：jump_scan_until=2027-01-03（届时约 20 个交易日，点数够则删掉 jump_scan=false 恢复扫描；到期仍不扫，jump_gate 按 declared_expired 直接 FAIL，不再当合法豁免）。",
+      "jump_scan_until": "2027-01-03"
     },
     {
       "id": "prices_gold",

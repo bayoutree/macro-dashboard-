@@ -373,6 +373,7 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
     excluded_ids = set()   # 显式声明不扫 / 整条序列级放行：不是「查了没事」，是「声明不查」
     dead = []          # 登记了但 0 处可比对：等于没监测
     declared = []      # 显式声明不扫（jump_scan=false）：不是静默跳过，必须写 why
+    expired_declared = []  # 声明期限已过仍未扫：豁免失效，按 violation 处理
     for it in items:
         if not isinstance(it, dict):
             continue
@@ -383,8 +384,16 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
         if not hp:
             continue
         if it.get("jump_scan") is False:
-            declared.append({"id": it.get("id"), "why": it.get("jump_scan_note") or "显式声明不扫（无 reason）"})
+            # 声明不扫必须带期限（G19 同款）：无限期的"声明排除"就是免死金牌，
+            # 到期仍不扫 → 记 violation，不再当合法豁免。
+            _until = it.get("jump_scan_until") or ""
+            _expired = bool(_until) and _until < today.isoformat()
+            _rec = {"id": it.get("id"), "why": it.get("jump_scan_note") or "显式声明不扫（无 reason）",
+                    "until": _until or None, "expired": _expired}
+            declared.append(_rec)
             excluded_ids.add(it.get("id"))
+            if _expired:
+                expired_declared.append(_rec)
             continue
         f = root / (it.get("file") or "")
         if not f.exists():
@@ -573,6 +582,12 @@ def main(argv=None) -> int:
     if r.get("vacuous") or any(not c["ok"] for c in (r.get("coverage") or [])):
         print("[jump-gate] FAIL（G24 自证）：分母与分子不闭合，或覆盖声明里有未登记/数据缺失的序列"
               "——先补登记/修路径，再谈断崖结论")
+        return 1
+    if r.get("declared_expired"):
+        print(f"[jump-gate] FAIL：{len(r['declared_expired'])} 条「声明不扫」已过期限仍未纳入扫描"
+              "（jump_scan_until 到期 = 豁免失效，不再算合法声明）")
+        for x in r["declared_expired"]:
+            print(f"  ✗ {x['id']:38s} until={x['until']}  {x['why']}")
         return 1
     if r.get("new_fail"):
         print("[jump-gate] FAIL（立即阻断）：出现**新**的未定性断崖——未知风险必须红，"

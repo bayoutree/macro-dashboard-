@@ -1,0 +1,471 @@
+{
+  "_comment": "点位处置台账（D-052 附五）。action=drop 删点 / set 改值 / review 仅登记待裁。status=applied 已执行，pending 只 WARN（expires_at 到期转阻断），exempt 结构性合法。执行器：scripts/apply_point_ledger.py；门禁：tools/healthcheck/anchor_placeholder_gate.py。",
+  "version": 1,
+  "updated_at": "2026-12-03",
+  "rule": "按频率判不按日期形态判：日频（邻近 ±10 日有 ≥5 个点且周末缺位）序列出现 01-01 = 不可能观测（美股休市）→ 异常；月频/年频序列日期为 X-01-01 = 正常锚点，值必须等于上游当月真值。24/7 市场（连续日无缺口）不在此列。",
+  "entries": [
+    {
+      "id": "acm_2020",
+      "series": "ACM期限溢价",
+      "keys": [
+        "ACM期限溢价",
+        "term_premium"
+      ],
+      "date": "2020-01-01",
+      "value": -0.5,
+      "action": "drop",
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+      "evidence": "FRED THREEFYTP10 无该日观测；原值 -0.5",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "acm_2021",
+      "series": "ACM期限溢价",
+      "keys": [
+        "ACM期限溢价",
+        "term_premium"
+      ],
+      "date": "2021-01-01",
+      "value": -0.3,
+      "action": "drop",
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+      "evidence": "FRED THREEFYTP10 无该日观测；原值 -0.3",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "acm_2022",
+      "series": "ACM期限溢价",
+      "keys": [
+        "ACM期限溢价",
+        "term_premium"
+      ],
+      "date": "2022-01-01",
+      "value": 0.8,
+      "action": "drop",
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+      "evidence": "FRED THREEFYTP10 无该日观测；原值 0.8",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "acm_2023",
+      "series": "ACM期限溢价",
+      "keys": [
+        "ACM期限溢价",
+        "term_premium"
+      ],
+      "date": "2023-01-01",
+      "value": 0.5,
+      "action": "drop",
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+      "evidence": "FRED THREEFYTP10 无该日观测；原值 0.5",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "acm_2024",
+      "series": "ACM期限溢价",
+      "keys": [
+        "ACM期限溢价",
+        "term_premium"
+      ],
+      "date": "2024-01-01",
+      "value": 0.4,
+      "action": "drop",
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "美股元旦休市，FRED THREEFYTP10 该日无观测；值为整数/半整数且与前后交易日真值不连续（2022-01-01 0.8 vs 前一交易日 -0.0588），属历史构建遗留伪造占位点，非市场事件。CIO 2026-12-03 裁决删除。",
+      "evidence": "FRED THREEFYTP10 无该日观测；原值 0.4",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "tips_2020",
+      "series": "10Y实际利率(TIPS)",
+      "keys": [
+        "10Y实际利率(TIPS)",
+        "real_rate_forward"
+      ],
+      "date": "2020-01-01",
+      "value": 0.2,
+      "action": "drop",
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+      "evidence": "FRED DFII10 无该日观测；原值 0.2",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "tips_2021",
+      "series": "10Y实际利率(TIPS)",
+      "keys": [
+        "10Y实际利率(TIPS)",
+        "real_rate_forward"
+      ],
+      "date": "2021-01-01",
+      "value": 0.5,
+      "action": "drop",
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+      "evidence": "FRED DFII10 无该日观测；原值 0.5",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "tips_2022",
+      "series": "10Y实际利率(TIPS)",
+      "keys": [
+        "10Y实际利率(TIPS)",
+        "real_rate_forward"
+      ],
+      "date": "2022-01-01",
+      "value": 1.2,
+      "action": "drop",
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+      "evidence": "FRED DFII10 无该日观测；原值 1.2",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "tips_2023",
+      "series": "10Y实际利率(TIPS)",
+      "keys": [
+        "10Y实际利率(TIPS)",
+        "real_rate_forward"
+      ],
+      "date": "2023-01-01",
+      "value": 1.5,
+      "action": "drop",
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+      "evidence": "FRED DFII10 无该日观测；原值 1.5",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "tips_2024",
+      "series": "10Y实际利率(TIPS)",
+      "keys": [
+        "10Y实际利率(TIPS)",
+        "real_rate_forward"
+      ],
+      "date": "2024-01-01",
+      "value": 1.6,
+      "action": "drop",
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "美股元旦休市，FRED DFII10 该日无观测；值 0.2/0.5/1.2/1.5/1.6 为整半数近似，2022-01-01 1.2 与前一交易日 -1.04 差 2.24 个百分点，属灾难性错值而非轻微漂移。CIO 2026-12-03 裁决删除。",
+      "evidence": "FRED DFII10 无该日观测；原值 1.6",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "be30_2020",
+      "series": "30Y盈亏平衡通胀",
+      "keys": [
+        "30Y盈亏平衡通胀",
+        "breakeven_inflation"
+      ],
+      "date": "2020-01-01",
+      "value": 1.5,
+      "action": "set",
+      "new_value": 1.79,
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+      "evidence": "FRED T30YIEM 2020-01-01=1.79（原值 1.5）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "be30_2021",
+      "series": "30Y盈亏平衡通胀",
+      "keys": [
+        "30Y盈亏平衡通胀",
+        "breakeven_inflation"
+      ],
+      "date": "2021-01-01",
+      "value": 2.4,
+      "action": "set",
+      "new_value": 2.1,
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+      "evidence": "FRED T30YIEM 2021-01-01=2.1（原值 2.4）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "be30_2022",
+      "series": "30Y盈亏平衡通胀",
+      "keys": [
+        "30Y盈亏平衡通胀",
+        "breakeven_inflation"
+      ],
+      "date": "2022-01-01",
+      "value": 2.8,
+      "action": "set",
+      "new_value": 2.24,
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+      "evidence": "FRED T30YIEM 2022-01-01=2.24（原值 2.8）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "be30_2023",
+      "series": "30Y盈亏平衡通胀",
+      "keys": [
+        "30Y盈亏平衡通胀",
+        "breakeven_inflation"
+      ],
+      "date": "2023-01-01",
+      "value": 2.3,
+      "action": "set",
+      "new_value": 2.24,
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+      "evidence": "FRED T30YIEM 2023-01-01=2.24（原值 2.3）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "be30_2024",
+      "series": "30Y盈亏平衡通胀",
+      "keys": [
+        "30Y盈亏平衡通胀",
+        "breakeven_inflation"
+      ],
+      "date": "2024-01-01",
+      "value": 2.2,
+      "action": "set",
+      "new_value": 2.24,
+      "status": "applied",
+      "expected_targets": 8,
+      "reason": "30Y 是月频序列，X-01-01 是每月正常锚点，不能删（删了掉月份）；但 2020–2024 五个 1 月值与 FRED T30YIEM 不符（同序列 2015–2019 逐年吻合），是 909aa12 手写近似覆盖了真值。按上游真值改正，点数不变。",
+      "evidence": "FRED T30YIEM 2024-01-01=2.24（原值 2.2）；2015–2019 各年 1 月值与该序列完全一致，仅 2020–2024 五年不一致",
+      "source_commit": "909aa12",
+      "decided_by": "CIO 2026-12-03（30Y 不删，改正为上游真值）",
+      "root_cause": "909aa12（2026-09-03「16个US指标从FRED拉取真实历史数据」，仅改 JSON 无脚本）给 layer_3 五条序列各插了 2020–2024 的 1 月 1 日年度锚点；能活到今天是因为 update_json.update_indicator_history 的合并语义是「日期不存在才写入」，已存在的错值永远不会被 FRED 覆盖。"
+    },
+    {
+      "id": "twos_2020",
+      "series": "2s10s利差",
+      "keys": [
+        "yield_curve_2s10s"
+      ],
+      "date": "2020-01-01",
+      "value": 0.9,
+      "action": "review",
+      "status": "pending",
+      "expected_targets": 6,
+      "reason": "同一批 909aa12 年度锚点（2020–2024 各年 1/1，值 0.9/1.6/-0.4/-1.0/-0.2），与前后交易日真值不连续（2022-01-01 -0.4 vs 前一交易日 0.79 / 后一交易日 0.85）。日频序列在元旦不可能有观测 → 建议删除（2983→2978，无损）。待 CIO 裁。",
+      "evidence": "FRED T10Y2Y 该日无观测；前后交易日 0.34/0.30、0.80/0.82、0.79/0.85、-0.53/-0.61、-0.35/-0.38",
+      "source_commit": "909aa12",
+      "decided_by": null,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "twos_2021",
+      "series": "2s10s利差",
+      "keys": [
+        "yield_curve_2s10s"
+      ],
+      "date": "2021-01-01",
+      "value": 1.6,
+      "action": "review",
+      "status": "pending",
+      "expected_targets": 6,
+      "reason": "同一批 909aa12 年度锚点（2020–2024 各年 1/1，值 0.9/1.6/-0.4/-1.0/-0.2），与前后交易日真值不连续（2022-01-01 -0.4 vs 前一交易日 0.79 / 后一交易日 0.85）。日频序列在元旦不可能有观测 → 建议删除（2983→2978，无损）。待 CIO 裁。",
+      "evidence": "FRED T10Y2Y 该日无观测；前后交易日 0.34/0.30、0.80/0.82、0.79/0.85、-0.53/-0.61、-0.35/-0.38",
+      "source_commit": "909aa12",
+      "decided_by": null,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "twos_2022",
+      "series": "2s10s利差",
+      "keys": [
+        "yield_curve_2s10s"
+      ],
+      "date": "2022-01-01",
+      "value": -0.4,
+      "action": "review",
+      "status": "pending",
+      "expected_targets": 6,
+      "reason": "同一批 909aa12 年度锚点（2020–2024 各年 1/1，值 0.9/1.6/-0.4/-1.0/-0.2），与前后交易日真值不连续（2022-01-01 -0.4 vs 前一交易日 0.79 / 后一交易日 0.85）。日频序列在元旦不可能有观测 → 建议删除（2983→2978，无损）。待 CIO 裁。",
+      "evidence": "FRED T10Y2Y 该日无观测；前后交易日 0.34/0.30、0.80/0.82、0.79/0.85、-0.53/-0.61、-0.35/-0.38",
+      "source_commit": "909aa12",
+      "decided_by": null,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "twos_2023",
+      "series": "2s10s利差",
+      "keys": [
+        "yield_curve_2s10s"
+      ],
+      "date": "2023-01-01",
+      "value": -1.0,
+      "action": "review",
+      "status": "pending",
+      "expected_targets": 6,
+      "reason": "同一批 909aa12 年度锚点（2020–2024 各年 1/1，值 0.9/1.6/-0.4/-1.0/-0.2），与前后交易日真值不连续（2022-01-01 -0.4 vs 前一交易日 0.79 / 后一交易日 0.85）。日频序列在元旦不可能有观测 → 建议删除（2983→2978，无损）。待 CIO 裁。",
+      "evidence": "FRED T10Y2Y 该日无观测；前后交易日 0.34/0.30、0.80/0.82、0.79/0.85、-0.53/-0.61、-0.35/-0.38",
+      "source_commit": "909aa12",
+      "decided_by": null,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "twos_2024",
+      "series": "2s10s利差",
+      "keys": [
+        "yield_curve_2s10s"
+      ],
+      "date": "2024-01-01",
+      "value": -0.2,
+      "action": "review",
+      "status": "pending",
+      "expected_targets": 6,
+      "reason": "同一批 909aa12 年度锚点（2020–2024 各年 1/1，值 0.9/1.6/-0.4/-1.0/-0.2），与前后交易日真值不连续（2022-01-01 -0.4 vs 前一交易日 0.79 / 后一交易日 0.85）。日频序列在元旦不可能有观测 → 建议删除（2983→2978，无损）。待 CIO 裁。",
+      "evidence": "FRED T10Y2Y 该日无观测；前后交易日 0.34/0.30、0.80/0.82、0.79/0.85、-0.53/-0.61、-0.35/-0.38",
+      "source_commit": "909aa12",
+      "decided_by": null,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "ig_2020",
+      "series": "IG信用利差",
+      "keys": [
+        "credit_spread_ig"
+      ],
+      "date": "2020-01-01",
+      "value": 2.5,
+      "action": "review",
+      "status": "pending",
+      "expected_targets": 6,
+      "reason": "同一批年度锚点；2020-01~2023-01 期间该序列只有这 5 个点（日频真数据 2023-11-07 才开始），删了会留下三年空档，不能按「删点」处理。建议按 FRED BAMLC0A0CM 逐日真值回填 2020–2023 整段（口径一致、日频），待 CIO 裁。",
+      "evidence": "序列在此区间仅有 5 个 1/1 点，下一真实点 2023-11-07=1.29；2024-01-01 0.9 与前后 1.04/1.06 不连续",
+      "source_commit": "909aa12",
+      "decided_by": null,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "ig_2021",
+      "series": "IG信用利差",
+      "keys": [
+        "credit_spread_ig"
+      ],
+      "date": "2021-01-01",
+      "value": 0.9,
+      "action": "review",
+      "status": "pending",
+      "expected_targets": 6,
+      "reason": "同一批年度锚点；2020-01~2023-01 期间该序列只有这 5 个点（日频真数据 2023-11-07 才开始），删了会留下三年空档，不能按「删点」处理。建议按 FRED BAMLC0A0CM 逐日真值回填 2020–2023 整段（口径一致、日频），待 CIO 裁。",
+      "evidence": "序列在此区间仅有 5 个 1/1 点，下一真实点 2023-11-07=1.29；2024-01-01 0.9 与前后 1.04/1.06 不连续",
+      "source_commit": "909aa12",
+      "decided_by": null,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "ig_2022",
+      "series": "IG信用利差",
+      "keys": [
+        "credit_spread_ig"
+      ],
+      "date": "2022-01-01",
+      "value": 1.5,
+      "action": "review",
+      "status": "pending",
+      "expected_targets": 6,
+      "reason": "同一批年度锚点；2020-01~2023-01 期间该序列只有这 5 个点（日频真数据 2023-11-07 才开始），删了会留下三年空档，不能按「删点」处理。建议按 FRED BAMLC0A0CM 逐日真值回填 2020–2023 整段（口径一致、日频），待 CIO 裁。",
+      "evidence": "序列在此区间仅有 5 个 1/1 点，下一真实点 2023-11-07=1.29；2024-01-01 0.9 与前后 1.04/1.06 不连续",
+      "source_commit": "909aa12",
+      "decided_by": null,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "ig_2023",
+      "series": "IG信用利差",
+      "keys": [
+        "credit_spread_ig"
+      ],
+      "date": "2023-01-01",
+      "value": 1.2,
+      "action": "review",
+      "status": "pending",
+      "expected_targets": 6,
+      "reason": "同一批年度锚点；2020-01~2023-01 期间该序列只有这 5 个点（日频真数据 2023-11-07 才开始），删了会留下三年空档，不能按「删点」处理。建议按 FRED BAMLC0A0CM 逐日真值回填 2020–2023 整段（口径一致、日频），待 CIO 裁。",
+      "evidence": "序列在此区间仅有 5 个 1/1 点，下一真实点 2023-11-07=1.29；2024-01-01 0.9 与前后 1.04/1.06 不连续",
+      "source_commit": "909aa12",
+      "decided_by": null,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "ig_2024",
+      "series": "IG信用利差",
+      "keys": [
+        "credit_spread_ig"
+      ],
+      "date": "2024-01-01",
+      "value": 0.9,
+      "action": "review",
+      "status": "pending",
+      "expected_targets": 6,
+      "reason": "同一批年度锚点；2020-01~2023-01 期间该序列只有这 5 个点（日频真数据 2023-11-07 才开始），删了会留下三年空档，不能按「删点」处理。建议按 FRED BAMLC0A0CM 逐日真值回填 2020–2023 整段（口径一致、日频），待 CIO 裁。",
+      "evidence": "序列在此区间仅有 5 个 1/1 点，下一真实点 2023-11-07=1.29；2024-01-01 0.9 与前后 1.04/1.06 不连续",
+      "source_commit": "909aa12",
+      "decided_by": null,
+      "expires_at": "2026-12-31"
+    },
+    {
+      "id": "be30_2026",
+      "series": "30Y盈亏平衡通胀",
+      "keys": [
+        "30Y盈亏平衡通胀",
+        "breakeven_inflation"
+      ],
+      "date": "2026-01-01",
+      "value": 2.25,
+      "action": "review",
+      "status": "pending",
+      "expected_targets": 8,
+      "reason": "30Y 自 2025 下半年起转为日频采集，2026-01-01 落在日频区间内（前后 2025-12-31 / 2026-01-02 均有值且同为 2.25）→ 元旦无观测，属结转占位。与 2015–2024 的月频锚点性质不同，建议删除。CIO 裁决「30Y 不动」针对的是月频锚点，此点不在其列，故单列待裁。",
+      "evidence": "2025-12-31=2.25 / 2026-01-01=2.25 / 2026-01-02=2.25；FRED T30YIE 元旦无观测",
+      "source_commit": "909aa12",
+      "decided_by": null,
+      "expires_at": "2026-12-31"
+    }
+  ]
+}
