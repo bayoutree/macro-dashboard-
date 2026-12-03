@@ -357,6 +357,16 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
                               {"status": status, "last": fmt_key(last), "freq": item.get("freq"),
                                "file": rel, "critical": critical}))
 
+        # 自测注入（AUDIT_INJECT_NULL=指标id）：只在内存里把 value 置空，用于验证门禁会红
+        if os.environ.get("AUDIT_INJECT_NULL") == mid and item.get("value_path"):
+            _vp = item["value_path"]
+            if "*" not in _vp and isinstance(F.deep_get(doc, _vp), (int, float)):
+                _cur = doc
+                _segs = _vp.split(".")
+                for _s in _segs[:-1]:
+                    _cur = _cur[_s]
+                _cur[_segs[-1]] = None
+
         # 3) 值层体检（只对 active 且有 value_path 的指标）
         vp = item.get("value_path")
         if not vp:
@@ -368,10 +378,17 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
         if isinstance(hist, list) and hist:
             tail = hist[-1].get("value") if isinstance(hist[-1], dict) else hist[-1]
 
-        # 3a 空值写入：快照为空但历史有值
-        if val is None and tail is not None:
+        # 3a 空值：无豁免，null 一律红（通配路径按展开后是否有任一非空判定）
+        null_now = False
+        if "*" in vp:
+            vals = [F.deep_get(doc, p2, None) for p2 in F.expand_paths(doc, vp)]
+            null_now = not any(v is not None for v in vals)
+        else:
+            null_now = val is None
+        if null_now and not item.get("allow_null"):
             results.append(Result(f"{code}v", "L1", f"{mid}.value", R["FAIL"],
-                                  f"空值写入：value=null 但 history 尾点={tail}（禁止用空值覆盖）"))
+                                  f"value=null（无豁免；确需豁免须显式 allow_null 并写理由）"
+                                  + (f"，history 尾点={tail}" if tail is not None else "")))
         # 3b 零值污染：value=0 而历史非零
         elif isinstance(val, (int, float)) and val == 0 and isinstance(tail, (int, float)) and abs(tail) > 1e-9:
             results.append(Result(f"{code}v", "L1", f"{mid}.value", R["FAIL"],

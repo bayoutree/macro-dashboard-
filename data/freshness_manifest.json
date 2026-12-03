@@ -597,7 +597,7 @@
       "watch_max_trading_days": 5,
       "history_path": "dimensions.valuation.indicators.hs300_pe_percentile.history",
       "value_path": "dimensions.valuation.indicators.hs300_pe_percentile.value",
-      "note": "沪深300PE分位；当前13点(9/4末点)，value=null属正常呈现模式，仅当有值变null才干预",
+      "note": "沪深300PE分位（ak.stock_index_pe_lg，月频全量 expanding 分位）；value=null 无豁免，一律 FAIL——2026-12-03 删除旧「null 属正常」豁免",
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active"
