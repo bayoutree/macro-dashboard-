@@ -1,0 +1,119 @@
+{
+  "schema": "history_jump_exempt/v2",
+  "note": "G20 扩展（D-051）序列内部突变台账。两类条目：kind=series（口径不适配相对判据，永久，必须写 reason）/ 单点条目（verdict=real_event|base_effect|near_zero_artifact|historical_unverified|data_error_fixed，必须写 reason + expires_at，到期自动失效重新 FAIL，G19）。file+date 匹配即覆盖同文件的重复登记 id。",
+  "updated_at": "2026-12-03",
+  "items": [
+    {
+      "kind": "series",
+      "id": "feargreed_qvix",
+      "file": "data/feargreed_pointer.json",
+      "verdict": "ignore_derived",
+      "reason": "0-100 滚动分位评分序列（QVIX 252 日分位），相对变化率本身无意义：单日 1.19→21.83 是分位口径正常抖动，不是数值错误。该序列的数值正确性由末点核对与 collect_qvix 链路负责，不适用相邻点相对阈值。"
+    },
+    {
+      "file": "data/us_macro.json",
+      "date": "2026-11-05",
+      "verdict": "real_event",
+      "reason": "真市场事件：SP500 2026-11-04 7688.62 → 11-05 7353.73（-4.36%），VIX 16.61→28.18 是当日恐慌的真实反应；同日 realized_volatility 12.92→20.22（+56%）同源，已用 60 点 SP500 重算 20 日年化复核一致（12.56%→19.44%，比例吻合）。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/all_a_gxl_spread.json",
+      "date": "2016-06-30",
+      "verdict": "near_zero_artifact",
+      "reason": "跨零附近的相对变化率失真：0.1914→0.5489 是股债利差穿零区间的正常摆动（分母仅 0.19），绝对变化 0.36pct 无异常。该序列 2026-10-27 的单点深坑（股息率 1.73 vs 前后 2.81/2.83）已由采集侧孤立尖刺校验剔除并留痕。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/break_net_asset_rate.json",
+      "date": "2006-06-08",
+      "verdict": "real_event",
+      "reason": "真市场事件：A股破净率 2.52%→3.86%，2006/2008 危机期破净家数占比逐月抬升，与小基数比率序列的相对变化率放大效应叠加（分母仅 2~4%），非数据错误。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/break_net_asset_rate.json",
+      "date": "2008-08-19",
+      "verdict": "real_event",
+      "reason": "真市场事件：A股破净率 1.25%→2.26%，2006/2008 危机期破净家数占比逐月抬升，与小基数比率序列的相对变化率放大效应叠加（分母仅 2~4%），非数据错误。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/break_net_asset_rate.json",
+      "date": "2008-09-24",
+      "verdict": "real_event",
+      "reason": "真市场事件：A股破净率 2.25%→3.5%，2006/2008 危机期破净家数占比逐月抬升，与小基数比率序列的相对变化率放大效应叠加（分母仅 2~4%），非数据错误。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/break_net_asset_rate.json",
+      "date": "2008-10-07",
+      "verdict": "real_event",
+      "reason": "真市场事件：A股破净率 2.56%→3.87%，2006/2008 危机期破净家数占比逐月抬升，与小基数比率序列的相对变化率放大效应叠加（分母仅 2~4%），非数据错误。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/break_net_asset_rate.json",
+      "date": "2008-11-19",
+      "verdict": "real_event",
+      "reason": "真市场事件：A股破净率 3.56%→6.43%，2006/2008 危机期破净家数占比逐月抬升，与小基数比率序列的相对变化率放大效应叠加（分母仅 2~4%），非数据错误。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "date": "2021-02",
+      "verdict": "base_effect",
+      "reason": "基数效应：2020-02 疫情停产导致出口同比塌陷，2021-02 同比 +154.9% 是低基数放大（海关口径，真实公布值），2021-03 回落同理。同比增速序列的相对变化率不具数据质量含义。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "date": "2021-03",
+      "verdict": "base_effect",
+      "reason": "基数效应：2021-02 同比 +154.9% 高点回落至 +30.6%，同属 2020 年疫情低基数消退，非错值。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "date": "2017-08-01",
+      "verdict": "historical_unverified",
+      "reason": "NBS 70 城新建住宅同比 2017-07 9.0 → 2017-08 4.4，历史段口径待核（akshare macro_china_new_house_price 的统计口径与公布稿可能有差异）；非本批（2026）数据链问题，列入历史段复核清单，不做静默修改。",
+      "expires_at": "2027-03-03"
+    },
+    {
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "date": "2017-09-01",
+      "verdict": "historical_unverified",
+      "reason": "2017-08 4.4 → 2017-09 0.2 同上，历史段口径待核；已列入历史段复核清单（2027-03-03 前给出 NBS 原文核对结论，否则自动失效重新 FAIL）。",
+      "expires_at": "2027-03-03"
+    },
+    {
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "date": "2023-06",
+      "verdict": "base_effect",
+      "reason": "基数效应：2022-06 上海封控低基数使 2023-05 社零同比 +12.7%，2023-06 回落至 +3.1%（真实公布值），同比增速序列不适用相对阈值。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "date": "2023-04",
+      "verdict": "base_effect",
+      "reason": "基数效应：2022-04 大规模留抵退税压低基数，2023-04 财政收入同比 +69.96%（真实公布值），同比增速序列不适用相对阈值。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "date": "2020-04-01",
+      "verdict": "real_event",
+      "reason": "真市场事件：美国失业率 4.4%→14.8%（2020-04 疫情封锁，BLS 公布值），非数据错误。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "macro-econ-dashboard/data/indicators.json",
+      "date": "2021-04-01",
+      "verdict": "base_effect",
+      "reason": "基数效应：2020Q2 GDP 同比 -9% 低基数使 2021Q2 同比 +17.5%（真实公布值），季度同比序列不适用相对阈值。",
+      "expires_at": "2027-06-03"
+    }
+  ]
+}

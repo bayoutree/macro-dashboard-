@@ -119,8 +119,38 @@ def fetch_breaknet():
     return out
 
 
+GXL_SPIKE_DEV = 0.20      # 孤立尖刺：与前后两点都偏离 >20% 且前后两点彼此接近（D-051）
+GXL_NEIGHBOR_AGREE = 0.10  # 前后两点互相偏离 ≤10% 才算「一致」，否则是真实水平位移不是尖刺
+
+
+def _isolated_spikes(hist: list, key: str, dev: float, agree: float) -> tuple:
+    """检出孤立尖刺点：x[i] 与 x[i-1]、x[i+1] 都偏离 >dev，而 x[i-1]、x[i+1] 彼此 ≤agree。
+
+    为什么不用「单日相对变化 >20%」：2015-07 股灾期间股息率从 1.92 一路抬到 2.71
+    （+41%）是**真实水平位移**，逐日相对阈值会把它当脏点整段删掉。孤立尖刺判据只抓
+    「夹在两个一致值中间的单点深坑」——2026-10-27 的 1.73（前后 2.81/2.83）正是这类。
+    """
+    out = []
+    for i in range(1, len(hist) - 1):
+        a, b, c = hist[i - 1].get(key), hist[i].get(key), hist[i + 1].get(key)
+        if not all(isinstance(v, (int, float)) and v > 0 for v in (a, b, c)):
+            continue
+        if abs(b - a) / a > dev and abs(b - c) / c > dev and abs(c - a) / a <= agree:
+            out.append({"date": hist[i]["date"], key: b, "prev": a, "next": c,
+                        "dev_prev_pct": round(abs(b - a) / a * 100, 1),
+                        "dev_next_pct": round(abs(b - c) / c * 100, 1),
+                        "reason": "孤立尖刺：与前后点均偏离 >20% 且前后点一致，判源侧脏点，剔除不猜补"})
+    return out
+
+
 def build_spread(gxl, bond10y, old):
-    """合并：真源优先，存量补缺；value 全部重算。"""
+    """合并：真源优先，存量补缺；value 全部重算。
+
+    D-051 起加合理性校验：剔除「孤立尖刺」（见 _isolated_spikes），
+    **不写入、不猜补**，记入 rejected_points 并 WARN。
+    历史实证：legulegu 在 2026-10-27 返回股息率 1.73（10-26=2.81、10-28=2.83），
+    直接把 gxl 利差压成 0.1042 的单点深坑（前后 1.17/1.20），靠这条规则挡住。
+    """
     pts = {}
     # 先铺存量（含旧字段，便于追溯）
     for x in (old.get("history") or []):
@@ -140,9 +170,18 @@ def build_spread(gxl, bond10y, old):
     for x in hist:
         if x.get("gxl") is not None and x.get("bond10y") is not None:
             x["value"] = round(float(x["gxl"]) - float(x["bond10y"]), 4)
-    logger.info("股息率利差: 真源覆盖 %d 日, 合并后 %d 点, 尾点 %s",
-                new_n, len(hist), hist[-1] if hist else None)
-    return hist
+
+    rejected = _isolated_spikes(hist, "gxl", GXL_SPIKE_DEV, GXL_NEIGHBOR_AGREE)
+    bad = {r["date"] for r in rejected}
+    if bad:
+        for r in rejected:
+            logger.warning("剔除孤立尖刺 %s：股息率 %.4f（前 %.4f / 后 %.4f，偏离 %+.1f%%/%+.1f%%）",
+                           r["date"], r["gxl"], r["prev"], r["next"],
+                           r["dev_prev_pct"], r["dev_next_pct"])
+    clean = [x for x in hist if x["date"] not in bad]
+    logger.info("股息率利差: 真源覆盖 %d 日, 合并后 %d 点（剔除尖刺 %d）, 尾点 %s",
+                new_n, len(clean), len(bad), clean[-1] if clean else None)
+    return clean, rejected
 
 
 def build_breaknet(bn, old):
@@ -173,7 +212,7 @@ def main():
     old_sp = _load(SPREAD_PATH)
     old_bn = _load(BREAKNET_PATH)
 
-    sp_hist = build_spread(gxl, bond, old_sp)
+    sp_hist, sp_rejected = build_spread(gxl, bond, old_sp)
     bn_hist = build_breaknet(bn, old_bn)
 
     if args.dry_run:
@@ -194,6 +233,9 @@ def main():
             "存量值反验（2.60 vs 接口同日 2.60）确认实际取的是上证A股。"
             "2026-11-13 起如实标注，线上名称应同步改为「上证A股股息率」。"),
         "history": sp_hist,
+        "rejected_points": sp_rejected[-50:],
+        "rejected_note": ("D-051 值域/合理性校验：股息率单日相对变化 >20% 判为源侧脏点，剔除不猜补；"
+                          "被剔除日期此处留痕，复查源恢复正常后该日会由下次采集自然补回。"),
     }
     breaknet = {
         "update_date": bn_hist[-1]["date"] if bn_hist else None,

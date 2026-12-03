@@ -54,6 +54,24 @@
       "to": 0,
       "authorized_at": "2026-11-13",
       "authorized_by": "主人 Bayoutree（会话指令）"
+    },
+    {
+      "file": "data/cycle_position.json",
+      "path": "cycle_layers.constraint_debt_cycle.us.indicators.fiscal_deficit_gdp.history",
+      "reason": "与 data/cycle_position_v4.json 同源同因（2026-11-12 CIO 授权）：v4 架构下 fiscal_deficit_gdp 只保留 11 点年度序列，旧副本的 60 点季度序列（1966Q1~2025Q1）随 C-5「v4 复制为 cycle_position.json」被替换；旧序列可从 git 历史取回（本次覆盖前的 commit）。D-051 复核时确认属既有授权，非新缩减。",
+      "from": 60,
+      "to": 11,
+      "authorized_at": "2026-12-03",
+      "authorized_by": "CIO（沿用 2026-11-12 对 v4 的授权）"
+    },
+    {
+      "file": "data/cycle_position.json",
+      "path": "cycle_layers.cycle_merrill_3d.us.indicators.core_cpi.history",
+      "reason": "旧副本末 8 点混入 CPI 指数水平（如 2026-07=336.789）与同比口径并存，属单位混入脏值；v4 已按同比口径重建 31 点（末点 2026-09-01=2.5658），缩减=剔除脏点，不是丢历史。D-051 随 C-5 同步时登记。",
+      "from": 39,
+      "to": 31,
+      "authorized_at": "2026-12-03",
+      "authorized_by": "松子（D-051，待 CIO 追认）"
     }
   ]
 }

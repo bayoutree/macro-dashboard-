@@ -838,7 +838,7 @@
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active",
-      "note": "HY利差日频(FRED BAMLH0A0HYM2)",
+      "note": "HY利差日频(FRED BAMLH0A0HYM2) ｜[D-051] 同时是 high_rate_tracker「高收益债利差」卡片的趋势线来源（原误填 IG 序列，IG 永远触发不了该卡 4% 阈值，已改为本 HY 序列）。",
       "fresh_max_trading_days": 3,
       "watch_max_trading_days": 7
     },
@@ -1090,7 +1090,7 @@
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active",
-      "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/update_json.py:83 的读取路径 cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.history 推导（history 807 点）；阈值取保守默认值，需人工复核后收紧。"
+      "note": "[auto-backfill 2026-12-03] 由 backfill_manifest.py 从 scripts/update_json.py:83 的读取路径 cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.history 推导（history 807 点）；阈值取保守默认值，需人工复核后收紧。 ｜[D-051 2026-12-03] 该序列 2025-12-02~2026-09-02 共 198 点曾存 ~3587 的错值（非 IG OAS 值域，来源不可考，见 月度巡检/2026-12/D-051），已按 FRED BAMLC0A0CM 整段重写，现 2026 值域 0.73~0.99、unit_check=pass；新增 history_jump_gate 门禁专盯序列内部断崖。"
     },
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",

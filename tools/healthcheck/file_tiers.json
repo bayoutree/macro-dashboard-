@@ -45,7 +45,8 @@
     "data/source_used_audit.json",
     "data/ssot_shadow_report.json",
     "data/timing_history.json",
-    "data/writer_audit.json"
+    "data/writer_audit.json",
+    "data/history_jump_exempt.json"
   ],
   "tier_c": [
     "data/composite_backtest.json",
@@ -58,6 +59,7 @@
     "data/v4_stub_flags.json"
   ],
   "ignore": [
-    "data/freshness_manifest.json"
+    "data/freshness_manifest.json",
+    "data/history_jump_report.json"
   ]
 }

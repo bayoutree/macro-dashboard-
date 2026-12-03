@@ -487,6 +487,7 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
     coverage["l1_manifest_items"] = len(manifest["items"])
     _check_file_registry(root, manifest, results, coverage, strict)
     _check_value_history(root, manifest, results, coverage, strict)
+    _check_history_jump(root, results, coverage, strict)
 
 
 def _check_value_history(root: Path, manifest, results: list, coverage: dict, strict: bool):
@@ -532,6 +533,31 @@ def _check_value_history(root: Path, manifest, results: list, coverage: dict, st
     results.append(Result("HC-D-VAL", "L1", "value_vs_history", st,
                           f"比对 {checked} 条；不一致 {len(bad)} 条" + (f"：{'；'.join(bad[:4])}" if bad else ""),
                           {"mismatch": bad}))
+
+
+def _check_history_jump(root: Path, results: list, coverage: dict, strict: bool):
+    """序列内部突变（G20 扩展 / D-051）：相邻点 >50% 且离群于自身噪声 → FAIL。
+
+    背景：credit_spread_ig 2025-12-02 从 0.82 跳到 3.5873、2026-09-03 跳回 0.81，
+    两次断崖都在序列内部，而 freshness_gate（末点新旧）、history_guard（点数增减）、
+    G20（末点环比）三道门禁都不看中间段，于是 358bp（危机水平）在 layer_3 信用环境
+    里挂了 8 个月，真值 81bp（宽松）。判据与豁免台账见 tools/healthcheck/history_jump_gate.py。
+    """
+    try:
+        sys.path.insert(0, str(SCRIPT_DIR))
+        import history_jump_gate as _jg
+        r = _jg.scan(_jg.MANIFEST, _jg.EXEMPT, root)
+    except Exception as exc:
+        results.append(Result("HC-D-JUMP", "L1", "history_jump", R["SKIP"], f"门禁不可用：{exc}"))
+        return
+    fails = r.get("fail") or []
+    coverage["l1_jump_fail"] = len(fails)
+    coverage["l1_jump_exempted"] = len(r.get("exempted") or [])
+    detail = (f"扫描 {r.get('scanned')} 条；未定性断崖 {len(fails)} 处"
+              f"（已定性 {len(r.get('exempted') or [])} 处）"
+              + (f"：{'；'.join(f'{x['id']} {x['to']} {x['change_pct']}%' for x in fails[:4])}" if fails else ""))
+    st = R["PASS"] if not fails else (R["FAIL"] if strict else R["WARN"])
+    results.append(Result("HC-D-JUMP", "L1", "history_jump", st, detail, {"fails": fails[:20]}))
 
 
 def _check_file_registry(root: Path, manifest, results: list, coverage: dict, strict: bool):

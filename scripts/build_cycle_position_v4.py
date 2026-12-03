@@ -678,83 +678,92 @@ def _fix_productivity_growth(layers, fred_raw):
 
 
 def _fix_new_orders_units(layers):
-    """修复 Kitchin us.new_orders 单位混入。
-    
-    根因：us.history 交替混入 十亿美元（220-285）和 百万美元（280,000-347,000）。
-    修复：大值 ÷ 1000 转为 十亿美元。
+    """修复 Kitchin us.new_orders 单位混入（D-051 改造：不静默、带值域断言）。
+
+    根因：us.history 交替混入 十亿美元（220-285）与 百万美元（280,000-347,000）。
+    FRED DGORDER 原始单位就是百万美元，÷1000 是**固定口径换算**，不是猜单位；
+    但历史段已有换算过的点，只能靠量级区分「哪些点还是百万」。
+
+    D-051 改造（对齐 G21）：
+      1. 每次换算逐点 WARN（date + 原值 + 换算后值），不静默改数；
+      2. 换算结果写进 new_orders["unit_fix"] 台账（rule/converted/samples）；
+      3. 换算后做值域断言：DGORDER 十亿美元口径应落在 (50, 800)，
+         越界 → data_quality=unit_suspect + 显式 WARN，提示人工核源。
     """
     kitchin = layers.get("cycle_kitchin", {})
     us_data = kitchin.get("us", {})
     new_orders = us_data.get("indicators", {}).get("new_orders", {})
     if not new_orders:
         return layers, False
-    
+
     hist = new_orders.get("history", [])
     if not hist:
         return layers, False
-    
-    # 检测混合：同时存在 <1000 和 >=1000 的值
+
     has_small = any(item.get("value", 0) < 1000 for item in hist)
     has_large = any(item.get("value", 0) >= 1000 for item in hist)
-    
+
     if not (has_small and has_large):
         return layers, False
-    
-    # 转换大值
-    fixed = 0
+
+    converted = []
     for item in hist:
         if item.get("value", 0) >= 1000:
-            item["value"] = round(item["value"] / 1000, 1)
-            fixed += 1
-    
-    return layers, fixed > 0
+            old = item["value"]
+            item["value"] = round(old / 1000, 1)
+            converted.append({"date": item.get("date"), "from": old, "to": item["value"]})
+            print(f"  ⚠ new_orders 单位换算 {item.get('date')}: {old} 百万美元 → {item['value']} 十亿美元")
+    if not converted:
+        return layers, False
+
+    vals = [x.get("value") for x in hist if isinstance(x.get("value"), (int, float))]
+    lo, hi = (min(vals), max(vals)) if vals else (None, None)
+    in_range = lo is not None and lo > 50 and hi < 800
+    new_orders["unit_fix"] = {
+        "rule": "FRED DGORDER 百万美元 ÷1000 = 十亿美元（固定口径换算，非按量级猜单位）",
+        "converted": len(converted), "samples": converted[:5],
+        "value_range_after": [lo, hi],
+        "range_assert": "(50, 800) 十亿美元",
+        "status": "pass" if in_range else "suspect",
+    }
+    if not in_range:
+        print(f"  ⚠⚠ new_orders 换算后值域 {lo}~{hi} 越出 (50, 800) 十亿美元 → 标 unit_suspect，需人工核源（不改数）")
+        new_orders["data_quality"] = dict(new_orders.get("data_quality") or {}, status="unit_suspect")
+    return layers, True
 
 
-def _fix_credit_spread_units(layers):
-    """修复 Rate Regime credit_spread_ig 单位混入。
-    
-    根因：us.history 混入 0.1bp 单位值（3500-3645）与 % 值（0.9-2.5）。
-    修复：大值 ÷ 1000 转为 %。
+def _check_credit_spread_units(layers):
+    """校验 Rate Regime credit_spread_ig 值域（**不再自动改数**）。
+
+    [D-051 2026-12-03] 原实现是「同时存在 <100 与 ≥100 → 大值 ÷1000 当 0.1bp 归一」，
+    这是按量级猜单位（G21 静默兜底变体）：2025-12-02~2026-09-02 共 198 点存的是 ~3587
+    的错值（既不是 IG 的 0.81 也不是 HY 的 2.83），被 ÷1000 洗成 3.587% 看起来"合理"，
+    于是 layer_3 信用环境 8 个月看 358bp（危机水平）而真值 81bp（宽松），全程不报警。
+    现在只做值域断言：IG OAS 合理区间 (0, 20]%；越界 → 显式 WARN + unit_check=suspect，
+    数据一律不动，交人工核源。
     """
     crr = layers.get("constraint_rate_regime", {})
     mb = crr.get("market_based", {})
-    indicators = mb.get("indicators", {})
-    csi = indicators.get("credit_spread_ig", {})
+    csi = (mb.get("indicators", {}) or {}).get("credit_spread_ig", {})
     if not csi:
+        return layers, True
+    bad = []
+    for label, hlist in (("history", csi.get("history") or []),
+                         ("us.history", (csi.get("us") or {}).get("history") or [])):
+        for it in hlist:
+            if not isinstance(it, dict):
+                continue
+            v = it.get("value")
+            if isinstance(v, (int, float)) and not (0 < v <= 20):
+                bad.append((label, it.get("date"), v))
+    if bad:
+        csi["unit_check"] = {"rule": "0<x<=20 (%)", "status": "suspect",
+                             "outliers": len(bad), "sample": bad[:5]}
+        print(f"⚠⚠ credit_spread_ig 值域越界 {len(bad)} 点（应 0<x<=20%），样例 {bad[:3]}"
+              f" → unit_check=suspect，**不自动改数**，需人工核源")
         return layers, False
-    
-    us_hist = csi.get("us", {}).get("history", [])
-    top_hist = csi.get("history", [])
-    
-    if not us_hist and not top_hist:
-        return layers, False
-    
-    fixed = False
-    
-    # Fix US history
-    if us_hist:
-        has_small = any(item.get("value", 0) < 100 for item in us_hist)
-        has_large = any(item.get("value", 0) >= 100 for item in us_hist)
-        
-        if has_small and has_large:
-            for item in us_hist:
-                if item.get("value", 0) >= 100:
-                    item["value"] = round(item["value"] / 1000, 3)
-            fixed = True
-    
-    # Fix top-level history
-    if top_hist:
-        has_small = any(item.get("value", 0) < 100 for item in top_hist)
-        has_large = any(item.get("value", 0) >= 100 for item in top_hist)
-        
-        if has_small and has_large:
-            for item in top_hist:
-                if item.get("value", 0) >= 100:
-                    item["value"] = round(item["value"] / 1000, 3)
-            fixed = True
-    
-    return layers, fixed
-
+    csi["unit_check"] = {"rule": "0<x<=20 (%)", "status": "pass"}
+    return layers, True
 
 
 # ------------------------------------------------------------------
@@ -1252,7 +1261,10 @@ def _fix_high_rate_tracker_history(v4_data):
         "30Y盈亏平衡通胀": ("forward_looking", "breakeven_inflation"),
         "ACM期限溢价": ("forward_looking", "term_premium"),
         "5Y-5Y远期实际利率": ("forward_looking", "real_rate_forward"),
-        "高收益债利差": ("market_based", "credit_spread_ig"),
+        # [D-051 2026-12-03] 原映射是 credit_spread_ig（IG OAS）→ 卡片名却是「高收益债利差」，
+        # 且 current_value 2.6% 本身是 HY 量级、阈值 >4% 也是 HY 口径 → 值是 HY、趋势线是 IG，
+        # 两套口径拼在一张卡上（误导决策）。改为真 HY 源 FRED BAMLH0A0HYM2（fred_raw 已每日抓取）。
+        "高收益债利差": ("__hy_oas__", None),
     }
 
     fixed = False
@@ -1266,6 +1278,24 @@ def _fix_high_rate_tracker_history(v4_data):
         if ind.get("history"):
             continue
         group_key, ind_key = mapping[name]
+        if group_key == "__hy_oas__":
+            # 真 HY OAS：fred_raw.series.bamlh0a0hym2（FRED BAMLH0A0HYM2，日频 %）
+            history = []
+            try:
+                _fr = json.load(open(FRED_RAW_JSON, encoding="utf-8"))
+                history = [dict(x) for x in (_fr.get("series", {}).get("bamlh0a0hym2") or [])
+                           if isinstance(x, dict) and x.get("date") and x.get("value") is not None]
+            except Exception as _e:
+                print(f"  ⚠ {name}: 读 HY OAS 失败（{_e}）→ 保持空，不伪造")
+            if history:
+                ind["history"] = history
+                ind["current_value"] = history[-1]["value"]
+                ind["as_of"] = history[-1]["date"]
+                ind["source"] = "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）"
+                fixed = True
+                print(f"  [fix] {name}: 用真 HY OAS {len(history)} 条 <- fred_raw.series.bamlh0a0hym2 "
+                      f"（尾 {history[-1]['date']}={history[-1]['value']}，原为 IG 序列误填）")
+            continue
         source = (
             crr.get(group_key, {})
             .get("indicators", {})
@@ -1901,9 +1931,9 @@ def build():
     out["cycle_layers"], no_fixed = _fix_new_orders_units(out["cycle_layers"])
     if no_fixed:
         print("⚠ new_orders 修复: 百万美元→十亿美元")
-    out["cycle_layers"], cs_fixed = _fix_credit_spread_units(out["cycle_layers"])
-    if cs_fixed:
-        print("⚠ credit_spread_ig 修复: 0.1bp→%")
+    out["cycle_layers"], cs_ok = _check_credit_spread_units(out["cycle_layers"])
+    if not cs_ok:
+        print("⚠ credit_spread_ig 值域异常：已标 unit_check=suspect（不改数，见 D-051）")
     out["cycle_layers"], cpi_fixed = _fix_core_cpi_index(out["cycle_layers"])
     if cpi_fixed:
         print("⚠ core_cpi 修复: CPI指数→YoY增速")

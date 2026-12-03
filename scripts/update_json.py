@@ -63,30 +63,40 @@ def update_v3_json(fred_raw):
         (('cycle_layers', 'layer_6_merrill', 'us', 'indicators', 'unemployment_rate'), 'unrate'),
     }
     
-    # [V22-3 2026-11-07] market_based 三序列修复前置：
-    # ①credit_spread_ig 历史单位混入（≥100 判 0.1bp，÷1000 → %，与 build_cycle_position_v4 同口径）
+    # [V22-3 2026-11-07 / D-051 2026-12-03 改] market_based 三序列修复前置：
+    # ①credit_spread_ig 值域校验（原「≥100 判 0.1bp ÷1000」已删——那是按量级猜单位，
+    #   把 2025-12~2026-09 的 198 点错值洗成 3.587%，属 G21 静默兜底，见 D-051）
     # ②credit_spread_ig/realized_volatility 无顶层 history（数据只在 us.history）→ 迁移建顶层，
     #   否则 mappings 的 'history' in obj 判空静默跳过（breakeven 同款静默断更的教训）
     _mb = v3.get('cycle_layers', {}).get('layer_3_rate_regime', {}).get('market_based', {}).get('indicators', {})
     _csi = _mb.get('credit_spread_ig')
     if _csi is not None:
-        # 幂等单位归一：≥100 判 0.1bp 单位 ÷1000 → %（顶层/us 两侧都清，已归一的 <100 不再动）
-        _fixed = 0
-        for _hk in ('history',):
-            for _h in (_csi.get(_hk) or []):
-                if isinstance(_h, dict) and _h.get('value', 0) >= 100:
-                    _h['value'] = round(_h['value'] / 1000, 4); _fixed += 1
-        # us.history 是 FRED 原始存档：仅当顶层 history 缺失时作迁移源（下方 83-85 行），
-        # 顶层有活序列后它不再更新 → 不是监测对象（manifest 已删误登记）
-        for _h in ((_csi.get('us') or {}).get('history') or []):
-            if isinstance(_h, dict) and _h.get('value', 0) >= 100:
-                _h['value'] = round(_h['value'] / 1000, 4); _fixed += 1
+        # [D-051 2026-12-03] 删除「≥100 判 0.1bp → ÷1000」的按量级猜单位逻辑（G21 静默兜底变体）：
+        # 它把 2025-12-02~2026-09-02 共 198 点错值（~3587，非 IG OAS 值域）洗成 3.587%，
+        # 让 layer_3 信用环境看 358bp（危机）而真值 81bp（宽松）持续 8 个月且不报警。
+        # 现在只做**值域校验 + 显式 WARN**，绝不改数：IG OAS 合理区间 (0, 20]%。
+        _cs_bad = []
+        for _hk, _hlist in (('history', _csi.get('history') or []),
+                            ('us.history', ((_csi.get('us') or {}).get('history') or []))):
+            for _h in _hlist:
+                if not isinstance(_h, dict):
+                    continue
+                _v = _h.get('value')
+                if isinstance(_v, (int, float)) and not (0 < _v <= 20):
+                    _cs_bad.append((_hk, _h.get('date'), _v))
+        if _cs_bad:
+            _csi['unit_check'] = {'rule': '0<x<=20 (%)', 'status': 'suspect',
+                                  'outliers': len(_cs_bad), 'sample': _cs_bad[:5],
+                                  'checked_at': datetime.now().strftime('%Y-%m-%d')}
+            print(f"  ⚠⚠ credit_spread_ig 值域越界 {len(_cs_bad)} 点（IG OAS 应 0<x<=20%），"
+                  f"样例 {_cs_bad[:3]} → 已标 unit_check=suspect，**不自动改数**，需人工核源")
+        else:
+            _csi['unit_check'] = {'rule': '0<x<=20 (%)', 'status': 'pass',
+                                  'checked_at': datetime.now().strftime('%Y-%m-%d')}
         # 顶层 history 缺失时从 us.history 迁移（防 mappings 'history' in obj 判空静默跳过）
         if not _csi.get('history') and (_csi.get('us') or {}).get('history'):
             _csi['history'] = list(_csi['us']['history'])
-            print(f"  🔧 credit_spread_ig 顶层history建立: {len(_csi['history'])}点")
-        if _fixed:
-            print(f"  🔧 credit_spread_ig 单位归一: {_fixed}点 0.1bp→%")
+            print(f"  🔧 credit_spread_ig 顶层history建立: {len(_csi['history'])}点（来源 us.history）")
         _csi['unit'] = '%'
         _csi['source'] = 'FRED BAMLC0A0CM'
     _rv = _mb.get('realized_volatility')

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T17:27:35+08:00",
+  "generated_at": "2026-12-03T18:21:05+08:00",
   "scanned_files": [
     "macro-econ-dashboard/scripts/build_five_layer.py",
     "macro-econ-dashboard/scripts/fetch_china.py",
@@ -213,7 +213,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "category": "prod",
       "reads": 11,
-      "writes": 1,
+      "writes": 4,
       "data_files": [
         "data/cycle_position_v3.json",
         "data/cycle_position_v4.json",
@@ -690,7 +690,7 @@
     {
       "file": "scripts/update_json.py",
       "category": "prod",
-      "reads": 30,
+      "reads": 29,
       "writes": 16,
       "data_files": [
         "data/asset_prices.json",
@@ -1053,8 +1053,8 @@
       ]
     }
   ],
-  "n_refs": 548,
-  "n_writes": 51,
+  "n_refs": 547,
+  "n_writes": 54,
   "refs": [
     {
       "file": "macro-econ-dashboard/scripts/build_five_layer.py",
@@ -1692,7 +1692,7 @@
       "file": "scripts/update_json.py",
       "source": "data/asset_prices.json",
       "path": "<root>",
-      "line": 116,
+      "line": 128,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -1764,7 +1764,7 @@
       "file": "scripts/update_json.py",
       "source": "data/asset_prices_monthly.json",
       "path": "<root>",
-      "line": 145,
+      "line": 157,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -1988,7 +1988,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cn_macro.json",
       "path": "<root>",
-      "line": 148,
+      "line": 160,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -2188,7 +2188,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "_meta",
-      "line": 171,
+      "line": 186,
       "kind": "read",
       "category": "prod"
     },
@@ -2196,7 +2196,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "_meta.next_assessment_date",
-      "line": 179,
+      "line": 194,
       "kind": "read",
       "category": "prod"
     },
@@ -2268,7 +2268,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_consensus",
-      "line": 1848,
+      "line": 1856,
       "kind": "read",
       "category": "prod"
     },
@@ -2276,7 +2276,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_consensus.dimension_scores",
-      "line": 1853,
+      "line": 1861,
       "kind": "read",
       "category": "prod"
     },
@@ -2284,7 +2284,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_consensus.overall_score",
-      "line": 1863,
+      "line": 1871,
       "kind": "read",
       "category": "prod"
     },
@@ -2300,7 +2300,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers",
-      "line": 70,
+      "line": 71,
       "kind": "read",
       "category": "prod"
     },
@@ -2484,86 +2484,6 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime",
-      "line": 70,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based",
-      "line": 70,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators",
-      "line": 70,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate",
-      "line": 151,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn",
-      "line": 152,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
-      "line": 152,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.current",
-      "line": 166,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[]",
-      "line": 163,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].date",
-      "line": 166,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].value",
-      "line": 163,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig",
       "line": 71,
       "kind": "read",
       "category": "prod"
@@ -2571,8 +2491,88 @@
     {
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based",
+      "line": 71,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators",
+      "line": 71,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate",
+      "line": 163,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn",
+      "line": 167,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.cn.history",
+      "line": 167,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.current",
+      "line": 181,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[]",
+      "line": 178,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].date",
+      "line": 181,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.history[].value",
+      "line": 178,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig",
+      "line": 72,
+      "kind": "read",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.history",
-      "line": 83,
+      "line": 79,
       "kind": "read",
       "category": "prod"
     },
@@ -2580,7 +2580,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us",
-      "line": 79,
+      "line": 80,
       "kind": "read",
       "category": "prod"
     },
@@ -2588,14 +2588,6 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
-      "line": 79,
-      "kind": "read",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history[].value",
       "line": 80,
       "kind": "read",
       "category": "prod"
@@ -2604,7 +2596,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility",
-      "line": 90,
+      "line": 102,
       "kind": "read",
       "category": "prod"
     },
@@ -2612,7 +2604,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.current",
-      "line": 138,
+      "line": 150,
       "kind": "read",
       "category": "prod"
     },
@@ -2620,7 +2612,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history",
-      "line": 91,
+      "line": 103,
       "kind": "read",
       "category": "prod"
     },
@@ -2628,7 +2620,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history[]",
-      "line": 135,
+      "line": 147,
       "kind": "read",
       "category": "prod"
     },
@@ -2636,7 +2628,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history[].date",
-      "line": 138,
+      "line": 150,
       "kind": "read",
       "category": "prod"
     },
@@ -2644,7 +2636,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history[].value",
-      "line": 135,
+      "line": 147,
       "kind": "read",
       "category": "prod"
     },
@@ -2652,7 +2644,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us",
-      "line": 92,
+      "line": 104,
       "kind": "read",
       "category": "prod"
     },
@@ -2660,7 +2652,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.us.history",
-      "line": 92,
+      "line": 104,
       "kind": "read",
       "category": "prod"
     },
@@ -2980,7 +2972,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/derived.json",
       "path": "<root>",
-      "line": 241,
+      "line": 243,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -2996,7 +2988,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/fallback.json",
       "path": "<root>",
-      "line": 240,
+      "line": 242,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -3132,7 +3124,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/fred_raw.json",
       "path": "<root>",
-      "line": 768,
+      "line": 755,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3532,7 +3524,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/ism_pmi.json",
       "path": "<root>",
-      "line": 917,
+      "line": 904,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3580,7 +3572,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/manifest_backfill_class.json",
       "path": "<root>",
-      "line": 116,
+      "line": 118,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -3588,7 +3580,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/manifest_backfill_list.json",
       "path": "<root>",
-      "line": 498,
+      "line": 500,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -3652,7 +3644,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/nbs_high_tech_raw.json",
       "path": "<root>",
-      "line": 769,
+      "line": 756,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3668,7 +3660,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "data/nbs_inventory_raw.json",
       "path": "<root>",
-      "line": 770,
+      "line": 757,
       "kind": "file_touch",
       "category": "prod"
     },
@@ -3700,7 +3692,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/none.json",
       "path": "<root>",
-      "line": 243,
+      "line": 245,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -3748,7 +3740,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/policy_dead_ids.json",
       "path": "<root>",
-      "line": 215,
+      "line": 217,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -3828,7 +3820,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/series.json",
       "path": "<root>",
-      "line": 238,
+      "line": 240,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -4484,7 +4476,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "source": "data/timing_scores.json",
       "path": "<root>",
-      "line": 193,
+      "line": 195,
       "kind": "file_touch",
       "category": "tool"
     },
@@ -5332,7 +5324,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "macro-econ-dashboard/data/indicators.json",
       "path": "history",
-      "line": 1266,
+      "line": 1256,
       "kind": "read",
       "category": "prod"
     },
@@ -5340,7 +5332,7 @@
       "file": "scripts/build_cycle_position_v4.py",
       "source": "macro-econ-dashboard/data/indicators.json",
       "path": "name",
-      "line": 1262,
+      "line": 1252,
       "kind": "read",
       "category": "prod"
     },
@@ -5470,7 +5462,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "_meta.assessment_overdue",
-      "line": 179,
+      "line": 194,
       "kind": "write",
       "category": "prod"
     },
@@ -5478,7 +5470,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "_meta.data_cutoff_date",
-      "line": 177,
+      "line": 192,
       "kind": "write",
       "category": "prod"
     },
@@ -5486,7 +5478,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "_meta.data_freshness_score",
-      "line": 176,
+      "line": 191,
       "kind": "write",
       "category": "prod"
     },
@@ -5494,7 +5486,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "_meta.freshness_detail",
-      "line": 178,
+      "line": 193,
       "kind": "write",
       "category": "prod"
     },
@@ -5510,7 +5502,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "_meta.update_time",
-      "line": 171,
+      "line": 186,
       "kind": "write",
       "category": "prod"
     },
@@ -5622,7 +5614,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.current",
-      "line": 163,
+      "line": 178,
       "kind": "write",
       "category": "prod"
     },
@@ -5630,7 +5622,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.last_updated",
-      "line": 164,
+      "line": 179,
       "kind": "write",
       "category": "prod"
     },
@@ -5638,7 +5630,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.cn_real_rate.source",
-      "line": 165,
+      "line": 180,
       "kind": "write",
       "category": "prod"
     },
@@ -5646,7 +5638,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.history",
-      "line": 84,
+      "line": 98,
       "kind": "write",
       "category": "prod"
     },
@@ -5654,7 +5646,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.source",
-      "line": 89,
+      "line": 101,
       "kind": "write",
       "category": "prod"
     },
@@ -5662,6 +5654,14 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.unit",
+      "line": 100,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/update_json.py",
+      "source": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.unit_check",
       "line": 88,
       "kind": "write",
       "category": "prod"
@@ -5669,16 +5669,8 @@
     {
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
-      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history[].value",
-      "line": 81,
-      "kind": "write",
-      "category": "prod"
-    },
-    {
-      "file": "scripts/update_json.py",
-      "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.current",
-      "line": 135,
+      "line": 147,
       "kind": "write",
       "category": "prod"
     },
@@ -5686,7 +5678,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history",
-      "line": 94,
+      "line": 106,
       "kind": "write",
       "category": "prod"
     },
@@ -5694,7 +5686,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.last_updated",
-      "line": 136,
+      "line": 148,
       "kind": "write",
       "category": "prod"
     },
@@ -5702,7 +5694,7 @@
       "file": "scripts/update_json.py",
       "source": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.source",
-      "line": 137,
+      "line": 149,
       "kind": "write",
       "category": "prod"
     },
@@ -5845,8 +5837,32 @@
     {
       "file": "scripts/build_cycle_position_v4.py",
       "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "as_of",
+      "line": 1271,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "current_value",
+      "line": 1270,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
       "path": "history",
-      "line": 1276,
+      "line": 1269,
+      "kind": "write",
+      "category": "prod"
+    },
+    {
+      "file": "scripts/build_cycle_position_v4.py",
+      "source": "macro-econ-dashboard/data/indicators.json",
+      "path": "source",
+      "line": 1272,
       "kind": "write",
       "category": "prod"
     }
@@ -6102,7 +6118,7 @@
       ]
     },
     "data/cycle_position_v3.json": {
-      "read": 77,
+      "read": 76,
       "write": 42,
       "paths": [
         "<root>",
@@ -6159,9 +6175,9 @@
         "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.history",
         "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.source",
         "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.unit",
+        "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.unit_check",
         "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us",
         "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history",
-        "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.us.history[].value",
         "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility",
         "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.current",
         "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history",
@@ -6752,11 +6768,12 @@
     },
     "macro-econ-dashboard/data/indicators.json": {
       "read": 66,
-      "write": 1,
+      "write": 4,
       "paths": [
         "<root>",
         "_meta",
         "_meta.update_time",
+        "as_of",
         "china",
         "china.economic_cycle",
         "china.economic_cycle.credit",
@@ -6792,8 +6809,10 @@
         "cross.cn_us_10y_spread",
         "cross.cn_us_10y_spread.unit",
         "cross.cn_us_10y_spread.value",
+        "current_value",
         "history",
         "name",
+        "source",
         "update_time",
         "us",
         "us.economic_cycle",
