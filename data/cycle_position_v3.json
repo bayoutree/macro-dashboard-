@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "update_time": "2026-12-03T22:44:05+08:00",
+    "update_time": "2026-12-04T00:26:13+08:00",
     "data_freshness_score": 78,
     "assessment_date": "2026-11-11",
     "version": "3.0",
@@ -48102,11 +48102,15 @@
               {
                 "date": "2026-12-01",
                 "value": 0.95
+              },
+              {
+                "date": "2026-12-02",
+                "value": 0.94
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
             "unit": "%",
-            "current": 0.95,
+            "current": 0.94,
             "repair": {
               "date": "2026-12-03",
               "by": "D-051",
@@ -55412,7 +55416,7 @@
           },
           "as_of": "2025",
           "last_updated": "2025-12-31",
-          "last_updated_raw": "2025-01-01",
+          "last_updated_raw": "2019",
           "last_updated_from": "history_tail"
         },
         {
@@ -55535,8 +55539,8 @@
             "match": "verified",
             "note": "[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；已按 ECICOMP 真源重建为 ECI 同比 5 年均值。"
           },
-          "last_updated": "2026-07-01",
-          "last_updated_raw": "2026-07-01",
+          "last_updated": "2024",
+          "last_updated_raw": "2024",
           "last_updated_from": "history_tail",
           "decimals": 2
         },
@@ -55630,7 +55634,7 @@
         {
           "name": "高收益债利差",
           "layer": "market_based",
-          "current_value": 3.51,
+          "current_value": 3.48,
           "unit": "%",
           "threshold": "> 4%",
           "threshold_type": "greater_than",
@@ -55639,7 +55643,7 @@
           "status_label": "安全",
           "is_breached": false,
           "frequency": "daily",
-          "as_of": "2026-12-01",
+          "as_of": "2026-12-02",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
           "caliber_note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）",
@@ -55652,8 +55656,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-01",
-          "last_updated_raw": "2026-12-01",
+          "last_updated": "2026-12-02",
+          "last_updated_raw": "2026-12-02",
           "last_updated_from": "history_tail",
           "decimals": 2
         },

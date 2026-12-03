@@ -2517,7 +2517,7 @@
         },
         "break_net_rate": {
           "name": "破净率",
-          "value": 11.31,
+          "value": 11.14,
           "unit": "%",
           "score": 25,
           "sub_weight": 25,
@@ -23744,16 +23744,20 @@
             {
               "date": "2026-12-02",
               "value": 11.31
+            },
+            {
+              "date": "2026-12-03",
+              "value": 11.14
             }
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
             "synced_at": "2026-12-03"
           },
-          "last_updated": "2026-12-02",
+          "last_updated": "2026-12-03",
           "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
           "data_source": "sina",
-          "collect_time": "2026-12-03T14:46:05"
+          "collect_time": "2026-12-03T16:28:16"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -127780,12 +127784,12 @@
             "inherited_at": "2026-10-17"
           },
           "data_source": "sina",
-          "collect_time": "2026-12-03T14:46:05"
+          "collect_time": "2026-12-03T16:28:16"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
-          "value": "HHI=1176@2026-12-02（派生）",
-          "score": 57,
+          "value": "HHI=1061.0 (前三:电子/计算机/机械设备)",
+          "score": 55,
           "sub_weight": 35,
           "bottom_threshold": "前三行业<25%",
           "top_threshold": "前三行业>40%",
@@ -128780,20 +128784,35 @@
               "value": 933.4
             },
             {
-              "date": "2026-12-02",
-              "value": 1176.3
+              "date": "2026-12-03",
+              "value": 1061.0
             }
           ],
           "_history_meta": {
             "source": "sw_l1_industry_turnover (申万一级行业成交额HHI)",
             "restored_at": "2026-10-14",
             "original_count": 247
-          }
+          },
+          "hhi": 1061.0,
+          "top3_names": [
+            "电子",
+            "计算机",
+            "机械设备"
+          ],
+          "top3_pcts": [
+            25.8,
+            10.74,
+            8.27
+          ],
+          "data_source": "sw_level1",
+          "source_used": "akshare:sw_level1",
+          "source_stamped_at": "2026-12-03 16:28:16",
+          "collect_time": "2026-12-03T16:28:16"
         },
         "concentration_trend": {
           "name": "交易集中度趋势",
-          "value": "集中(+26.0%@2026-12-02)",
-          "score": 60,
+          "value": "-9.8%｜温和分散",
+          "score": 40,
           "sub_weight": 25,
           "bottom_signal": "从集中到分散",
           "top_signal": "加速集中",
@@ -129712,8 +129731,8 @@
               "value": -358.9
             },
             {
-              "date": "2026-12-02",
-              "value": 26.0
+              "date": "2026-12-03",
+              "value": -9.8
             }
           ],
           "_history_meta": {
@@ -129722,7 +129741,8 @@
             "original_count": 228
           },
           "data_source": "derived_from_hhi",
-          "collect_time": "2026-12-03T14:46:05"
+          "collect_time": "2026-12-03T16:28:16",
+          "note": "history 自 2026-12-02 起为 HHI 环比变化率(%)（申万一级口径，基准=上一有效交易日）；此前为 legulegu 原始趋势值（点位量纲），跨 2026-10-18 断点不做斜率/动量计算"
         },
         "csi1000_hs300_ratio": {
           "name": "中证1000/沪深300比值",
@@ -132625,7 +132645,7 @@
             "restored_at": "2026-09-26"
           },
           "data_source": "index_daily_direct",
-          "collect_time": "2026-12-03T14:46:05"
+          "collect_time": "2026-12-03T16:28:16"
         }
       },
       "coverage": "4/4",

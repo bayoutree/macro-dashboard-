@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "update_time": "2026-12-03T22:44:05+08:00",
-    "data_freshness_score": 77,
+    "update_time": "2026-12-04T00:26:13+08:00",
+    "data_freshness_score": 78,
     "assessment_date": "2026-11-11",
     "version": "3.0",
     "next_assessment_date": "2026-12-11",
@@ -35,23 +35,23 @@
     "data_cutoff_date": "2026-11-11",
     "freshness_detail": {
       "method": "min(layer.score); layer.score = max(0, 100 - days_since(last_updated)); 自然日线性衰减（P0-1 修复 2026-11-01，scripts/freshness_score.py 单一真值）",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-03",
       "layers": {
         "constraint_debt_cycle": {
           "last_updated": "2026-11-11",
-          "score": 77
+          "score": 78
         },
         "narrative_kondratieff": {
           "last_updated": "2026-11-11",
-          "score": 77
+          "score": 78
         },
         "narrative_perez": {
           "last_updated": "2026-11-11",
-          "score": 77
+          "score": 78
         },
         "constraint_rate_regime": {
           "last_updated": "2026-11-11",
-          "score": 77
+          "score": 78
         }
       },
       "excluded_no_date": [
@@ -62,7 +62,7 @@
     },
     "assessment_overdue": false,
     "v4_builder": "scripts/build_cycle_position_v4.py",
-    "v4_built_at": "2026-12-04T00:11:16+08:00"
+    "v4_built_at": "2026-12-03T16:26:13+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -2888,11 +2888,11 @@
         {
           "indicator": "高收益债利差走阔",
           "metric": "HY spread",
-          "current_value": 3.51,
+          "current_value": 3.48,
           "threshold": 4.0,
           "status": "green",
           "description": "利差<4%正常；>4%预警；>6%确认TP",
-          "last_updated": "2026-12-01"
+          "last_updated": "2026-12-02"
         },
         {
           "indicator": "10Y-2Y利差倒挂",
@@ -78654,7 +78654,7 @@
             "name": "投资级信用利差",
             "source": "FRED BAMLC0A0CM",
             "us": {
-              "current": 0.95,
+              "current": 0.94,
               "unit": "%",
               "history": [
                 {
@@ -81888,16 +81888,20 @@
                 {
                   "date": "2026-12-01",
                   "value": 0.95
+                },
+                {
+                  "date": "2026-12-02",
+                  "value": 0.94
                 }
               ],
               "frequency": "daily",
               "source": "FRED BAMLC0A0CM（ICE BofA 美国投资级企业债期权调整利差，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-12-01",
+              "last_updated": "2026-12-02",
               "last_updated_inherited_from": "credit_spread_ig"
             },
             "description": "ICE BofA 美国投资级企业债 OAS（FRED BAMLC0A0CM），<1% 表示信用环境宽松；2026-09-03 前为错值已按 FRED 重写（见 D-051）",
-            "last_updated": "2026-12-01",
+            "last_updated": "2026-12-02",
             "frequency": "daily",
             "history": [
               {
@@ -85131,11 +85135,15 @@
               {
                 "date": "2026-12-01",
                 "value": 0.95
+              },
+              {
+                "date": "2026-12-02",
+                "value": 0.94
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
             "unit": "%",
-            "current": 0.95,
+            "current": 0.94,
             "repair": {
               "date": "2026-12-03",
               "by": "D-051",
@@ -89359,7 +89367,7 @@
           "new_orders": {
             "name": "耐用品新订单",
             "source": "Census Bureau",
-            "current": 346.717,
+            "current": 346.848,
             "unit": "十亿美元",
             "description": "领先于生产的先行指标，订单回升→补库存启动",
             "last_updated": "2026-10-01",
@@ -89531,11 +89539,11 @@
               },
               {
                 "date": "2026-09-01",
-                "value": 345.942
+                "value": 346.022
               },
               {
                 "date": "2026-10-01",
-                "value": 346.717
+                "value": 346.848
               }
             ],
             "source_url": "https://www.census.gov/economic-indicators/",
@@ -92663,7 +92671,7 @@
       "implication_for_a_stock": "9个维度中4个中美反向、2个错位、3个共振。对中国而言，反向维度中多数指向中国方向更优，叠加共振维度均为积极信号，A股相对美股具有周期位置优势。核心风险在于大债务周期和利率范式层面的全球性约束。"
     },
     "high_rate_tracker": {
-      "last_updated": "2026-12-01",
+      "last_updated": "2026-12-02",
       "indicators": [
         {
           "name": "全球储蓄-投资缺口",
@@ -94335,7 +94343,7 @@
           },
           "as_of": "2025",
           "last_updated": "2025-12-31",
-          "last_updated_raw": "2025-01-01",
+          "last_updated_raw": "2019",
           "last_updated_from": "history_tail"
         },
         {
@@ -94458,8 +94466,8 @@
             "match": "verified",
             "note": "[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；已按 ECICOMP 真源重建为 ECI 同比 5 年均值。"
           },
-          "last_updated": "2026-07-01",
-          "last_updated_raw": "2026-07-01",
+          "last_updated": "2024",
+          "last_updated_raw": "2024",
           "last_updated_from": "history_tail",
           "decimals": 2
         },
@@ -119825,7 +119833,7 @@
         {
           "name": "高收益债利差",
           "layer": "market_based",
-          "current_value": 3.51,
+          "current_value": 3.48,
           "unit": "%",
           "threshold": "> 4%",
           "threshold_type": "greater_than",
@@ -119834,7 +119842,7 @@
           "status_label": "安全",
           "is_breached": false,
           "frequency": "daily",
-          "as_of": "2026-12-01",
+          "as_of": "2026-12-02",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
           "caliber_note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）",
@@ -119847,8 +119855,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-01",
-          "last_updated_raw": "2026-12-01",
+          "last_updated": "2026-12-02",
+          "last_updated_raw": "2026-12-02",
           "last_updated_from": "history_tail",
           "decimals": 2,
           "history": [
@@ -122991,6 +122999,10 @@
             {
               "date": "2026-12-01",
               "value": 3.51
+            },
+            {
+              "date": "2026-12-02",
+              "value": 3.48
             }
           ]
         },
@@ -128564,7 +128576,7 @@
   },
   "asset_ranking": {
     "version": "3.1",
-    "last_updated": "2026-12-04",
+    "last_updated": "2026-12-03",
     "description": "8资产相对强弱排序（生成器按 US/CN 分区域现态重算）",
     "calculation_method": "transmission_table(US P1=2,P2=1 / CN P1=2,P2=1) + constraint_degradation(C1+C2)",
     "base_scenario": "US:扩张早期+被动补库（当前美国）(P1=2,P2=1); CN:扩张早期+被动补库(P1=2,P2=1)",
