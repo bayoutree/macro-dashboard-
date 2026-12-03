@@ -102176,8 +102176,8 @@
         },
         "fear_greed_index": {
           "name": "恐贪指数",
-          "value": null,
-          "score": null,
+          "value": 83.73,
+          "score": 83.73,
           "sub_weight": 0,
           "bottom_threshold": "<20",
           "top_threshold": ">85且QVIX<14",

@@ -50,7 +50,7 @@
     "cpi_yoy": {
       "value": 3.7173,
       "date": "2026-09-01",
-      "ssot_source": "selfcalc:FRED CPIAUCSL，yoy=(CPI_t/CPI_(t-12)-1)*100，日历月对齐（fetch_us_macro/fetch_us 同源同算法）；2026-10 因上游 2025-10 缺值（BLS 停发）不可算，末点=2026-09"
+      "ssot_source": "macro-econ-dashboard/data/indicators.json#us.validation.lagging.cpi"
     },
     "ppi_yoy": {
       "value": 6.5242,
