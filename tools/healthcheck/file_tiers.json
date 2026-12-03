@@ -33,7 +33,8 @@
     "data/boards_overlap.json",
     "data/qvix_selfcalc.json",
     "data/qvix_takeover.json",
-    "data/cross_file_consistency.json"
+    "data/cross_file_consistency.json",
+    "data/fallback_probe.json"
   ],
   "tier_c": [
     "data/composite_backtest.json",

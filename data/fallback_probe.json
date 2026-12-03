@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-03 13:18:43",
+  "rows": [
+    {
+      "id": "pe_percentile",
+      "label": "沪深300 PE分位",
+      "checked_at": "2026-12-03 13:18:42",
+      "primary_value": 55.6,
+      "backup_value": 15.34,
+      "backup_source": "csindex:index_value_csindex",
+      "backup_date": "2026-12-02",
+      "backup_rows": 20,
+      "backup_verdict": "value_only",
+      "comparable": false,
+      "incomparable_reason": "主源是分位(%)，备源是 PE 绝对值(倍)，量纲不同不可直接比；备源只能证明「PE 有官方数」，不能替代分位",
+      "note": "中证官方只回 20 个交易日 → 只能给当前 PE，5 年分位不可算（灰灯）",
+      "diff": null
+    },
+    {
+      "id": "legulegu_gxl_spread",
+      "label": "股债利差（上证A股股息率−10Y）",
+      "checked_at": "2026-12-03 13:18:43",
+      "primary_value": 1.2574,
+      "backup_value": 1.5889,
+      "backup_source": "selfcalc:100/PE_TTM(000300)-ust_10y",
+      "inputs": {
+        "pe_ttm": 15.34,
+        "ust_10y": 4.93
+      },
+      "backup_verdict": "usable",
+      "comparable": false,
+      "incomparable_reason": "主源=上证A股股息率−10Y；备源=沪深300盈利收益率−10Y。两者是不同口径的股债性价比，降级时必须打 caliber=300_selfcalc，并在重叠窗口估换算系数后再接续（本项仅证明「有可用数」）",
+      "note": "自算口径固定沪深300；与乐咕口径不同，降级时须打 caliber=300_selfcalc",
+      "diff": null
+    },
+    {
+      "id": "legulegu_break_net",
+      "label": "全A破净率",
+      "checked_at": "2026-12-03 13:18:43",
+      "primary_value": 11.35,
+      "backup_value": null,
+      "backup_verdict": "unavailable",
+      "error": "Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
+      "note": "东财 push2 有 IP 限流（实测 Push2RateLimitError）→ 当前无可自动化备源，灰灯"
+    }
+  ]
+}

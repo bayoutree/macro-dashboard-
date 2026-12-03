@@ -565,7 +565,7 @@
       "watch_max_trading_days": 21,
       "history_path": "history",
       "value_path": null,
-      "note": "股债利差(legulegu股息率-10Y国债)；14/21；无标量快照，value_path=null（仅history检查）",
+      "note": "股债利差=上证A股股息率−中国10Y国债（ak stock_a_gxl_lg + bond_zh_us_rate）。[第14项备源] 自算 = 100/PE_TTM(中证官方000300) − ust_10y，可用但口径不同（盈利收益率 vs 股息率），降级须打 caliber=300_selfcalc 并在重叠窗口估换算系数，不直接接续。",
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active"
@@ -581,7 +581,7 @@
       "watch_max_trading_days": 21,
       "history_path": "history",
       "value_path": null,
-      "note": "破净率(legulegu)；14/21；无标量快照，value_path=null（仅history检查）",
+      "note": "全A破净率=市净率<1家数/全部A股（ak stock_a_below_net_asset_statistics）。[第14项备源] 东财 push2 全A市净率计数受 IP 限流（实测 Push2RateLimitError），不构成稳定备源；当前判定「无可自动化备源」→ 断更时灰灯+台账留痕，不假装有备源。",
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active"
@@ -597,7 +597,7 @@
       "watch_max_trading_days": 5,
       "history_path": "dimensions.valuation.indicators.hs300_pe_percentile.history",
       "value_path": "dimensions.valuation.indicators.hs300_pe_percentile.value",
-      "note": "沪深300PE分位（ak.stock_index_pe_lg，月频全量 expanding 分位）；value=null 无豁免，一律 FAIL——2026-12-03 删除旧「null 属正常」豁免",
+      "note": "沪深300PE分位（ak.stock_index_pe_lg，月频全量 expanding 分位）；value=null 无豁免，一律 FAIL——2026-12-03 删除旧「null 属正常」豁免。[第14项备源] 中证官方 ak.index_value_csindex(000300) 可给 PE 值（仅最近20个交易日）→ 只能补值，**分位不可算**，备源启用时分位灰灯，禁止用短窗口硬算分位。",
       "critical": false,
       "severity_on_gap": "warn",
       "status": "active"
