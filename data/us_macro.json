@@ -18,16 +18,16 @@
       "ssot_source": "macro-econ-dashboard/data/indicators.json#us.economic_cycle.quadrant_indicators.gdp"
     },
     "unemployment": {
-      "value": 4.1,
-      "date": "2026-10"
+      "value": 4.0,
+      "date": "2026-11"
     },
     "industrial_production": {
       "value": 1.6594,
       "date": "2026-10"
     },
     "nonfarm_payrolls_yoy": {
-      "value": 0.5587,
-      "date": "2026-10"
+      "value": 0.4796,
+      "date": "2026-11"
     }
   },
   "cyclical": {
@@ -94,7 +94,7 @@
       "date": "2026-12-02"
     },
     "usdcny": {
-      "value": 6.6638,
+      "value": 6.6636,
       "date": "2026-12-04",
       "source": "sina:fx_susdcny（FRED DEXCHUS 发布滞后，仅补卡值）"
     }
@@ -460,10 +460,6 @@
     ],
     "unemployment": [
       {
-        "date": "2023-10",
-        "value": 3.9
-      },
-      {
         "date": "2023-11",
         "value": 3.7
       },
@@ -602,6 +598,10 @@
       {
         "date": "2026-10",
         "value": 4.1
+      },
+      {
+        "date": "2026-11",
+        "value": 4.0
       }
     ],
     "industrial_production": [
@@ -752,10 +752,6 @@
     ],
     "nonfarm_payrolls_yoy": [
       {
-        "date": "2023-11",
-        "value": 1.5955
-      },
-      {
         "date": "2023-12",
         "value": 1.6295
       },
@@ -889,11 +885,15 @@
       },
       {
         "date": "2026-09",
-        "value": 0.3658
+        "value": 0.3299
       },
       {
         "date": "2026-10",
-        "value": 0.5587
+        "value": 0.5094
+      },
+      {
+        "date": "2026-11",
+        "value": 0.4796
       }
     ],
     "ism_pmi": [

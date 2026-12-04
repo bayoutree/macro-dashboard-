@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 12:30:53",
+  "generated_at": "2026-12-04 14:02:00",
   "rule": "N < ceil(0.6*M) → 灰灯；critical 子项缺失 → 灰灯；否则 N/M 降级出分",
   "dimensions": [
     {

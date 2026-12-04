@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "generated_at": "2026-12-04T13:42:05+0000",
+  "generated_at": "2026-12-04T14:02:02+0000",
   "registry_version": "1.0-20261010",
   "tolerance": {
     "relative": 0.01,
@@ -158,7 +158,7 @@
         "file": "data/timing_scores.json",
         "path": "dimensions.sentiment.indicators.turnover_rate",
         "series": "dimensions.sentiment.indicators.turnover_rate.history",
-        "points": 96,
+        "points": 97,
         "note": "节点内 history 命中"
       },
       "secondaries": []
