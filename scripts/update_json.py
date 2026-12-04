@@ -251,8 +251,13 @@ def update_v3_json(fred_raw):
             _ser = sorted(_closes.items())
             _rej = _rejected_dates().get('realized_volatility') or set()
             _hist = []
-            for i in range(21, len(_ser)):
-                _rets = [_math.log(_ser[j][1] / _ser[j-1][1]) for j in range(i - 20, i)]
+            # [CIO 2026-12-04 / G32] 标签必须落在窗口最后一天。原写法 range(21,...) +
+            # range(i-20, i) 让「2026-12-03 的波动率」实际只用到 12-02 收盘，整条序列的
+            # 标签比数据超前一个交易日。后果不是数值错，是**归因错位**：
+            # 2020-06-12 那个 10.09pp 跳变真正由 06-11 的 -5.89% 引起，按旧标签回查
+            # 06-12 当天（+1.31%）会判成「无支撑」——二阶量判据整个失效。
+            for i in range(20, len(_ser)):
+                _rets = [_math.log(_ser[j][1] / _ser[j-1][1]) for j in range(i - 19, i + 1)]
                 _mu = sum(_rets) / 20
                 _var = sum((r - _mu) ** 2 for r in _rets) / 19
                 _dt = _ser[i][0]

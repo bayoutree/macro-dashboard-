@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "updated": "2026-12-03",
-  "note": "数据文件分级登记。Tier A = 呈现指标，必须在 data/freshness_manifest.json 登记并受门禁；Tier B = 中间产物/派生（有下游消费者，可无 as_of，只查文件存在与可解析）；Tier C = 回测/日志/历史归档（不巡检）。未登记文件由 monthly_audit 报 UNREGISTERED（strict 下 FAIL）。 [12-01] 新增 data/collector_health.json（采集器自检台账，Tier B）。 [12-03] 新增 phantom_sweep / selftest_all / alert_weekly 三份门禁自检台账（Tier B）。 [12-03] 新增 data/offline_ledger.json（下线子项到期台账，Tier B；与 G19 到期锁配套）。 [D-051] 新增 history_jump_exempt.json（定性台账）/ history_jump_baseline.json（首见日台账）Tier B；history_jump_report.json（每次扫描产物）Tier ignore。",
+  "note": "数据文件分级登记。Tier A = 呈现指标，必须在 data/freshness_manifest.json 登记并受门禁；Tier B = 中间产物/派生（有下游消费者，可无 as_of，只查文件存在与可解析）；Tier C = 回测/日志/历史归档（不巡检）。未登记文件由 monthly_audit 报 UNREGISTERED（strict 下 FAIL）。 [12-01] 新增 data/collector_health.json（采集器自检台账，Tier B）。 [12-03] 新增 phantom_sweep / selftest_all / alert_weekly 三份门禁自检台账（Tier B）。 [12-03] 新增 data/offline_ledger.json（下线子项到期台账，Tier B；与 G19 到期锁配套）。 [D-051] 新增 history_jump_exempt.json（定性台账）/ history_jump_baseline.json（首见日台账）Tier B；history_jump_report.json（每次扫描产物）Tier ignore。 [G31/G32 2026-12-04] 新增 second_order_checks.json（二阶量判据台账）/ derived_series_registry.json（派生序列重算台账）Tier B；derived_recompute_report.json（每次比对产物）Tier ignore。",
   "tier_b": [
     "data/alert_weekly.json",
     "data/asset_prices_monthly.json",
@@ -47,7 +47,9 @@
     "data/timing_history.json",
     "data/writer_audit.json",
     "data/history_jump_exempt.json",
-    "data/history_jump_baseline.json"
+    "data/history_jump_baseline.json",
+    "data/second_order_checks.json",
+    "data/derived_series_registry.json"
   ],
   "tier_c": [
     "data/composite_backtest.json",
@@ -61,6 +63,7 @@
   ],
   "ignore": [
     "data/freshness_manifest.json",
-    "data/history_jump_report.json"
+    "data/history_jump_report.json",
+    "data/derived_recompute_report.json"
   ]
 }

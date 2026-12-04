@@ -488,6 +488,7 @@ def layer_data(root: Path, eval_key, eval_date, results: list, coverage: dict, s
     _check_file_registry(root, manifest, results, coverage, strict)
     _check_value_history(root, manifest, results, coverage, strict)
     _check_history_jump(root, results, coverage, strict)
+    _check_derived_recompute(root, results, coverage, strict)
     _check_threshold_caliber(root, results, coverage, strict)
 
 
@@ -583,6 +584,37 @@ def _check_threshold_caliber(root: Path, results: list, coverage: dict, strict: 
                           f"阈值条目 {checked} 个；口径未验证 {len(bad)} 个"
                           + (f"：{'；'.join(bad[:5])}" if bad else ""),
                           {"unverified": bad}))
+
+
+def _check_derived_recompute(root: Path, results: list, coverage: dict, strict: bool):
+    """派生/上游序列全量重算比对（G31，CIO 2026-12-04）。
+
+    realized_volatility 旧序列错了几年（2026-03 面板 31% vs 真实 14%）没被发现，
+    因为它既不断更、也不越界、也没断崖——唯一的病是「只 append」。
+    这道检查用源数据全量重算、逐日比对，把「错值在序列里静静躺着」变成可报项。
+    """
+    try:
+        sys.path.insert(0, str(SCRIPT_DIR))
+        import derived_recompute_check as _g31
+        r = _g31.run(_g31.REGISTRY, root, _g31.REPORT)
+    except Exception as exc:
+        results.append(Result("HC-D-RECOMP", "L1", "derived_recompute", R["SKIP"], f"门禁不可用：{exc}"))
+        return
+    items = r.get("items") or []
+    bad = [x for x in items if x["status"] == "FAIL"]
+    warn = [x for x in items if x["status"] == "WARN"]
+    coverage["l1_recompute_total"] = len(items)
+    coverage["l1_recompute_fail"] = len(bad)
+    coverage["l1_recompute_warn"] = len(warn)
+    detail = (f"重算比对 {len(items)} 条：PASS {r['summary']['pass']} / WARN {r['summary']['warn']}"
+              f" / FAIL {r['summary']['fail']}")
+    if bad:
+        detail += "；" + "；".join(f"{x['id']}：{x['why']}" for x in bad[:3])
+    if warn:
+        detail += "；限期项 " + "；".join(f"{x['id']}：{x['why']}" for x in warn[:2])
+    st = R["FAIL"] if bad else (R["WARN"] if warn else R["PASS"])
+    results.append(Result("HC-D-RECOMP", "L1", "derived_recompute", st, detail,
+                          {"items": items}))
 
 
 def _check_history_jump(root: Path, results: list, coverage: dict, strict: bool):

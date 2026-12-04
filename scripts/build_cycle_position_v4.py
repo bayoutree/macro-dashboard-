@@ -2036,6 +2036,18 @@ def _attach_percentile_snapshot(out):
         _per_year = {"daily": 252, "weekly": 52, "monthly": 12, "quarterly": 4, "yearly": 1}.get(
             (ind.get("frequency") or "monthly").lower(), 12)
         _expect = max(int(_span_days / 365.25 * _per_year), 1)
+        # [CIO 2026-12-04] 粒度不一致的序列：pct 必须带 pct_note，宁可报一个诚实的保守数，
+        # 不要报一个精确的错数。cn_real_rate 2020-2022 只有半年频（2/2/5 点），2022-10 起才月频，
+        # 于是 2020-2022 这段低值样本的权重被压到约 1/4 —— 数据没丢，是粒度粗，
+        # 但它对分位的伤害是实的：29.1% 是**低估**，直接报会让「实际利率偏低」显得比实际强。
+        _gran = {
+            "cn_real_rate": {
+                "granularity": "mixed(2020-2022 半年频 / 2023+ 月频)",
+                "pct_note": ("前段半年频把 2020-2022 的低值样本权重压到约 1/4（该段本应约 36 个样本，"
+                             "实际 9 个），补齐到月频后分位约 40-45%。方向不变（仍在中低位），"
+                             "但 **29.1% 是低估**，不得据此说「实际利率显著偏低」。"),
+            },
+        }.get(key)
         ind["percentile_snapshot"] = {
             "as_of": hist[-1]["date"],
             "n": len(vals),
@@ -2049,6 +2061,8 @@ def _attach_percentile_snapshot(out):
             "max": max(vals),
             "caliber": "pct 仅在 window 内可比，跨窗口不可比",
         }
+        if _gran:
+            ind["percentile_snapshot"].update(_gran)
         log.append(f"{key} pct={pct}% / {len(vals)} 点 / {_span_years} 年 / 密度{round(len(vals)/_expect,2)}")
     return log
 

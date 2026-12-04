@@ -1,0 +1,57 @@
+{
+  "schema": "derived_series_registry/v1",
+  "note": "派生/上游序列全量重算比对台账（G31，CIO 2026-12-04 裁定）。凡是「用 append 维护」的序列，都会带着错值一路走下去，而且永远不在任何门禁的视野里——realized_volatility 旧序列错了几年（2026-03 面板 31 vs 真实 14）没被发现，就是因为它既不断更、也不越界、值域合法。判据：定期用源数据全量重算，与存量逐日比对，超阈值整段替换并留痕。CI 每天跑一次（比季度更严），成本很低。",
+  "defaults": {
+    "interval_days": 90,
+    "mean_abs_tol": 0.005,
+    "max_abs_tol": 0.05,
+    "store_only_max_ratio": 0.0
+  },
+  "items": [
+    {
+      "id": "layer_3_rate_regime_market_based_realized_volatility",
+      "label": "SP500 20日已实现波动率（年化 %）",
+      "file": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history",
+      "kind": "rolling_vol",
+      "params": {"n": 20, "annualize": 252, "ddof": 1},
+      "source": {"file": "data/fred_raw.json", "path": "series.sp500"},
+      "mean_abs_tol": 0.5,
+      "max_abs_tol": 5.0,
+      "why": "本轮事故序列。原写法只从 asset_prices 的 60 天滚动窗口 append，窗口=1 年、还挂着 2020-01-01=35 的孤立锚点；与全量重算重叠 248 天，平均绝对差 4.1、最大 16.8（旧 31 vs 真 14，差一倍多），面板把风险显示成实际的两倍。"
+    },
+    {
+      "id": "layer_3_rate_regime_market_based_credit_spread_baa",
+      "label": "Moody's Baa 企业债利差",
+      "file": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_baa.history",
+      "kind": "identity",
+      "source": {"file": "data/fred_raw.json", "path": "series.baa10y"},
+      "why": "全量重写，理论上应逐点一致；比对用于抓「上游修订后存量没跟着改」。"
+    },
+    {
+      "id": "layer_3_rate_regime_market_based_credit_spread_ig",
+      "label": "ICE BofA 投资级 OAS",
+      "file": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.history",
+      "kind": "identity",
+      "source": {"file": "data/fred_raw.json", "path": "series.ig_oas"},
+      "why": "首次跑就抓到头 19 点（2023-11-07~2023-12-01）在 FRED 源中不存在，且数值单调平滑（1.29→1.11 逐日 2 位小数、无日间波动），疑为早期插值残留。不可复现点不得静默保留，也不得静默删除——挂 known_store_only 限期，等 CIO 裁决入台账。",
+      "known_store_only": {
+        "count": 19,
+        "range": ["2023-11-07", "2023-12-01"],
+        "until": "2026-12-18",
+        "note": "疑插值残留：19 点单调下行、两位小数、无日间波动，FRED BAMLC0A0CM 起点为 2023-12-04，源中无此段。到 2026-12-18 未裁决则 FAIL。"
+      }
+    },
+    {
+      "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
+      "label": "10Y-2Y 期限利差",
+      "file": "data/cycle_position_v3.json",
+      "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.yield_curve_2s10s.history",
+      "kind": "identity",
+      "source": {"file": "data/fred_raw.json", "path": "series.t10y2y"},
+      "why": "上游 T10Y2Y 直接映射；比对用于抓修订漂移与不可复现点。"
+    }
+  ]
+}

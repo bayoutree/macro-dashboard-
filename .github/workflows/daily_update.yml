@@ -83,6 +83,18 @@ jobs:
       - name: Anchor placeholder gate (blocking, G27)
         run: python tools/healthcheck/anchor_placeholder_gate.py
 
+      # ---- G31 派生序列全量重算比对（阻断）：只 append 的派生序列会带着错值一路走 ----
+      # realized_volatility 旧序列错了几年（面板 2026-03 显示 31%，真实 14%），
+      # 断更/越界/断崖三道门禁全看不见它——因为它既不断更、也不越界、也没断崖，
+      # 唯一的病是「只 append」。这道门禁每天用源数据全量重算，逐日比对。
+      - name: Derived series recompute check (blocking, G31)
+        run: python tools/healthcheck/derived_recompute_check.py
+
+      # ---- G32 二阶量判据（日跑观察，不阻断）：波动率跳变必须有当日实际行情支撑 ----
+      # 阻断判定在月度审计；这里日跑是为了让新断崖当天可见，而不是等一个月。
+      - name: History jump gate (report-only, G32)
+        run: python tools/healthcheck/history_jump_gate.py --report-only
+
       # ---- 1) 先 commit/push 入库 ----
       - name: Commit and push data changes
         id: commit

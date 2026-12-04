@@ -36,6 +36,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 MANIFEST = ROOT / "data" / "freshness_manifest.json"
 EXEMPT = ROOT / "data" / "history_jump_exempt.json"
+SECOND_ORDER = ROOT / "data" / "second_order_checks.json"   # G32 二阶量专用判据
 BASELINE = ROOT / "data" / "history_jump_baseline.json"   # 首见日台账（区分「新出现」与「存量」）
 
 THRESHOLD = 0.50
@@ -236,6 +237,70 @@ def series_verdict(item: dict, rows: list, sub: str = "") -> str:
     return ""
 
 
+# ------------------------------------------------------------------ G32 二阶量专用判据
+# CIO 2026-12-04：'判据不适配我认，但免检我不接受'。
+# 波动率/增速这类二阶量套 ±50% 相对阈值只会误报，但整条系列放行等于免检——
+# 而 realized_volatility 旧序列错了几年没被发现，正是免检的后果（31 vs 14，差一倍多，
+# 落在 0-150% 合法区间里，值域校验、断更检查、jump 相对阈值三道全拦不住）。
+# 换检法而不是免检：跳变必须有**当日实际行情**支撑，回查驱动序列的真实涨跌。
+
+def load_second_order(path: Path | None = None) -> list:
+    doc = _load(path or SECOND_ORDER, {}) or {}
+    rows = doc.get("items") if isinstance(doc, dict) else doc
+    return [r for r in (rows or []) if isinstance(r, dict)]
+
+
+def second_order_rule(item: dict, rules: list, sub: str = "") -> dict | None:
+    """按 id/file/sub 匹配二阶量判据；无则 None。"""
+    for r in rules:
+        if r.get("id") and r["id"] != (item.get("id") or ""):
+            continue
+        if r.get("file") and r["file"] != item.get("file"):
+            continue
+        want = r.get("sub") or ""
+        if want and want not in (sub or ""):
+            continue
+        if not (r.get("driver") or {}).get("path"):
+            continue
+        return r
+    return None
+
+
+def driver_returns(root: Path, rule: dict) -> dict:
+    """驱动序列的逐日涨跌（%）：{date: pct}。"""
+    spec = rule.get("driver") or {}
+    doc = _load(root / (spec.get("file") or ""), {}) or {}
+    pts = points_of(deep_get(doc, spec.get("path") or ""))
+    out = {}
+    for a, b in zip(pts, pts[1:]):
+        if a["value"]:
+            out[b["date"]] = round((b["value"] / a["value"] - 1) * 100, 2)
+    return out
+
+
+def verify_second_order(jump: dict, rule: dict, returns: dict) -> tuple:
+    """跳变是否有当日实际行情支撑。返回 (ok, 说明)。
+
+    下界来自方差代数（纯必要条件，不是拟合值）：20 日样本方差 s² = SS/(n-1)，
+    新增一个观测进入窗口使 SS 变化约 r²，于是 |r| ≳ sqrt((n-1)*Δ(s²))。
+    用 safety 系数留余量（默认 0.35 ≈ 3 倍），因为均值中心化会把幅度放大，
+    精确下界不可闭式求解，这里只要「对不上就报」这一条性质。
+    """
+    v0, v1 = float(jump["from_value"]), float(jump["to_value"])
+    n = int(rule.get("n") or 20)
+    safety = float(rule.get("safety") or 0.35)
+    need = safety * ((n - 1) * abs(v1 * v1 - v0 * v0) / 252) ** 0.5
+    r = returns.get(jump["to"])
+    if r is None:
+        return False, (f"二阶量判据无法回查：驱动序列在 {jump['to']} 无观测"
+                       f"（跳变 Δ={round(v1 - v0, 2)}pp）")
+    if abs(r) < need:
+        return False, (f"二阶量判据 FAIL：Δ={round(v1 - v0, 2)}pp 需当日 |涨跌|≥{round(need, 2)}%，"
+                       f"实际仅 {r}% → 跳变无行情支撑，疑数据问题（非市场事件）")
+    return True, (f"二阶量判据通过：Δ={round(v1 - v0, 2)}pp 下界 {round(need, 2)}%，"
+                  f"当日实际 {r}%（{rule.get('driver', {}).get('label') or '驱动序列'}）")
+
+
 def is_exempt(jump: dict, item: dict, rows: list, today: dt.date) -> tuple:
     """返回 (命中?, 说明)。到期的豁免不生效（G19）。"""
     for r in rows:
@@ -365,6 +430,10 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
     baseline_path = baseline_path or (root / "data" / "history_jump_baseline.json")
     base = load_baseline(baseline_path)
     fails, exempted, skipped = [], [], []
+    # G32 二阶量判据：规则 + 驱动序列涨跌缓存（同一条规则只算一次）
+    so_rules = load_second_order(root / "data" / "second_order_checks.json")
+    so_cache: dict = {}
+    second_order_ok = []
     # ---- G24 分母自证（CIO 2026-12-03 裁决）----
     # checked = 真正做了相邻点比对的条目；expected = 由独立最小遍历器算出的「声称被监测」的条目数。
     # 两数不等 → 有登记但没查的条目（本例：日期格式解析失败 → 0 处比对却仍在 scanned 里）。
@@ -413,18 +482,38 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
                      if _d(a["date"]) is not None and _d(b["date"]) is not None)
             if _n == 0:
                 continue
-            _sv = series_verdict(it, rows, _p)
+            # G32：二阶量先看有没有专用判据。有判据 → 不走系列级放行（放行=免检，CIO 不接受），
+            # 而是照常找跳变，再逐条回查驱动序列的真实涨跌。
+            _so = second_order_rule(it, so_rules, _p)
+            _sv = "" if _so else series_verdict(it, rows, _p)
             if _sv:
                 skipped.append({"id": it.get("id"), "why": f"{_p}：{_sv}"})
                 _series_skipped += 1
                 continue
             subs += 1
             _pairs += _n
+            _rets = None
             for j in find_jumps(pts, gap):
                 j = {**j, "sub": _p}
-                hit, why = is_exempt(j, it, rows, today)
                 key = f"{it.get('file')}|{_p}|{j['to']}|{j['from']}"
                 seen = base.get(key)
+                if _so:
+                    if _rets is None:
+                        _k = _so.get("id") or _p
+                        if _k not in so_cache:
+                            so_cache[_k] = driver_returns(root, _so)
+                        _rets = so_cache[_k]
+                    _ok, _why = verify_second_order(j, _so, _rets)
+                    row = {**j, "id": it.get("id"), "file": it.get("file"), "why": _why,
+                           "key": key, "second_order": _ok, "rule": _so.get("rule"),
+                           "first_seen": (seen or {}).get("first_seen") or today.isoformat(),
+                           "is_new": seen is None}
+                    (second_order_ok if _ok else fails).append(row)
+                    base[key] = {"first_seen": row["first_seen"], "last_seen": today.isoformat(),
+                                 "item": it.get("id"), "triaged": _ok,
+                                 "change_pct": j["change_pct"]}
+                    continue
+                hit, why = is_exempt(j, it, rows, today)
                 row = {**j, "id": it.get("id"), "file": it.get("file"), "why": why,
                        "key": key,
                        "first_seen": (seen or {}).get("first_seen") or today.isoformat(),
@@ -465,6 +554,7 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
             "scanned": len(items), "threshold": THRESHOLD,
             "checked": checked, "expected": expected, "checked_pairs": pairs,
             "declared_excluded": sorted(excluded_ids),
+            "second_order_verified": second_order_ok,
             "dead_registrations": dead, "declared_not_scanned": declared,
             "expected_not_checked": unregistered,
             "vacuous": vacuous, "coverage": coverage,
@@ -553,6 +643,10 @@ def main(argv=None) -> int:
     ap.add_argument("--exempt", default=str(EXEMPT))
     ap.add_argument("--json", default=str(ROOT / "data" / "history_jump_report.json"))
     ap.add_argument("--selftest", "--self-test", action="store_true", dest="selftest")
+    # G32 日跑用：每天在 CI 里跑一遍但**不阻断**（新断崖立即阻断留给月度审计，
+    # 否则一次真实市场事件会把当天数据提交卡死）。报告照写，人要能看见。
+    ap.add_argument("--report-only", action="store_true",
+                    help="只出报告不阻断（日跑观察用；阻断判定仍由 monthly_audit 承担）")
     a = ap.parse_args(argv)
     if a.selftest:
         return _selftest()
@@ -579,20 +673,23 @@ def main(argv=None) -> int:
               f"{x['change_pct']}%  gap={x['gap_days']}d {x['why']}")
     for x in r["exempted"]:
         print(f"  · {x['id']:38s} {x['to']} {x['change_pct']}%  {x['why']}")
+    def _fail(msg: str, detail: str = "") -> int:
+        print(msg + detail)
+        if a.report_only:
+            print("[jump-gate] --report-only：不阻断（本报告已落盘，阻断判定在月度审计）")
+            return 0
+        return 1
+
     if r.get("vacuous") or any(not c["ok"] for c in (r.get("coverage") or [])):
-        print("[jump-gate] FAIL（G24 自证）：分母与分子不闭合，或覆盖声明里有未登记/数据缺失的序列"
-              "——先补登记/修路径，再谈断崖结论")
-        return 1
+        return _fail("[jump-gate] FAIL（G24 自证）：分母与分子不闭合，或覆盖声明里有未登记/数据缺失的序列"
+                     "——先补登记/修路径，再谈断崖结论")
     if r.get("declared_expired"):
-        print(f"[jump-gate] FAIL：{len(r['declared_expired'])} 条「声明不扫」已过期限仍未纳入扫描"
-              "（jump_scan_until 到期 = 豁免失效，不再算合法声明）")
-        for x in r["declared_expired"]:
-            print(f"  ✗ {x['id']:38s} until={x['until']}  {x['why']}")
-        return 1
+        _d = "".join(f"\n  ✗ {x['id']:38s} until={x['until']}  {x['why']}" for x in r["declared_expired"])
+        return _fail(f"[jump-gate] FAIL：{len(r['declared_expired'])} 条「声明不扫」已过期限仍未纳入扫描"
+                     "（jump_scan_until 到期 = 豁免失效，不再算合法声明）", _d)
     if r.get("new_fail"):
-        print("[jump-gate] FAIL（立即阻断）：出现**新**的未定性断崖——未知风险必须红，"
-              "先定性再放行（豁免登记 data/history_jump_exempt.json）")
-        return 1
+        return _fail("[jump-gate] FAIL（立即阻断）：出现**新**的未定性断崖——未知风险必须红，"
+                     "先定性再放行（豁免登记 data/history_jump_exempt.json）")
     if r["fail"]:
         print(f"[jump-gate] WARN（观察期）：{len(r['fail'])} 处存量未定性断崖已在基线，"
               "按 CIO 裁决观察 1 周后按误报率决定是否升级阻断")
