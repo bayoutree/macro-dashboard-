@@ -23757,7 +23757,7 @@
           "last_updated": "2026-12-03",
           "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
           "data_source": "sina",
-          "collect_time": "2026-12-04T02:22:48"
+          "collect_time": "2026-12-04T03:12:33"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -127738,7 +127738,7 @@
       "indicators": {
         "crowding_ratio": {
           "name": "交易拥挤度(前5%占比)",
-          "value": "50.78%",
+          "value": "48.63%",
           "percentile": "98.3%",
           "score": 70,
           "sub_weight": 40,
@@ -127776,7 +127776,7 @@
             },
             {
               "date": "2026-12-04",
-              "value": 50.78
+              "value": 48.63
             }
           ],
           "_history_meta": {
@@ -127784,12 +127784,12 @@
             "inherited_at": "2026-10-17"
           },
           "data_source": "sina",
-          "collect_time": "2026-12-04T02:22:48"
+          "collect_time": "2026-12-04T03:12:33"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
-          "value": "HHI=1206.9 (前三:电子/计算机/通信)",
-          "score": 70,
+          "value": "HHI=1184.1 (前三:电子/计算机/通信)",
+          "score": 55,
           "sub_weight": 35,
           "bottom_threshold": "前三行业<25%",
           "top_threshold": "前三行业>40%",
@@ -128785,7 +128785,7 @@
             },
             {
               "date": "2026-12-04",
-              "value": 1206.9
+              "value": 1184.1
             }
           ],
           "_history_meta": {
@@ -128793,25 +128793,25 @@
             "restored_at": "2026-10-14",
             "original_count": 247
           },
-          "hhi": 1206.9,
+          "hhi": 1184.1,
           "top3_names": [
             "电子",
             "计算机",
             "通信"
           ],
           "top3_pcts": [
-            27.88,
-            12.73,
-            8.75
+            27.94,
+            11.47,
+            8.61
           ],
           "data_source": "sw_level1",
           "source_used": "akshare:sw_level1",
-          "source_stamped_at": "2026-12-04 02:22:48",
-          "collect_time": "2026-12-04T02:22:48"
+          "source_stamped_at": "2026-12-04 03:12:33",
+          "collect_time": "2026-12-04T03:12:33"
         },
         "concentration_trend": {
           "name": "交易集中度趋势",
-          "value": "+29.3%｜加速集中",
+          "value": "+26.9%｜加速集中",
           "score": 75,
           "sub_weight": 25,
           "bottom_signal": "从集中到分散",
@@ -129732,7 +129732,7 @@
             },
             {
               "date": "2026-12-04",
-              "value": 29.3
+              "value": 26.9
             }
           ],
           "_history_meta": {
@@ -129741,7 +129741,7 @@
             "original_count": 228
           },
           "data_source": "derived_from_hhi",
-          "collect_time": "2026-12-04T02:22:48",
+          "collect_time": "2026-12-04T03:12:33",
           "note": "history 自 2026-12-02 起为 HHI 环比变化率(%)（申万一级口径，基准=上一有效交易日）；此前为 legulegu 原始趋势值（点位量纲），跨 2026-10-18 断点不做斜率/动量计算"
         },
         "csi1000_hs300_ratio": {
@@ -132645,7 +132645,7 @@
             "restored_at": "2026-09-26"
           },
           "data_source": "index_daily_direct",
-          "collect_time": "2026-12-04T02:22:48"
+          "collect_time": "2026-12-04T03:12:33"
         }
       },
       "coverage": "4/4",
