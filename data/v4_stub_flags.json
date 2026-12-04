@@ -3,49 +3,18 @@
   "builder": "scripts/build_cycle_position_v4.py:annotate_data_quality",
   "caliber": "history 尾点日期/值与 last_updated/current 脱节的层内指标全量清单；status: stub=真桩值(前端灰灯) / lag_normal=正常滞后 / meta_error=元数据标错 / unverified=待定级",
   "summary": {
-    "flagged": 14,
+    "flagged": 9,
     "by_status": {
-      "manual_compiled": 6,
+      "stub": 1,
+      "manual_compiled": 3,
       "rolling_single": 4,
-      "non_numeric": 1,
-      "stub": 3
+      "non_numeric": 1
     },
-    "stub_count": 3,
-    "no_history_count": 14
+    "stub_count": 1,
+    "no_history_count": 14,
+    "deprecated": 5
   },
   "flags": [
-    {
-      "path": "narrative_perez/indicators/vc_pe_funding",
-      "name": "全球VC/PE年度融资额",
-      "current": 720,
-      "unit": "Billion USD",
-      "tail_date": null,
-      "tail_value": null,
-      "last_updated": "2026-08-06",
-      "frequency": "monthly",
-      "gap_months": null,
-      "kind": "no_history",
-      "timestamp_faked": false,
-      "status": "stub",
-      "collectable": true,
-      "note": "付费库静态占位：Crunchbase/PitchBook 需订阅、无公开 API，历史序列无法采集。且 name 称「年度融资额」而 frequency 标 monthly，口径自相矛盾，需人工核实取一。"
-    },
-    {
-      "path": "narrative_perez/indicators/ipo_count",
-      "name": "全球IPO数量",
-      "current": 312,
-      "unit": "count",
-      "tail_date": null,
-      "tail_value": null,
-      "last_updated": "2026-08-06",
-      "frequency": "monthly",
-      "gap_months": null,
-      "kind": "no_history",
-      "timestamp_faked": false,
-      "status": "stub",
-      "collectable": true,
-      "note": "付费库静态占位：Renaissance Capital 需订阅、无公开 API，历史序列无法采集。"
-    },
     {
       "path": "narrative_perez/indicators/passive_fund_share",
       "name": "被动基金占美股市值比例",
@@ -61,22 +30,6 @@
       "status": "stub",
       "collectable": true,
       "note": "付费库静态占位：ICI/EPFR 需订阅、无公开 API，历史序列无法采集。"
-    },
-    {
-      "path": "constraint_debt_cycle/cn/structural_reform/proxy_indicators[0]",
-      "name": "国企利润占比",
-      "current": 28,
-      "unit": "%",
-      "tail_date": null,
-      "tail_value": null,
-      "last_updated": "2026-08-27",
-      "frequency": "quarterly",
-      "gap_months": null,
-      "kind": "no_history",
-      "timestamp_faked": false,
-      "status": "manual_compiled",
-      "collectable": true,
-      "note": "手工汇编单值：有公开来源（统计局/财政部/证监会）但无历史序列，需手工计算，不可自动采集。仅代表当前时点，不能用于趋势或分位判断。"
     },
     {
       "path": "constraint_debt_cycle/cn/structural_reform/proxy_indicators[1]",
@@ -103,22 +56,6 @@
       "tail_value": null,
       "last_updated": "2026-09-01",
       "frequency": "quarterly",
-      "gap_months": null,
-      "kind": "no_history",
-      "timestamp_faked": false,
-      "status": "manual_compiled",
-      "collectable": true,
-      "note": "手工汇编单值：有公开来源（统计局/财政部/证监会）但无历史序列，需手工计算，不可自动采集。仅代表当前时点，不能用于趋势或分位判断。"
-    },
-    {
-      "path": "constraint_debt_cycle/cn/structural_reform/proxy_indicators[3]",
-      "name": "注册制覆盖率",
-      "current": 95,
-      "unit": "%",
-      "tail_date": null,
-      "tail_value": null,
-      "last_updated": "2026-06-01",
-      "frequency": "annual",
       "gap_months": null,
       "kind": "no_history",
       "timestamp_faked": false,
@@ -221,22 +158,43 @@
       "status": "manual_compiled",
       "collectable": true,
       "note": "分国别手工汇编单值：中国劳动生产率增速按 GDP/就业人数估算，无官方季度序列，不可自动采集；last_updated 继承父级发布日（见 last_updated_inherited_from）。"
+    }
+  ],
+  "deprecated": [
+    {
+      "path": "narrative_perez/indicators/vc_pe_funding",
+      "name": "全球VC/PE年度融资额",
+      "deprecated_at": "2026-12-04",
+      "reason": "付费库静态桩值 720B，无公开源，口径自相矛盾",
+      "decision": "主人决定：无有效源头且不影响判断，下架，任何位置不再展示"
+    },
+    {
+      "path": "narrative_perez/indicators/ipo_count",
+      "name": "全球IPO数量",
+      "deprecated_at": "2026-12-04",
+      "reason": "付费库静态桩值 312，无公开源",
+      "decision": "主人决定：无有效源头且不影响判断，下架，任何位置不再展示"
+    },
+    {
+      "path": "constraint_debt_cycle/cn/structural_reform/proxy_indicators[3]",
+      "name": "注册制覆盖率",
+      "deprecated_at": "2026-12-04",
+      "reason": "无定义、无源、95% 为估计值",
+      "decision": "主人决定：无有效源头且不影响判断，下架，任何位置不再展示"
+    },
+    {
+      "path": "constraint_debt_cycle/cn/structural_reform/proxy_indicators[0]",
+      "name": "国企利润占比",
+      "deprecated_at": "2026-12-04",
+      "reason": "手工估算无历史序列，不影响判断",
+      "decision": "主人决定：无有效源头且不影响判断，下架，任何位置不再展示"
     },
     {
       "path": "constraint_rate_regime/forward_looking/indicators/breakeven_inflation/cn",
       "name": "盈亏平衡通胀率(10Y)（中国）",
-      "current": 2.1,
-      "unit": "%",
-      "tail_date": null,
-      "tail_value": null,
-      "last_updated": "2026-11-12",
-      "frequency": "daily",
-      "gap_months": null,
-      "kind": "no_history",
-      "timestamp_faked": false,
-      "status": "manual_compiled",
-      "collectable": true,
-      "note": "分国别手工汇编单值：中国盈亏平衡通胀率无 TIPS 类可交易通胀挂钩债，按 CPI 预期与国债收益率差估算，无历史序列；last_updated 继承父级发布日。"
+      "deprecated_at": "2026-12-04",
+      "reason": "中国无通胀挂钩国债流动性市场，该指标不可定义，2.1% 为硬凑",
+      "decision": "主人决定：无有效源头且不影响判断，下架，任何位置不再展示"
     }
   ]
 }
