@@ -52,10 +52,24 @@ jobs:
       - name: Undefined name gate (blocking, G26)
         run: python tools/healthcheck/undefined_name_gate.py
 
+      # ---- [P0-1 2026-12-04] 源码层提前拦截（幂等）；产物层硬保证是后面的 post_gate_fix ----
+      # best-effort：补丁片段随代码演进失效时不影响当日数据（post_gate 仍会兜住并阻断）
+      - name: Apply P0-1 source patch (best-effort)
+        continue-on-error: true
+        run: python tools/apply_p0_patch.py scripts/update_data.py
+
       - name: Run all data scripts
         run: python scripts/run_all.py
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      # ---- [P0-1 消费层门禁 2026-12-04] 降级/陈旧子项不得继续计分（阻断）----
+      # 背景：feargreed_pointer 已标 status=degraded，但 timing_scores 仍按 4/4、30.77% 计分，
+      # 数据层诚实、消费层不诚实。此步在采集后统一清零并重算，再断言无残留。
+      - name: Freshness gate — zero out degraded/stale indicators (blocking)
+        run: |
+          python tools/healthcheck/post_gate_fix.py --selftest
+          python tools/healthcheck/post_gate_fix.py --data-dir data --write
+          python tools/healthcheck/freshness_gate.py --data-dir data --check
 
       # ---- 入库前置：版本号随数据一起提交 ----
       # ---- T-1/P0-3 单一真值：主源回写下游 + 跨文件一致性校验（阻断）----

@@ -158,6 +158,12 @@ jobs:
       # ----------------------------------------------------------
       # 4. 运行数据更新
       # ----------------------------------------------------------
+      # [P0-1 2026-12-04] 源码层提前拦截（幂等，best-effort）；产物层硬保证是后面的 post_gate_fix
+      - name: Apply P0-1 source patch (best-effort)
+        if: github.event.inputs.mode == '' || github.event.inputs.mode == 'full' || github.event.inputs.mode == 'timing'
+        continue-on-error: true
+        run: python tools/apply_p0_patch.py scripts/update_data.py
+
       - name: Run data update (full)
         if: github.event.inputs.mode == '' || github.event.inputs.mode == 'full'
         timeout-minutes: 20
@@ -207,6 +213,15 @@ jobs:
       - name: Degrade matrix (coverage / score usability)
         if: github.event.inputs.mode == '' || github.event.inputs.mode == 'full' || github.event.inputs.mode == 'timing'
         run: python tools/healthcheck/degrade_matrix.py --apply
+
+      # ---- [P0-1 消费层门禁 2026-12-04] 降级/陈旧子项不得继续计分（阻断）----
+      # degrade_matrix 只写 coverage/可用性标记，不清权重；这里按标记清零权重并重算。
+      - name: Freshness gate — zero out degraded/stale indicators (blocking)
+        if: github.event.inputs.mode == '' || github.event.inputs.mode == 'full' || github.event.inputs.mode == 'timing'
+        run: |
+          python tools/healthcheck/post_gate_fix.py --selftest
+          python tools/healthcheck/post_gate_fix.py --data-dir data --write
+          python tools/healthcheck/freshness_gate.py --data-dir data --check
 
       # ---- 0) 删史防线（入库前，阻断）：历史序列点数只增不减 ----
       # 与 freshness 门禁互补：本步只判历史点数单调性，覆盖全部数据 JSON，
