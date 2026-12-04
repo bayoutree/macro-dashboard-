@@ -105,7 +105,14 @@
       },
       "acked_by": null,
       "acked_at": null,
-      "escalated": false
+      "escalated": true,
+      "escalated_at": "2026-12-04 06:41:17",
+      "escalation_channels": {
+        "issue": {
+          "ok": true,
+          "msg": "已开 issue #100 https://github.com/bayoutree/macro-dashboard-/issues/100"
+        }
+      }
     }
   ]
 }
