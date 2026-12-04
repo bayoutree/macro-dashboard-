@@ -323,6 +323,10 @@ def verify_second_order(jump: dict, rule: dict, returns: dict) -> tuple:
     # 软上限：方向与「乱跳」相反——|r| 远超下界意味着**波动率没跟上行情**（反应不足），
     # 或方差变化并非由单个收益驱动（多点累积）。只报 WARN 供人看，不 FAIL。
     _ratio = _drv / need if need else 0.0
+    if _leave is not None and abs(_leave) >= need and abs(r) < need:
+        # 离窗驱动：今日几乎没动，|r|/下界 天然偏大，软上限在这里无意义 → 不判
+        return True, (f"二阶量判据通过（离窗）：Δ={round(v1 - v0, 2)}pp 下界 {round(need, 2)}%，"
+                      f"当日仅 {r}%，但 20 个交易日前（{_dates[_i - n]}）的 {_leave}% 滑出窗口（{_lbl}）")
     if _ratio > ceil_k:
         return True, (f"⚠ 二阶量软上限 WARN：Δ={round(v1 - v0, 2)}pp 下界 {round(need, 2)}%，"
                       f"支撑幅度 {round(_drv, 2)}% = {round(_ratio, 2)}× 下界（>{ceil_k}×）→ "
@@ -667,6 +671,63 @@ def _selftest() -> int:
         print("  PASS 阈值边界：+50.0% 不报 / +51% 报 / 分位序列 +1734% 不报（噪声内）")
     else:
         print(f"  FAIL 阈值边界: edge={edge} edge2={edge2} edge3={edge3}")
+    # ---------------- G32 二阶量判据（CIO 2026-12-04 12:40 要求：新判据挂进老门禁，自检必须跟着加）----------------
+    # 没有这四条，下次谁改了 verify_second_order()，8/8 照样全绿，而 G32 已经坏了——
+    # 这是「门禁报告成功 ≠ 真的检查过」最隐蔽的一种。
+    _rule = {"n": 20, "safety": 0.35, "ceiling_k": 3.0, "driver": {"label": "selftest"}}
+
+    def _mk(rows, v0, v1):
+        return {"from_value": v0, "to_value": v1, "to": rows[-1][0]}
+
+    def _series(n=26, last=0.1, hit=None, hit_idx=None):
+        # 构造 n 个交易日；hit 打在 hit_idx（负数索引），其余为 last
+        ds = [f"2026-04-{d:02d}" for d in range(1, 27)][:n]
+        out = [(d, last) for d in ds]
+        if hit is not None and hit_idx is not None:
+            i = hit_idx if hit_idx >= 0 else n + hit_idx
+            out[i] = (out[i][0], hit)
+        return out
+
+    # ① 下界拦：vol 20→60（Δ=40pp，下界 5.44%），当日仅 -2% → FAIL
+    total += 1
+    _rows = _series(hit=-2.0, hit_idx=-1)
+    _ok, _why = verify_second_order(_mk(_rows, 20, 60), _rule, dict(_rows))
+    if _ok is False and "5.44" in _why:
+        ok += 1
+        print("  PASS G32 下界拦：Δ=40pp 下界 5.44%，当日 -2% → FAIL（上限不参与）")
+    else:
+        print(f"  FAIL G32 下界拦: ok={_ok} why={_why}")
+
+    # ② 下限放行：vol 20→30（下界 2.15%），当日 -5.89% → PASS
+    total += 1
+    _rows = _series(hit=-5.89, hit_idx=-1)
+    _ok, _why = verify_second_order(_mk(_rows, 20, 30), _rule, dict(_rows))
+    if _ok is True and "⚠" not in _why:
+        ok += 1
+        print("  PASS G32 下限放行：Δ=10pp 下界 2.15%，当日 -5.89%（2.74×）→ PASS 无 WARN")
+    else:
+        print(f"  FAIL G32 下限放行: ok={_ok} why={_why}")
+
+    # ③ 软上限 WARN（不是 FAIL）：vol 20→30（下界 2.15%，3×=6.45%），当日 -20%（9.3×）→ PASS+⚠
+    total += 1
+    _rows = _series(hit=-20.0, hit_idx=-1)
+    _ok, _why = verify_second_order(_mk(_rows, 20, 30), _rule, dict(_rows))
+    if _ok is True and "⚠" in _why and "软上限" in _why:
+        ok += 1
+        print("  PASS G32 软上限 WARN：Δ=10pp 当日 -20%（9.3× 下界）→ WARN 不是 FAIL")
+    else:
+        print(f"  FAIL G32 软上限 WARN: ok={_ok} why={_why}")
+
+    # ④ 离窗放行：vol 30→20，当日 0%，20 个交易日前 -8% 滑出窗口 → PASS（且不因比值大而 WARN）
+    total += 1
+    _rows = _series(n=26, last=0.0, hit=-8.0, hit_idx=-21)   # 倒数第 21 个 = 窗口外那天
+    _ok, _why = verify_second_order(_mk(_rows, 30, 20), _rule, dict(_rows))
+    if _ok is True and "离窗" in _why:
+        ok += 1
+        print("  PASS G32 离窗放行：当日 0%，20 个交易日前 -8% 滑出 → PASS（比值不判上限）")
+    else:
+        print(f"  FAIL G32 离窗放行: ok={_ok} why={_why}")
+
     print(f"selftest {ok}/{total}")
     return 0 if ok == total else 1
 
