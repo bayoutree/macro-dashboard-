@@ -94,7 +94,7 @@
       "date": "2026-12-02"
     },
     "usdcny": {
-      "value": 6.663,
+      "value": 6.6639,
       "date": "2026-12-04",
       "source": "sina:fx_susdcny（FRED DEXCHUS 发布滞后，仅补卡值）"
     }

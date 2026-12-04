@@ -63,9 +63,9 @@
     "assessment_overdue": false,
     "v4_builder": "scripts/build_cycle_position_v4.py",
     "v4_built_at": "2026-12-03T18:30:10+08:00",
-    "hrt_synced_at": "2026-12-04T10:06:37+08:00",
+    "hrt_synced_at": "2026-12-04T02:21:07+08:00",
     "hrt_synced_from": "cycle_position_v4.json（D-052 兜底副本同步）",
-    "market_based_synced_at": "2026-12-04T10:06:37+08:00"
+    "market_based_synced_at": "2026-12-04T02:21:07+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -135481,7 +135481,7 @@
           },
           "as_of": "2025",
           "last_updated": "2025-12-31",
-          "last_updated_raw": "2025-01-01",
+          "last_updated_raw": "2019",
           "last_updated_from": "history_tail"
         },
         {
@@ -135604,8 +135604,8 @@
             "match": "verified",
             "note": "[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；已按 ECICOMP 真源重建为 ECI 同比 5 年均值。"
           },
-          "last_updated": "2026-07-01",
-          "last_updated_raw": "2026-07-01",
+          "last_updated": "2024",
+          "last_updated_raw": "2024",
           "last_updated_from": "history_tail",
           "decimals": 2
         },
