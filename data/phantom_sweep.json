@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-04T01:47:15+0800",
+  "generated_at": "2026-12-04T13:28:51+0000",
   "summary": {
-    "gates_scanned": 23,
-    "with_selftest": 22,
+    "gates_scanned": 24,
+    "with_selftest": 23,
     "tautology_fail": 0,
     "tautology_mitigated": 0,
     "tautology_refuted": 5,
@@ -73,6 +73,15 @@
           ]
         }
       ]
+    },
+    {
+      "file": "tools/healthcheck/derived_recompute_check.py",
+      "has_selftest": true,
+      "writes": [],
+      "reads": [],
+      "n_writes": 0,
+      "n_reads": 0,
+      "findings": []
     },
     {
       "file": "tools/healthcheck/heartbeat_check.py",
