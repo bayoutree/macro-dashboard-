@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T09:26:27",
+  "generated_at": "2026-12-04T10:07:02",
   "groups": [
     {
       "id": "us_cpi_yoy",
@@ -230,28 +230,28 @@
         {
           "name": "v4.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.88,
+          "value": 2.91,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            2.88
+            2.91
           ]
         },
         {
           "name": "v3.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.88,
+          "value": 2.91,
           "date": "2026-12",
           "history_tail": null
         },
         {
           "name": "兜底副本.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.88,
+          "value": 2.91,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            2.88
+            2.91
           ]
         }
       ],

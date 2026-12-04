@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "update_time": "2026-12-04T09:44:52+08:00",
+    "update_time": "2026-12-04T10:06:35+08:00",
     "data_freshness_score": 77,
     "assessment_date": "2026-11-11",
     "version": "3.0",
@@ -62,7 +62,7 @@
     },
     "assessment_overdue": false,
     "v4_builder": "scripts/build_cycle_position_v4.py",
-    "v4_built_at": "2026-12-04T01:44:52+08:00"
+    "v4_built_at": "2026-12-04T10:06:37+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -78744,7 +78744,19 @@
                 "applied_at": "2026-12-04",
                 "by": "scripts/apply_point_ledger.py"
               }
-            ]
+            ],
+            "percentile_snapshot": {
+              "as_of": "2026-12-03",
+              "n": 2981,
+              "window_start": "2015-01-02",
+              "window_end": "2026-12-03",
+              "window_years": 11.8,
+              "pct": 30.3,
+              "median": 0.49,
+              "min": -1.08,
+              "max": 1.77,
+              "caliber": "pct 仅在 window 内可比，跨窗口不可比"
+            }
           },
           "credit_spread_ig": {
             "name": "投资级信用利差",
@@ -85323,7 +85335,19 @@
                 "by": "scripts/apply_point_ledger.py"
               }
             ],
-            "caliber_note": "【不得用于水平判断】本条样本仅 2023-11-07 起 804 点（约 3 年），且这三年恰是信用利差史上最低区间（0.73~1.29）：0.94 在自身窗口内是 74.9% 分位，但放到 40 年维度仍是极低水平。短窗口分位没有跨期可比性，拿它说「信用环境偏紧」会把最松的环境说成偏紧。水平判断一律用 credit_spread_baa 的 40 年分位（9.7%）；本条分位只能作**方向**参考（近 3 个月 0.81 → 0.94，走阔 13bp）。凡报分位必须同时报窗口长度（CIO 2026-12-04 裁定）。"
+            "caliber_note": "【不得用于水平判断】本条样本仅 2023-11 起约 3 年，且这三年恰是信用利差史上最低区间。短窗口分位没有跨期可比性：窗口内的「高分位」放到 40 年维度可能仍是极低水平，拿它说「信用环境偏紧」会把最松的环境说成偏紧（CIO 2026-12-04 裁定）。水平判断一律用 credit_spread_baa 的 40 年分位；本条分位只能作**方向**参考。具体数值见节点 `percentile_snapshot`（含 pct / n / window_start / window_end）。凡报分位必须同时报窗口长度。",
+            "percentile_snapshot": {
+              "as_of": "2026-12-02",
+              "n": 804,
+              "window_start": "2023-11-07",
+              "window_end": "2026-12-02",
+              "window_years": 3.2,
+              "pct": 74.9,
+              "median": 0.85,
+              "min": 0.73,
+              "max": 1.29,
+              "caliber": "pct 仅在 window 内可比，跨窗口不可比"
+            }
           },
           "realized_volatility": {
             "name": " realized波动率(VIX 3M)",
@@ -87417,7 +87441,19 @@
               }
             ],
             "source_url": "https://www.cboe.com/",
-            "current": 32.19
+            "current": 32.19,
+            "percentile_snapshot": {
+              "as_of": "2026-12-03",
+              "n": 259,
+              "window_start": "2020-01-01",
+              "window_end": "2026-12-03",
+              "window_years": 1.0,
+              "pct": 98.5,
+              "median": 16.9,
+              "min": 8.89,
+              "max": 35,
+              "caliber": "pct 仅在 window 内可比，跨窗口不可比"
+            }
           },
           "cn_real_rate": {
             "name": "实际利率(1Y存款-CPI)",
@@ -87878,7 +87914,19 @@
                 "value": 0.95
               }
             ],
-            "current": 0.95
+            "current": 0.95,
+            "percentile_snapshot": {
+              "as_of": "2026-10",
+              "n": 55,
+              "window_start": "2020-01",
+              "window_end": "2026-10",
+              "window_years": 7,
+              "pct": 29.1,
+              "median": 1.57,
+              "min": -0.4,
+              "max": 3.5,
+              "caliber": "pct 仅在 window 内可比，跨窗口不可比"
+            }
           },
           "credit_spread_baa": {
             "name": "Moody's Baa 企业债利差",
@@ -128807,8 +128855,20 @@
             ],
             "current": 1.55,
             "description": "Moody's Seasoned Baa 企业债收益率 − 10Y 国债收益率（FRED BAA10Y），1986 年起日频。**口径与「投资级信用利差」（ICE BofA OAS，BAMLC0A0CM）不同，不可直接比较数值**：OAS 是期权调整后利差、成分是投资级指数；Baa 是最低档投资级单评级、未做期权调整，同日常高 0.3~0.6pct（2023-11-30 Baa=1.67 vs 2023-12-04 IG OAS=1.10，差 0.57）。价值在**历史分位**：IG OAS 只有 2023-12 起三年，Baa 有 40 年，判断「当前利差在历史上什么位置」靠它。",
-            "caliber_note": "【水平判断的唯一依据】本条样本 40 年（1986-01-02 起 10228 点），分位才具备跨周期可比性：2026-12-01 = 1.56，全样本分位 9.7%、2000 年以来 4.1%。与 credit_spread_ig 不是同一条序列，禁止拼接/换算/取均值，只允许各自算分位。【硬规则】凡报「分位」必须同时报样本窗口长度——3 年分位与 40 年分位不可互换（CIO 2026-12-04：IG 3 年分位 74.9% 曾被误读为「信用环境偏紧」，而这三年恰是史上最低区间，会把最松的环境说成偏紧）。",
-            "is_reference_series": true
+            "caliber_note": "【水平判断的唯一依据】本条样本 1986 年起约 40 年，分位才具备跨周期可比性。具体分位与窗口长度见节点 `percentile_snapshot`（pct / n / window_start / window_end / window_years）——不在此写死数值，写死第二天就错。与 credit_spread_ig 不是同一条序列，禁止拼接/换算/取均值，只允许各自算分位。【硬规则】凡报「分位」必须同时报样本窗口长度，3 年分位与 40 年分位不可互换（CIO 2026-12-04：IG 3 年分位 74.9% 曾被误读为「信用环境偏紧」，而这三年恰是史上最低区间，会把最松的环境说成偏紧）。",
+            "is_reference_series": true,
+            "percentile_snapshot": {
+              "as_of": "2026-12-02",
+              "n": 10229,
+              "window_start": "1986-01-02",
+              "window_end": "2026-12-02",
+              "window_years": 40.6,
+              "pct": 8.8,
+              "median": 2.13,
+              "min": 1.16,
+              "max": 6.16,
+              "caliber": "pct 仅在 window 内可比，跨窗口不可比"
+            }
           }
         }
       },
@@ -135442,7 +135502,7 @@
           },
           "as_of": "2025",
           "last_updated": "2025-12-31",
-          "last_updated_raw": "2019",
+          "last_updated_raw": "2025-01-01",
           "last_updated_from": "history_tail"
         },
         {
@@ -135565,8 +135625,8 @@
             "match": "verified",
             "note": "[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；已按 ECICOMP 真源重建为 ECI 同比 5 年均值。"
           },
-          "last_updated": "2024",
-          "last_updated_raw": "2024",
+          "last_updated": "2026-07-01",
+          "last_updated_raw": "2026-07-01",
           "last_updated_from": "history_tail",
           "decimals": 2
         },

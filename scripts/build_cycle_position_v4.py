@@ -1993,6 +1993,55 @@ _HRT_V3_FIELDS = (
 _LEDGER_FILE = Path(__file__).resolve().parent.parent / "data" / "rejected_points.json"
 
 
+def _attach_percentile_snapshot(out):
+    """给 market_based 每个指标挂「分位 + 窗口长度」快照。
+
+    [CIO 2026-12-04 裁定] 分位结论必须同时报样本窗口长度——3 年分位与 40 年分位
+    不可互换。IG OAS 74.9% 被误读成「信用环境偏紧」，而它只有 2023-11 起 3 年样本，
+    这三年恰是史上最低区间，把最松的环境说成了偏紧。
+
+    光靠 caliber_note 里写一句话不够：窗口长度得是**数据的一部分**，谁引用分位都得
+    顺手拿到窗口，否则下次还会有人只抄一个百分数走。所以快照里三样一起存：
+    `pct`（分位）、`window_years`/`window_start`（窗口）、`n`（样本数）。
+
+    数值每次 build 重算，不手写——手写的百分数第二天就是错的。
+    """
+    import bisect
+    log = []
+    mb = (((out.get("cycle_layers") or {}).get("constraint_rate_regime") or {})
+          .get("market_based") or {})
+    for key, ind in (mb.get("indicators") or {}).items():
+        if not isinstance(ind, dict):
+            continue
+        hist = [p for p in (ind.get("history") or [])
+                if isinstance(p, dict) and p.get("value") is not None]
+        if len(hist) < 30:
+            continue
+        hist = sorted(hist, key=lambda x: x["date"])
+        vals = [p["value"] for p in hist]
+        cur = ind.get("current")
+        if cur is None:
+            cur = vals[-1]
+        pct = round(bisect.bisect_left(sorted(vals), cur) / len(vals) * 100, 1)
+        y0 = int(hist[0]["date"][:4])
+        y1 = int(hist[-1]["date"][:4])
+        ind["percentile_snapshot"] = {
+            "as_of": hist[-1]["date"],
+            "n": len(vals),
+            "window_start": hist[0]["date"],
+            "window_end": hist[-1]["date"],
+            "window_years": round(len(vals) / 252, 1) if ind.get("frequency") == "daily"
+                            else (y1 - y0 + 1),
+            "pct": pct,
+            "median": round(sorted(vals)[len(vals) // 2], 3),
+            "min": min(vals),
+            "max": max(vals),
+            "caliber": "pct 仅在 window 内可比，跨窗口不可比",
+        }
+        log.append(f"{key} pct={pct}% / {len(vals)} 点 / {hist[0]['date']}~{hist[-1]['date']}")
+    return log
+
+
 def _apply_point_ledger(out):
     """把 data/rejected_points.json 应用到 high_rate_tracker，并在节点上留痕。
 
@@ -2586,6 +2635,10 @@ def build():
         print(f"⚠ 点位台账重放：{len(_ledger_done)} 处（data/rejected_points.json）")
         for _x in _ledger_done:
             print(f"    - {_x}")
+
+    _pct_log = _attach_percentile_snapshot(out)
+    if _pct_log:
+        print(f"⚠ 分位快照：{_pct_log}")
 
     save_json(V4_FILE, out)
 
