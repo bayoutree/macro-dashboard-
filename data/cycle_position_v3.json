@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "update_time": "2026-12-04T02:58:11+08:00",
-    "data_freshness_score": 78,
+    "update_time": "2026-12-04T09:24:26+08:00",
+    "data_freshness_score": 77,
     "assessment_date": "2026-11-11",
     "version": "3.0",
     "next_assessment_date": "2026-12-11",
@@ -35,23 +35,23 @@
     "data_cutoff_date": "2026-11-11",
     "freshness_detail": {
       "method": "min(layer.score); layer.score = max(0, 100 - days_since(last_updated)); 自然日线性衰减（P0-1 修复 2026-11-01，scripts/freshness_score.py 单一真值）",
-      "as_of": "2026-12-03",
+      "as_of": "2026-12-04",
       "layers": {
         "layer_0_debt_cycle": {
           "last_updated": "2026-11-11",
-          "score": 78
+          "score": 77
         },
         "layer_1_kondratieff": {
           "last_updated": "2026-11-11",
-          "score": 78
+          "score": 77
         },
         "layer_2_perez": {
           "last_updated": "2026-11-11",
-          "score": 78
+          "score": 77
         },
         "layer_3_rate_regime": {
           "last_updated": "2026-11-11",
-          "score": 78
+          "score": 77
         }
       },
       "excluded_no_date": [
@@ -4222,7 +4222,7 @@
               "frequency": "daily"
             },
             "description": "市场隐含的长期通胀预期，锚定央行利率路径",
-            "last_updated": "2026-12-03",
+            "last_updated": "2026-12-04",
             "frequency": "daily",
             "history": [
               {
@@ -6441,7 +6441,7 @@
               ]
             },
             "description": "1年后开始的5年期远期实际利率，反映市场对长期中性利率的预期",
-            "last_updated": "2026-12-03",
+            "last_updated": "2026-12-04",
             "frequency": "daily",
             "history": [
               {
@@ -19247,7 +19247,7 @@
               ]
             },
             "description": "长债相对于短债的额外补偿，上升=市场要求更高风险补偿",
-            "last_updated": "2026-12-03",
+            "last_updated": "2026-12-04",
             "frequency": "daily",
             "history": [
               {
@@ -32138,7 +32138,7 @@
               ]
             },
             "description": "倒挂→正常化信号，当前已从深度倒挂恢复正斜率",
-            "last_updated": "2026-12-03",
+            "last_updated": "2026-12-04",
             "frequency": "daily",
             "history": [
               {
@@ -44972,7 +44972,7 @@
               ]
             },
             "description": "ICE BofA 美国投资级企业债 OAS（FRED BAMLC0A0CM），<1% 表示信用环境宽松。⚠ 2020-01~2023-11 未覆盖：ICE BofA 序列起点 2023-12-04，该区间见「Moody's Baa 企业债利差」参照（口径不同，只能比分位不能比数值）。",
-            "last_updated": "2026-12-03",
+            "last_updated": "2026-12-04",
             "frequency": "daily",
             "history": [
               {
@@ -48205,7 +48205,7 @@
             "unit_check": {
               "rule": "0<x<=20 (%)",
               "status": "pass",
-              "checked_at": "2026-12-03"
+              "checked_at": "2026-12-04"
             },
             "coverage_gaps": [
               {
@@ -48266,7 +48266,8 @@
                 "applied_at": "2026-12-04",
                 "by": "scripts/apply_point_ledger.py"
               }
-            ]
+            ],
+            "caliber_note": "【不得用于水平判断】本条样本仅 2023-11-07 起 804 点（约 3 年），且这三年恰是信用利差史上最低区间（0.73~1.29）：0.94 在自身窗口内是 74.9% 分位，但放到 40 年维度仍是极低水平。短窗口分位没有跨期可比性，拿它说「信用环境偏紧」会把最松的环境说成偏紧。水平判断一律用 credit_spread_baa 的 40 年分位（9.7%）；本条分位只能作**方向**参考（近 3 个月 0.81 → 0.94，走阔 13bp）。凡报分位必须同时报窗口长度（CIO 2026-12-04 裁定）。"
           },
           "realized_volatility": {
             "name": " realized波动率(VIX 3M)",
@@ -50421,7 +50422,7 @@
             "source_url": "https://fred.stlouisfed.org/series/BAA10Y",
             "unit": "%",
             "frequency": "daily",
-            "last_updated": "2026-12-03",
+            "last_updated": "2026-12-04",
             "history": [
               {
                 "date": "1986-01-02",
@@ -91338,7 +91339,7 @@
             ],
             "current": 1.56,
             "description": "Moody's Seasoned Baa 企业债收益率 − 10Y 国债收益率（FRED BAA10Y），1986 年起日频。**口径与「投资级信用利差」（ICE BofA OAS，BAMLC0A0CM）不同，不可直接比较数值**：OAS 是期权调整后利差、成分是投资级指数；Baa 是最低档投资级单评级、未做期权调整，同日常高 0.3~0.6pct（2023-11-30 Baa=1.67 vs 2023-12-04 IG OAS=1.10，差 0.57）。价值在**历史分位**：IG OAS 只有 2023-12 起三年，Baa 有 40 年，判断「当前利差在历史上什么位置」靠它。",
-            "caliber_note": "与 credit_spread_ig 不是同一条序列，禁止拼接/换算/取均值。两者只允许做「分位对比」：各自在自己历史上算分位，再比「谁更紧」。",
+            "caliber_note": "【水平判断的唯一依据】本条样本 40 年（1986-01-02 起 10228 点），分位才具备跨周期可比性：2026-12-01 = 1.56，全样本分位 9.7%、2000 年以来 4.1%。与 credit_spread_ig 不是同一条序列，禁止拼接/换算/取均值，只允许各自算分位。【硬规则】凡报「分位」必须同时报样本窗口长度——3 年分位与 40 年分位不可互换（CIO 2026-12-04：IG 3 年分位 74.9% 曾被误读为「信用环境偏紧」，而这三年恰是史上最低区间，会把最松的环境说成偏紧）。",
             "is_reference_series": true
           }
         }
@@ -92959,7 +92960,7 @@
             "source": "BLS/FRED",
             "unit": "%",
             "current": 4.1,
-            "last_updated": "2026-12-03",
+            "last_updated": "2026-12-04",
             "history": [
               {
                 "date": "2015-01-01",
@@ -96486,7 +96487,7 @@
           },
           "as_of": "2025",
           "last_updated": "2025-12-31",
-          "last_updated_raw": "2019",
+          "last_updated_raw": "2025-01-01",
           "last_updated_from": "history_tail"
         },
         {
@@ -96609,8 +96610,8 @@
             "match": "verified",
             "note": "[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；已按 ECICOMP 真源重建为 ECI 同比 5 年均值。"
           },
-          "last_updated": "2024",
-          "last_updated_raw": "2024",
+          "last_updated": "2026-07-01",
+          "last_updated_raw": "2026-07-01",
           "last_updated_from": "history_tail",
           "decimals": 2
         },

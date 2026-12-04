@@ -7,11 +7,14 @@ name: Cron Watchdog & Keepalive
 #   高负载时会延迟甚至丢弃。因此监控必须同时识别「漏触发」和「严重延迟」。
 #
 # 分层机制：
-#   detect    —— 工作日 23:00 UTC（CST 次日 07:00）回看当天，统计在「准点窗口」
-#                UTC 08:00~12:00（给 4h 平台延迟宽限）内触发的 scheduled run：
-#                  · 窗口内有触发 → 健康
-#                  · 窗口内无触发但全天有 → 严重延迟（late）告警
-#                  · 全天零触发       → 死亡（dead）告警
+#   detect    —— 工作日 23:00 UTC（CST 次日 07:00）回看当天，只看 `Daily Data Update`
+#                这一条 workflow 的 scheduled run，按「当天第一次**成功** run 的时间」判：
+#                  · 早于/等于 UTC 12:00（预期 08:00 + 4h 宽限）→ 健康
+#                  · 当天有成功 run 但都晚于 12:00              → 严重延迟（late）告警
+#                  · 当天无成功 run（没跑 / 全失败）            → 死亡（dead）告警
+#                [2026-12-04 修判据，issue #97] 旧判据只看 08:00~12:00 窗口内有无 run，
+#                GitHub 触发时间前漂（12-02 在 05:33/07:24 就跑完了）时会把「更早交付」
+#                误报成「严重延迟」；且不限 workflow、不看 conclusion，假绿假红都会出。
 #                告警开 GitHub issue（标题带 [cron-alert]）
 #   keepalive —— 每周一 UTC 22:30（CST 06:30）若最近 6 天无 commit 则补空 commit，
 #                规避 GitHub「60 天无活动自动禁用 scheduled workflows」
@@ -63,17 +66,29 @@ jobs:
             "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs?event=schedule&per_page=50" \
             -o /tmp/runs.json
 
-          # state: healthy（窗口内触发）/ late（仅延迟触发）/ dead（全天无触发）
+          # state: healthy / late / dead
+          # [2026-12-04 修判据，issue #97] 旧逻辑三处错：
+          #   ① 只看 UTC 08:00~12:00 窗口内的 run。而 GitHub 的 schedule 触发时间会前后漂
+          #      （实测 12-02 当天 05:33 与 07:24 各跑一次，都在 08:00 之前）→ 数据明明是新的，
+          #      却被判成「严重延迟」。**早于窗口 = 更早交付，不该告警**。
+          #   ② 判据只看「有没有 scheduled run」，不限 workflow：macro-econ-dashboard 在
+          #      09:31 触发就能把 daily_update 全天没跑这件事盖住（假绿）。
+          #   ③ 不看 conclusion：失败也算「触发过」。
+          # 新判据：只看 Daily Data Update 的 run，按「当天第一次**成功**的 run 时间」判：
+          #   · 有成功 run 且时间 <= 12:00 → healthy（含早于 08:00 的情况）
+          #   · 有成功 run 但都晚于 12:00 → late
+          #   · 当天无成功 run → dead（没跑或全失败，都等于数据没更新）
           STATE=$(TODAY="$TODAY" python3 -c "
           import json, os
           today = os.environ['TODAY']
           d = json.load(open('/tmp/runs.json'))
-          runs = [r for r in d.get('workflow_runs', []) if r.get('created_at','').startswith(today)]
-          # 准点窗口 UTC 08:00~12:00（含 4h 宽限）
-          ontime = [r for r in runs if 'T08:' <= r['created_at'][10:16] < 'T12:']
-          if ontime:
+          runs = [r for r in d.get('workflow_runs', [])
+                  if r.get('created_at','').startswith(today)
+                  and r.get('name','') == 'Daily Data Update']
+          ok = sorted(r['created_at'] for r in runs if r.get('conclusion') == 'success')
+          if ok and ok[0][11:16] < '12:00':
               print('healthy')
-          elif runs:
+          elif ok:
               print('late')
           else:
               print('dead')
@@ -83,8 +98,8 @@ jobs:
 
           case "$STATE" in
             healthy) echo "::notice::cron 准点触发正常" ;;
-            late)    echo "::warning::cron 仅在延迟窗口外触发（晚于 UTC 12:00），数据时效性受损" ;;
-            dead)    echo "::warning::今日全天无 scheduled run，cron 可能已失效" ;;
+            late)    echo "::warning::Daily Data Update 当天仅在 UTC 12:00 之后才成功（延迟触发），数据时效性受损" ;;
+            dead)    echo "::warning::Daily Data Update 当天无成功 run（未触发或全失败），cron 可能已失效或链路挂了" ;;
           esac
 
       - name: Open alert issue (late or dead)
@@ -96,10 +111,10 @@ jobs:
           STATE="${{ steps.check.outputs.state }}"
           if [ "$STATE" = "dead" ]; then
             TITLE="[cron-alert] 定时流水线全天未触发"
-            PHEN="全天未检测到任何 \`event=schedule\` 的 Actions run，定时流水线可能已被 GitHub 静默停用/丢弃。"
+            PHEN="当天未检测到 \`Daily Data Update\` 的成功 run（未触发，或触发后全失败）。定时流水线可能已被 GitHub 静默停用，或链路本身挂了——先看当天 run 的日志再判断是哪一类。"
           else
             TITLE="[cron-alert] 定时流水线严重延迟"
-            PHEN="UTC 08:00 的定时任务未在 4h 宽限窗口（08:00~12:00）内触发，当日数据时效性受损。"
+            PHEN="\`Daily Data Update\` 当天第一次成功 run 晚于 UTC 12:00（预期 08:00，宽限 4h），数据交付延迟。"
           fi
           {
             echo "## ⚠️ Cron 存活告警（$STATE）"

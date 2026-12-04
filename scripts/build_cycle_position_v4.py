@@ -1954,10 +1954,27 @@ def sync_fallback_cycle_position(out):
         return []
     fb.setdefault("cross_analysis", {})["high_rate_tracker"] = json.loads(
         json.dumps(hrt4, ensure_ascii=False))
+    log = ["high_rate_tracker 9 条 ← v4（含 history，兜底副本不再留旧错值）"]
+
+    # [D-052 附七 / CIO 2026-12-04] market_based 整块同步。
+    # 事故：新增 credit_spread_baa 只进了 v4，兜底副本里没有这个 key——v4 加载失败回退时
+    # Baa 卡片凭空消失；同时 2s10s/IG/vol 在兜底副本里各少 2 点、current 是旧值。
+    # 兜底副本的价值就是「v4 挂了也能看」，留旧值等于在最需要它的时候显示错数。
+    # 用整块覆盖而不是逐 key 补：v4 的字段集是兜底副本的超集（已验证），逐 key 补会漏新增指标。
+    mb4 = (((out.get("cycle_layers") or {}).get("constraint_rate_regime") or {})
+           .get("market_based"))
+    if mb4:
+        fb.setdefault("cycle_layers", {}).setdefault(
+            "constraint_rate_regime", {})["market_based"] = json.loads(
+                json.dumps(mb4, ensure_ascii=False))
+        n = len((mb4.get("indicators") or {}))
+        log.append(f"market_based {n} 个指标 ← v4（新增 credit_spread_baa，旧点位不再留底）")
+
     fb.setdefault("_meta", {})["hrt_synced_at"] = (out.get("_meta") or {}).get("v4_built_at")
     fb["_meta"]["hrt_synced_from"] = "cycle_position_v4.json（D-052 兜底副本同步）"
+    fb["_meta"]["market_based_synced_at"] = (out.get("_meta") or {}).get("v4_built_at")
     save_json(FALLBACK_FILE, fb)
-    return [f"high_rate_tracker 9 条 ← v4（含 history，兜底副本不再留旧错值）"]
+    return log
 
 
 # ---------------------------------------------------------------- v3 回写（G23 单源）
