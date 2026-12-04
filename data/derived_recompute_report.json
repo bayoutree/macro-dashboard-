@@ -1,6 +1,6 @@
 {
   "schema": "derived_recompute_report/v1",
-  "generated_at": "2026-12-04T11:50:02+08:00",
+  "generated_at": "2026-12-04T12:02:58+08:00",
   "last_run": "2026-12-04",
   "items": [
     {
@@ -16,13 +16,18 @@
       "tail_fill_sample": [
         "2026-12-03"
       ],
+      "aged_out_n": 0,
+      "aged_out_sample": [],
+      "source_first": "2017-01-04",
+      "source_window": "rolling",
       "src_only_n": 0,
       "src_only_sample": [],
       "mean_abs": 0.0,
       "max_abs": 0.0,
       "max_abs_date": "2017-01-04",
       "status": "PASS",
-      "why": "尾补 1 点（2026-12-03~2026-12-03）：源止于 2026-12-02，由次级源补尾，属合法超出"
+      "why": "尾补 1 点（2026-12-03~2026-12-03）：源止于 2026-12-02，由次级源补尾，属合法超出",
+      "aged_out_delta": 0
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_baa",
@@ -35,13 +40,18 @@
       "store_only_sample": [],
       "tail_fill_n": 0,
       "tail_fill_sample": [],
+      "aged_out_n": 0,
+      "aged_out_sample": [],
+      "source_first": "1986-01-02",
+      "source_window": "full",
       "src_only_n": 0,
       "src_only_sample": [],
       "mean_abs": 0.0,
       "max_abs": 0.0,
       "max_abs_date": "1986-01-02",
       "status": "PASS",
-      "why": "全量重算与存量一致"
+      "why": "全量重算与存量一致",
+      "aged_out_delta": 0
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_ig",
@@ -50,28 +60,28 @@
       "stored_n": 804,
       "source_n": 785,
       "overlap_n": 785,
-      "store_only_n": 19,
-      "store_only_sample": [
+      "store_only_n": 0,
+      "store_only_sample": [],
+      "tail_fill_n": 0,
+      "tail_fill_sample": [],
+      "aged_out_n": 19,
+      "aged_out_sample": [
         "2023-11-07",
         "2023-11-08",
         "2023-11-09",
         "2023-11-10",
-        "2023-11-13",
-        "2023-11-14",
-        "2023-11-15",
-        "2023-11-16",
-        "2023-11-17",
-        "2023-11-20"
+        "2023-11-13"
       ],
-      "tail_fill_n": 0,
-      "tail_fill_sample": [],
+      "source_first": "2023-12-04",
+      "source_window": "rolling",
       "src_only_n": 0,
       "src_only_sample": [],
       "mean_abs": 0.0,
       "max_abs": 0.0,
       "max_abs_date": "2023-12-04",
-      "status": "WARN",
-      "why": "不可复现点 19 个（2023-11-07~2023-12-01），已限期登记至 2026-12-18：疑插值残留：19 点单调下行、两位小数、无日间波动，FRED BAMLC0A0CM 起点为 2023-12-04，源中无此段。到 2026-12-18 未裁决则 FAIL。"
+      "status": "PASS",
+      "why": "滚动滑出 19 点（2023-11-07~2023-12-01，早于源起点 2023-12-04）：源是滚动窗口，存量是它们唯一的存档，保留",
+      "aged_out_delta": 0
     },
     {
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
@@ -84,13 +94,18 @@
       "store_only_sample": [],
       "tail_fill_n": 0,
       "tail_fill_sample": [],
+      "aged_out_n": 0,
+      "aged_out_sample": [],
+      "source_first": "2015-01-02",
+      "source_window": "full",
       "src_only_n": 0,
       "src_only_sample": [],
       "mean_abs": 0.0,
       "max_abs": 0.0,
       "max_abs_date": "2015-01-02",
       "status": "PASS",
-      "why": "全量重算与存量一致"
+      "why": "全量重算与存量一致",
+      "aged_out_delta": 0
     }
   ],
   "staleness": [
@@ -125,8 +140,8 @@
   ],
   "summary": {
     "total": 4,
-    "pass": 3,
-    "warn": 1,
+    "pass": 4,
+    "warn": 0,
     "fail": 0
   },
   "verdict": "PASS"

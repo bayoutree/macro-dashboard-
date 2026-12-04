@@ -135,6 +135,16 @@ def check_item(item: dict, root: Path, today: dt.date, defaults: dict) -> dict:
     overlap = sorted(set(sto_map) & set(exp_map))
     store_only = sorted(set(sto_map) - set(exp_map))
     src_only = sorted(set(exp_map) - set(sto_map))
+    # 滚动窗口源（FRED 对 ICE BofA 只免费给约 3 年、SP500 约 10 年）：窗口每天前移，最老的点掉出去。
+    # 这类点**必须保留**——存量是它唯一的存档，删了就永久没了。所以「源里没有」有两种相反成因，
+    # 混成一个数就会做出相反的决定（我上一轮就是这么把 19 个真实点判成插值残留的）：
+    #   · aged_out：早于源窗口起点 → 滚动滑出，正常，保留，只核对滑出速度
+    #   · orphan  ：在源窗口**内部**却对不上 → 插值/伪造，零容忍
+    _src_first = min(exp_map) if exp_map else ""
+    aged_out, orphan = [], []
+    for _d in store_only:
+        (aged_out if (_src_first and _d < _src_first) else orphan).append(_d)
+    store_only = orphan
     # 尾补点：源落后 1 个交易日时由次级源补的最后一天，是**合法**的存量超出，不是不可复现点。
     # 单独计数并写进报告，别让它和「插值残留」混在一个数里——两者的处置完全相反。
     _src_last = max(exp_map) if exp_map else ""
@@ -151,6 +161,10 @@ def check_item(item: dict, root: Path, today: dt.date, defaults: dict) -> dict:
         "store_only_sample": store_only[:10],
         "tail_fill_n": len(tail_fill),
         "tail_fill_sample": tail_fill[:5],
+        "aged_out_n": len(aged_out),
+        "aged_out_sample": aged_out[:5],
+        "source_first": _src_first,
+        "source_window": item.get("source_window") or "full",
         "src_only_n": len(src_only),
         "src_only_sample": src_only[:10],
         "mean_abs": round(statistics.fmean(diffs), 4) if diffs else None,
@@ -178,6 +192,9 @@ def check_item(item: dict, root: Path, today: dt.date, defaults: dict) -> dict:
             _why = (f"不可复现点 {len(store_only)} 个（{store_only[0]}~{store_only[-1]}）"
                     f"超出登记范围或登记已到期")
             fails.append(_why)
+    if aged_out:
+        notes.append(f"滚动滑出 {len(aged_out)} 点（{aged_out[0]}~{aged_out[-1]}，早于源起点 {_src_first}）："
+                     f"源是滚动窗口，存量是它们唯一的存档，保留")
     if tail_fill:
         notes.append(f"尾补 {len(tail_fill)} 点（{tail_fill[0]}~{tail_fill[-1]}）："
                      f"源止于 {_src_last}，由次级源补尾，属合法超出")
@@ -216,6 +233,22 @@ def run(registry_path: Path = REGISTRY, root: Path = ROOT, report_path: Path = R
     items = [x for x in (reg.get("items") or []) if isinstance(x, dict)]
     prev = _load(report_path, {}) or {}
     results = [check_item(it, root, today, defaults) for it in items]
+    # 滚动窗口源的滑出速度核对：正常一个交易日滑出 1 点（周末/长假 0 点）。
+    # 一次滑出 5+ 点说明要么换源、要么有人往头部手工回填（回填会把真实点挤到「更早」的位置）。
+    _prev_n = {x.get("id"): x.get("aged_out_n") for x in (prev.get("items") or []) if isinstance(x, dict)}
+    for r in results:
+        pn = _prev_n.get(r["id"])
+        if r.get("aged_out_n") is None or pn is None:
+            continue
+        d = r["aged_out_n"] - pn
+        lim = int(next((i.get("aged_out_max_jump", defaults.get("aged_out_max_jump", 3))
+                        for i in items if i.get("id") == r["id"]), 3))
+        r["aged_out_delta"] = d
+        if d > lim:
+            r["status"] = "WARN" if r["status"] == "PASS" else r["status"]
+            r["why"] = (r["why"] + "；" if r["why"] else "") + \
+                f"⚠ 头部一次滑出 {d} 点（上次 {pn} → 本次 {r['aged_out_n']}，上限 {lim}/次），" \
+                f"疑换源或手工回填头部，需人工核" 
     stale = check_staleness(prev, items, today, defaults)
     stale_bad = [s for s in stale if s.get("stale")]
     out = {

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "update_time": "2026-12-04T11:32:34+08:00",
+    "update_time": "2026-12-04T12:02:53+08:00",
     "data_freshness_score": 77,
     "assessment_date": "2026-11-11",
     "version": "3.0",
@@ -44979,7 +44979,7 @@
                 }
               ]
             },
-            "description": "ICE BofA 美国投资级企业债 OAS（FRED BAMLC0A0CM），<1% 表示信用环境宽松。⚠ 2020-01~2023-11 未覆盖：ICE BofA 序列起点 2023-12-04，该区间见「Moody's Baa 企业债利差」参照（口径不同，只能比分位不能比数值）。",
+            "description": "ICE BofA 美国投资级企业债 OAS（FRED BAMLC0A0CM），<1% 表示信用环境宽松。⚠ 2020-01~2023-11 未覆盖：该系列在 FRED 只免费提供滚动约 3 年窗口，此区间已永久滑出，见「Moody's Baa 企业债利差」参照（口径不同，只能比分位不能比数值）。",
             "last_updated": "2026-12-04",
             "frequency": "daily",
             "history": [
@@ -48219,7 +48219,7 @@
               {
                 "from": "2020-01-02",
                 "to": "2023-11-06",
-                "reason": "ICE BofA BAMLC0A0CM 上游序列起点为 2023-12-04，该区间无任何观测（四条通道互证）；不插值、不换算拼接。参照序列见 credit_spread_baa（Moody's Baa，1986 起）。",
+                "reason": "FRED 对 ICE BofA BAMLC0A0CM 只免费提供**滚动约 3 年窗口**（每日前移），2020-01~2023-11 已永久滑出该窗口，任何时刻重新抓取都拿不到；不插值、不换算拼接。参照序列见 credit_spread_baa（Moody's Baa，1986 起，全历史）。",
                 "decided_by": "CIO 2026-12-04（裁决②走 A：留白 + 独立参照序列）"
               }
             ],
@@ -48275,7 +48275,7 @@
                 "by": "scripts/apply_point_ledger.py"
               }
             ],
-            "caliber_note": "【不得用于水平判断】本条样本仅 2023-11 起约 3 年，且这三年恰是信用利差史上最低区间。短窗口分位没有跨期可比性：窗口内的「高分位」放到 40 年维度可能仍是极低水平，拿它说「信用环境偏紧」会把最松的环境说成偏紧（CIO 2026-12-04 裁定）。水平判断一律用 credit_spread_baa 的 40 年分位；本条分位只能作**方向**参考。具体数值见节点 `percentile_snapshot`（含 pct / n / window_start / window_end）。凡报分位必须同时报窗口长度。"
+            "caliber_note": "【不得用于水平判断】本条样本仅约 3 年（源是滚动窗口，这三年恰是信用利差史上最低区间）。短窗口分位没有跨期可比性：窗口内的「高分位」放到 40 年维度可能仍是极低水平，拿它说「信用环境偏紧」会把最松的环境说成偏紧（CIO 2026-12-04 裁定）。水平判断一律用 credit_spread_baa 的 40 年分位；本条分位只能作**方向**参考。具体数值见节点 `percentile_snapshot`（含 pct / n / window_start / window_end）。凡报分位必须同时报窗口长度。"
           },
           "realized_volatility": {
             "name": " realized波动率(VIX 3M)",

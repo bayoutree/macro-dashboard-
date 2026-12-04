@@ -1,6 +1,6 @@
 {
   "schema": "derived_series_registry/v1",
-  "note": "派生/上游序列全量重算比对台账（G31，CIO 2026-12-04 裁定）。凡是「用 append 维护」的序列，都会带着错值一路走下去，而且永远不在任何门禁的视野里——realized_volatility 旧序列错了几年（2026-03 面板 31 vs 真实 14）没被发现，就是因为它既不断更、也不越界、值域合法。判据：定期用源数据全量重算，与存量逐日比对，超阈值整段替换并留痕。CI 每天跑一次（比季度更严），成本很低。",
+  "note": "派生/上游序列全量重算比对台账（G31，CIO 2026-12-04 裁定）。凡是「用 append 维护」的序列，都会带着错值一路走下去，而且永远不在任何门禁的视野里——realized_volatility 旧序列错了几年（2026-03 面板 31 vs 真实 14）没被发现，就是因为它既不断更、也不越界、值域合法。判据：定期用源数据全量重算，与存量逐日比对，超阈值整段替换并留痕。CI 每天跑一次（比季度更严），成本很低。 [2026-12-04 12:10 更正] 「源里没有的点」有两种完全相反的成因，必须分开：① `aged_out`——源本身是**滚动窗口**（FRED 对 ICE BofA 系列只免费提供约 3 年、SP500 约 10 年），窗口每天前移，最老的点掉出去。这类点**必须保留**，因为存量是它唯一的存档，删了就永久没了。② `orphan`——点在源窗口**内部**却对不上，那才是插值/伪造。判据只对 ② 零容忍；①按「一天滑出几点」核对（突增即疑手工回填）。",
   "defaults": {
     "interval_days": 90,
     "mean_abs_tol": 0.005,
@@ -14,11 +14,20 @@
       "file": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history",
       "kind": "rolling_vol",
-      "params": {"n": 20, "annualize": 252, "ddof": 1},
-      "source": {"file": "data/fred_raw.json", "path": "series.sp500"},
+      "params": {
+        "n": 20,
+        "annualize": 252,
+        "ddof": 1
+      },
+      "source": {
+        "file": "data/fred_raw.json",
+        "path": "series.sp500"
+      },
       "mean_abs_tol": 0.5,
       "max_abs_tol": 5.0,
-      "why": "本轮事故序列。原写法只从 asset_prices 的 60 天滚动窗口 append，窗口=1 年、还挂着 2020-01-01=35 的孤立锚点；与全量重算重叠 248 天，平均绝对差 4.1、最大 16.8（旧 31 vs 真 14，差一倍多），面板把风险显示成实际的两倍。"
+      "why": "本轮事故序列。原写法只从 asset_prices 的 60 天滚动窗口 append，窗口=1 年、还挂着 2020-01-01=35 的孤立锚点；与全量重算重叠 248 天，平均绝对差 4.1、最大 16.8（旧 31 vs 真 14，差一倍多），面板把风险显示成实际的两倍。",
+      "source_window": "rolling",
+      "source_window_note": "FRED SP500 只保留最近约 10 年（滚动），窗口每天前移"
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_baa",
@@ -26,8 +35,12 @@
       "file": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_baa.history",
       "kind": "identity",
-      "source": {"file": "data/fred_raw.json", "path": "series.baa10y"},
-      "why": "全量重写，理论上应逐点一致；比对用于抓「上游修订后存量没跟着改」。"
+      "source": {
+        "file": "data/fred_raw.json",
+        "path": "series.baa10y"
+      },
+      "why": "全量重写，理论上应逐点一致；比对用于抓「上游修订后存量没跟着改」。",
+      "source_window": "full"
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_ig",
@@ -35,13 +48,18 @@
       "file": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.credit_spread_ig.history",
       "kind": "identity",
-      "source": {"file": "data/fred_raw.json", "path": "series.ig_oas"},
-      "why": "首次跑就抓到头 19 点（2023-11-07~2023-12-01）在 FRED 源中不存在，且数值单调平滑（1.29→1.11 逐日 2 位小数、无日间波动），疑为早期插值残留。不可复现点不得静默保留，也不得静默删除——挂 known_store_only 限期，等 CIO 裁决入台账。",
-      "known_store_only": {
-        "count": 19,
-        "range": ["2023-11-07", "2023-12-01"],
-        "until": "2026-12-18",
-        "note": "疑插值残留：19 点单调下行、两位小数、无日间波动，FRED BAMLC0A0CM 起点为 2023-12-04，源中无此段。到 2026-12-18 未裁决则 FAIL。"
+      "source": {
+        "file": "data/fred_raw.json",
+        "path": "series.ig_oas"
+      },
+      "why": "首次跑报头 19 点「源中不存在」，我误判为插值残留。**已核实为滚动窗口滑出的真实数据**：2026-11-07 抓取快照（commit d19ef2a）的 ig_oas 正是 2023-11-07 起 785 行，与今日快照重叠 766 点、**0 处值不同**，19 点全部早于当前源起点 → aged_out，非 orphan。存量必须保留：这是 2023-11-07~12-01 的唯一存档。",
+      "source_window": "rolling",
+      "source_window_note": "FRED 对 ICE BofA 系列（BAMLC0A0CM）只免费提供**滚动约 3 年窗口**（实测：CSV 端点 cosd=1996-01-01 仍只返回 2023-12-04 起 794 行；API 端点两次抓取各 785 行、起点从 2023-11-07 前移到 2023-12-04）。所以 2020-2023 不是「ICE 未覆盖」，是**已永久滑出免费窗口**。",
+      "resolved": {
+        "date": "2026-12-04",
+        "conclusion": "aged_out（滚动窗口滑出），非插值，不删",
+        "evidence": "d19ef2a 的 fred_raw.ig_oas 首点=2023-11-07=1.29，与存量 19 点逐点一致；新旧快照重叠 766 点 0 差异；CSV cosd=1996 仍只返 2023-12-04 起。",
+        "withdrawn": "CIO 2026-12-04 11:44「删这 19 点」的裁定基于我的错误判断，已回报更正，限期 2026-12-18 撤销"
       }
     },
     {
@@ -50,8 +68,12 @@
       "file": "data/cycle_position_v3.json",
       "path": "cycle_layers.layer_3_rate_regime.market_based.indicators.yield_curve_2s10s.history",
       "kind": "identity",
-      "source": {"file": "data/fred_raw.json", "path": "series.t10y2y"},
-      "why": "上游 T10Y2Y 直接映射；比对用于抓修订漂移与不可复现点。"
+      "source": {
+        "file": "data/fred_raw.json",
+        "path": "series.t10y2y"
+      },
+      "why": "上游 T10Y2Y 直接映射；比对用于抓修订漂移与不可复现点。",
+      "source_window": "full"
     }
   ]
 }
