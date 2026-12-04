@@ -2007,6 +2007,7 @@ def _attach_percentile_snapshot(out):
     数值每次 build 重算，不手写——手写的百分数第二天就是错的。
     """
     import bisect
+    from datetime import date as _date
     log = []
     mb = (((out.get("cycle_layers") or {}).get("constraint_rate_regime") or {})
           .get("market_based") or {})
@@ -2023,22 +2024,32 @@ def _attach_percentile_snapshot(out):
         if cur is None:
             cur = vals[-1]
         pct = round(bisect.bisect_left(sorted(vals), cur) / len(vals) * 100, 1)
-        y0 = int(hist[0]["date"][:4])
-        y1 = int(hist[-1]["date"][:4])
+        # [2026-12-04 修] window_years 必须按**日期跨度**算，不能按 n/252。
+        # 原写法对稀疏序列会严重低估：realized_volatility 当时 n=259、跨度 6.9 年，
+        # 却被算成「1.0 年」，于是「98.5% 分位」看起来只比过去一年高，实际分母是 7 年里的
+        # 259 个散点。改用日期跨度，并额外输出 density（实际点数 / 该跨度应有的交易日数），
+        # 让「稀疏」这件事自己显形——密度低就等于分母不可靠，别等人去猜。
+        _d0 = _date.fromisoformat(hist[0]["date"] if len(hist[0]["date"]) == 10 else hist[0]["date"] + "-01")
+        _d1 = _date.fromisoformat(hist[-1]["date"] if len(hist[-1]["date"]) == 10 else hist[-1]["date"] + "-01")
+        _span_days = max((_d1 - _d0).days, 1)
+        _span_years = round(_span_days / 365.25, 1)
+        _per_year = {"daily": 252, "weekly": 52, "monthly": 12, "quarterly": 4, "yearly": 1}.get(
+            (ind.get("frequency") or "monthly").lower(), 12)
+        _expect = max(int(_span_days / 365.25 * _per_year), 1)
         ind["percentile_snapshot"] = {
             "as_of": hist[-1]["date"],
             "n": len(vals),
             "window_start": hist[0]["date"],
             "window_end": hist[-1]["date"],
-            "window_years": round(len(vals) / 252, 1) if ind.get("frequency") == "daily"
-                            else (y1 - y0 + 1),
+            "window_years": _span_years,
+            "density": round(len(vals) / _expect, 2),
             "pct": pct,
             "median": round(sorted(vals)[len(vals) // 2], 3),
             "min": min(vals),
             "max": max(vals),
             "caliber": "pct 仅在 window 内可比，跨窗口不可比",
         }
-        log.append(f"{key} pct={pct}% / {len(vals)} 点 / {hist[0]['date']}~{hist[-1]['date']}")
+        log.append(f"{key} pct={pct}% / {len(vals)} 点 / {_span_years} 年 / 密度{round(len(vals)/_expect,2)}")
     return log
 
 

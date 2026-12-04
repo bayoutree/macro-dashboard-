@@ -226,35 +226,55 @@ def update_v3_json(fred_raw):
             updated += 1
             print(f"  ✅ Updated {path[-1]} ({len(series[fred_key])} points)")
     
-    # [V22-3 2026-11-07] realized_volatility 自算续更：sp500 日收益 20 日年化实现波动率
-    # 原值停 2026-09-02 无源（标 CBOE 但无 fetch 链路）；源=asset_prices.json sp500.daily
+    # [V22-3 2026-11-07 / D-052 附七-6 CIO 2026-12-04] realized_volatility 全量重建
+    # 原写法只从 asset_prices.json 的 sp500.daily（滚动 60 天窗口）**追加新日期**，
+    # 于是这个序列的窗口 = 脚本上线以来累积的约 1 年，前面挂着一个 2020-01-01=35 的孤立锚点。
+    # G30 立起来第一条就撞上它：n=259、window=1.0 年，98.5% 分位只说明「比过去一年都高」，
+    # 读的人会当成历史极值——**默认拿「我拉得到的数据」当分母，而不是「判断需要的数据」当分母**。
+    # 改法：价格源换成 FRED SP500 日频（只保留最近 10 年滚动窗口，实测 2016-12-05 起），
+    # 全量重算 20 日年化，不再「只追加」。FRED 落后一天时用 asset_prices 补尾。
     try:
         import math as _math
+        _raw = load_json(RAW_FILE)
+        _sp_fred = ((_raw or {}).get('series', {}) or {}).get('sp500') or []
+        _closes = {}
+        for _d in _sp_fred:
+            if isinstance(_d, dict) and _d.get('value') is not None and _d.get('date'):
+                _closes[_d['date']] = float(_d['value'])
+        # 尾补：asset_prices.json sp500.daily（FRED 通常落后 1 个交易日）
         _ap = json.load(open(DATA_DIR / 'asset_prices.json', encoding='utf-8'))
-        _sp = (_ap.get('prices', {}).get('sp500', {}) or {}).get('daily') or []
-        _closes = [(d['date'], float(d['value'])) for d in _sp
-                   if isinstance(d, dict) and d.get('value') is not None]  # daily条目为{date,value}
+        for _d in ((_ap.get('prices', {}).get('sp500', {}) or {}).get('daily') or []):
+            if isinstance(_d, dict) and _d.get('value') is not None and _d.get('date'):
+                _closes.setdefault(_d['date'], float(_d['value']))
         _rv = _mb.get('realized_volatility')
         if _rv is not None and len(_closes) > 21:
-            _exist = {h['date'] for h in (_rv.get('history') or [])}
-            _added = 0
-            for i in range(21, len(_closes)):
-                _rets = [_math.log(_closes[j][1] / _closes[j-1][1]) for j in range(i - 20, i)]
+            _ser = sorted(_closes.items())
+            _rej = _rejected_dates().get('realized_volatility') or set()
+            _hist = []
+            for i in range(21, len(_ser)):
+                _rets = [_math.log(_ser[j][1] / _ser[j-1][1]) for j in range(i - 20, i)]
                 _mu = sum(_rets) / 20
                 _var = sum((r - _mu) ** 2 for r in _rets) / 19
-                _rv20 = round(_math.sqrt(_var * 252) * 100, 2)  # 年化%
-                _dt = _closes[i][0]
-                if _dt not in _exist:
-                    _rv.setdefault('history', []).append({'date': _dt, 'value': _rv20})
-                    _exist.add(_dt); _added += 1
-            if _added:
-                _rv['history'].sort(key=lambda x: x['date'])
-                _rv['current'] = _rv['history'][-1]['value']
-                _rv['last_updated'] = datetime.now().strftime('%Y-%m-%d')
-                _rv['source'] = '自算: sp500日收益20日年化(资产价格层)'
-                print(f"  ✅ realized_volatility 自算续更 +{_added}点 尾{_rv['history'][-1]['date']}={_rv['current']}")
+                _dt = _ser[i][0]
+                if _dt in _rej:
+                    continue
+                _hist.append({'date': _dt, 'value': round(_math.sqrt(_var * 252) * 100, 2)})
+            _old_n = len(_rv.get('history') or [])
+            _rv['history'] = _hist
+            _rv['current'] = _hist[-1]['value'] if _hist else None
+            _rv['last_updated'] = datetime.now().strftime('%Y-%m-%d')
+            _rv['source'] = '自算: SP500(FRED)日收益20日年化'
+            _rv['source_url'] = 'https://fred.stlouisfed.org/series/SP500'
+            _rv['description'] = ('标普500 20 日已实现波动率年化（%），低波环境=风险偏好稳定。'
+                                  '全量重算自 FRED SP500 日频收盘，不依赖滚动窗口累积。')
+            _rv['caliber_note'] = ('20 个交易日对数收益、样本方差(ddof=1)、×√252 年化。'
+                                   '样本窗口见 percentile_snapshot（FRED SP500 仅保留最近 10 年滚动窗口，'
+                                   '2016-12 起，这是免费日频能拿到的最长历史）。'
+                                   '跨窗口不可比：10 年分位含 2020-03 与 2022 两个高波期。')
+            print(f"  ✅ realized_volatility 全量重建 {_old_n}→{len(_hist)} 点 "
+                  f"({_hist[0]['date']}→{_hist[-1]['date']}) 尾{_hist[-1]['value']}")
     except Exception as _e:
-        print(f"  ⚠ realized_volatility 自算失败(不阻断): {_e}")
+        print(f"  ⚠ realized_volatility 重建失败(不阻断): {_e}")
 
     # [V22-3 2026-11-07] cn_real_rate 自算续更：中债10Y月频 - CPI同比月频
     # 原值12点半年频停2026-01无源(标NBS/FRED无链路)；月频口径，仅追加新月份不覆盖旧半年点

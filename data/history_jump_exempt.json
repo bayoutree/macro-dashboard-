@@ -1,7 +1,7 @@
 {
   "schema": "history_jump_exempt/v2",
   "note": "G20 扩展（D-051）序列内部突变台账。两类条目：kind=series（口径不适配相对判据，永久，必须写 reason）/ 单点条目（verdict=real_event|base_effect|near_zero_artifact|historical_unverified|data_error_fixed，必须写 reason + expires_at，到期自动失效重新 FAIL，G19）。file+date 匹配即覆盖同文件的重复登记 id。 [D-052 附五 2026-12-03] 删除 ACM期限溢价 7 条 historical_unverified 豁免：它们只是 909aa12 年度占位点（2020–2024 各年 1/1）造成的跳变，占位点已按台账删除（data/rejected_points.json），跳变随之消失，豁免留着就是死配置。",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "items": [
     {
       "kind": "series",
@@ -261,6 +261,13 @@
       "verdict": "real_event",
       "reason": "真市场事件：2015 股灾期融资买入占比 4.6%→8.45%（融资盘在暴跌中占比剧烈波动，交易所公布口径），非数据错误；同一序列在 capital_flow 与 sentiment 两个维度各存一份，故两处同时登记。",
       "expires_at": "2027-06-03"
+    },
+    {
+      "kind": "series",
+      "id": "layer_3_rate_regime_market_based_realized_volatility",
+      "file": "data/cycle_position_v3.json",
+      "verdict": "ignore_derived",
+      "reason": "已实现波动率是**二阶量**（20 日对数收益标准差年化），它自己的波动率就极大：2018-02-05 3.3→6.3、2018-10-10 6.3→13.4、2020-06-11 19.6→29.6 这类一天翻倍，是 VIX 类序列的真实市场反应，不是数值错误。相邻点相对变化率判据对「波动率水平序列」不适配——判据假设的是水平量（利率/价格/利差），二阶量的分母本身就是波动。数值正确性由三处负责：① 源为 FRED SP500 日频收盘，全量重算不累积；② 公式固定（20 个交易日、ddof=1、×√252）；③ 值域 0–150%，越界由 unit 校验拦。[D-052 附七-6 2026-12-04 拉长历史后暴露：窗口 1 年→9.9 年，日频密度 1.0]"
     }
   ]
 }

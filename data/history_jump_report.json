@@ -1,13 +1,14 @@
 {
-  "generated_at": "2026-12-04T10:07:01+08:00",
+  "generated_at": "2026-12-04T10:51:20+08:00",
   "scanned": 73,
   "threshold": 0.5,
-  "checked": 64,
+  "checked": 63,
   "expected": 66,
-  "checked_pairs": 63357,
+  "checked_pairs": 63099,
   "declared_excluded": [
     "advance_decline_ratio",
-    "feargreed_qvix"
+    "feargreed_qvix",
+    "layer_3_rate_regime_market_based_realized_volatility"
   ],
   "dead_registrations": [],
   "declared_not_scanned": [
@@ -514,7 +515,7 @@
       "is_new": false
     }
   ],
-  "skipped": 3,
+  "skipped": 4,
   "new_fail": [],
   "persisted_fail": []
 }

@@ -27,7 +27,11 @@ FRED_SERIES = {
     # 为什么另立一条：IG OAS（BAMLC0A0CM）上游起点 2023-12-04，2020–2023 物理不可得；
     # BAA10Y 有 1986 起约 40 年全历史。不换算、不拼接（重叠期 2023-11-30 Baa=1.67 vs
     # 2023-12-04 IG OAS=1.10，差 0.57 约 52%，用 k 硬拼等于假设 k 恒定，信用压力期 k 会漂）。
-    'baa10y': 'BAA10Y',       # [V22-3] ICE BofA美国IG公司债OAS(%)——credit_spread_ig真源，替09-02写死旧值      # ACM期限溢价（V22-5：TERMPREM10 在FRED无此序列→拉取静默失败，改纽储ACM官方代码）
+    'baa10y': 'BAA10Y',
+    # S&P 500 日频收盘。用途：realized_volatility 自算（20 日年化）的唯一价格源。
+    # FRED 的 SP500 只保留最近 10 年（滚动窗口，实测起点 2016-12-05），
+    # 这正是 realized_volatility 能拿到的最长日频历史；再往前只能靠付费源。
+    'sp500': 'SP500',
     't30yiem': 'T30YIEM',          # 30Y盈亏平衡通胀
     'bamlh0a0hym2': 'BAMLH0A0HYM2', # 高收益债利差
     't10y2y': 'T10Y2Y',            # 10Y-2Y利差

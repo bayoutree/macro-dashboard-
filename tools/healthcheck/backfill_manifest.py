@@ -172,6 +172,15 @@ def classify_item(item: dict) -> dict:
         hint = "派生字段" if any(h in leaf for h in DERIVED_HINTS) else "非序列字段（无 history）"
         return {"class": "derived", "reason": f"{hint}：{path}"}
     np, nd, direct = cand
+    # [2026-12-04] 父节点是活序列，但读取的是**由该序列现算的派生字段**（percentile 分位带、
+    # 状态灯、评分…）→ 归 derived，不登记成监测序列。
+    # 反例：interest_to_revenue.percentile.current_rank 被向上归到 interest_to_revenue 的
+    # history，判成 series 并进「真指标欠账」台账挂了很久——它不是上游数据依赖，
+    # 没有「发布延迟」概念，登记进 freshness 只会造幻影断更。
+    _rest = segs[len(np.split(".")):] if np else []
+    if _rest and any(h in _rest[-1].lower() for h in DERIVED_HINTS):
+        return {"class": "derived",
+                "reason": f"父序列 {np} 的派生展示字段（现算，无上游延迟）：{path}"}
     # 回退/存档子分支（cn/us/legacy/archive）：父节点自带活 history 时，子分支只是历史存档，
     # 或「顶层 history 缺失才迁移」的回退源（update_json.py 的 credit_spread_ig.us /
     # realized_volatility.us / cn_real_rate.cn 即此类）→ 不单独登记为监测序列，否则活序列在父节点、
