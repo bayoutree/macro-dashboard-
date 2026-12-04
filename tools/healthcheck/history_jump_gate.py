@@ -289,16 +289,46 @@ def verify_second_order(jump: dict, rule: dict, returns: dict) -> tuple:
     v0, v1 = float(jump["from_value"]), float(jump["to_value"])
     n = int(rule.get("n") or 20)
     safety = float(rule.get("safety") or 0.35)
+    # [CIO 2026-12-04 12:28] 软上限：只验下界是单向的，防不住「市场只跌 2%、波动率却跳 40 点」
+    # 这种情形（2% > 下界 → 照样通过），而它不是数据污染就是窗口计算出了问题。
+    # 取 3 倍而非硬阈值：均值中心化本身会放大幅度，硬上限会误伤。只报 WARN 供人看，不 FAIL。
+    ceil_k = float(rule.get("ceiling_k") or 3.0)
     need = safety * ((n - 1) * abs(v1 * v1 - v0 * v0) / 252) ** 0.5
     r = returns.get(jump["to"])
     if r is None:
         return False, (f"二阶量判据无法回查：驱动序列在 {jump['to']} 无观测"
                        f"（跳变 Δ={round(v1 - v0, 2)}pp）")
-    if abs(r) < need:
+    _lbl = rule.get("driver", {}).get("label") or "驱动序列"
+    # [CIO 2026-12-04 12:40] 离窗分支：20 日滚动窗口的方差也会因为**极端日滑出窗口**而突变
+    # （那天在 20 个交易日前），与当日涨跌毫无关系。只认当日收益会把这类合法跳变判成 FAIL。
+    # 窗口 to 含 r[i-n+1..i]，窗口 from 含 r[i-n..i-1]，滑出的正是 r[i-n]。
+    _dates = list(returns)
+    _leave = None
+    try:
+        _i = _dates.index(jump["to"])
+        if _i - n >= 0:
+            _leave = returns.get(_dates[_i - n])
+    except ValueError:
+        pass
+    _drv = abs(r)
+    _src = f"当日实际 {r}%"
+    if abs(r) < need and _leave is not None and abs(_leave) >= need:
+        _drv = abs(_leave)
+        _src = f"当日仅 {r}%，但 20 个交易日前（{_dates[_i - n]}）的 {_leave}% 滑出窗口"
+    elif abs(r) < need:
         return False, (f"二阶量判据 FAIL：Δ={round(v1 - v0, 2)}pp 需当日 |涨跌|≥{round(need, 2)}%，"
-                       f"实际仅 {r}% → 跳变无行情支撑，疑数据问题（非市场事件）")
+                       f"实际仅 {r}%"
+                       + (f"、滑出日 {_leave}%" if _leave is not None else "")
+                       + " → 跳变无行情支撑，疑数据问题（非市场事件）")
+    # 软上限：方向与「乱跳」相反——|r| 远超下界意味着**波动率没跟上行情**（反应不足），
+    # 或方差变化并非由单个收益驱动（多点累积）。只报 WARN 供人看，不 FAIL。
+    _ratio = _drv / need if need else 0.0
+    if _ratio > ceil_k:
+        return True, (f"⚠ 二阶量软上限 WARN：Δ={round(v1 - v0, 2)}pp 下界 {round(need, 2)}%，"
+                      f"支撑幅度 {round(_drv, 2)}% = {round(_ratio, 2)}× 下界（>{ceil_k}×）→ "
+                      f"波动率对行情反应不足或方差变化非单日驱动，需人看一眼（{_lbl}）")
     return True, (f"二阶量判据通过：Δ={round(v1 - v0, 2)}pp 下界 {round(need, 2)}%，"
-                  f"当日实际 {r}%（{rule.get('driver', {}).get('label') or '驱动序列'}）")
+                  f"{_src}（{_lbl}）")
 
 
 def is_exempt(jump: dict, item: dict, rows: list, today: dt.date) -> tuple:
@@ -434,6 +464,7 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
     so_rules = load_second_order(root / "data" / "second_order_checks.json")
     so_cache: dict = {}
     second_order_ok = []
+    second_order_warn = []
     # ---- G24 分母自证（CIO 2026-12-03 裁决）----
     # checked = 真正做了相邻点比对的条目；expected = 由独立最小遍历器算出的「声称被监测」的条目数。
     # 两数不等 → 有登记但没查的条目（本例：日期格式解析失败 → 0 处比对却仍在 scanned 里）。
@@ -508,6 +539,8 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
                            "key": key, "second_order": _ok, "rule": _so.get("rule"),
                            "first_seen": (seen or {}).get("first_seen") or today.isoformat(),
                            "is_new": seen is None}
+                    if "⚠" in _why:
+                        second_order_warn.append(row)   # 软上限只报 WARN，不 FAIL（CIO 2026-12-04）
                     (second_order_ok if _ok else fails).append(row)
                     base[key] = {"first_seen": row["first_seen"], "last_seen": today.isoformat(),
                                  "item": it.get("id"), "triaged": _ok,
@@ -555,6 +588,7 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
             "checked": checked, "expected": expected, "checked_pairs": pairs,
             "declared_excluded": sorted(excluded_ids),
             "second_order_verified": second_order_ok,
+            "second_order_warn": second_order_warn,
             "dead_registrations": dead, "declared_not_scanned": declared,
             "expected_not_checked": unregistered,
             "vacuous": vacuous, "coverage": coverage,
@@ -694,6 +728,10 @@ def main(argv=None) -> int:
         print(f"[jump-gate] WARN（观察期）：{len(r['fail'])} 处存量未定性断崖已在基线，"
               "按 CIO 裁决观察 1 周后按误报率决定是否升级阻断")
         return 0
+    if r.get("second_order_warn"):
+        print(f"[jump-gate] WARN（二阶量软上限）：{len(r['second_order_warn'])} 处跳变幅度远超当日行情，需人看一眼")
+        for x in r["second_order_warn"]:
+            print(f"  ⚠ {x['id']:38s} {x['to']}  {x['why']}")
     print("[jump-gate] PASS：无未定性的序列内部断崖")
     return 0
 
