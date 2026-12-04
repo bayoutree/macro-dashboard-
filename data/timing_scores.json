@@ -1,5 +1,5 @@
 {
-  "update_date": "2026-12-03",
+  "update_date": "2026-12-04",
   "version": "v4.1",
   "composite_score": 51.9,
   "stage": "C",
@@ -1034,7 +1034,7 @@
           ],
           "_history_meta": {
             "source": "ak.stock_index_pe_lg 月频全量 expanding 分位（接口月频化后 V22-3 续点）",
-            "synced_at": "2026-12-03"
+            "synced_at": "2026-12-04"
           },
           "frequency": "monthly"
         },
@@ -2016,7 +2016,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-03"
+            "synced_at": "2026-12-04"
           }
         },
         "buffett_ratio": {
@@ -2512,7 +2512,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-03"
+            "synced_at": "2026-12-04"
           }
         },
         "break_net_rate": {
@@ -23752,12 +23752,12 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-03"
+            "synced_at": "2026-12-04"
           },
           "last_updated": "2026-12-03",
           "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
           "data_source": "sina",
-          "collect_time": "2026-12-03T18:59:26"
+          "collect_time": "2026-12-04T01:46:16"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -24061,7 +24061,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-03"
+            "synced_at": "2026-12-04"
           }
         },
         "interest_rate": {
@@ -24601,7 +24601,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-03"
+            "synced_at": "2026-12-04"
           }
         },
         "fed_policy": {
@@ -25802,7 +25802,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-03"
+            "synced_at": "2026-12-04"
           }
         },
         "wanda_erp": {
@@ -46148,7 +46148,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-03"
+            "synced_at": "2026-12-04"
           },
           "last_updated": "2026-12-03",
           "unit": "%",
@@ -66488,7 +66488,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-03"
+            "synced_at": "2026-12-04"
           },
           "last_updated": "2026-12-03",
           "unit": "%",
@@ -127738,9 +127738,9 @@
       "indicators": {
         "crowding_ratio": {
           "name": "交易拥挤度(前5%占比)",
-          "value": "45.42%",
+          "value": "53.21%",
           "percentile": "98.3%",
-          "score": 55,
+          "score": 70,
           "sub_weight": 40,
           "bottom_threshold": "从极端回落至40%以下",
           "top_threshold": ">48%",
@@ -127775,8 +127775,8 @@
               "value": 45.59
             },
             {
-              "date": "2026-12-03",
-              "value": 45.42
+              "date": "2026-12-04",
+              "value": 53.21
             }
           ],
           "_history_meta": {
@@ -127784,12 +127784,12 @@
             "inherited_at": "2026-10-17"
           },
           "data_source": "sina",
-          "collect_time": "2026-12-03T18:59:26"
+          "collect_time": "2026-12-04T01:46:16"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
-          "value": "HHI=1061.0 (前三:电子/计算机/机械设备)",
-          "score": 55,
+          "value": "HHI=1224.3 (前三:电子/计算机/通信)",
+          "score": 70,
           "sub_weight": 35,
           "bottom_threshold": "前三行业<25%",
           "top_threshold": "前三行业>40%",
@@ -128784,8 +128784,8 @@
               "value": 933.4
             },
             {
-              "date": "2026-12-03",
-              "value": 1061.0
+              "date": "2026-12-04",
+              "value": 1224.3
             }
           ],
           "_history_meta": {
@@ -128793,25 +128793,25 @@
             "restored_at": "2026-10-14",
             "original_count": 247
           },
-          "hhi": 1061.0,
+          "hhi": 1224.3,
           "top3_names": [
             "电子",
             "计算机",
-            "机械设备"
+            "通信"
           ],
           "top3_pcts": [
-            25.8,
-            10.74,
-            8.27
+            27.29,
+            14.15,
+            9.57
           ],
           "data_source": "sw_level1",
           "source_used": "akshare:sw_level1",
-          "source_stamped_at": "2026-12-03 18:59:26",
-          "collect_time": "2026-12-03T18:59:26"
+          "source_stamped_at": "2026-12-04 01:46:16",
+          "collect_time": "2026-12-04T01:46:16"
         },
         "concentration_trend": {
           "name": "交易集中度趋势",
-          "value": "+13.7%｜加速集中",
+          "value": "+15.4%｜加速集中",
           "score": 75,
           "sub_weight": 25,
           "bottom_signal": "从集中到分散",
@@ -129731,8 +129731,8 @@
               "value": -358.9
             },
             {
-              "date": "2026-12-03",
-              "value": 13.7
+              "date": "2026-12-04",
+              "value": 15.4
             }
           ],
           "_history_meta": {
@@ -129741,7 +129741,7 @@
             "original_count": 228
           },
           "data_source": "derived_from_hhi",
-          "collect_time": "2026-12-03T18:59:26",
+          "collect_time": "2026-12-04T01:46:16",
           "note": "history 自 2026-12-02 起为 HHI 环比变化率(%)（申万一级口径，基准=上一有效交易日）；此前为 legulegu 原始趋势值（点位量纲），跨 2026-10-18 断点不做斜率/动量计算"
         },
         "csi1000_hs300_ratio": {
@@ -132635,7 +132635,7 @@
               "value": 1.6426
             },
             {
-              "date": "2026-12-03",
+              "date": "2026-12-04",
               "value": 1.5556
             }
           ],
@@ -132645,7 +132645,7 @@
             "restored_at": "2026-09-26"
           },
           "data_source": "index_daily_direct",
-          "collect_time": "2026-12-03T18:59:26"
+          "collect_time": "2026-12-04T01:46:16"
         }
       },
       "coverage": "4/4",

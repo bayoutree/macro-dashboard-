@@ -63,9 +63,9 @@
     "assessment_overdue": false,
     "v4_builder": "scripts/build_cycle_position_v4.py",
     "v4_built_at": "2026-12-03T18:30:10+08:00",
-    "hrt_synced_at": "2026-12-04T09:24:28+08:00",
+    "hrt_synced_at": "2026-12-04T01:44:52+08:00",
     "hrt_synced_from": "cycle_position_v4.json（D-052 兜底副本同步）",
-    "market_based_synced_at": "2026-12-04T09:24:28+08:00"
+    "market_based_synced_at": "2026-12-04T01:44:52+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -54755,7 +54755,7 @@
             "name": "收益率曲线(2s10s)",
             "source": "FRED",
             "us": {
-              "current": 0.21,
+              "current": 0.22,
               "unit": "%",
               "history": [
                 {
@@ -66677,6 +66677,10 @@
                 {
                   "date": "2026-12-02",
                   "value": 0.21
+                },
+                {
+                  "date": "2026-12-03",
+                  "value": 0.22
                 }
               ],
               "frequency": "daily",
@@ -66734,11 +66738,11 @@
               ],
               "source": "FRED T10Y2Y（10Y-2Y 利差，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-12-02",
+              "last_updated": "2026-12-03",
               "last_updated_inherited_from": "yield_curve_2s10s"
             },
             "description": "倒挂→正常化信号，当前已从深度倒挂恢复正斜率",
-            "last_updated": "2026-12-02",
+            "last_updated": "2026-12-03",
             "frequency": "daily",
             "history": [
               {
@@ -78660,10 +78664,14 @@
               {
                 "date": "2026-12-02",
                 "value": 0.21
+              },
+              {
+                "date": "2026-12-03",
+                "value": 0.22
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 0.21,
+            "current": 0.22,
             "rejected_points": [
               {
                 "date": "2020-01-01",
@@ -87857,7 +87865,7 @@
             "source_url": "https://fred.stlouisfed.org/series/BAA10Y",
             "unit": "%",
             "frequency": "daily",
-            "last_updated": "2026-12-01",
+            "last_updated": "2026-12-02",
             "history": [
               {
                 "date": "1986-01-02",
@@ -128770,9 +128778,13 @@
               {
                 "date": "2026-12-01",
                 "value": 1.56
+              },
+              {
+                "date": "2026-12-02",
+                "value": 1.55
               }
             ],
-            "current": 1.56,
+            "current": 1.55,
             "description": "Moody's Seasoned Baa 企业债收益率 − 10Y 国债收益率（FRED BAA10Y），1986 年起日频。**口径与「投资级信用利差」（ICE BofA OAS，BAMLC0A0CM）不同，不可直接比较数值**：OAS 是期权调整后利差、成分是投资级指数；Baa 是最低档投资级单评级、未做期权调整，同日常高 0.3~0.6pct（2023-11-30 Baa=1.67 vs 2023-12-04 IG OAS=1.10，差 0.57）。价值在**历史分位**：IG OAS 只有 2023-12 起三年，Baa 有 40 年，判断「当前利差在历史上什么位置」靠它。",
             "caliber_note": "【水平判断的唯一依据】本条样本 40 年（1986-01-02 起 10228 点），分位才具备跨周期可比性：2026-12-01 = 1.56，全样本分位 9.7%、2000 年以来 4.1%。与 credit_spread_ig 不是同一条序列，禁止拼接/换算/取均值，只允许各自算分位。【硬规则】凡报「分位」必须同时报样本窗口长度——3 年分位与 40 年分位不可互换（CIO 2026-12-04：IG 3 年分位 74.9% 曾被误读为「信用环境偏紧」，而这三年恰是史上最低区间，会把最松的环境说成偏紧）。",
             "is_reference_series": true
@@ -135409,7 +135421,7 @@
           },
           "as_of": "2025",
           "last_updated": "2025-12-31",
-          "last_updated_raw": "2025-01-01",
+          "last_updated_raw": "2019",
           "last_updated_from": "history_tail"
         },
         {
@@ -135532,15 +135544,15 @@
             "match": "verified",
             "note": "[D-051] 原序列是「变化率之差」口径（±2.7 震荡、含负值），与卡片名/阈值都不是一回事（G22 口径错配→永久静默）；已按 ECICOMP 真源重建为 ECI 同比 5 年均值。"
           },
-          "last_updated": "2026-07-01",
-          "last_updated_raw": "2026-07-01",
+          "last_updated": "2024",
+          "last_updated_raw": "2024",
           "last_updated_from": "history_tail",
           "decimals": 2
         },
         {
           "name": "10Y实际利率(TIPS)",
           "layer": "forward_looking",
-          "current_value": 2.88,
+          "current_value": 2.91,
           "unit": "%",
           "threshold": "> 1.5%",
           "threshold_type": "greater_than",
@@ -135549,7 +135561,7 @@
           "status_label": "突破阈值",
           "is_breached": true,
           "frequency": "daily",
-          "as_of": "2026-12-01",
+          "as_of": "2026-12-02",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED DFII10（10Y TIPS 实际收益率，%）",
           "caliber_note": "[D-051] 原名「5Y-5Y远期实际利率」与序列不符：该序列是 FRED DFII10（10Y TIPS 实际收益率，2015-01 起日频），5Y5Y 远期实际利率需 5Y/10Y 双点 TIPS 拆分，本仓无该数据源。按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。",
@@ -135562,8 +135574,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-01",
-          "last_updated_raw": "2026-12-01",
+          "last_updated": "2026-12-02",
+          "last_updated_raw": "2026-12-02",
           "last_updated_from": "history_tail",
           "history": [
             {
@@ -147481,6 +147493,10 @@
             {
               "date": "2026-12-01",
               "value": 2.88
+            },
+            {
+              "date": "2026-12-02",
+              "value": 2.91
             }
           ],
           "rejected_points": [
