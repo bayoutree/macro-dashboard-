@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-04T13:28:52+0000",
+  "generated_at": "2026-12-05T08:14:32+0000",
   "summary": {
-    "scanned": 26,
-    "with_selftest": 26,
-    "passed": 23,
+    "scanned": 28,
+    "with_selftest": 27,
+    "passed": 24,
     "failed": 3,
-    "no_selftest": 0,
-    "total_secs": 2.8
+    "no_selftest": 1,
+    "total_secs": 3.7
   },
   "results": [
     {
@@ -37,7 +37,7 @@
       "file": "tools/healthcheck/cross_file_consistency.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 1.1,
+      "secs": 1.4,
       "ok": true,
       "tail": [
         "  [OK] hist: expect FAIL got FAIL",
@@ -97,7 +97,7 @@
       "file": "tools/healthcheck/history_jump_gate.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "ok": true,
       "tail": [
         "  PASS G32 软上限 WARN：Δ=10pp 当日 -20%（9.3× 下界）→ WARN 不是 FAIL",
@@ -145,12 +145,24 @@
       "file": "tools/healthcheck/phantom_sweep.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "ok": true,
       "tail": [
         "== 幻影门禁普查",
-        "门禁脚本 24 个 · 有自测 23 · 同义反复待裁 0（已缓解 0 / 已否证 5）· 无法变红 1 · 盯错文件 0",
+        "门禁脚本 26 个 · 有自测 24 · 同义反复待裁 0（已缓解 0 / 已否证 5）· 无法变红 2 · 盯错文件 0",
         "报告：data/phantom_sweep.json"
+      ]
+    },
+    {
+      "file": "tools/healthcheck/post_gate_fix.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 0.0,
+      "ok": true,
+      "tail": [
+        "  ✓ sentiment_recomputed",
+        "  ✓ capital_recomputed",
+        "  ✓ actions_recorded"
       ]
     },
     {
@@ -215,7 +227,7 @@
       "file": "tools/healthcheck/us_cpi_regress.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "ok": true,
       "tail": [
         "  [OK] 2026-09 同比按 t-12 配对 = 3.7173",
@@ -251,7 +263,7 @@
       "file": "scripts/freshness_gate.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.3,
+      "secs": 0.4,
       "ok": true,
       "tail": [
         "  [OK] 分组·下线已到期 → WATCH 不阻断: WATCH 期望 WATCH",
@@ -299,7 +311,7 @@
       "file": "scripts/ssot_check.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 0.7,
+      "secs": 0.9,
       "ok": true,
       "tail": [
         "✅ 回写后通过",
@@ -320,5 +332,7 @@
       ]
     }
   ],
-  "coverage_gaps": []
+  "coverage_gaps": [
+    "tools/healthcheck/freshness_gate.py"
+  ]
 }
