@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T08:14:27",
+  "generated_at": "2026-12-06T07:59:08",
   "groups": [
     {
       "id": "us_cpi_yoy",
@@ -192,7 +192,7 @@
           "name": "v4.ECI 5年均值",
           "status": "OK",
           "value": 4.088,
-          "date": "2026-07",
+          "date": "2024",
           "history_tail": [
             "2026-07",
             4.088
@@ -202,7 +202,7 @@
           "name": "v3.ECI 5年均值",
           "status": "OK",
           "value": 4.088,
-          "date": "2026-07",
+          "date": "2024",
           "history_tail": [
             "2026-07",
             4.088
@@ -212,7 +212,7 @@
           "name": "兜底副本.ECI 5年均值",
           "status": "OK",
           "value": 4.088,
-          "date": "2026-07",
+          "date": "2024",
           "history_tail": [
             "2026-07",
             4.088
@@ -230,28 +230,28 @@
         {
           "name": "v4.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.91,
+          "value": 2.95,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            2.91
+            2.95
           ]
         },
         {
           "name": "v3.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.91,
+          "value": 2.95,
           "date": "2026-12",
           "history_tail": null
         },
         {
           "name": "兜底副本.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.91,
+          "value": 2.95,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            2.91
+            2.95
           ]
         }
       ],
