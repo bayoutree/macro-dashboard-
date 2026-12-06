@@ -6684,7 +6684,7 @@
   },
   "commodity": {
     "copper": {
-      "price": 12297.3705,
+      "price": 12468.2283,
       "inventory": null,
       "history": [
         {
@@ -6925,7 +6925,7 @@
         },
         {
           "date": "2026-12-04",
-          "value": 12297.3705
+          "value": 12468.2283
         }
       ]
     },

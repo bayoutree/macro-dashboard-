@@ -1,7 +1,7 @@
 {
   "update_date": "2026-12-06",
   "version": "v4.1",
-  "composite_score": 45.5,
+  "composite_score": 46.3,
   "stage": "C",
   "position_range": "32%",
   "market_status": "中性偏恐惧，正常配置",
@@ -23761,7 +23761,7 @@
           "last_updated": "2026-12-04",
           "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
           "data_source": "sina",
-          "collect_time": "2026-12-06T13:47:24"
+          "collect_time": "2026-12-06T17:00:42"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -127785,9 +127785,9 @@
     },
     "micro_structure": {
       "name": "微观结构",
-      "score": 53.8,
+      "score": 60.0,
       "weight": 14,
-      "weighted_score": 7.53,
+      "weighted_score": 8.4,
       "signal": "偏热",
       "indicators": {
         "crowding_ratio": {
@@ -127838,7 +127838,7 @@
             "inherited_at": "2026-10-17"
           },
           "data_source": "sina",
-          "collect_time": "2026-12-06T13:47:24"
+          "collect_time": "2026-12-06T17:00:42"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
@@ -128860,13 +128860,13 @@
           ],
           "data_source": "sw_level1",
           "source_used": "akshare:sw_level1",
-          "source_stamped_at": "2026-12-06 13:47:24",
-          "collect_time": "2026-12-06T13:47:24"
+          "source_stamped_at": "2026-12-06 17:00:42",
+          "collect_time": "2026-12-06T17:00:42"
         },
         "concentration_trend": {
           "name": "交易集中度趋势",
-          "value": "+0.0%｜持平",
-          "score": 50,
+          "value": "+23.1%｜加速集中",
+          "score": 75,
           "sub_weight": 25,
           "bottom_signal": "从集中到分散",
           "top_signal": "加速集中",
@@ -129786,7 +129786,7 @@
             },
             {
               "date": "2026-12-06",
-              "value": 0.0
+              "value": 23.1
             }
           ],
           "_history_meta": {
@@ -129795,7 +129795,7 @@
             "original_count": 228
           },
           "data_source": "derived_from_hhi",
-          "collect_time": "2026-12-06T13:47:24",
+          "collect_time": "2026-12-06T17:00:42",
           "note": "history 自 2026-12-02 起为 HHI 环比变化率(%)（申万一级口径，基准=上一有效交易日）；此前为 legulegu 原始趋势值（点位量纲），跨 2026-10-18 断点不做斜率/动量计算"
         },
         "csi1000_hs300_ratio": {
@@ -132699,7 +132699,7 @@
             "restored_at": "2026-09-26"
           },
           "data_source": "index_daily_direct",
-          "collect_time": "2026-12-06T13:47:24"
+          "collect_time": "2026-12-06T17:00:42"
         }
       },
       "coverage": "3/3",
@@ -135130,7 +135130,7 @@
   "degrade_updated_at": "2026-12-04 14:02:00",
   "_freshness_gate": {
     "version": "P0-1/2026-12-04",
-    "applied_at": "2026-12-06 13:47:46",
+    "applied_at": "2026-12-06 17:01:02",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d"
@@ -135147,15 +135147,15 @@
       {
         "dimension": "micro_structure",
         "indicator": "_score",
-        "old": 60.0,
-        "new": 53.8,
+        "old": 53.8,
+        "new": 60.0,
         "reason": "按门禁后剩余权重重算"
       },
       {
         "dimension": "_composite",
         "indicator": "_score",
-        "old": 46.3,
-        "new": 45.5,
+        "old": 45.5,
+        "new": 46.3,
         "reason": "按维度权重重算"
       }
     ],
@@ -135166,7 +135166,7 @@
       "equity_bond": 29.0,
       "capital_flow": 69.06,
       "sentiment": 35.34,
-      "micro_structure": 53.75,
+      "micro_structure": 60.0,
       "_style_rotation": null
     },
     "after": {
@@ -135175,7 +135175,7 @@
       "equity_bond": 29.0,
       "capital_flow": 69.06,
       "sentiment": 35.34,
-      "micro_structure": 53.75,
+      "micro_structure": 60.0,
       "_style_rotation": null
     },
     "script": "tools/healthcheck/post_gate_fix.py"
