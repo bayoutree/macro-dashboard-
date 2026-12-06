@@ -1,7 +1,7 @@
 {
   "schema": "derived_recompute_report/v1",
-  "generated_at": "2026-12-05T17:01:29+00:00",
-  "last_run": "2026-12-05",
+  "generated_at": "2026-12-06T13:47:49+00:00",
+  "last_run": "2026-12-06",
   "items": [
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
@@ -112,28 +112,28 @@
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
       "last_run": "2026-12-05",
-      "gap_days": 0,
+      "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_baa",
       "last_run": "2026-12-05",
-      "gap_days": 0,
+      "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_ig",
       "last_run": "2026-12-05",
-      "gap_days": 0,
+      "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
       "last_run": "2026-12-05",
-      "gap_days": 0,
+      "gap_days": 1,
       "interval_days": 90,
       "stale": false
     }

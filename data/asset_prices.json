@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-05",
+  "update_time": "2026-12-06",
   "prices": {
     "sp500": {
       "latest": 7297.0698,
@@ -1747,16 +1747,12 @@
       ]
     },
     "btc": {
-      "latest": 42781.6406,
-      "ma200": 70856.276,
-      "drawdown_from_high": -50.6002,
-      "momentum_3m": -49.5283,
-      "ma200_dev_pct": -39.6219,
+      "latest": 45738.5195,
+      "ma200": 70698.8632,
+      "drawdown_from_high": -47.1859,
+      "momentum_3m": -47.1111,
+      "ma200_dev_pct": -35.3052,
       "daily": [
-        {
-          "date": "2026-10-07",
-          "value": 83275.9297
-        },
         {
           "date": "2026-10-08",
           "value": 81676.3359
@@ -1991,7 +1987,11 @@
         },
         {
           "date": "2026-12-05",
-          "value": 42781.6406
+          "value": 43018.3359
+        },
+        {
+          "date": "2026-12-06",
+          "value": 45738.5195
         }
       ]
     },
@@ -2245,7 +2245,7 @@
       ],
       "name": "沪深300",
       "symbol": "akshare:sh000300",
-      "update_time": "2026-12-05",
+      "update_time": "2026-12-06",
       "_source": "akshare(新浪)"
     },
     "cn_10y_yield": {
@@ -2500,7 +2500,7 @@
       "symbol": "akshare:bond_china_yield",
       "unit": "%",
       "unit_note": "收益率口径：收益率↑=债价↓（与价格类资产反向，同美债卡）",
-      "update_time": "2026-12-05",
+      "update_time": "2026-12-06",
       "_source": "akshare(中债登)"
     }
   },

@@ -1,6 +1,6 @@
 {
   "schema": "history_jump_baseline/v1",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "note": "序列内部突变首见日台账：is_new=True（首次出现）的未定性断崖立即阻断；存量未定性项列入观察清单，一周后按误报率裁决是否升级阻断。",
   "jumps": {
     "data/us_macro.json|2026-11-05|2026-11-04": {
@@ -1993,49 +1993,49 @@
     },
     "data/timing_scores.json|dimensions.valuation.indicators.break_net_rate.history|2006-06-08|2006-06-07": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "timing_valuation",
       "triaged": true,
       "change_pct": 53.2
     },
     "data/timing_scores.json|dimensions.valuation.indicators.break_net_rate.history|2008-08-19|2008-08-18": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "timing_valuation",
       "triaged": true,
       "change_pct": 80.8
     },
     "data/timing_scores.json|dimensions.valuation.indicators.break_net_rate.history|2008-09-24|2008-09-23": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "timing_valuation",
       "triaged": true,
       "change_pct": 55.6
     },
     "data/timing_scores.json|dimensions.valuation.indicators.break_net_rate.history|2008-10-07|2008-10-06": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "timing_valuation",
       "triaged": true,
       "change_pct": 51.2
     },
     "data/timing_scores.json|dimensions.valuation.indicators.break_net_rate.history|2008-11-19|2008-11-18": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "timing_valuation",
       "triaged": true,
       "change_pct": 80.6
     },
     "data/timing_scores.json|dimensions.equity_bond.indicators.dividend_bond_spread_red.history|2016-06-30|2016-06-29": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "timing_equity_bond",
       "triaged": true,
       "change_pct": 186.8
     },
     "data/timing_scores.json|dimensions.equity_bond.indicators.dividend_bond_spread_hs300.history|2016-06-30|2016-06-29": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "timing_equity_bond",
       "triaged": true,
       "change_pct": 186.8
@@ -2126,14 +2126,14 @@
     },
     "data/timing_scores.json|dimensions.capital_flow.indicators.margin_buying_ratio.history|2015-07-09|2015-07-08": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "timing_capital_flow",
       "triaged": true,
       "change_pct": 155.7
     },
     "data/timing_scores.json|dimensions.capital_flow.indicators.margin_buying_ratio.history|2015-09-07|2015-09-02": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "timing_capital_flow",
       "triaged": true,
       "change_pct": 83.7
@@ -2203,147 +2203,147 @@
     },
     "data/timing_scores.json|dimensions.sentiment.indicators.margin_buying_ratio.history|2015-07-09|2015-07-08": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "timing_sentiment",
       "triaged": true,
       "change_pct": 155.7
     },
     "data/timing_scores.json|dimensions.sentiment.indicators.margin_buying_ratio.history|2015-09-07|2015-09-02": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "timing_sentiment",
       "triaged": true,
       "change_pct": 83.7
     },
     "data/us_macro.json|history.vix|2026-11-05|2026-11-04": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "vix",
       "triaged": true,
       "change_pct": 69.7
     },
     "data/cn_macro.json|history.gdp_growth|2021Q1|2020Q4": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "cn_gdp",
       "triaged": true,
       "change_pct": 190.8
     },
     "data/cn_macro.json|history.gdp_growth|2021Q2|2021Q1": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "cn_gdp",
       "triaged": true,
       "change_pct": 57.1
     },
     "data/cn_macro.json|history.gdp_growth|2022Q2|2022Q1": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "cn_gdp",
       "triaged": true,
       "change_pct": 83.3
     },
     "data/all_a_gxl_spread.json|history|2016-06-30|2016-06-29": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "legulegu_gxl_spread",
       "triaged": true,
       "change_pct": 186.8
     },
     "data/break_net_asset_rate.json|history|2006-06-08|2006-06-07": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "legulegu_break_net",
       "triaged": true,
       "change_pct": 53.2
     },
     "data/break_net_asset_rate.json|history|2008-08-19|2008-08-18": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "legulegu_break_net",
       "triaged": true,
       "change_pct": 80.8
     },
     "data/break_net_asset_rate.json|history|2008-09-24|2008-09-23": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "legulegu_break_net",
       "triaged": true,
       "change_pct": 55.6
     },
     "data/break_net_asset_rate.json|history|2008-10-07|2008-10-06": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "legulegu_break_net",
       "triaged": true,
       "change_pct": 51.2
     },
     "data/break_net_asset_rate.json|history|2008-11-19|2008-11-18": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "legulegu_break_net",
       "triaged": true,
       "change_pct": 80.6
     },
     "macro-econ-dashboard/data/indicators.json|china.sectors.external.export.history|2021-02|2021-01": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "cn_exports_imports",
       "triaged": true,
       "change_pct": 524.6
     },
     "macro-econ-dashboard/data/indicators.json|china.sectors.external.export.history|2021-03|2021-02": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "cn_exports_imports",
       "triaged": true,
       "change_pct": 80.2
     },
     "macro-econ-dashboard/data/indicators.json|china.sectors.household.house_price.history|2017-08-01|2017-07-01": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "cn_house_price",
       "triaged": true,
       "change_pct": 51.1
     },
     "macro-econ-dashboard/data/indicators.json|china.sectors.household.house_price.history|2017-09-01|2017-08-01": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "cn_house_price",
       "triaged": true,
       "change_pct": 95.5
     },
     "macro-econ-dashboard/data/indicators.json|china.sectors.household.retail.history|2023-06|2023-05": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "cn_retail",
       "triaged": true,
       "change_pct": 75.6
     },
     "macro-econ-dashboard/data/indicators.json|china.sectors.government.fiscal_revenue_growth.history|2023-04|2023-03": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "cn_fiscal_revenue",
       "triaged": true,
       "change_pct": 1180.6
     },
     "macro-econ-dashboard/data/indicators.json|us.validation.lagging.unemployment.history|2020-04-01|2020-03-01": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "us_unemployment",
       "triaged": true,
       "change_pct": 236.4
     },
     "macro-econ-dashboard/data/indicators.json|us.economic_cycle.quadrant_indicators.gdp.history|2021-04-01|2021-01-01": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "quadrant_gdp",
       "triaged": true,
       "change_pct": 299.9
     },
     "data/cycle_position_v4.json|cross_analysis.high_rate_tracker.indicators[name=10Y实际利率(TIPS)].history|2020-03-20|2020-03-19": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "hrt_tips_10y",
       "triaged": true,
       "change_pct": 72.6
@@ -2476,77 +2476,77 @@
     },
     "data/cycle_position_v3.json|cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history|2017-05-17|2017-05-16": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 56.2
     },
     "data/cycle_position_v3.json|cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history|2017-08-10|2017-08-09": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 89.8
     },
     "data/cycle_position_v3.json|cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history|2018-02-05|2018-02-02": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 58.3
     },
     "data/cycle_position_v3.json|cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history|2018-10-10|2018-10-09": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 113.2
     },
     "data/cycle_position_v3.json|cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history|2019-08-05|2019-08-02": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 54.6
     },
     "data/cycle_position_v3.json|cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history|2020-06-11|2020-06-10": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 51.6
     },
     "data/cycle_position_v3.json|cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history|2020-09-03|2020-09-02": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 79.9
     },
     "data/cycle_position_v3.json|cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history|2021-11-26|2021-11-24": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 58.0
     },
     "data/cycle_position_v3.json|cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history|2024-12-18|2024-12-17": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 93.2
     },
     "data/cycle_position_v3.json|cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history|2025-10-10|2025-10-09": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 97.2
     },
     "data/cycle_position_v3.json|cycle_layers.layer_3_rate_regime.market_based.indicators.realized_volatility.history|2026-11-05|2026-11-04": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-06",
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 56.5
