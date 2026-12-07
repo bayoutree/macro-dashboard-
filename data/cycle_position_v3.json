@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "update_time": "2026-12-07T00:59:09+08:00",
-    "data_freshness_score": 75,
+    "update_time": "2026-12-07T21:47:00+08:00",
+    "data_freshness_score": 74,
     "assessment_date": "2026-11-11",
     "version": "3.0",
     "next_assessment_date": "2026-12-11",
@@ -35,23 +35,23 @@
     "data_cutoff_date": "2026-11-11",
     "freshness_detail": {
       "method": "min(layer.score); layer.score = max(0, 100 - days_since(last_updated)); 自然日线性衰减（P0-1 修复 2026-11-01，scripts/freshness_score.py 单一真值）",
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "layers": {
         "layer_0_debt_cycle": {
           "last_updated": "2026-11-11",
-          "score": 75
+          "score": 74
         },
         "layer_1_kondratieff": {
           "last_updated": "2026-11-11",
-          "score": 75
+          "score": 74
         },
         "layer_2_perez": {
           "last_updated": "2026-11-11",
-          "score": 75
+          "score": 74
         },
         "layer_3_rate_regime": {
           "last_updated": "2026-11-11",
-          "score": 75
+          "score": 74
         }
       },
       "excluded_no_date": [
@@ -4222,7 +4222,7 @@
               "frequency": "daily"
             },
             "description": "市场隐含的长期通胀预期，锚定央行利率路径",
-            "last_updated": "2026-12-06",
+            "last_updated": "2026-12-07",
             "frequency": "daily",
             "history": [
               {
@@ -6441,7 +6441,7 @@
               ]
             },
             "description": "1年后开始的5年期远期实际利率，反映市场对长期中性利率的预期",
-            "last_updated": "2026-12-06",
+            "last_updated": "2026-12-07",
             "frequency": "daily",
             "history": [
               {
@@ -19255,7 +19255,7 @@
               ]
             },
             "description": "长债相对于短债的额外补偿，上升=市场要求更高风险补偿",
-            "last_updated": "2026-12-06",
+            "last_updated": "2026-12-07",
             "frequency": "daily",
             "history": [
               {
@@ -32146,7 +32146,7 @@
               ]
             },
             "description": "倒挂→正常化信号，当前已从深度倒挂恢复正斜率",
-            "last_updated": "2026-12-06",
+            "last_updated": "2026-12-07",
             "frequency": "daily",
             "history": [
               {
@@ -44988,7 +44988,7 @@
               ]
             },
             "description": "ICE BofA 美国投资级企业债 OAS（FRED BAMLC0A0CM），<1% 表示信用环境宽松。⚠ 2020-01~2023-11 未覆盖：该系列在 FRED 只免费提供滚动约 3 年窗口，此区间已永久滑出，见「Moody's Baa 企业债利差」参照（口径不同，只能比分位不能比数值）。",
-            "last_updated": "2026-12-06",
+            "last_updated": "2026-12-07",
             "frequency": "daily",
             "history": [
               {
@@ -48225,7 +48225,7 @@
             "unit_check": {
               "rule": "0<x<=20 (%)",
               "status": "pass",
-              "checked_at": "2026-12-06"
+              "checked_at": "2026-12-07"
             },
             "coverage_gaps": [
               {
@@ -49108,7 +49108,7 @@
               "frequency": "daily"
             },
             "description": "标普500 20 日已实现波动率年化（%），低波环境=风险偏好稳定。全量重算自 FRED SP500 日频收盘，不依赖滚动窗口累积。",
-            "last_updated": "2026-12-06",
+            "last_updated": "2026-12-07",
             "frequency": "daily",
             "history": [
               {
@@ -59383,7 +59383,7 @@
             "source_url": "https://fred.stlouisfed.org/series/BAA10Y",
             "unit": "%",
             "frequency": "daily",
-            "last_updated": "2026-12-06",
+            "last_updated": "2026-12-07",
             "history": [
               {
                 "date": "1986-01-02",
@@ -101929,7 +101929,7 @@
             "source": "BLS/FRED",
             "unit": "%",
             "current": 4.0,
-            "last_updated": "2026-12-06",
+            "last_updated": "2026-12-07",
             "history": [
               {
                 "date": "2015-01-01",
