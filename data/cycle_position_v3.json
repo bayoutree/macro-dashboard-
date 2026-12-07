@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "update_time": "2026-12-07T21:47:00+08:00",
+    "update_time": "2026-12-08T05:38:44+08:00",
     "data_freshness_score": 74,
     "assessment_date": "2026-11-11",
     "version": "3.0",
@@ -18367,10 +18367,14 @@
               {
                 "date": "2026-12-03",
                 "value": 2.95
+              },
+              {
+                "date": "2026-12-04",
+                "value": 2.9
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 2.95,
+            "current": 2.9,
             "rejected_points": [
               {
                 "date": "2020-01-01",
@@ -48210,11 +48214,15 @@
               {
                 "date": "2026-12-03",
                 "value": 0.93
+              },
+              {
+                "date": "2026-12-04",
+                "value": 0.94
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
             "unit": "%",
-            "current": 0.93,
+            "current": 0.94,
             "repair": {
               "date": "2026-12-03",
               "by": "D-051",
@@ -59086,10 +59094,14 @@
               {
                 "date": "2026-12-04",
                 "value": 27.8
+              },
+              {
+                "date": "2026-12-07",
+                "value": 27.98
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/SP500",
-            "current": 27.8,
+            "current": 27.98,
             "caliber_note": "20 个交易日对数收益、样本方差(ddof=1)、×√252 年化。样本窗口见 percentile_snapshot（FRED SP500 仅保留最近 10 年滚动窗口，2016-12 起，这是免费日频能拿到的最长历史）。跨窗口不可比：10 年分位含 2020-03 与 2022 两个高波期。"
           },
           "cn_real_rate": {
@@ -105591,7 +105603,7 @@
         {
           "name": "10Y实际利率(TIPS)",
           "layer": "forward_looking",
-          "current_value": 2.95,
+          "current_value": 2.9,
           "unit": "%",
           "threshold": "> 1.5%",
           "threshold_type": "greater_than",
@@ -105600,7 +105612,7 @@
           "status_label": "突破阈值",
           "is_breached": true,
           "frequency": "daily",
-          "as_of": "2026-12-03",
+          "as_of": "2026-12-04",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED DFII10（10Y TIPS 实际收益率，%）",
           "caliber_note": "[D-051] 原名「5Y-5Y远期实际利率」与序列不符：该序列是 FRED DFII10（10Y TIPS 实际收益率，2015-01 起日频），5Y5Y 远期实际利率需 5Y/10Y 双点 TIPS 拆分，本仓无该数据源。按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。",
@@ -105613,8 +105625,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-03",
-          "last_updated_raw": "2026-12-03",
+          "last_updated": "2026-12-04",
+          "last_updated_raw": "2026-12-04",
           "last_updated_from": "history_tail"
         },
         {
@@ -105678,7 +105690,7 @@
         {
           "name": "高收益债利差",
           "layer": "market_based",
-          "current_value": 3.48,
+          "current_value": 3.55,
           "unit": "%",
           "threshold": "> 4%",
           "threshold_type": "greater_than",
@@ -105687,7 +105699,7 @@
           "status_label": "安全",
           "is_breached": false,
           "frequency": "daily",
-          "as_of": "2026-12-03",
+          "as_of": "2026-12-04",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
           "caliber_note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）",
@@ -105700,8 +105712,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-03",
-          "last_updated_raw": "2026-12-03",
+          "last_updated": "2026-12-04",
+          "last_updated_raw": "2026-12-04",
           "last_updated_from": "history_tail",
           "decimals": 2
         },
