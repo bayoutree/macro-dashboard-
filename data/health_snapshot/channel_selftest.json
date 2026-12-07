@@ -1,12 +1,12 @@
 {
-  "tested_at": "2026-12-03 14:12:21",
+  "tested_at": "2026-12-07 10:37:43",
   "channel_arg": "issue",
   "channels": {
     "issue": {
-      "ok": false,
-      "msg": "无 GITHUB_TOKEN/GH_TOKEN：issue 通道需要 Actions 内置 token 或本地 GH_TOKEN"
+      "ok": true,
+      "msg": "已开 issue #103 https://github.com/bayoutree/macro-dashboard-/issues/103"
     }
   },
-  "all_ok": false,
-  "any_ok": false
+  "all_ok": true,
+  "any_ok": true
 }
