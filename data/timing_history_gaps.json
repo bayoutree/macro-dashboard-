@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-07",
- "generated_at": "2026-12-07T21:41:29",
+ "as_of": "2026-12-08",
+ "generated_at": "2026-12-08T13:49:06",
  "file": "data/timing_history.json",
  "caliber": "timing_history 是「A股择时综合评分」的日频序列（composite_score/stage/dimensions）。本文件只记录该序列的断档说明，不做插值、不回补。",
  "rule": "缺口如实保留；跨缺口禁止计算斜率/动量/环比（与 v4 data_gap_note 的 score_policy 同规则）。",
@@ -13,7 +13,7 @@
   ],
   "gap_segments": 3,
   "gap_trading_days": 9,
-  "carried_over": 2
+  "carried_over": 3
  },
  "gaps": [
   {
@@ -44,7 +44,7 @@
    "reason": "当日跑批尚未落盘（本脚本先于 sync 运行则属正常，连续出现需查链路）",
    "action": "不插值、不回补；前端曲线按真实点连线，不补虚拟点",
    "verified_by": "auto:timing_history_gaps",
-   "carried_over": false
+   "carried_over": true
   }
  ]
 }

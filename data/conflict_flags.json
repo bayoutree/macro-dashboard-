@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T05:37:38+08:00",
+  "generated_at": "2026-12-08T21:46:06+08:00",
   "boards": [
     {
       "board": "macro_cross",
@@ -20,7 +20,7 @@
     {
       "board": "a_timing",
       "direction": 0,
-      "raw_value": "44.8/orange",
+      "raw_value": "45.4/orange",
       "as_of": "2026-12-07",
       "effective": true,
       "status": "normal"
