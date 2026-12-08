@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:47:25",
+  "generated_at": "2026-12-08T11:08:35",
   "groups": [
     {
       "id": "us_cpi_yoy",
@@ -230,28 +230,28 @@
         {
           "name": "v4.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.95,
+          "value": 2.9,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            2.95
+            2.9
           ]
         },
         {
           "name": "v3.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.95,
+          "value": 2.9,
           "date": "2026-12",
           "history_tail": null
         },
         {
           "name": "兜底副本.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.95,
+          "value": 2.9,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            2.95
+            2.9
           ]
         }
       ],
@@ -338,28 +338,28 @@
         {
           "name": "v4.高收益债利差",
           "status": "OK",
-          "value": 3.48,
+          "value": 3.55,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            3.48
+            3.55
           ]
         },
         {
           "name": "v3.高收益债利差",
           "status": "OK",
-          "value": 3.48,
+          "value": 3.55,
           "date": "2026-12",
           "history_tail": null
         },
         {
           "name": "兜底副本.高收益债利差",
           "status": "OK",
-          "value": 3.48,
+          "value": 3.55,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            3.48
+            3.55
           ]
         }
       ],
