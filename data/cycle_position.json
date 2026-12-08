@@ -63,9 +63,9 @@
     "assessment_overdue": false,
     "v4_builder": "scripts/build_cycle_position_v4.py",
     "v4_built_at": "2026-12-03T18:30:10+08:00",
-    "hrt_synced_at": "2026-12-08T13:46:34+08:00",
+    "hrt_synced_at": "2026-12-08T20:12:11+08:00",
     "hrt_synced_from": "cycle_position_v4.json（D-052 兜底副本同步）",
-    "market_based_synced_at": "2026-12-08T13:46:34+08:00"
+    "market_based_synced_at": "2026-12-08T20:12:11+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -78758,7 +78758,7 @@
             "name": "投资级信用利差",
             "source": "FRED BAMLC0A0CM",
             "us": {
-              "current": 0.94,
+              "current": 0.96,
               "unit": "%",
               "history": [
                 {
@@ -81984,6 +81984,10 @@
                 {
                   "date": "2026-12-04",
                   "value": 0.94
+                },
+                {
+                  "date": "2026-12-07",
+                  "value": 0.96
                 }
               ],
               "frequency": "daily",
@@ -82041,11 +82045,11 @@
               ],
               "source": "FRED BAMLC0A0CM（ICE BofA 美国投资级企业债期权调整利差，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-12-04",
+              "last_updated": "2026-12-07",
               "last_updated_inherited_from": "credit_spread_ig"
             },
             "description": "ICE BofA 美国投资级企业债 OAS（FRED BAMLC0A0CM），<1% 表示信用环境宽松。⚠ 2020-01~2023-11 未覆盖：该系列在 FRED 只免费提供滚动约 3 年窗口，此区间已永久滑出，见「Moody's Baa 企业债利差」参照（口径不同，只能比分位不能比数值）。",
-            "last_updated": "2026-12-04",
+            "last_updated": "2026-12-07",
             "frequency": "daily",
             "history": [
               {
@@ -85271,11 +85275,15 @@
               {
                 "date": "2026-12-04",
                 "value": 0.94
+              },
+              {
+                "date": "2026-12-07",
+                "value": 0.96
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
             "unit": "%",
-            "current": 0.94,
+            "current": 0.96,
             "repair": {
               "date": "2026-12-03",
               "by": "D-051",
@@ -85349,13 +85357,13 @@
             ],
             "caliber_note": "【不得用于水平判断】本条样本仅约 3 年（源是滚动窗口，这三年恰是信用利差史上最低区间）。短窗口分位没有跨期可比性：窗口内的「高分位」放到 40 年维度可能仍是极低水平，拿它说「信用环境偏紧」会把最松的环境说成偏紧（CIO 2026-12-04 裁定）。水平判断一律用 credit_spread_baa 的 40 年分位；本条分位只能作**方向**参考。【结构性的，不是权宜之计】IG 历史永远超不过 3 年，而且每天丢一天（存量在替它存档）；Moody's Baa 非 ICE 系列、FRED 给全史 1986 起 10229 点，是这个维度上**唯一可行**的跨周期口径。分工：IG 只配做「当下方向」的读数，任何跨周期的水平判断只能用 Baa（CIO 2026-12-04 12:10 裁定）。具体数值见节点 `percentile_snapshot`（含 pct / n / window_start / window_end）。凡报分位必须同时报窗口长度。",
             "percentile_snapshot": {
-              "as_of": "2026-12-04",
-              "n": 806,
+              "as_of": "2026-12-07",
+              "n": 807,
               "window_start": "2023-11-07",
-              "window_end": "2026-12-04",
+              "window_end": "2026-12-07",
               "window_years": 3.1,
               "density": 1.04,
-              "pct": 74.8,
+              "pct": 78.4,
               "median": 0.85,
               "min": 0.73,
               "max": 1.29,
@@ -85366,7 +85374,7 @@
             "name": " realized波动率(VIX 3M)",
             "source": "自算: SP500(FRED)日收益20日年化",
             "us": {
-              "current": 27.98,
+              "current": 26.61,
               "unit": "",
               "history": [
                 {
@@ -95336,16 +95344,20 @@
                 {
                   "date": "2026-12-07",
                   "value": 27.98
+                },
+                {
+                  "date": "2026-12-08",
+                  "value": 26.61
                 }
               ],
               "frequency": "daily",
               "source": "FRED VIXCLS（VIX 收盘，日频；波动率由该序列派生）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-12-07",
+              "last_updated": "2026-12-08",
               "last_updated_inherited_from": "realized_volatility"
             },
             "description": "标普500 20 日已实现波动率年化（%），低波环境=风险偏好稳定。全量重算自 FRED SP500 日频收盘，不依赖滚动窗口累积。",
-            "last_updated": "2026-12-07",
+            "last_updated": "2026-12-08",
             "frequency": "daily",
             "history": [
               {
@@ -105315,19 +105327,23 @@
               {
                 "date": "2026-12-07",
                 "value": 27.98
+              },
+              {
+                "date": "2026-12-08",
+                "value": 26.61
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/SP500",
-            "current": 27.98,
+            "current": 26.61,
             "caliber_note": "20 个交易日对数收益、样本方差(ddof=1)、×√252 年化。样本窗口见 percentile_snapshot（FRED SP500 仅保留最近 10 年滚动窗口，2016-12 起，这是免费日频能拿到的最长历史）。跨窗口不可比：10 年分位含 2020-03 与 2022 两个高波期。",
             "percentile_snapshot": {
-              "as_of": "2026-12-07",
-              "n": 2492,
+              "as_of": "2026-12-08",
+              "n": 2493,
               "window_start": "2017-01-09",
-              "window_end": "2026-12-07",
+              "window_end": "2026-12-08",
               "window_years": 9.9,
               "density": 1.0,
-              "pct": 92.7,
+              "pct": 91.5,
               "median": 12.55,
               "min": 3.28,
               "max": 97.9,
@@ -151721,7 +151737,7 @@
       "implication_for_a_stock": "9个维度中4个中美反向、2个错位、3个共振。对中国而言，反向维度中多数指向中国方向更优，叠加共振维度均为积极信号，A股相对美股具有周期位置优势。核心风险在于大债务周期和利率范式层面的全球性约束。"
     },
     "high_rate_tracker": {
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-07",
       "indicators": [
         {
           "name": "全球储蓄-投资缺口",
@@ -178901,16 +178917,16 @@
         {
           "name": "高收益债利差",
           "layer": "market_based",
-          "current_value": 3.55,
+          "current_value": 3.63,
           "unit": "%",
           "threshold": "> 4%",
           "threshold_type": "greater_than",
           "threshold_value": 4.0,
-          "status": "green",
-          "status_label": "安全",
+          "status": "yellow",
+          "status_label": "接近阈值",
           "is_breached": false,
           "frequency": "daily",
-          "as_of": "2026-12-04",
+          "as_of": "2026-12-07",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
           "caliber_note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）",
@@ -178923,15 +178939,11 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-04",
-          "last_updated_raw": "2026-12-04",
+          "last_updated": "2026-12-07",
+          "last_updated_raw": "2026-12-07",
           "last_updated_from": "history_tail",
           "decimals": 2,
           "history": [
-            {
-              "date": "2023-12-08",
-              "value": 3.75
-            },
             {
               "date": "2023-12-11",
               "value": 3.79
@@ -182063,6 +182075,10 @@
             {
               "date": "2026-12-04",
               "value": 3.55
+            },
+            {
+              "date": "2026-12-07",
+              "value": 3.63
             }
           ]
         },
@@ -185308,7 +185324,7 @@
       "forward_looking_breached": 2,
       "market_based_breached": 0,
       "overall_assessment": "高利率时代",
-      "assessment_detail": "9个指标中5个已突破阈值（3个结构性+2个前瞻+0个市场），0个处于观察区间。突破项：美国利息/财政收入、ECI 5年均值、10Y实际利率(TIPS)、ACM期限溢价、核心PCE。（计数与状态由 G23 单源派生自动重算，不再手写）",
+      "assessment_detail": "9个指标中5个已突破阈值（3个结构性+2个前瞻+0个市场），1个处于观察区间（高收益债利差）。突破项：美国利息/财政收入、ECI 5年均值、10Y实际利率(TIPS)、ACM期限溢价、核心PCE。（计数与状态由 G23 单源派生自动重算，不再手写）",
       "implication_for_portfolio": "长久期资产持续承压，浮动利率和短久期策略更优；硬资产受益于通胀中枢上移；高股息优于成长股。",
       "scenario_table": [
         {

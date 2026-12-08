@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "update_time": "2026-12-08T21:46:34+08:00",
+    "update_time": "2026-12-09T04:12:11+08:00",
     "data_freshness_score": 73,
     "assessment_date": "2026-11-11",
     "version": "3.0",
@@ -48222,11 +48222,15 @@
               {
                 "date": "2026-12-04",
                 "value": 0.94
+              },
+              {
+                "date": "2026-12-07",
+                "value": 0.96
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
             "unit": "%",
-            "current": 0.94,
+            "current": 0.96,
             "repair": {
               "date": "2026-12-03",
               "by": "D-051",
@@ -59090,10 +59094,14 @@
               {
                 "date": "2026-12-07",
                 "value": 27.98
+              },
+              {
+                "date": "2026-12-08",
+                "value": 26.61
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/SP500",
-            "current": 27.98,
+            "current": 26.61,
             "caliber_note": "20 个交易日对数收益、样本方差(ddof=1)、×√252 年化。样本窗口见 percentile_snapshot（FRED SP500 仅保留最近 10 年滚动窗口，2016-12 起，这是免费日频能拿到的最长历史）。跨窗口不可比：10 年分位含 2020-03 与 2022 两个高波期。"
           },
           "cn_real_rate": {
@@ -105686,16 +105694,16 @@
         {
           "name": "高收益债利差",
           "layer": "market_based",
-          "current_value": 3.55,
+          "current_value": 3.63,
           "unit": "%",
           "threshold": "> 4%",
           "threshold_type": "greater_than",
           "threshold_value": 4.0,
-          "status": "green",
-          "status_label": "安全",
+          "status": "yellow",
+          "status_label": "接近阈值",
           "is_breached": false,
           "frequency": "daily",
-          "as_of": "2026-12-04",
+          "as_of": "2026-12-07",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
           "caliber_note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）",
@@ -105708,8 +105716,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-04",
-          "last_updated_raw": "2026-12-04",
+          "last_updated": "2026-12-07",
+          "last_updated_raw": "2026-12-07",
           "last_updated_from": "history_tail",
           "decimals": 2
         },
@@ -108955,7 +108963,7 @@
       "forward_looking_breached": 2,
       "market_based_breached": 0,
       "overall_assessment": "高利率时代",
-      "assessment_detail": "9个指标中5个已突破阈值（3个结构性+2个前瞻+0个市场），0个处于观察区间。突破项：美国利息/财政收入、ECI 5年均值、10Y实际利率(TIPS)、ACM期限溢价、核心PCE。（计数与状态由 G23 单源派生自动重算，不再手写）",
+      "assessment_detail": "9个指标中5个已突破阈值（3个结构性+2个前瞻+0个市场），1个处于观察区间（高收益债利差）。突破项：美国利息/财政收入、ECI 5年均值、10Y实际利率(TIPS)、ACM期限溢价、核心PCE。（计数与状态由 G23 单源派生自动重算，不再手写）",
       "implication_for_portfolio": "长久期资产持续承压，浮动利率和短久期策略更优；硬资产受益于通胀中枢上移；高股息优于成长股。",
       "scenario_table": [
         {

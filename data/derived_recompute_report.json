@@ -1,19 +1,21 @@
 {
   "schema": "derived_recompute_report/v1",
-  "generated_at": "2026-12-08T13:49:13+00:00",
+  "generated_at": "2026-12-08T20:13:35+00:00",
   "last_run": "2026-12-08",
   "items": [
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
       "label": "SP500 20日已实现波动率（年化 %）",
       "kind": "rolling_vol",
-      "stored_n": 2492,
+      "stored_n": 2493,
       "source_n": 2512,
       "overlap_n": 2492,
       "store_only_n": 0,
       "store_only_sample": [],
-      "tail_fill_n": 0,
-      "tail_fill_sample": [],
+      "tail_fill_n": 1,
+      "tail_fill_sample": [
+        "2026-12-08"
+      ],
       "aged_out_n": 0,
       "aged_out_sample": [],
       "source_first": "2017-01-09",
@@ -24,7 +26,7 @@
       "max_abs": 0.0,
       "max_abs_date": "2017-01-09",
       "status": "PASS",
-      "why": "全量重算与存量一致",
+      "why": "尾补 1 点（2026-12-08~2026-12-08）：源止于 2026-12-07，由次级源补尾，属合法超出",
       "aged_out_delta": 0
     },
     {
@@ -55,14 +57,14 @@
       "id": "layer_3_rate_regime_market_based_credit_spread_ig",
       "label": "ICE BofA 投资级 OAS",
       "kind": "identity",
-      "stored_n": 806,
+      "stored_n": 807,
       "source_n": 783,
       "overlap_n": 783,
       "store_only_n": 0,
       "store_only_sample": [],
       "tail_fill_n": 0,
       "tail_fill_sample": [],
-      "aged_out_n": 23,
+      "aged_out_n": 24,
       "aged_out_sample": [
         "2023-11-07",
         "2023-11-08",
@@ -70,16 +72,16 @@
         "2023-11-10",
         "2023-11-13"
       ],
-      "source_first": "2023-12-08",
+      "source_first": "2023-12-11",
       "source_window": "rolling",
       "src_only_n": 0,
       "src_only_sample": [],
       "mean_abs": 0.0,
       "max_abs": 0.0,
-      "max_abs_date": "2023-12-08",
+      "max_abs_date": "2023-12-11",
       "status": "PASS",
-      "why": "滚动滑出 23 点（2023-11-07~2023-12-07，早于源起点 2023-12-08）：源是滚动窗口，存量是它们唯一的存档，保留",
-      "aged_out_delta": 0
+      "why": "滚动滑出 24 点（2023-11-07~2023-12-08，早于源起点 2023-12-11）：源是滚动窗口，存量是它们唯一的存档，保留",
+      "aged_out_delta": 1
     },
     {
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
@@ -109,29 +111,29 @@
   "staleness": [
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
-      "last_run": "2026-12-07",
-      "gap_days": 1,
+      "last_run": "2026-12-08",
+      "gap_days": 0,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_baa",
-      "last_run": "2026-12-07",
-      "gap_days": 1,
+      "last_run": "2026-12-08",
+      "gap_days": 0,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_ig",
-      "last_run": "2026-12-07",
-      "gap_days": 1,
+      "last_run": "2026-12-08",
+      "gap_days": 0,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
-      "last_run": "2026-12-07",
-      "gap_days": 1,
+      "last_run": "2026-12-08",
+      "gap_days": 0,
       "interval_days": 90,
       "stale": false
     }
