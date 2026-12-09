@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T11:08:35",
+  "generated_at": "2026-12-09T11:51:47",
   "groups": [
     {
       "id": "us_cpi_yoy",
@@ -338,28 +338,28 @@
         {
           "name": "v4.高收益债利差",
           "status": "OK",
-          "value": 3.55,
+          "value": 3.63,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            3.55
+            3.63
           ]
         },
         {
           "name": "v3.高收益债利差",
           "status": "OK",
-          "value": 3.55,
+          "value": 3.63,
           "date": "2026-12",
           "history_tail": null
         },
         {
           "name": "兜底副本.高收益债利差",
           "status": "OK",
-          "value": 3.55,
+          "value": 3.63,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            3.55
+            3.63
           ]
         }
       ],
