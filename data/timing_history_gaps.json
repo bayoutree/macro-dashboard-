@@ -1,18 +1,18 @@
 {
  "as_of": "2026-12-09",
- "generated_at": "2026-12-09T13:50:41",
+ "generated_at": "2026-12-09T23:19:38",
  "file": "data/timing_history.json",
  "caliber": "timing_history 是「A股择时综合评分」的日频序列（composite_score/stage/dimensions）。本文件只记录该序列的断档说明，不做插值、不回补。",
  "rule": "缺口如实保留；跨缺口禁止计算斜率/动量/环比（与 v4 data_gap_note 的 score_policy 同规则）。",
- "calendar_source": "data/break_net_asset_rate.json#history（全A日频交易日历，5309 个交易日，末点 2026-12-08）",
+ "calendar_source": "data/break_net_asset_rate.json#history（全A日频交易日历，5310 个交易日，末点 2026-12-09）",
  "summary": {
   "timing_points": 278,
   "range": [
    "2025-10-16",
-   "2026-12-08"
+   "2026-12-09"
   ],
   "gap_segments": 3,
-  "gap_trading_days": 10,
+  "gap_trading_days": 11,
   "carried_over": 3
  },
  "gaps": [
@@ -38,8 +38,8 @@
   },
   {
    "start": "2026-12-07",
-   "end": "2026-12-08",
-   "trading_days": 2,
+   "end": "2026-12-09",
+   "trading_days": 3,
    "kind": "same_day_pending",
    "reason": "当日跑批尚未落盘（本脚本先于 sync 运行则属正常，连续出现需查链路）",
    "action": "不插值、不回补；前端曲线按真实点连线，不补虚拟点",

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "update_time": "2026-12-09T21:48:00+08:00",
+    "update_time": "2026-12-10T07:18:00+08:00",
     "data_freshness_score": 72,
     "assessment_date": "2026-11-11",
     "version": "3.0",
@@ -18375,10 +18375,14 @@
               {
                 "date": "2026-12-07",
                 "value": 2.89
+              },
+              {
+                "date": "2026-12-08",
+                "value": 2.88
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 2.89,
+            "current": 2.88,
             "rejected_points": [
               {
                 "date": "2020-01-01",
@@ -31173,10 +31177,30 @@
               {
                 "date": "2026-11-27",
                 "value": 0.8733
+              },
+              {
+                "date": "2026-11-30",
+                "value": 0.8753
+              },
+              {
+                "date": "2026-12-01",
+                "value": 0.9126
+              },
+              {
+                "date": "2026-12-02",
+                "value": 0.9265
+              },
+              {
+                "date": "2026-12-03",
+                "value": 0.9325
+              },
+              {
+                "date": "2026-12-04",
+                "value": 0.9048
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/TSYOREA01",
-            "current": 0.8733,
+            "current": 0.9048,
             "rejected_points": [
               {
                 "date": "2020-01-01",
@@ -44092,10 +44116,14 @@
               {
                 "date": "2026-12-08",
                 "value": 0.18
+              },
+              {
+                "date": "2026-12-09",
+                "value": 0.14
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 0.18,
+            "current": 0.14,
             "rejected_points": [
               {
                 "date": "2020-01-01",
@@ -48234,11 +48262,15 @@
               {
                 "date": "2026-12-07",
                 "value": 0.96
+              },
+              {
+                "date": "2026-12-08",
+                "value": 0.95
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
             "unit": "%",
-            "current": 0.96,
+            "current": 0.95,
             "repair": {
               "date": "2026-12-03",
               "by": "D-051",
@@ -49135,14 +49167,6 @@
             "last_updated": "2026-12-09",
             "frequency": "daily",
             "history": [
-              {
-                "date": "2017-01-09",
-                "value": 7.4
-              },
-              {
-                "date": "2017-01-10",
-                "value": 7.12
-              },
               {
                 "date": "2017-01-11",
                 "value": 7.16
@@ -59105,6 +59129,10 @@
               },
               {
                 "date": "2026-12-08",
+                "value": 26.59
+              },
+              {
+                "date": "2026-12-09",
                 "value": 26.59
               }
             ],
@@ -100336,9 +100364,13 @@
               {
                 "date": "2026-12-07",
                 "value": 1.56
+              },
+              {
+                "date": "2026-12-08",
+                "value": 1.55
               }
             ],
-            "current": 1.56,
+            "current": 1.55,
             "description": "Moody's Seasoned Baa 企业债收益率 − 10Y 国债收益率（FRED BAA10Y），1986 年起日频。**口径与「投资级信用利差」（ICE BofA OAS，BAMLC0A0CM）不同，不可直接比较数值**：OAS 是期权调整后利差、成分是投资级指数；Baa 是最低档投资级单评级、未做期权调整，同日常高 0.3~0.6pct（2023-11-30 Baa=1.67 vs 2023-12-04 IG OAS=1.10，差 0.57）。价值在**历史分位**：IG OAS 只有 2023-12 起三年，Baa 有 40 年，判断「当前利差在历史上什么位置」靠它。",
             "caliber_note": "【水平判断的唯一依据】本条样本 1986 年起约 40 年，分位才具备跨周期可比性。具体分位与窗口长度见节点 `percentile_snapshot`（pct / n / window_start / window_end / window_years）——不在此写死数值，写死第二天就错。与 credit_spread_ig 不是同一条序列，禁止拼接/换算/取均值，只允许各自算分位。【硬规则】凡报「分位」必须同时报样本窗口长度，3 年分位与 40 年分位不可互换（CIO 2026-12-04：IG 3 年分位 74.9% 曾被误读为「信用环境偏紧」，而这三年恰是史上最低区间，会把最松的环境说成偏紧）。",
             "is_reference_series": true
@@ -105623,7 +105655,7 @@
         {
           "name": "10Y实际利率(TIPS)",
           "layer": "forward_looking",
-          "current_value": 2.9,
+          "current_value": 2.88,
           "unit": "%",
           "threshold": "> 1.5%",
           "threshold_type": "greater_than",
@@ -105632,7 +105664,7 @@
           "status_label": "突破阈值",
           "is_breached": true,
           "frequency": "daily",
-          "as_of": "2026-12-04",
+          "as_of": "2026-12-08",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED DFII10（10Y TIPS 实际收益率，%）",
           "caliber_note": "[D-051] 原名「5Y-5Y远期实际利率」与序列不符：该序列是 FRED DFII10（10Y TIPS 实际收益率，2015-01 起日频），5Y5Y 远期实际利率需 5Y/10Y 双点 TIPS 拆分，本仓无该数据源。按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。",
@@ -105645,14 +105677,14 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-07",
-          "last_updated_raw": "2026-12-07",
+          "last_updated": "2026-12-08",
+          "last_updated_raw": "2026-12-08",
           "last_updated_from": "history_tail"
         },
         {
           "name": "ACM期限溢价",
           "layer": "forward_looking",
-          "current_value": 0.8733,
+          "current_value": 0.9048,
           "unit": "%",
           "threshold": "> 0.5%",
           "threshold_type": "greater_than",
@@ -105661,7 +105693,7 @@
           "status_label": "突破阈值",
           "is_breached": true,
           "frequency": "daily",
-          "as_of": "2026-11-27",
+          "as_of": "2026-12-04",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED TERMPREM10（ACM 10Y 期限溢价，%）",
           "caliber_note": "阈值 >0.5% 与序列同为 % 口径",
@@ -105674,8 +105706,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-11-27",
-          "last_updated_raw": "2026-11-27",
+          "last_updated": "2026-12-04",
+          "last_updated_raw": "2026-12-04",
           "last_updated_from": "history_tail"
         },
         {
@@ -105710,7 +105742,7 @@
         {
           "name": "高收益债利差",
           "layer": "market_based",
-          "current_value": 3.63,
+          "current_value": 3.6,
           "unit": "%",
           "threshold": "> 4%",
           "threshold_type": "greater_than",
@@ -105719,7 +105751,7 @@
           "status_label": "接近阈值",
           "is_breached": false,
           "frequency": "daily",
-          "as_of": "2026-12-07",
+          "as_of": "2026-12-08",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
           "caliber_note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）",
@@ -105732,8 +105764,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-07",
-          "last_updated_raw": "2026-12-07",
+          "last_updated": "2026-12-08",
+          "last_updated_raw": "2026-12-08",
           "last_updated_from": "history_tail",
           "decimals": 2
         },
