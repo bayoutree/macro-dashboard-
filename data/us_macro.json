@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-09",
+  "update_time": "2026-12-10",
   "leading": {
     "ism_pmi": {
       "value": 55.4,
@@ -94,7 +94,7 @@
       "date": "2026-12-02"
     },
     "usdcny": {
-      "value": 6.6751,
+      "value": 6.6759,
       "date": "2026-12-10",
       "source": "sina:fx_susdcny（FRED DEXCHUS 发布滞后，仅补卡值）"
     }
