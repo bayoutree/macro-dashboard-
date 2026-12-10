@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-09",
+  "update_time": "2026-12-10",
   "frequency_policy": {
     "daily": [
       "dr007",
@@ -37,14 +37,14 @@
   "asset_valuation": {
     "cn_stock": {
       "name": "A股(沪深300)",
-      "pct_5y": 74,
-      "pct_10y": 62,
-      "note": "近5年分位74%，处相对高位",
+      "pct_5y": 75,
+      "pct_10y": 63,
+      "note": "近5年分位75%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -12.3002,
-        "dd_52w_pct": -21.0253,
-        "mom_3m_pct": -12.2289,
-        "date": "2026-12-09",
+        "ma200_dev_pct": -11.7686,
+        "dd_52w_pct": -20.6083,
+        "mom_3m_pct": -11.6776,
+        "date": "2026-12-10",
         "caliber": "price",
         "approx": false
       }
@@ -55,10 +55,10 @@
       "pct_10y": 0,
       "note": "近5年分位0%，处相对低位",
       "trend": {
-        "ma200_dev_pct": -10.2808,
-        "dd_52w_pct": -19.1966,
-        "mom_3m_pct": -8.5129,
-        "date": "2026-12-09",
+        "ma200_dev_pct": -10.9261,
+        "dd_52w_pct": -19.8433,
+        "mom_3m_pct": -9.3369,
+        "date": "2026-12-10",
         "caliber": "yield",
         "approx": false
       }
@@ -76,10 +76,10 @@
       "pct_10y": 94,
       "note": "近5年分位89%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -1.5445,
-        "dd_52w_pct": -7.1858,
-        "mom_3m_pct": -4.9668,
-        "date": "2026-12-08",
+        "ma200_dev_pct": -1.5556,
+        "dd_52w_pct": -7.1731,
+        "mom_3m_pct": -4.3947,
+        "date": "2026-12-09",
         "caliber": "price",
         "approx": false
       }
@@ -90,24 +90,24 @@
       "pct_10y": 99,
       "note": "近5年分位98%，处相对高位",
       "trend": {
-        "ma200_dev_pct": 6.9058,
-        "dd_52w_pct": -6.2888,
-        "mom_3m_pct": 0.6675,
-        "date": "2026-12-09",
+        "ma200_dev_pct": 6.2063,
+        "dd_52w_pct": -6.816,
+        "mom_3m_pct": -0.5226,
+        "date": "2026-12-10",
         "caliber": "yield",
         "approx": false
       }
     },
     "usd": {
       "name": "美元指数DXY",
-      "pct_5y": 74,
-      "pct_10y": 87,
-      "note": "近5年分位74%，处相对高位",
+      "pct_5y": 77,
+      "pct_10y": 88,
+      "note": "近5年分位77%，处相对高位",
       "trend": {
-        "ma200_dev_pct": 4.168,
-        "dd_52w_pct": -0.397,
-        "mom_3m_pct": 5.5838,
-        "date": "2026-12-09",
+        "ma200_dev_pct": 4.4913,
+        "dd_52w_pct": -0.0514,
+        "mom_3m_pct": 5.9181,
+        "date": "2026-12-10",
         "caliber": "price",
         "approx": false
       }
@@ -118,10 +118,10 @@
       "pct_10y": 89,
       "note": "近5年分位78%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -12.9072,
-        "dd_52w_pct": -28.5481,
-        "mom_3m_pct": -13.7771,
-        "date": "2026-12-09",
+        "ma200_dev_pct": -12.8059,
+        "dd_52w_pct": -28.5819,
+        "mom_3m_pct": -13.8493,
+        "date": "2026-12-10",
         "caliber": "price",
         "approx": false
       }
@@ -132,10 +132,10 @@
       "pct_10y": 100,
       "note": "近5年分位100%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -9.166,
-        "dd_52w_pct": -17.1529,
-        "mom_3m_pct": -12.8421,
-        "date": "2026-12-09",
+        "ma200_dev_pct": -9.4656,
+        "dd_52w_pct": -17.4543,
+        "mom_3m_pct": -13.1927,
+        "date": "2026-12-10",
         "caliber": "price",
         "approx": false
       }
@@ -25796,17 +25796,13 @@
           "caliber": "2Y 美债收益率 %"
         },
         "dxy": {
-          "value": 104.578,
+          "value": 104.927,
           "unit": "",
-          "change": -0.162,
-          "pct_5y": 74,
-          "pct_10y": 87,
-          "date": "2026-12-09",
+          "change": 0.277,
+          "pct_5y": 77,
+          "pct_10y": 88,
+          "date": "2026-12-10",
           "history": [
-            {
-              "date": "2021-12-06",
-              "value": 96.29
-            },
             {
               "date": "2021-12-07",
               "value": 96.37
@@ -30841,7 +30837,11 @@
             },
             {
               "date": "2026-12-09",
-              "value": 104.578
+              "value": 104.65
+            },
+            {
+              "date": "2026-12-10",
+              "value": 104.927
             }
           ],
           "name": "美元指数DXY",
@@ -35898,7 +35898,7 @@
             }
           ],
           "name": "广义美元指数(叙事参考)",
-          "delta_vs_dxy_pp": 13,
+          "delta_vs_dxy_pp": 10,
           "source": "FRED DTWEXBGS",
           "caliber": "美联储广义贸易加权美元指数、2006 起、H.10 周频；叙事参考（C2 利率层/美元环流），不进信号灯、不进 asset_valuation 分位（P0-2 裁决 2026-11-01）"
         }
@@ -42566,17 +42566,13 @@
       "caliber": "利差 bps（pp ×100）"
     },
     "usdcny": {
-      "value": 6.7081,
+      "value": 6.7053,
       "unit": "",
-      "change": 0.0019,
-      "pct_5y": 11,
-      "pct_10y": 27,
-      "date": "2026-12-09",
+      "change": -0.0028,
+      "pct_5y": 10,
+      "pct_10y": 26,
+      "date": "2026-12-10",
       "history": [
-        {
-          "date": "2026-06-16",
-          "value": 6.8108
-        },
         {
           "date": "2026-06-17",
           "value": 6.8096
@@ -43052,6 +43048,10 @@
         {
           "date": "2026-12-09",
           "value": 6.7081
+        },
+        {
+          "date": "2026-12-10",
+          "value": 6.7053
         }
       ],
       "source": "中国外汇交易中心 USDCNY 即期",
