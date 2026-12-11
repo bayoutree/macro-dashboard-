@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-10T14:44:54+0000",
+  "generated_at": "2026-12-11T15:38:57+0000",
   "summary": {
     "gates_scanned": 26,
-    "with_selftest": 24,
+    "with_selftest": 25,
     "tautology_fail": 0,
     "tautology_mitigated": 0,
     "tautology_refuted": 5,
-    "unfalsifiable": 2,
+    "unfalsifiable": 1,
     "wrong_target": 0
   },
   "wrong_target_items": [],
@@ -85,18 +85,12 @@
     },
     {
       "file": "tools/healthcheck/freshness_gate.py",
-      "has_selftest": false,
+      "has_selftest": true,
       "writes": [],
       "reads": [],
       "n_writes": 0,
       "n_reads": 0,
-      "findings": [
-        {
-          "kind": "unfalsifiable",
-          "status": "warn",
-          "reason": "无 --selftest/--self-test 且无故障注入覆盖：没人证明过它会红"
-        }
-      ]
+      "findings": []
     },
     {
       "file": "tools/healthcheck/heartbeat_check.py",

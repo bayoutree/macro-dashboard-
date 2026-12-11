@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-10T14:44:55+0000",
+  "generated_at": "2026-12-11T15:38:58+0000",
   "summary": {
     "scanned": 28,
-    "with_selftest": 27,
-    "passed": 24,
+    "with_selftest": 28,
+    "passed": 25,
     "failed": 3,
-    "no_selftest": 1,
+    "no_selftest": 0,
     "total_secs": 2.0
   },
   "results": [
@@ -37,7 +37,7 @@
       "file": "tools/healthcheck/cross_file_consistency.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.8,
+      "secs": 0.9,
       "ok": true,
       "tail": [
         "  [OK] hist: expect FAIL got FAIL",
@@ -82,10 +82,22 @@
       ]
     },
     {
+      "file": "tools/healthcheck/freshness_gate.py",
+      "flag": "--selftest",
+      "exit": 0,
+      "secs": 0.0,
+      "ok": true,
+      "tail": [
+        "  PASS 季频 71 天不误报",
+        "  PASS 健康输入 0 动作",
+        "selftest: PASS"
+      ]
+    },
+    {
       "file": "tools/healthcheck/heartbeat_check.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "ok": true,
       "tail": [
         "  [OK] 版本漂移: exit=1 期望=1",
@@ -149,7 +161,7 @@
       "ok": true,
       "tail": [
         "== 幻影门禁普查",
-        "门禁脚本 26 个 · 有自测 24 · 同义反复待裁 0（已缓解 0 / 已否证 5）· 无法变红 2 · 盯错文件 0",
+        "门禁脚本 26 个 · 有自测 25 · 同义反复待裁 0（已缓解 0 / 已否证 5）· 无法变红 1 · 盯错文件 0",
         "报告：data/phantom_sweep.json"
       ]
     },
@@ -332,7 +344,5 @@
       ]
     }
   ],
-  "coverage_gaps": [
-    "tools/healthcheck/freshness_gate.py"
-  ]
+  "coverage_gaps": []
 }
