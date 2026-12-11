@@ -150,6 +150,16 @@ jobs:
       # 先采后算：update_data.calc_sentiment 只读 data/market_breadth.json 的产物，
       # 保证「采集口径」与「打分口径」只有一处实现（collect_market_breadth.score_of）。
       # ----------------------------------------------------------
+      - name: Collect market breadth (advance/decline)
+        if: github.event.inputs.mode == '' || github.event.inputs.mode == 'full'
+        continue-on-error: true
+        run: python scripts/collect_market_breadth.py
+
+      # ----------------------------------------------------------
+      # 4. 运行数据更新
+      # ----------------------------------------------------------
+      # [2026-12-10] 源码层补丁步骤已删除：源码层补丁脚本锚点随 update_data.py 重构全部失配，
+      # 且 continue-on-error 把 abort 静默吞掉 → 门禁假上线。改由下方产物层门禁承担（无 continue-on-error）。
       - name: Run data update (full)
         if: github.event.inputs.mode == '' || github.event.inputs.mode == 'full'
         timeout-minutes: 20

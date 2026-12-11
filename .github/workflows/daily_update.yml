@@ -49,6 +49,11 @@ jobs:
       # ---- G26 未定义名门禁（阻断，跑在采集之前）：2026-12-03 事故的正面防线 ----
       # collect_microstructure 引用 main() 的局部变量 → NameError，只在特定分支触发，
       # 当晚两轮采集全部失败、commit skipped，白丢一天数据。py_compile 查不出，pyflakes 能查。
+      - name: Undefined name gate (blocking, G26)
+        run: python tools/healthcheck/undefined_name_gate.py
+
+      # [2026-12-10] 源码层补丁步骤已删除：源码层补丁脚本的文本锚点随 update_data.py 重构全部失配，
+      # 且 continue-on-error 把 abort 静默吞掉 → 门禁假上线。改由下方产物层门禁承担（无 continue-on-error）。
       - name: Run all data scripts
         run: python scripts/run_all.py
         env:
