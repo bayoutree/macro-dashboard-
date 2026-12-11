@@ -1,20 +1,20 @@
 {
   "schema": "derived_recompute_report/v1",
-  "generated_at": "2026-12-10T13:49:36+00:00",
-  "last_run": "2026-12-10",
+  "generated_at": "2026-12-11T01:23:17+00:00",
+  "last_run": "2026-12-11",
   "items": [
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
       "label": "SP500 20日已实现波动率（年化 %）",
       "kind": "rolling_vol",
-      "stored_n": 2492,
-      "source_n": 2511,
-      "overlap_n": 2491,
+      "stored_n": 2493,
+      "source_n": 2512,
+      "overlap_n": 2492,
       "store_only_n": 0,
       "store_only_sample": [],
       "tail_fill_n": 1,
       "tail_fill_sample": [
-        "2026-12-09"
+        "2026-12-10"
       ],
       "aged_out_n": 0,
       "aged_out_sample": [],
@@ -26,16 +26,16 @@
       "max_abs": 0.0,
       "max_abs_date": "2017-01-11",
       "status": "PASS",
-      "why": "尾补 1 点（2026-12-09~2026-12-09）：源止于 2026-12-08，由次级源补尾，属合法超出",
+      "why": "尾补 1 点（2026-12-10~2026-12-10）：源止于 2026-12-09，由次级源补尾，属合法超出",
       "aged_out_delta": 0
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_baa",
       "label": "Moody's Baa 企业债利差",
       "kind": "identity",
-      "stored_n": 10233,
-      "source_n": 10233,
-      "overlap_n": 10233,
+      "stored_n": 10234,
+      "source_n": 10234,
+      "overlap_n": 10234,
       "store_only_n": 0,
       "store_only_sample": [],
       "tail_fill_n": 0,
@@ -57,9 +57,9 @@
       "id": "layer_3_rate_regime_market_based_credit_spread_ig",
       "label": "ICE BofA 投资级 OAS",
       "kind": "identity",
-      "stored_n": 808,
-      "source_n": 784,
-      "overlap_n": 784,
+      "stored_n": 809,
+      "source_n": 785,
+      "overlap_n": 785,
       "store_only_n": 0,
       "store_only_sample": [],
       "tail_fill_n": 0,
@@ -87,9 +87,9 @@
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
       "label": "10Y-2Y 期限利差",
       "kind": "identity",
-      "stored_n": 2985,
-      "source_n": 2985,
-      "overlap_n": 2985,
+      "stored_n": 2986,
+      "source_n": 2986,
+      "overlap_n": 2986,
       "store_only_n": 0,
       "store_only_sample": [],
       "tail_fill_n": 0,
@@ -111,28 +111,28 @@
   "staleness": [
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
-      "last_run": "2026-12-09",
+      "last_run": "2026-12-10",
       "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_baa",
-      "last_run": "2026-12-09",
+      "last_run": "2026-12-10",
       "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_ig",
-      "last_run": "2026-12-09",
+      "last_run": "2026-12-10",
       "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
-      "last_run": "2026-12-09",
+      "last_run": "2026-12-10",
       "gap_days": 1,
       "interval_days": 90,
       "stale": false

@@ -1034,7 +1034,7 @@
           ],
           "_history_meta": {
             "source": "ak.stock_index_pe_lg 月频全量 expanding 分位（接口月频化后 V22-3 续点）",
-            "synced_at": "2026-12-10"
+            "synced_at": "2026-12-11"
           },
           "frequency": "monthly"
         },
@@ -2016,7 +2016,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-10"
+            "synced_at": "2026-12-11"
           }
         },
         "buffett_ratio": {
@@ -2512,12 +2512,12 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-10"
+            "synced_at": "2026-12-11"
           }
         },
         "break_net_rate": {
           "name": "破净率",
-          "value": 11.44,
+          "value": 11.08,
           "unit": "%",
           "score": 25,
           "sub_weight": 25,
@@ -23764,13 +23764,17 @@
             {
               "date": "2026-12-09",
               "value": 11.44
+            },
+            {
+              "date": "2026-12-10",
+              "value": 11.08
             }
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-10"
+            "synced_at": "2026-12-11"
           },
-          "last_updated": "2026-12-09",
+          "last_updated": "2026-12-10",
           "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
           "data_source": "sina",
           "collect_time": "2026-12-10T13:49:15"
@@ -24081,7 +24085,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-10"
+            "synced_at": "2026-12-11"
           }
         },
         "interest_rate": {
@@ -24625,7 +24629,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-10"
+            "synced_at": "2026-12-11"
           }
         },
         "fed_policy": {
@@ -25826,7 +25830,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-10"
+            "synced_at": "2026-12-11"
           }
         },
         "wanda_erp": {
@@ -46196,7 +46200,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-10"
+            "synced_at": "2026-12-11"
           },
           "last_updated": "2026-12-10",
           "unit": "%",
@@ -66560,7 +66564,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-10"
+            "synced_at": "2026-12-11"
           },
           "last_updated": "2026-12-10",
           "unit": "%",
@@ -135201,7 +135205,7 @@
   "degrade_updated_at": "2026-12-04 14:02:00",
   "_freshness_gate": {
     "version": "P0-1/2026-12-04",
-    "applied_at": "2026-12-10 13:49:33",
+    "applied_at": "2026-12-11 01:23:14",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d"
@@ -135214,43 +135218,14 @@
       "sentiment": 4,
       "micro_structure": 3
     },
-    "actions": [
-      {
-        "dimension": "sentiment",
-        "indicator": "advance_decline_ratio",
-        "old_weight": 30.77,
-        "new_weight": 0,
-        "reason": "日频数据 as_of=2026-12-04 已 6 天未更新（容忍 5 天）"
-      },
-      {
-        "dimension": "sentiment",
-        "indicator": "_score",
-        "old": 35.3,
-        "new": 47.2,
-        "reason": "按门禁后剩余权重重算"
-      },
-      {
-        "dimension": "micro_structure",
-        "indicator": "_score",
-        "old": 48.8,
-        "new": 53.0,
-        "reason": "按门禁后剩余权重重算"
-      },
-      {
-        "dimension": "_composite",
-        "indicator": "_score",
-        "old": 44.8,
-        "new": 47.3,
-        "reason": "按维度权重重算"
-      }
-    ],
+    "actions": [],
     "note": "被置 0 的子项保留 value 供追溯，页面显示 display 文案；不得当作可用数据。",
     "before": {
       "valuation": 46.7,
       "liquidity": 42.25,
       "equity_bond": 29.0,
       "capital_flow": 69.06,
-      "sentiment": 35.34,
+      "sentiment": 47.22,
       "micro_structure": 53.0,
       "_style_rotation": null
     },
