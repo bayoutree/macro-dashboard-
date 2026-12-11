@@ -8,7 +8,10 @@
       "date": "2026-11-11",
       "composite": 50.4,
       "price": 5207.16,
-      "settled20": null,
+      "settled20": {
+        "date": "2026-12-09",
+        "ret": -0.0471
+      },
       "settled60": null
     },
     {
@@ -30,6 +33,17 @@
       "date": "2026-11-27",
       "composite": 50.2,
       "price": 4951.92,
+      "settled20": null,
+      "settled60": null
+    },
+    {
+      "type": "stage",
+      "from": "C",
+      "to": "B",
+      "direction": "add",
+      "date": "2026-12-11",
+      "composite": 47.6,
+      "price": null,
       "settled20": null,
       "settled60": null
     }
@@ -81,28 +95,28 @@
       "date": "2026-11-09",
       "composite": 46.8,
       "price": 5119.56,
-      "ret20": null,
+      "ret20": -0.0423,
       "ret60": null
     },
     {
       "date": "2026-11-10",
       "composite": 46.2,
       "price": 5161.13,
-      "ret20": null,
+      "ret20": -0.0321,
       "ret60": null
     },
     {
       "date": "2026-11-11",
       "composite": 46.9,
       "price": 5207.16,
-      "ret20": null,
+      "ret20": -0.0471,
       "ret60": null
     },
     {
       "date": "2026-11-12",
       "composite": 50.7,
       "price": 5140.57,
-      "ret20": null,
+      "ret20": -0.0258,
       "ret60": null
     },
     {
@@ -187,11 +201,11 @@
     "by_type": {
       "stage": {
         "w20": {
-          "n": 0,
-          "win": 0,
+          "n": 1,
+          "win": 1,
           "draw": 0,
-          "win_rate": null,
-          "avg_ret": null
+          "win_rate": 1.0,
+          "avg_ret": -0.0471
         },
         "w60": {
           "n": 0,
@@ -203,14 +217,14 @@
       }
     },
     "ic": {
-      "ic20": null,
-      "ic20_n": 6,
+      "ic20": -0.0669,
+      "ic20_n": 10,
       "ic60": null,
       "ic60_n": 0
     },
-    "total_signals": 3,
+    "total_signals": 4,
     "disclose_min_n": 20,
     "cite_min_n": 50
   },
-  "updated": "2026-12-04"
+  "updated": "2026-12-11"
 }

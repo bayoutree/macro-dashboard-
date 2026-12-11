@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-11",
   "source": "akshare (macro_china_fx_gold + macro_china_money_supply)",
   "fx_reserves": [
     {
@@ -905,6 +905,10 @@
     {
       "date": "2026-10",
       "value_billion_usd": 34051.78
+    },
+    {
+      "date": "2026-11",
+      "value_billion_usd": 33841.31
     }
   ],
   "m1_yoy": [
