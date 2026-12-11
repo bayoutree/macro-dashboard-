@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# 【已停用 2026-12-10】文本锚点随 update_data.py 重构失效（260,392→225,331 字节），continue-on-error 静默吞掉 abort；改由产物层门禁承担。保留仅作留档。
 # -*- coding: utf-8 -*-
 """apply_p0_patch.py — 给 scripts/update_data.py 打「消费层门禁」补丁（幂等、匹配不到即中止）
 

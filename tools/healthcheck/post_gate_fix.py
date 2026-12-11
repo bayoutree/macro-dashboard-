@@ -2,8 +2,11 @@
 # -*- coding: utf-8 -*-
 """post_gate_fix.py — 数据更新后的旁路门禁（幂等），挂在 workflow 的采集 step 之后
 
-作用：采集/打分跑完后，用真值源状态和 as_of 复核一遍，把「已降级却仍在计分」的子项权重清零，
-重算维度分与综合分，并写审计块。重复执行应 0 动作。
+作用：采集/打分跑完后，用真值源状态、as_of 与 known_gaps 复核一遍，把「已降级却仍在计分」
+的子项权重清零，重算维度分与综合分，并写审计块。重复执行应 0 动作。
+
+[2026-12-10] 与 freshness_gate 同步：加载 market_breadth 等真值源与 data/known_gaps.json，
+使 post_gate 与 --check 使用同一套豁免口径，避免出现"post_gate 记了 FAIL 动作但 --check 通过"的口径分裂。
 
 用法：
   python3 tools/healthcheck/post_gate_fix.py --data-dir data --write
@@ -83,10 +86,12 @@ def main() -> int:
     fgp = data / "feargreed_pointer.json"
     if fgp.exists():
         ssot = json.loads(fgp.read_text(encoding="utf-8"))
+    srcs = FG.load_sources(data)
+    gaps = FG.load_gaps(data)
     today = FG._d(timing.get("update_date")) or date.today()
 
     before = {n: precise(d) for n, d in (timing.get("dimensions") or {}).items() if isinstance(d, dict)}
-    timing, actions = FG.gate(timing, ssot, today)
+    timing, actions = FG.gate(timing, ssot, today, srcs, gaps)
     after = {n: precise(d) for n, d in (timing.get("dimensions") or {}).items() if isinstance(d, dict)}
     timing.setdefault("_freshness_gate", {})["before"] = before
     timing["_freshness_gate"]["after"] = after

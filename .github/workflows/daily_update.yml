@@ -52,12 +52,8 @@ jobs:
       - name: Undefined name gate (blocking, G26)
         run: python tools/healthcheck/undefined_name_gate.py
 
-      # ---- [P0-1 2026-12-04] 源码层提前拦截（幂等）；产物层硬保证是后面的 post_gate_fix ----
-      # best-effort：补丁片段随代码演进失效时不影响当日数据（post_gate 仍会兜住并阻断）
-      - name: Apply P0-1 source patch (best-effort)
-        continue-on-error: true
-        run: python tools/apply_p0_patch.py scripts/update_data.py
-
+      # [2026-12-10] 源码层补丁步骤已删除：apply_p0_patch 的文本锚点随 update_data.py 重构全部失配，
+      # 且 continue-on-error 把 abort 静默吞掉 → 门禁假上线。改由下方产物层门禁承担（无 continue-on-error）。
       - name: Run all data scripts
         run: python scripts/run_all.py
         env:
@@ -69,6 +65,8 @@ jobs:
         run: |
           python tools/healthcheck/post_gate_fix.py --selftest
           python tools/healthcheck/post_gate_fix.py --data-dir data --write
+          python tools/healthcheck/apply_stub_deprecations.py --data-dir data --write
+          python tools/healthcheck/freshness_gate.py --selftest
           python tools/healthcheck/freshness_gate.py --data-dir data --check
 
       # ---- 入库前置：版本号随数据一起提交 ----

@@ -1,35 +1,31 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-03",
-  "note": "已知永久空洞台账（CIO 2026-12-03 裁决 3）。规则：登记期次在门禁里识别为 KNOWN_GAP，不计 WARN；但下一期起必须正常，否则按真实断更处理。不允许把「每月都会响的 WARN」当常态。",
+  "schema": 1,
+  "updated_at": "2026-12-10",
+  "policy": "排除计分不等于免检：超 SLA 的子项必须在此登记且未过期，否则门禁 FAIL；过期自动升级为 FAIL。缺 reason/owner/expires_at 视为未登记。",
   "gaps": [
     {
-      "id": "us_cpi",
-      "indicator": "美国 CPI 同比（卡片链，FRED:CPIAUCSL）",
-      "period": "2026-10",
-      "upstream_period": "2025-10",
-      "reason": "上游 2025-10 整月为空：BLS 在政府停摆期未发布当月 CPI，CPIAUCSL / CPIAUCNS / CPILFESL 三序列同日缺值",
-      "permanence": "permanent",
-      "impact": "2026-10 的 12 期同比分母缺失，永久不可算；2026-11 起（分母 2025-11 有值）必须恢复正常",
-      "evidence": "fredgraph.csv?id=CPIAUCSL 959 行，2025-10-01 为空；CPILFESL、CPIAUCNS 同为空的交叉验证",
-      "registered_at": "2026-12-03",
-      "registered_by": "松子",
-      "review_at": "2026-12-15",
-      "review_action": "若 2026-11 期仍未更新 → 视为真实断更，门禁照常 FAIL"
+      "indicator": "fear_greed_index",
+      "reason": "optbbs k.csv 源端停写（最后有效 2026-11-18）；自算接管 r=0.7756<0.90、61天<252天，未达门槛，按 P0-2 阶段0 处理",
+      "owner": "松子",
+      "registered_at": "2026-12-10",
+      "expires_at": "2027-01-09",
+      "fallback": "到期未恢复则强制下线该子项，不进入阶段1代理口径"
     },
     {
-      "id": "cpi",
-      "indicator": "美国 CPI 同比（镜像链，data/us_macro.json）",
-      "period": "2026-10",
-      "upstream_period": "2025-10",
-      "reason": "同 us_cpi：镜像链与主链同源，上游 2025-10 缺月导致 2026-10 不可算",
-      "permanence": "permanent",
-      "impact": "2026-10 不可算；2026-11 起必须正常",
-      "evidence": "role=mirror，mirror_of=macro-econ-dashboard/data/indicators.json#us.validation.lagging.cpi",
-      "registered_at": "2026-12-03",
-      "registered_by": "松子",
-      "review_at": "2026-12-15",
-      "review_action": "随主链一起复核"
+      "indicator": "advance_decline_ratio",
+      "reason": "market_breadth.json 采集自 2026-12-04 后停止写入，且未登记 collector_health，属静默失败",
+      "owner": "松子",
+      "registered_at": "2026-12-10",
+      "expires_at": "2026-12-31",
+      "fallback": "到期未恢复则从情绪维度移除该子项，改由其他广度指标替代"
+    },
+    {
+      "indicator": "margin_buying_ratio",
+      "reason": "融资余额源 as_of=2026-11-10 停更，已由门禁置 sub_weight=0；与融资裁决同期待恢复",
+      "owner": "松子",
+      "registered_at": "2026-12-10",
+      "expires_at": "2027-01-09",
+      "fallback": "到期未恢复则从资金面移除该子项，资金面改由仓位/北向等可用口径构成"
     }
   ]
 }

@@ -158,12 +158,8 @@ jobs:
       # ----------------------------------------------------------
       # 4. 运行数据更新
       # ----------------------------------------------------------
-      # [P0-1 2026-12-04] 源码层提前拦截（幂等，best-effort）；产物层硬保证是后面的 post_gate_fix
-      - name: Apply P0-1 source patch (best-effort)
-        if: github.event.inputs.mode == '' || github.event.inputs.mode == 'full' || github.event.inputs.mode == 'timing'
-        continue-on-error: true
-        run: python tools/apply_p0_patch.py scripts/update_data.py
-
+      # [2026-12-10] 源码层补丁步骤已删除：apply_p0_patch 锚点随 update_data.py 重构全部失配，
+      # 且 continue-on-error 把 abort 静默吞掉 → 门禁假上线。改由下方产物层门禁承担（无 continue-on-error）。
       - name: Run data update (full)
         if: github.event.inputs.mode == '' || github.event.inputs.mode == 'full'
         timeout-minutes: 20
@@ -221,6 +217,8 @@ jobs:
         run: |
           python tools/healthcheck/post_gate_fix.py --selftest
           python tools/healthcheck/post_gate_fix.py --data-dir data --write
+          python tools/healthcheck/apply_stub_deprecations.py --data-dir data --write
+          python tools/healthcheck/freshness_gate.py --selftest
           python tools/healthcheck/freshness_gate.py --data-dir data --check
 
       # ---- 0) 删史防线（入库前，阻断）：历史序列点数只增不减 ----
