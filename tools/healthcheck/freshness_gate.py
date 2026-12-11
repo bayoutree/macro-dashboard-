@@ -106,7 +106,13 @@ def load_sources(data: Path) -> dict:
 
 
 def load_gaps(data: Path) -> dict:
-    """known_gaps.json → {indicator: entry}；文件缺失返回空 dict（= 一律不豁免）"""
+    """known_gaps.json → {indicator: entry}
+
+    该文件同时承载两套台账，互不干扰：
+      gaps     —— 期次台账（CIO 2026-12-03 裁决 3），按「某期数据点永久不可算」登记
+      sla_gaps —— SLA 豁免台账（本门禁），按「某指标当前不可用且超 SLA」登记，必须带 expires_at
+    优先读 sla_gaps；缺失时退回 gaps（旧文件兼容）。文件缺失 → 空 dict（= 一律不豁免）。
+    """
     p = data / GAPS_FILE
     if not p.exists():
         return {}
@@ -114,8 +120,11 @@ def load_gaps(data: Path) -> dict:
         doc = json.loads(p.read_text(encoding="utf-8"))
     except Exception:
         return {}
+    rows = doc.get("sla_gaps")
+    if rows is None:
+        rows = doc.get("gaps") or []
     out = {}
-    for g in (doc.get("gaps") or []):
+    for g in rows:
         if isinstance(g, dict) and g.get("indicator"):
             out[str(g["indicator"])] = g
     return out
