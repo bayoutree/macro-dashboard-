@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-12T01:22:13",
+  "update_time": "2026-12-12T23:53:56",
   "generated_by": "scripts/build_asset_prices_monthly.py (P0-2: 日频聚合+口径闸门)",
   "prices": {
     "sp500": [
@@ -2115,7 +2115,7 @@
       },
       {
         "date": "2026-12",
-        "value": 76.95
+        "value": 77.2
       }
     ],
     "copper": [
@@ -3173,7 +3173,7 @@
       },
       {
         "date": "2026-12",
-        "value": 12100.0571
+        "value": 11880.697
       }
     ],
     "usd_index": [
@@ -4519,7 +4519,7 @@
       },
       {
         "date": "2026-12",
-        "value": 105.493
+        "value": 105.51
       }
     ],
     "us_10y_yield": [
@@ -9105,7 +9105,7 @@
       },
       {
         "date": "2026-12",
-        "close": 3753.3999
+        "close": 3743.7
       }
     ],
     "series_meta": {
@@ -9113,8 +9113,8 @@
         "last_month": "2026-12",
         "last_src_date": "2026-12-11",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.28%）",
-        "seam_deviation_pct": 0.28,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)）",
+        "seam_deviation_pct": 0.0,
         "effective_last_date": "2026-12-11",
         "trading_days_stale": 1,
         "stale_10td": false
@@ -9123,8 +9123,8 @@
         "last_month": "2026-12",
         "last_src_date": "2026-12-11",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤5%)，max_dev=0.43%）",
-        "seam_deviation_pct": 0.43,
+        "seam": "合并成功（同尺度(重叠月偏差≤5%)，max_dev=1.81%）",
+        "seam_deviation_pct": 1.81,
         "caliber": "月频准绳=FRED PCOPPUSDM(IMF/LME, 美元/吨) | 日频延伸=COMEX 主力连续(yfinance HG=F)×2204.62(写库时换算美元/吨) | 同月基差超±5%亮灰灯注记、不静默对齐",
         "basis_dev_pct": 1.86,
         "basis_month": "2026-10",
@@ -9136,8 +9136,8 @@
         "last_month": "2026-12",
         "last_src_date": "2026-12-11",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=4.68%）",
-        "seam_deviation_pct": 4.68,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.32%）",
+        "seam_deviation_pct": 0.32,
         "effective_last_date": "2026-12-11",
         "trading_days_stale": 1,
         "stale_10td": false
@@ -9146,8 +9146,8 @@
         "last_month": "2026-12",
         "last_src_date": "2026-12-11",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.1%）",
-        "seam_deviation_pct": 0.1,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.02%）",
+        "seam_deviation_pct": 0.02,
         "caliber": "主屏=DXY(ICE: EUR57.6/JPY13.6/GBP11.9/CAD9.1/SEK4.2/CHF3.6, 不含CNY/MXN, 1973起, 日频 yfinance DX-Y.NYB) | 月末最后交易日值",
         "effective_last_date": "2026-12-11",
         "trading_days_stale": 1,
@@ -9157,8 +9157,8 @@
         "last_month": "2026-12",
         "last_src_date": "2026-12-11",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.93%）",
-        "seam_deviation_pct": 0.93,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)）",
+        "seam_deviation_pct": 0.0,
         "effective_last_date": "2026-12-11",
         "trading_days_stale": 1,
         "stale_10td": false
@@ -9167,8 +9167,8 @@
         "last_month": "2026-12",
         "last_src_date": "2026-12-11",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.68%）",
-        "seam_deviation_pct": 0.68,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)）",
+        "seam_deviation_pct": 0.0,
         "effective_last_date": "2026-12-11",
         "trading_days_stale": 1,
         "stale_10td": false
@@ -9177,8 +9177,8 @@
         "last_month": "2026-12",
         "last_src_date": "2026-12-11",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.47%）",
-        "seam_deviation_pct": 0.47,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)）",
+        "seam_deviation_pct": 0.0,
         "effective_last_date": "2026-12-11",
         "trading_days_stale": 1,
         "stale_10td": false
@@ -9187,8 +9187,8 @@
         "last_month": "2026-12",
         "last_src_date": "2026-12-11",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=1.66%）",
-        "seam_deviation_pct": 1.66,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.26%）",
+        "seam_deviation_pct": 0.26,
         "effective_last_date": "2026-12-11",
         "trading_days_stale": 1,
         "stale_10td": false

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T09:22:13+08:00",
+  "generated_at": "2026-12-13T07:53:57+08:00",
   "boards": [
     {
       "board": "macro_cross",
@@ -14,14 +14,14 @@
       "direction": 0,
       "raw_value": "共识度55",
       "as_of": "2026-11-11",
-      "effective": true,
-      "status": "normal"
+      "effective": false,
+      "status": "pending_review"
     },
     {
       "board": "a_timing",
       "direction": 0,
-      "raw_value": "45.2/orange",
-      "as_of": "2026-12-11",
+      "raw_value": "46.6/orange",
+      "as_of": "2026-12-12",
       "effective": true,
       "status": "normal"
     }
@@ -29,9 +29,9 @@
   "v4_clock": {
     "assessment_date": "2026-11-11",
     "next_assessment_date": "2026-12-11",
-    "overdue": false,
+    "overdue": true,
     "trigger_hit": false,
-    "state": "normal",
+    "state": "pending_review",
     "breached_snapshot": {
       "high_rate_tracker": {
         "structural_breached": 3,
@@ -52,8 +52,8 @@
         "a": "macro_cross",
         "b": "cycle_v4",
         "type": "divergence",
-        "both_effective": true,
-        "note": "宏观截面 -1 vs 全球周期v4 +0"
+        "both_effective": false,
+        "note": "宏观截面 -1 vs 全球周期v4 +0（全球周期v4(pending_review)，按规则降级展示）"
       },
       {
         "a": "macro_cross",
