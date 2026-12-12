@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-11T15:38:58+0000",
+  "generated_at": "2026-12-12T15:00:22+0000",
   "summary": {
     "scanned": 28,
     "with_selftest": 28,
     "passed": 25,
     "failed": 3,
     "no_selftest": 0,
-    "total_secs": 2.0
+    "total_secs": 2.1
   },
   "results": [
     {
@@ -85,7 +85,7 @@
       "file": "tools/healthcheck/freshness_gate.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "ok": true,
       "tail": [
         "  PASS 季频 71 天不误报",
@@ -287,7 +287,7 @@
       "file": "scripts/history_guard.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "ok": true,
       "tail": [
         "  [OK] 历史整段移除: exit 1 期望 1",
@@ -323,7 +323,7 @@
       "file": "scripts/ssot_check.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 0.5,
+      "secs": 0.6,
       "ok": true,
       "tail": [
         "✅ 回写后通过",
