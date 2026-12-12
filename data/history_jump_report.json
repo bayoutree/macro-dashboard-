@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-11T01:23:19+00:00",
+  "generated_at": "2026-12-12T01:26:47+00:00",
   "scanned": 73,
   "threshold": 0.5,
   "checked": 64,
   "expected": 66,
-  "checked_pairs": 65655,
+  "checked_pairs": 65672,
   "declared_excluded": [
     "advance_decline_ratio",
     "feargreed_qvix"
@@ -417,7 +417,7 @@
       "to_value": 28.18,
       "gap_days": 1,
       "change_pct": 69.7,
-      "x_median": 16.3,
+      "x_median": 16.1,
       "sub": "history.vix",
       "id": "vix",
       "file": "data/us_macro.json",
