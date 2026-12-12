@@ -1,23 +1,23 @@
 {
   "update_date": "2026-12-12",
   "version": "v4.1",
-  "composite_score": 45.2,
+  "composite_score": 46.6,
   "stage": "B",
   "position_range": "32%",
   "market_status": "中性偏恐惧，正常配置",
   "dimensions": {
     "valuation": {
       "name": "估值",
-      "score": 46.3,
+      "score": 45.9,
       "weight": 18,
-      "weighted_score": 8.33,
+      "weighted_score": 8.26,
       "signal": "中性",
       "indicators": {
         "hs300_pe_percentile": {
           "name": "沪深300 PE分位",
-          "value": 52.5,
+          "value": 50.6,
           "unit": "%分位",
-          "score": 52.0,
+          "score": 51.0,
           "sub_weight": 40,
           "bottom_threshold": "<10%",
           "top_threshold": ">90%",
@@ -1040,9 +1040,9 @@
         },
         "hs300_pb_percentile": {
           "name": "沪深300 PB分位",
-          "value": 12.6,
+          "value": 11.5,
           "unit": "%分位",
-          "score": 13.0,
+          "score": 12.0,
           "sub_weight": 0,
           "note": "【参考】PB分位仅作辅助参考",
           "bottom_threshold": "<10%",
@@ -23779,13 +23779,11 @@
             "synced_at": "2026-12-12"
           },
           "last_updated": "2026-12-11",
-          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
-          "data_source": "sina",
-          "collect_time": "2026-12-12T01:26:25"
+          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
-          "value": 32.44,
+          "value": 32.37,
           "unit": "倍",
           "score": null,
           "sub_weight": 0,
@@ -23919,6 +23917,10 @@
             {
               "date": "2026-12-11",
               "value": 32.44
+            },
+            {
+              "date": "2026-12-12",
+              "value": 32.37
             }
           ],
           "_history_meta": {
@@ -23934,7 +23936,7 @@
       "degrade_reason": "全部子项可用",
       "source_used": "main",
       "score_usable": true,
-      "score_display": 46.3,
+      "score_display": 45.9,
       "coverage_badge": null
     },
     "liquidity": {
@@ -24098,7 +24100,7 @@
         },
         "interest_rate": {
           "name": "利率水平",
-          "value": "极低/偏热(1.52%)",
+          "value": "极低/偏热(1.55%)",
           "score": 60,
           "sub_weight": 35,
           "bottom_signal": "降息周期",
@@ -24380,6 +24382,10 @@
             {
               "date": "2026-12-11",
               "value": 1.52
+            },
+            {
+              "date": "2026-12-12",
+              "value": 1.55
             }
           ],
           "_history_meta": {
@@ -25847,8 +25853,8 @@
         },
         "wanda_erp": {
           "name": "中证800 ERP ★主指标（全A代理）",
-          "value": "5.74%",
-          "percentile": "47.1%",
+          "value": "5.76%",
+          "percentile": "47.9%",
           "score": 20,
           "sub_weight": 40,
           "note": "【P1-10⑦ 2026-10-18裁决】乐咕下线全A口径，切中证800（市值覆盖70%，19.7年月频）；分位口径股债拐点与全A一致",
@@ -66876,6 +66882,10 @@
             {
               "date": "2026-12-11",
               "value": 3.4
+            },
+            {
+              "date": "2026-12-12",
+              "value": 3.41
             }
           ],
           "_history_meta": {
@@ -66902,10 +66912,10 @@
       "indicators": {
         "margin_ratio": {
           "name": "融资余额250日分位（沪市）",
-          "value": "7.2%分位",
-          "value_numeric": 7.2,
+          "value": "6.4%分位",
+          "value_numeric": 6.4,
           "unit": "分位%",
-          "score": 92.8,
+          "score": 93.6,
           "sub_weight": 0,
           "note": "【P1-10① 2026-10-18裁决】口径=沪市融资余额250日分位（逆向：分位高=杠杆热=score低）。原两融/流通市值分母无源弃用。局限：仅沪市（深市45%缺失偏保守）；250日窗口无法识别跨周期泡沫（2015式），V2恢复ratio口径",
           "bottom_threshold": "分位<10%（冰点）",
@@ -97960,6 +97970,10 @@
             {
               "date": "2026-12-11",
               "value": 7.54
+            },
+            {
+              "date": "2026-12-12",
+              "value": 7.54
             }
           ],
           "_history_meta": {
@@ -97971,8 +97985,7 @@
           "sla_breach": true,
           "status": "stale",
           "counted": false,
-          "display": "数据待恢复",
-          "gap_registered": true
+          "display": "数据待恢复"
         },
         "flexible_fund_position": {
           "name": "灵基仓位",
@@ -99848,17 +99861,13 @@
         "margin_balance": {
           "name": "两融余额（沪市）",
           "value": "1.15万亿",
-          "week_change": "+25亿",
+          "week_change": "+59亿",
           "score": 50,
           "sub_weight": 0,
           "note": "【P1-10④】外资流卡位替代：沪市融资余额（深市仅单日查询无法历史回填），周变化=杠杆资金进出方向",
-          "as_of": "2026-12-10",
+          "as_of": "2026-12-11",
           "freq": "日频",
           "history": [
-            {
-              "date": "2025-12-01",
-              "value": 12486.0
-            },
             {
               "date": "2025-12-02",
               "value": 12487.0
@@ -100854,10 +100863,14 @@
             {
               "date": "2026-12-10",
               "value": 11545.0
+            },
+            {
+              "date": "2026-12-11",
+              "value": 11516.0
             }
           ],
           "description": "沪市融资融券余额绝对水平(参考权重0)。持续上行=杠杆资金进场，快速下行=去杠杆风险。",
-          "age_days": 1,
+          "age_days": 0,
           "sla_days": 5,
           "sla_breach": false
         },
@@ -101602,14 +101615,14 @@
     },
     "sentiment": {
       "name": "市场情绪",
-      "score": 34.9,
+      "score": 44.2,
       "weight": 16,
-      "weighted_score": 5.58,
+      "weighted_score": 7.07,
       "signal": "中性",
       "indicators": {
         "fund_3y_annual": {
           "name": "偏股基金滚动3年年化",
-          "value": "4.51%",
+          "value": "4.98%",
           "score": 50,
           "sub_weight": 30.77,
           "role": "收益指标（非纯情绪），出分时与换手率/涨跌家数共同标注 3/4 覆盖",
@@ -102334,6 +102347,10 @@
             {
               "date": "2026-12-11",
               "value": 4.51
+            },
+            {
+              "date": "2026-12-12",
+              "value": 4.98
             }
           ],
           "_history_meta": {
@@ -113158,6 +113175,10 @@
             },
             {
               "date": "2026-12-11",
+              "value": 1.4
+            },
+            {
+              "date": "2026-12-12",
               "value": 1.4
             }
           ],
@@ -127268,6 +127289,10 @@
             {
               "date": "2026-12-11",
               "value": 7.54
+            },
+            {
+              "date": "2026-12-12",
+              "value": 7.54
             }
           ],
           "_history_meta": {
@@ -127876,8 +127901,8 @@
           "bottom_threshold": "<35",
           "top_threshold": ">65",
           "source": "data/market_breadth.json（AKShare 乐咕市场活跃度，交易所日频）",
-          "value": "0.35（涨1302/跌3720）",
-          "score": 25.9,
+          "value": "1.2779（涨2837/跌2220）",
+          "score": 56.1,
           "as_of": "2026-12-11",
           "freq": "daily",
           "age_days": 0,
@@ -127890,7 +127915,7 @@
       "degrade_reason": "1 个子项不可用，已置权重 0",
       "source_used": "main",
       "score_usable": true,
-      "score_display": 46.4,
+      "score_display": 53.5,
       "coverage_badge": null
     },
     "micro_structure": {
@@ -127950,13 +127975,11 @@
           "_history_meta": {
             "source": "inherited external history (1 pts)",
             "inherited_at": "2026-10-17"
-          },
-          "data_source": "sina",
-          "collect_time": "2026-12-12T01:26:25"
+          }
         },
         "industry_concentration": {
           "name": "行业成交集中度",
-          "value": "HHI=994@2026-12-09（派生）",
+          "value": 994.5,
           "score": 60,
           "sub_weight": 35,
           "bottom_threshold": "前三行业<25%",
@@ -129900,9 +129923,7 @@
             "source": "sw_l1_industry_turnover_20w_momentum (申万HHI 20周动量)",
             "restored_at": "2026-10-14",
             "original_count": 228
-          },
-          "data_source": "derived_from_hhi",
-          "collect_time": "2026-12-12T01:26:25"
+          }
         },
         "csi1000_hs300_ratio": {
           "name": "中证1000/沪深300比值",
@@ -132807,9 +132828,7 @@
             "source": "baseline history: CSI1000/HS300 ratio weekly",
             "restored_from": "18b49566b5",
             "restored_at": "2026-09-26"
-          },
-          "data_source": "index_daily_direct",
-          "collect_time": "2026-12-12T01:26:25"
+          }
         }
       },
       "coverage": "3/3",
@@ -132823,10 +132842,10 @@
     "_style_rotation": {
       "large_small": {
         "indicator": "中证1000/沪深300比值",
-        "current_value": "1.5405｜小盘偏弱(%B=0.11)",
+        "current_value": "1.5379｜小盘偏弱(%B=0.10)",
         "status": "小盘偏弱",
         "signal": "不追涨",
-        "detail": "小盘风格1.5405｜小盘偏弱(%B=0.11)"
+        "detail": "小盘风格1.5379｜小盘偏弱(%B=0.10)"
       },
       "value_growth": {
         "indicator": "中证红利/全市场相对强弱",
@@ -132847,10 +132866,10 @@
   "style_rotation": {
     "large_small": {
       "indicator": "中证1000/沪深300比值",
-      "current_value": "1.5405｜小盘偏弱(%B=0.11)",
+      "current_value": "1.5379｜小盘偏弱(%B=0.10)",
       "status": "小盘偏弱",
       "signal": "不追涨",
-      "detail": "小盘风格1.5405｜小盘偏弱(%B=0.11)"
+      "detail": "小盘风格1.5379｜小盘偏弱(%B=0.10)"
     },
     "value_growth": {
       "indicator": "中证红利/全市场相对强弱",
@@ -133089,29 +133108,29 @@
     "current": "normal",
     "since": null,
     "target_equity": null,
-    "weekly_change": -2.2,
+    "weekly_change": -2.8,
     "trigger_reason": ""
   },
   "p1_6_state": {
     "trend": "strong_bear",
     "annotation": "",
-    "close": 5007.94,
-    "ma120": 5644.12,
+    "close": 4974.14,
+    "ma120": 5631.59,
     "ma120_direction": "down",
-    "momentum_12m": -0.1264,
-    "as_of": "2026-12-10",
+    "momentum_12m": -0.1405,
+    "as_of": "2026-12-11",
     "source": "tencent_tx sh000985"
   },
   "p1_8_state": {
     "layer": "event_soft",
     "cap": 32,
-    "cumulative_hike_prob": 1.0,
-    "yield_10y": 4.92,
+    "cumulative_hike_prob": 0.9797,
+    "yield_10y": 4.93,
     "triggers": [
-      "fed_funds 3.88% > 3月前 3.63% + 10.0bp（加息周期确认） | FOMC 2026-12-09 已过 + hike_prob=100%≥90%（双保险置位）",
-      "累计加息概率100%>85%（概率单路·A1）"
+      "目标区间上移 | fed_funds 3.88% > 3月前 3.63% + 10.0bp（加息周期确认）",
+      "累计加息概率98%>85%（概率单路·A1）"
     ],
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-12",
     "cooldown_until": null,
     "growth_ban": [
       "创业板指",
@@ -133120,10 +133139,10 @@
     "note": "事件层自动轨：检测到目标区间上移 → 软压 32%（不钉死）",
     "source": "cme-fedwatch + FRED DGS10 + us_macro fed_funds（F3①加息周期检测）",
     "hiking_cycle": true,
-    "fomc_auto": true
+    "fomc_auto": false
   },
   "global_dominance": {
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-12",
     "thresholds": {
       "a_hike_slope_or_qt": {
         "met": false,
@@ -133139,14 +133158,14 @@
         "threshold_deprec_pct": 4.5,
         "usdcny_source": "us_macro.history.usdcny",
         "fx_reserve_3m_decline": false,
-        "cnh_cny_spread_latest_bp": 3.1,
+        "cnh_cny_spread_latest_bp": 4.2,
         "cnh_cny_spread_triggered": false,
         "cnh_cny_params": {
           "streak_bp": 40,
           "streak_days": 5,
           "single_bp": 70
         },
-        "cnh_cny_detail": "最新价差 +3bp（阈值：单日>70bp 或 连续5日>40bp）；序列 30 日（连判已可判）",
+        "cnh_cny_detail": "最新价差 +4bp（阈值：单日>70bp 或 连续5日>40bp）；序列 31 日（连判已可判）",
         "note": "USDCNY年贬>4.5% ∧（外储3月连降 ∨ CNH-CNY价差触发）；原外资流代理已废弃（无数据源）"
       },
       "c_credit_form": {
@@ -133164,7 +133183,7 @@
     "note": "F3④ 全球主导权仲裁（主人裁决 2026-10-23 B1+豁免）：≥2/3 满足→仓位上限25%+冻结全部加仓触发器；R7 has_catalyst=true 时保留 A 段左侧布局（其余加仓仍冻结）。数据缺失腿按未知处理不计满足。"
   },
   "catalyst_state": {
-    "asof": "2026-12-11",
+    "asof": "2026-12-12",
     "policy": {
       "pass": false,
       "manual_pivot": false,
@@ -133193,7 +133212,7 @@
     }
   },
   "r7_state": {
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-12",
     "position_pct": 47.2,
     "position_zone": "normal",
     "window_n": 36,
@@ -133201,9 +133220,9 @@
     "ref_span": "2023-10→2026-09",
     "trend": "strong_bear",
     "trend_negative": true,
-    "bear_form": "none",
+    "bear_form": "fast_bear",
     "bear_detail": {
-      "decline_3m_pct": -14.1,
+      "decline_3m_pct": -15.6,
       "monthly_neg_streak": 1
     },
     "conflict": "A",
@@ -135237,10 +135256,10 @@
       "source_used": "main"
     }
   },
-  "degrade_updated_at": "2026-12-11 03:16:19",
+  "degrade_updated_at": "2026-12-12 03:16:25",
   "_freshness_gate": {
     "version": "P0-1/2026-12-10",
-    "applied_at": "2026-12-12 01:26:43",
+    "applied_at": "2026-12-12 03:16:25",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d",
@@ -135261,13 +135280,6 @@
     },
     "sla_warnings": [
       {
-        "dimension": "capital_flow",
-        "indicator": "margin_buying_ratio",
-        "age_days": 23,
-        "sla_days": 5,
-        "note": "已登记（owner=松子，expires=2027-01-09）"
-      },
-      {
         "dimension": "sentiment",
         "indicator": "margin_buying_ratio",
         "age_days": 23,
@@ -135276,10 +135288,6 @@
       }
     ],
     "known_gaps_used": [
-      {
-        "indicator": "margin_buying_ratio",
-        "why": "已登记（owner=松子，expires=2027-01-09）"
-      },
       {
         "indicator": "margin_buying_ratio",
         "why": "已登记（owner=松子，expires=2027-01-09）"
@@ -135293,23 +135301,59 @@
       "sentiment": 4,
       "micro_structure": 3
     },
-    "actions": [],
+    "actions": [
+      {
+        "dimension": "capital_flow",
+        "indicator": "margin_buying_ratio",
+        "old_weight": 20.0,
+        "new_weight": 0,
+        "reason": "SLA 超限：age_days=23 > sla_days=5（as_of=2026-11-10）"
+      },
+      {
+        "dimension": "capital_flow",
+        "indicator": "_score",
+        "old": 72.5,
+        "new": 69.1,
+        "reason": "按门禁后剩余权重重算"
+      },
+      {
+        "dimension": "sentiment",
+        "indicator": "fear_greed_index",
+        "old_weight": 30.77,
+        "new_weight": 0,
+        "reason": "真值源 status=degraded（as_of=2026-11-18），旧值 83.73 不得计分"
+      },
+      {
+        "dimension": "sentiment",
+        "indicator": "_score",
+        "old": 53.5,
+        "new": 44.2,
+        "reason": "按门禁后剩余权重重算"
+      },
+      {
+        "dimension": "_composite",
+        "indicator": "_score",
+        "old": 48.7,
+        "new": 46.6,
+        "reason": "按维度权重重算"
+      }
+    ],
     "note": "被置 0 的子项保留 value 供追溯；排除计分不等于免检，超 SLA 必须在 known_gaps 登记且未过期。",
     "before": {
-      "valuation": 46.3,
+      "valuation": 45.9,
       "liquidity": 42.25,
       "equity_bond": 29.0,
-      "capital_flow": 69.06,
-      "sentiment": 34.89,
+      "capital_flow": 72.51,
+      "sentiment": 53.49,
       "micro_structure": 53.0,
       "_style_rotation": null
     },
     "after": {
-      "valuation": 46.3,
+      "valuation": 45.9,
       "liquidity": 42.25,
       "equity_bond": 29.0,
       "capital_flow": 69.06,
-      "sentiment": 34.89,
+      "sentiment": 44.18,
       "micro_structure": 53.0,
       "_style_rotation": null
     },

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "source": "cme-fedwatch (FOMC_MEETINGS + FRED DFEDTARU/DFEDTARL)",
   "upcoming_meetings": [
     "2027-01-27",
@@ -31,11 +31,6 @@
     "2026-12-09"
   ],
   "target_range_history": [
-    {
-      "date": "2025-12-11",
-      "lower": 3.5,
-      "upper": 3.75
-    },
     {
       "date": "2025-12-12",
       "lower": 3.5,
@@ -1850,11 +1845,21 @@
       "date": "2026-12-09",
       "lower": 3.75,
       "upper": 4.0
+    },
+    {
+      "date": "2026-12-10",
+      "lower": 4.0,
+      "upper": 4.25
+    },
+    {
+      "date": "2026-12-11",
+      "lower": 4.0,
+      "upper": 4.25
     }
   ],
   "latest_range": [
-    3.75,
-    4.0
+    4.0,
+    4.25
   ],
   "note": "日频目标区间由 FRED DFEDTARU/L 直接获取，比月频 fed_funds 快 2 周检测加息事件"
 }
