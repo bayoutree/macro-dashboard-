@@ -1,7 +1,7 @@
 {
-  "update_date": "2026-12-12",
+  "update_date": "2026-12-13",
   "version": "v4.1",
-  "composite_score": 46.4,
+  "composite_score": 46.8,
   "stage": "B",
   "position_range": "32%",
   "market_status": "中性偏恐惧，正常配置",
@@ -1034,7 +1034,7 @@
           ],
           "_history_meta": {
             "source": "ak.stock_index_pe_lg 月频全量 expanding 分位（接口月频化后 V22-3 续点）",
-            "synced_at": "2026-12-12"
+            "synced_at": "2026-12-13"
           },
           "frequency": "monthly"
         },
@@ -2016,7 +2016,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-12"
+            "synced_at": "2026-12-13"
           }
         },
         "buffett_ratio": {
@@ -2512,7 +2512,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-12"
+            "synced_at": "2026-12-13"
           }
         },
         "break_net_rate": {
@@ -23776,12 +23776,12 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-12"
+            "synced_at": "2026-12-13"
           },
           "last_updated": "2026-12-11",
           "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
           "data_source": "sina",
-          "collect_time": "2026-12-12T23:55:50"
+          "collect_time": "2026-12-13T13:49:51"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -24097,7 +24097,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-12"
+            "synced_at": "2026-12-13"
           }
         },
         "interest_rate": {
@@ -24649,7 +24649,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-12"
+            "synced_at": "2026-12-13"
           }
         },
         "fed_policy": {
@@ -25850,7 +25850,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-12"
+            "synced_at": "2026-12-13"
           }
         },
         "wanda_erp": {
@@ -46224,7 +46224,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-12"
+            "synced_at": "2026-12-13"
           },
           "last_updated": "2026-12-11",
           "unit": "%",
@@ -66592,7 +66592,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-12"
+            "synced_at": "2026-12-13"
           },
           "last_updated": "2026-12-11",
           "unit": "%",
@@ -127931,9 +127931,9 @@
     },
     "micro_structure": {
       "name": "微观结构",
-      "score": 51.2,
+      "score": 54.2,
       "weight": 14,
-      "weighted_score": 7.17,
+      "weighted_score": 7.59,
       "signal": "中性",
       "indicators": {
         "crowding_ratio": {
@@ -127979,7 +127979,7 @@
               "value": 47.56
             },
             {
-              "date": "2026-12-12",
+              "date": "2026-12-13",
               "value": 45.56
             }
           ],
@@ -127988,12 +127988,12 @@
             "inherited_at": "2026-10-17"
           },
           "data_source": "sina",
-          "collect_time": "2026-12-12T23:55:50"
+          "collect_time": "2026-12-13T13:49:51"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
-          "value": "HHI=957.2 (前三:电子/计算机/机械设备)",
-          "score": 55,
+          "value": "HHI=957@2026-12-12（派生）",
+          "score": 60,
           "sub_weight": 35,
           "bottom_threshold": "前三行业<25%",
           "top_threshold": "前三行业>40%",
@@ -129019,8 +129019,8 @@
         },
         "concentration_trend": {
           "name": "交易集中度趋势",
-          "value": "-3.8%｜温和分散",
-          "score": 40,
+          "value": "温和分散(-3.8%@2026-12-12)",
+          "score": 45,
           "sub_weight": 25,
           "bottom_signal": "从集中到分散",
           "top_signal": "加速集中",
@@ -129953,7 +129953,7 @@
             "original_count": 228
           },
           "data_source": "derived_from_hhi",
-          "collect_time": "2026-12-12T23:55:50",
+          "collect_time": "2026-12-13T13:49:51",
           "note": "history 自 2026-12-02 起为 HHI 环比变化率(%)（申万一级口径，基准=上一有效交易日）；此前为 legulegu 原始趋势值（点位量纲），跨 2026-10-18 断点不做斜率/动量计算"
         },
         "csi1000_hs300_ratio": {
@@ -132851,7 +132851,7 @@
               "value": 1.5153
             },
             {
-              "date": "2026-12-12",
+              "date": "2026-12-13",
               "value": 1.5379
             }
           ],
@@ -132861,7 +132861,7 @@
             "restored_at": "2026-09-26"
           },
           "data_source": "index_daily_direct",
-          "collect_time": "2026-12-12T23:55:50"
+          "collect_time": "2026-12-13T13:49:51"
         }
       },
       "coverage": "3/3",
@@ -135292,7 +135292,7 @@
   "degrade_updated_at": "2026-12-12 03:16:25",
   "_freshness_gate": {
     "version": "P0-1/2026-12-10",
-    "applied_at": "2026-12-12 23:56:10",
+    "applied_at": "2026-12-13 13:50:12",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d",
@@ -135349,15 +135349,15 @@
       {
         "dimension": "micro_structure",
         "indicator": "_score",
-        "old": 53.0,
-        "new": 51.2,
+        "old": 51.2,
+        "new": 54.2,
         "reason": "按门禁后剩余权重重算"
       },
       {
         "dimension": "_composite",
         "indicator": "_score",
-        "old": 46.6,
-        "new": 46.4,
+        "old": 46.4,
+        "new": 46.8,
         "reason": "按维度权重重算"
       }
     ],
@@ -135368,7 +135368,7 @@
       "equity_bond": 29.0,
       "capital_flow": 69.06,
       "sentiment": 44.18,
-      "micro_structure": 51.25,
+      "micro_structure": 54.25,
       "_style_rotation": null
     },
     "after": {
@@ -135377,7 +135377,7 @@
       "equity_bond": 29.0,
       "capital_flow": 69.06,
       "sentiment": 44.18,
-      "micro_structure": 51.25,
+      "micro_structure": 54.25,
       "_style_rotation": null
     },
     "script": "tools/healthcheck/post_gate_fix.py"
