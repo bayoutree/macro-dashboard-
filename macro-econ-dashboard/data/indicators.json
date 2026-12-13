@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-12",
+  "update_time": "2026-12-13",
   "frequency_policy": {
     "daily": [
       "dr007",
@@ -104,9 +104,9 @@
       "pct_10y": 90,
       "note": "近5年分位81%，处相对高位",
       "trend": {
-        "ma200_dev_pct": 4.9522,
-        "dd_52w_pct": -0.1675,
-        "mom_3m_pct": 6.0658,
+        "ma200_dev_pct": 4.969,
+        "dd_52w_pct": -0.1514,
+        "mom_3m_pct": 6.0828,
         "date": "2026-12-11",
         "caliber": "price",
         "approx": false
@@ -118,9 +118,9 @@
       "pct_10y": 89,
       "note": "近5年分位78%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -13.6887,
-        "dd_52w_pct": -29.4261,
-        "mom_3m_pct": -13.7526,
+        "ma200_dev_pct": -13.9108,
+        "dd_52w_pct": -29.6085,
+        "mom_3m_pct": -13.9755,
         "date": "2026-12-11",
         "caliber": "price",
         "approx": false
@@ -132,9 +132,9 @@
       "pct_10y": 100,
       "note": "近5年分位100%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -11.4782,
-        "dd_52w_pct": -19.3283,
-        "mom_3m_pct": -13.2938,
+        "ma200_dev_pct": -13.0761,
+        "dd_52w_pct": -20.7908,
+        "mom_3m_pct": -14.8657,
         "date": "2026-12-11",
         "caliber": "price",
         "approx": false
