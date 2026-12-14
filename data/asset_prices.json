@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-13",
+  "update_time": "2026-12-14",
   "prices": {
     "sp500": {
       "latest": 7066.1699,
@@ -500,11 +500,11 @@
       ]
     },
     "gold": {
-      "latest": 3756.6001,
-      "ma200": 4341.1725,
-      "drawdown_from_high": -29.366,
-      "momentum_3m": -13.2986,
-      "ma200_dev_pct": -13.4658,
+      "latest": 3727.5,
+      "ma200": 4341.027,
+      "drawdown_from_high": -29.9131,
+      "momentum_3m": -13.9702,
+      "ma200_dev_pct": -14.1332,
       "daily": [
         {
           "date": "2026-09-21",
@@ -743,17 +743,17 @@
           "value": 3743.7
         },
         {
-          "date": "2026-12-13",
-          "value": 3756.6001
+          "date": "2026-12-14",
+          "value": 3727.5
         }
       ]
     },
     "copper": {
-      "latest": 12102.2616,
-      "ma200": 13662.2451,
-      "drawdown_from_high": -19.3136,
-      "momentum_3m": -13.8023,
-      "ma200_dev_pct": -11.4182,
+      "latest": 11858.6514,
+      "ma200": 13661.027,
+      "drawdown_from_high": -20.9378,
+      "momentum_3m": -15.5374,
+      "ma200_dev_pct": -13.1936,
       "daily": [
         {
           "date": "2026-09-21",
@@ -992,19 +992,19 @@
           "value": 11880.697
         },
         {
-          "date": "2026-12-13",
-          "value": 12102.2616
+          "date": "2026-12-14",
+          "value": 11858.6514
         }
       ],
       "unit": "USD/t",
       "unit_note": "COMEX 主力连续(yfinance HG=F)×2204.62 写库时换算（P0-2 裁决2026-11-01）；月频准绳=FRED PCOPPUSDM(IMF/LME)"
     },
     "crude_oil": {
-      "latest": 77.28,
-      "ma200": 89.6053,
-      "drawdown_from_high": -31.5803,
-      "momentum_3m": -26.9772,
-      "ma200_dev_pct": -13.7551,
+      "latest": 77.88,
+      "ma200": 89.6083,
+      "drawdown_from_high": -31.0491,
+      "momentum_3m": -26.4103,
+      "ma200_dev_pct": -13.0884,
       "daily": [
         {
           "date": "2026-09-21",
@@ -1243,17 +1243,17 @@
           "value": 77.2
         },
         {
-          "date": "2026-12-13",
-          "value": 77.28
+          "date": "2026-12-14",
+          "value": 77.88
         }
       ]
     },
     "usd_index": {
-      "latest": 105.502,
-      "ma200": 100.5549,
-      "drawdown_from_high": -0.159,
-      "momentum_3m": 5.8726,
-      "ma200_dev_pct": 4.9198,
+      "latest": 105.766,
+      "ma200": 100.5562,
+      "drawdown_from_high": 0.0,
+      "momentum_3m": 6.1375,
+      "ma200_dev_pct": 5.181,
       "daily": [
         {
           "date": "2026-09-21",
@@ -1492,22 +1492,18 @@
           "value": 105.51
         },
         {
-          "date": "2026-12-13",
-          "value": 105.502
+          "date": "2026-12-14",
+          "value": 105.766
         }
       ]
     },
     "us_10y_bond": {
-      "latest": 4.883,
-      "ma200": 4.664,
-      "drawdown_from_high": -8.0587,
-      "momentum_3m": -1.5723,
-      "ma200_dev_pct": 4.6955,
+      "latest": 4.879,
+      "ma200": 4.6686,
+      "drawdown_from_high": -8.1341,
+      "momentum_3m": -2.3419,
+      "ma200_dev_pct": 4.5067,
       "daily": [
-        {
-          "date": "2026-09-18",
-          "value": 4.998
-        },
         {
           "date": "2026-09-21",
           "value": 4.963
@@ -1743,20 +1739,20 @@
         {
           "date": "2026-12-11",
           "value": 4.883
+        },
+        {
+          "date": "2026-12-14",
+          "value": 4.879
         }
       ]
     },
     "btc": {
-      "latest": 47715.7891,
-      "ma200": 69702.784,
-      "drawdown_from_high": -44.9028,
-      "momentum_3m": -42.9779,
-      "ma200_dev_pct": -31.5439,
+      "latest": 46889.1914,
+      "ma200": 69568.8971,
+      "drawdown_from_high": -45.8573,
+      "momentum_3m": -42.652,
+      "ma200_dev_pct": -32.6004,
       "daily": [
-        {
-          "date": "2026-10-15",
-          "value": 82141.4609
-        },
         {
           "date": "2026-10-16",
           "value": 81500.8047
@@ -1991,21 +1987,21 @@
         },
         {
           "date": "2026-12-13",
-          "value": 47715.7891
+          "value": 47585.7734
+        },
+        {
+          "date": "2026-12-14",
+          "value": 46889.1914
         }
       ]
     },
     "hs300": {
-      "latest": 3989.751,
-      "ma200": 4549.12,
-      "drawdown_from_high": -21.1458,
-      "momentum_3m": -12.7928,
-      "ma200_dev_pct": -12.2962,
+      "latest": 3998.255,
+      "ma200": 4545.5134,
+      "drawdown_from_high": -20.9778,
+      "momentum_3m": -12.2947,
+      "ma200_dev_pct": -12.0395,
       "daily": [
-        {
-          "date": "2026-09-11",
-          "value": 4510.155
-        },
         {
           "date": "2026-09-14",
           "value": 4480.082
@@ -2241,24 +2237,24 @@
         {
           "date": "2026-12-11",
           "value": 3989.751
+        },
+        {
+          "date": "2026-12-14",
+          "value": 3998.255
         }
       ],
       "name": "沪深300",
       "symbol": "akshare:sh000300",
-      "update_time": "2026-12-13",
+      "update_time": "2026-12-14",
       "_source": "akshare(新浪)"
     },
     "cn_10y_yield": {
-      "latest": 1.5173,
-      "ma200": 1.71,
-      "drawdown_from_high": -20.2219,
-      "momentum_3m": -9.7705,
-      "ma200_dev_pct": -11.269,
+      "latest": 1.5077,
+      "ma200": 1.7084,
+      "drawdown_from_high": -20.7266,
+      "momentum_3m": -10.2399,
+      "ma200_dev_pct": -11.7478,
       "daily": [
-        {
-          "date": "2026-09-15",
-          "value": 1.6865
-        },
         {
           "date": "2026-09-16",
           "value": 1.6858
@@ -2494,24 +2490,24 @@
         {
           "date": "2026-12-11",
           "value": 1.5173
+        },
+        {
+          "date": "2026-12-14",
+          "value": 1.5077
         }
       ],
       "name": "中国10Y国债收益率",
       "symbol": "akshare:bond_china_yield",
       "unit": "%",
       "unit_note": "收益率口径：收益率↑=债价↓（与价格类资产反向，同美债卡）",
-      "update_time": "2026-12-13",
+      "update_time": "2026-12-14",
       "_source": "akshare(中债登)"
     }
   },
   "volatility": {
     "vix": {
-      "latest": 23.25,
+      "latest": 23.37,
       "history": [
-        {
-          "date": "2026-09-21",
-          "value": 14.87
-        },
         {
           "date": "2026-09-22",
           "value": 14.21
@@ -2747,6 +2743,10 @@
         {
           "date": "2026-12-11",
           "value": 23.25
+        },
+        {
+          "date": "2026-12-14",
+          "value": 23.37
         }
       ]
     }
