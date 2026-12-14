@@ -1,6 +1,6 @@
 {
-  "update_date": "2026-12-11",
-  "update_time": "2026-12-13T23:42:07",
+  "update_date": "2026-12-14",
+  "update_time": "2026-12-14T15:47:45",
   "source": "akshare stock_a_gxl_lg(上证A股) + bond_zh_us_rate(中国国债收益率10年)",
   "formula": "上证A股股息率 − 中国10Y国债收益率",
   "unit": "%",
@@ -30529,6 +30529,12 @@
       "gxl": 2.86,
       "bond10y": 1.5173,
       "value": 1.3427
+    },
+    {
+      "date": "2026-12-14",
+      "gxl": 2.94,
+      "bond10y": 1.5077,
+      "value": 1.4323
     }
   ],
   "rejected_points": [],
