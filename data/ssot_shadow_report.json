@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "generated_at": "2026-12-13T23:17:53+0000",
+  "generated_at": "2026-12-14T13:54:26+0000",
   "registry_version": "1.0-20261010",
   "tolerance": {
     "relative": 0.01,
@@ -186,7 +186,7 @@
         "file": "macro-econ-dashboard/data/indicators.json",
         "path": "china.economic_cycle.credit_indicators.m1",
         "series": "china.economic_cycle.credit_indicators.m1.history",
-        "points": 226,
+        "points": 227,
         "note": "节点内 history 命中"
       },
       "secondaries": []

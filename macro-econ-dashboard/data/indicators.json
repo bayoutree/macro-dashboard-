@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-13",
+  "update_time": "2026-12-14",
   "frequency_policy": {
     "daily": [
       "dr007",
@@ -37,9 +37,9 @@
   "asset_valuation": {
     "cn_stock": {
       "name": "A股(沪深300)",
-      "pct_5y": 74,
-      "pct_10y": 61,
-      "note": "近5年分位74%，处相对高位",
+      "pct_5y": 75,
+      "pct_10y": 65,
+      "note": "近5年分位75%，处相对高位",
       "trend": {
         "ma200_dev_pct": -12.2962,
         "dd_52w_pct": -21.1458,
@@ -100,14 +100,14 @@
     },
     "usd": {
       "name": "美元指数DXY",
-      "pct_5y": 81,
-      "pct_10y": 90,
-      "note": "近5年分位81%，处相对高位",
+      "pct_5y": 83,
+      "pct_10y": 91,
+      "note": "近5年分位83%，处相对高位",
       "trend": {
-        "ma200_dev_pct": 4.969,
-        "dd_52w_pct": -0.1514,
-        "mom_3m_pct": 6.0828,
-        "date": "2026-12-11",
+        "ma200_dev_pct": 4.9198,
+        "dd_52w_pct": -0.159,
+        "mom_3m_pct": 5.8726,
+        "date": "2026-12-13",
         "caliber": "price",
         "approx": false
       }
@@ -118,10 +118,10 @@
       "pct_10y": 89,
       "note": "近5年分位78%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -13.9108,
-        "dd_52w_pct": -29.6085,
-        "mom_3m_pct": -13.9755,
-        "date": "2026-12-11",
+        "ma200_dev_pct": -13.4658,
+        "dd_52w_pct": -29.366,
+        "mom_3m_pct": -13.2986,
+        "date": "2026-12-13",
         "caliber": "price",
         "approx": false
       }
@@ -132,10 +132,10 @@
       "pct_10y": 100,
       "note": "近5年分位100%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -11.8716,
-        "dd_52w_pct": -19.6884,
-        "mom_3m_pct": -13.6809,
-        "date": "2026-12-11",
+        "ma200_dev_pct": -11.4182,
+        "dd_52w_pct": -19.3136,
+        "mom_3m_pct": -13.8023,
+        "date": "2026-12-13",
         "caliber": "price",
         "approx": false
       }
@@ -156,7 +156,7 @@
       "credit": {
         "state": "中性信用",
         "icon": "🟡",
-        "desc": "M1同比4.4%，近5年分位55%；社融存量同比7.2%（中性信用）"
+        "desc": "M1同比4.2%，近5年分位53%；社融存量同比7.0%（中性信用）"
       },
       "monetary_indicators": {
         "dr007": {
@@ -655,15 +655,11 @@
         "m2": {
           "value": 7.1,
           "unit": "%",
-          "change": -0.1,
-          "pct_5y": 17,
-          "pct_10y": 8,
-          "date": "2026-10",
+          "change": 0.0,
+          "pct_5y": 18,
+          "pct_10y": 9,
+          "date": "2026-11",
           "history": [
-            {
-              "date": "2016-11",
-              "value": 11.4
-            },
             {
               "date": "2016-12",
               "value": 11.3
@@ -1139,6 +1135,10 @@
             {
               "date": "2026-10",
               "value": 7.1
+            },
+            {
+              "date": "2026-11",
+              "value": 7.1
             }
           ],
           "name": "M2同比",
@@ -1148,12 +1148,12 @@
       },
       "credit_indicators": {
         "m1": {
-          "value": 4.4,
+          "value": 4.2,
           "unit": "%",
-          "change": 1.2,
-          "pct_5y": 50,
-          "pct_10y": 44,
-          "date": "2026-10",
+          "change": -0.2,
+          "pct_5y": 48,
+          "pct_10y": 42,
+          "date": "2026-11",
           "history": [
             {
               "date": "2008-01",
@@ -2058,10 +2058,14 @@
             {
               "date": "2026-10",
               "value": 4.4
+            },
+            {
+              "date": "2026-11",
+              "value": 4.2
             }
           ],
           "name": "M1同比",
-          "pct_5y_caliber": "新口径段内（2025-01起, n=22）",
+          "pct_5y_caliber": "新口径段内（2025-01起, n=23）",
           "pct_5y_old_caliber": 17,
           "old_caliber_latest": {
             "date": "2024-12",
@@ -2070,11 +2074,11 @@
           "caliber_change_date": "2025-01",
           "caliber_note": "2025-01 起 M1 为人民银行修订口径（纳入个人活期存款+非银支付机构客户备付金）；分位段内计算，严禁跨口径混算（P1-10 裁决方案③）",
           "double_guard": {
-            "spread_pp": -1.23,
+            "spread_pp": -1.43,
             "nominal_gdp_yoy": 5.63,
             "m1_latest": {
-              "date": "2026-10",
-              "value": 4.4
+              "date": "2026-11",
+              "value": 4.2
             },
             "anchor": {
               "red_pp": -5.0,
@@ -2094,12 +2098,12 @@
           "caliber": "同比 %、月末"
         },
         "shrzgm": {
-          "value": 7.2,
+          "value": 7.0,
           "unit": "%",
-          "change": 0.1,
-          "pct_5y": 5,
-          "pct_10y": 2,
-          "date": "2026-10",
+          "change": -0.2,
+          "pct_5y": 2,
+          "pct_10y": 1,
+          "date": "2026-11",
           "history": [
             {
               "date": "2016-01",
@@ -2620,12 +2624,16 @@
             {
               "date": "2026-10",
               "value": 7.2
+            },
+            {
+              "date": "2026-11",
+              "value": 7.0
             }
           ],
           "name": "社融存量同比",
           "gap_anchor": {
-            "gap_pp": 1.57,
-            "shrzgm_yoy": 7.2,
+            "gap_pp": 1.37,
+            "shrzgm_yoy": 7.0,
             "nominal_gdp_yoy": 5.63,
             "anchor": {
               "red_pp": 0.0,
@@ -2635,8 +2643,8 @@
               "base_exempt_ng_pp": 13.0,
               "seg_b_start": "2019-01"
             },
-            "pct_in_seg_b": 17,
-            "seg_b_n": 94,
+            "pct_in_seg_b": 15,
+            "seg_b_n": 95,
             "caliber_check": {
               "tol_pp": 0.3,
               "gate_window": "近12个月（裁决口径断言窗口）",
@@ -2655,9 +2663,9 @@
               "ok": true
             },
             "light": "gray",
-            "zone": "中枢+4pp·当前P17偏低",
+            "zone": "中枢+4pp·当前P15偏低",
             "note": "P1-10 社融缺口锚（投资分析2026-11-03复核锁定）：分段中枢 B段+4pp（全口径2019-01起 n=93）/A段+1.5pp仅历史展示；红线<0维持+基数豁免（名义GDP>13%降🟡）；历史分位段内计算。口径：社融同比=央行官方增速列；名义GDP=现价同比季频插值。门禁：近12月|官方−自算|<0.3pp 通过（最大 0.05pp）；2023 年历史超差 0.26~0.35pp 系存量回溯修订噪音不触发门禁。",
-            "as_of": "2026-10"
+            "as_of": "2026-11"
           },
           "source": "人民银行 社会融资规模存量同比（akshare macro_china_shrzgm，断更回退央行官方采集 pbc.gov.cn）",
           "caliber": "存量同比 %、月末"
@@ -8327,15 +8335,11 @@
         "m2": {
           "value": 7.1,
           "unit": "%",
-          "change": -0.1,
-          "pct_5y": 17,
-          "pct_10y": 8,
-          "date": "2026-10",
+          "change": 0.0,
+          "pct_5y": 18,
+          "pct_10y": 9,
+          "date": "2026-11",
           "history": [
-            {
-              "date": "2016-11",
-              "value": 11.4
-            },
             {
               "date": "2016-12",
               "value": 11.3
@@ -8810,6 +8814,10 @@
             },
             {
               "date": "2026-10",
+              "value": 7.1
+            },
+            {
+              "date": "2026-11",
               "value": 7.1
             }
           ],
@@ -10303,12 +10311,12 @@
           "caliber": "扩散指数、50 为荣枯线"
         },
         "shrzgm": {
-          "value": 7.2,
+          "value": 7.0,
           "unit": "%",
-          "change": 0.1,
-          "pct_5y": 5,
-          "pct_10y": 2,
-          "date": "2026-10",
+          "change": -0.2,
+          "pct_5y": 2,
+          "pct_10y": 1,
+          "date": "2026-11",
           "history": [
             {
               "date": "2016-01",
@@ -10829,6 +10837,10 @@
             {
               "date": "2026-10",
               "value": 7.2
+            },
+            {
+              "date": "2026-11",
+              "value": 7.0
             }
           ],
           "name": "社融存量同比",
@@ -10837,12 +10849,12 @@
         },
         "m1": {
           "name": "M1同比",
-          "value": 4.4,
+          "value": 4.2,
           "unit": "%",
-          "change": 1.2,
-          "pct_5y": 50,
-          "pct_5y_caliber": "新口径段内（2025-01起, n=22）",
-          "date": "2026-10",
+          "change": -0.2,
+          "pct_5y": 48,
+          "pct_5y_caliber": "新口径段内（2025-01起, n=23）",
+          "date": "2026-11",
           "history": [
             {
               "date": "2008-01",
@@ -11747,14 +11759,18 @@
             {
               "date": "2026-10",
               "value": 4.4
+            },
+            {
+              "date": "2026-11",
+              "value": 4.2
             }
           ],
           "double_guard": {
-            "spread_pp": -1.23,
+            "spread_pp": -1.43,
             "nominal_gdp_yoy": 5.63,
             "m1_latest": {
-              "date": "2026-10",
-              "value": 4.4
+              "date": "2026-11",
+              "value": 4.2
             },
             "anchor": {
               "red_pp": -5.0,
@@ -11773,7 +11789,7 @@
           "caliber_note": "2025-01 起 M1 为人民银行修订口径（纳入个人活期存款+非银支付机构客户备付金）；分位段内计算，严禁跨口径混算（P1-10 裁决方案③）",
           "ref": "china.economic_cycle.credit_indicators.m1",
           "field": "m1",
-          "as_of": "2026-10",
+          "as_of": "2026-11",
           "caliber": "同比 %、月末",
           "ref_only": true,
           "source": "NBS 货币供应量 M1（akshare macro_china_money_supply）"
@@ -14431,15 +14447,11 @@
         "m2": {
           "value": 7.1,
           "unit": "%",
-          "change": -0.1,
-          "pct_5y": 17,
-          "pct_10y": 8,
-          "date": "2026-10",
+          "change": 0.0,
+          "pct_5y": 18,
+          "pct_10y": 9,
+          "date": "2026-11",
           "history": [
-            {
-              "date": "2016-11",
-              "value": 11.4
-            },
             {
               "date": "2016-12",
               "value": 11.3
@@ -14914,6 +14926,10 @@
             },
             {
               "date": "2026-10",
+              "value": 7.1
+            },
+            {
+              "date": "2026-11",
               "value": 7.1
             }
           ],
@@ -25800,12 +25816,12 @@
           "caliber": "2Y 美债收益率 %"
         },
         "dxy": {
-          "value": 105.47,
+          "value": 105.811,
           "unit": "",
-          "change": -0.04,
-          "pct_5y": 81,
-          "pct_10y": 90,
-          "date": "2026-12-13",
+          "change": 0.301,
+          "pct_5y": 83,
+          "pct_10y": 91,
+          "date": "2026-12-14",
           "history": [
             {
               "date": "2021-12-09",
@@ -30844,8 +30860,8 @@
               "value": 105.51
             },
             {
-              "date": "2026-12-13",
-              "value": 105.47
+              "date": "2026-12-14",
+              "value": 105.811
             }
           ],
           "name": "美元指数DXY",
@@ -35902,7 +35918,7 @@
             }
           ],
           "name": "广义美元指数(叙事参考)",
-          "delta_vs_dxy_pp": 6,
+          "delta_vs_dxy_pp": 4,
           "source": "FRED DTWEXBGS",
           "caliber": "美联储广义贸易加权美元指数、2006 起、H.10 周频；叙事参考（C2 利率层/美元环流），不进信号灯、不进 asset_valuation 分位（P0-2 裁决 2026-11-01）"
         }
@@ -42570,17 +42586,13 @@
       "caliber": "利差 bps（pp ×100）"
     },
     "usdcny": {
-      "value": 6.7088,
+      "value": 6.7057,
       "unit": "",
-      "change": 0.0035,
-      "pct_5y": 11,
+      "change": -0.0031,
+      "pct_5y": 10,
       "pct_10y": 27,
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "history": [
-        {
-          "date": "2026-06-18",
-          "value": 6.813
-        },
         {
           "date": "2026-06-22",
           "value": 6.815
@@ -43056,6 +43068,10 @@
         {
           "date": "2026-12-11",
           "value": 6.7088
+        },
+        {
+          "date": "2026-12-14",
+          "value": 6.7057
         }
       ],
       "source": "中国外汇交易中心 USDCNY 即期",
