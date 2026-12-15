@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-14T14:43:21+0000",
+  "generated_at": "2026-12-15T19:46:10+0000",
   "summary": {
     "scanned": 28,
     "with_selftest": 28,
-    "passed": 25,
-    "failed": 3,
+    "passed": 24,
+    "failed": 4,
     "no_selftest": 0,
-    "total_secs": 3.4
+    "total_secs": 2.3
   },
   "results": [
     {
@@ -25,7 +25,7 @@
       "file": "tools/healthcheck/boards_overlap_regress.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "ok": true,
       "tail": [
         "  ✓ 备源灰灯分支（CV 超限）：value=None",
@@ -37,7 +37,7 @@
       "file": "tools/healthcheck/cross_file_consistency.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 1.2,
+      "secs": 1.0,
       "ok": true,
       "tail": [
         "  [OK] hist: expect FAIL got FAIL",
@@ -96,20 +96,20 @@
     {
       "file": "tools/healthcheck/heartbeat_check.py",
       "flag": "--selftest",
-      "exit": 0,
-      "secs": 0.1,
-      "ok": true,
+      "exit": 1,
+      "secs": 0.0,
+      "ok": false,
       "tail": [
         "  [OK] 版本漂移: exit=1 期望=1",
         "  [OK] 日期不符（3 天前）: exit=1 期望=1",
-        "selftest: 4/4"
+        "selftest: 3/4"
       ]
     },
     {
       "file": "tools/healthcheck/history_jump_gate.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "ok": true,
       "tail": [
         "  PASS G32 软上限 WARN：Δ=10pp 当日 -20%（9.3× 下界）→ WARN 不是 FAIL",
@@ -133,7 +133,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "ok": true,
       "tail": [
         "  PASS 死 id 已在台账 → 不阻断（exit=0）",
@@ -239,7 +239,7 @@
       "file": "tools/healthcheck/us_cpi_regress.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "ok": true,
       "tail": [
         "  [OK] 2026-09 同比按 t-12 配对 = 3.7173",
@@ -275,7 +275,7 @@
       "file": "scripts/freshness_gate.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.4,
+      "secs": 0.3,
       "ok": true,
       "tail": [
         "  [OK] 分组·下线已到期 → WATCH 不阻断: WATCH 期望 WATCH",
@@ -287,7 +287,7 @@
       "file": "scripts/history_guard.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "ok": true,
       "tail": [
         "  [OK] 历史整段移除: exit 1 期望 1",
@@ -323,7 +323,7 @@
       "file": "scripts/ssot_check.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 0.8,
+      "secs": 0.6,
       "ok": true,
       "tail": [
         "✅ 回写后通过",
