@@ -1,7 +1,7 @@
 {
   "schema": "derived_recompute_report/v1",
-  "generated_at": "2026-12-14T15:48:06+00:00",
-  "last_run": "2026-12-14",
+  "generated_at": "2026-12-15T04:48:19+00:00",
+  "last_run": "2026-12-15",
   "items": [
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
@@ -33,9 +33,9 @@
       "id": "layer_3_rate_regime_market_based_credit_spread_baa",
       "label": "Moody's Baa 企业债利差",
       "kind": "identity",
-      "stored_n": 10235,
-      "source_n": 10235,
-      "overlap_n": 10235,
+      "stored_n": 10236,
+      "source_n": 10236,
+      "overlap_n": 10236,
       "store_only_n": 0,
       "store_only_sample": [],
       "tail_fill_n": 0,
@@ -81,15 +81,15 @@
       "max_abs_date": "2023-12-15",
       "status": "PASS",
       "why": "滚动滑出 28 点（2023-11-07~2023-12-14，早于源起点 2023-12-15）：源是滚动窗口，存量是它们唯一的存档，保留",
-      "aged_out_delta": 3
+      "aged_out_delta": 0
     },
     {
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
       "label": "10Y-2Y 期限利差",
       "kind": "identity",
-      "stored_n": 2987,
-      "source_n": 2987,
-      "overlap_n": 2987,
+      "stored_n": 2988,
+      "source_n": 2988,
+      "overlap_n": 2988,
       "store_only_n": 0,
       "store_only_sample": [],
       "tail_fill_n": 0,
@@ -111,28 +111,28 @@
   "staleness": [
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
-      "last_run": "2026-12-13",
+      "last_run": "2026-12-14",
       "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_baa",
-      "last_run": "2026-12-13",
+      "last_run": "2026-12-14",
       "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_ig",
-      "last_run": "2026-12-13",
+      "last_run": "2026-12-14",
       "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
-      "last_run": "2026-12-13",
+      "last_run": "2026-12-14",
       "gap_days": 1,
       "interval_days": 90,
       "stale": false

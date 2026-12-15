@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-14",
+  "update_time": "2026-12-15",
   "leading": {
     "pmi": {
       "value": 49.4,
@@ -63,15 +63,15 @@
     "hs300_pe": {
       "value": 12.75,
       "percentile": 54.023,
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     "hs300_pb": {
       "value": null,
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     "csi500_pe": {
       "value": 21.6,
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     }
   },
   "history": {
