@@ -22,8 +22,8 @@
       "date": "2026-11"
     },
     "industrial_production": {
-      "value": 1.6594,
-      "date": "2026-10"
+      "value": 1.841,
+      "date": "2026-11"
     },
     "nonfarm_payrolls_yoy": {
       "value": 0.4796,
@@ -32,8 +32,8 @@
   },
   "cyclical": {
     "retail_sales": {
-      "value": 748220.0,
-      "date": "2026-10",
+      "value": 748738.0,
+      "date": "2026-11",
       "unit": "十亿美元",
       "freq": "monthly"
     }
@@ -46,7 +46,7 @@
     },
     "ppi_yoy": {
       "value": 5.7443,
-      "date": "2026-11-01",
+      "date": "2026-11",
       "ssot_source": "macro-econ-dashboard/data/indicators.json#us.validation.lagging.ppi"
     },
     "fed_funds_rate": {
@@ -86,15 +86,15 @@
       "date": "2026-12-15"
     },
     "vix": {
-      "value": 24.61,
-      "date": "2026-12-14"
+      "value": 25.4,
+      "date": "2026-12-15"
     },
     "fed_balance": {
       "value": 6743107.0,
       "date": "2026-12-09"
     },
     "usdcny": {
-      "value": 6.7106,
+      "value": 6.7101,
       "date": "2026-12-16",
       "source": "sina:fx_susdcny（FRED DEXCHUS 发布滞后，仅补卡值）"
     }
@@ -606,10 +606,6 @@
     ],
     "industrial_production": [
       {
-        "date": "2023-11",
-        "value": 0.5392
-      },
-      {
         "date": "2023-12",
         "value": 1.6028
       },
@@ -731,23 +727,27 @@
       },
       {
         "date": "2026-06",
-        "value": 0.9372
+        "value": 0.9072
       },
       {
         "date": "2026-07",
-        "value": 0.9199
+        "value": 0.9628
       },
       {
         "date": "2026-08",
-        "value": 1.1426
+        "value": 1.3126
       },
       {
         "date": "2026-09",
-        "value": 1.6727
+        "value": 1.8101
       },
       {
         "date": "2026-10",
-        "value": 1.6594
+        "value": 1.8315
+      },
+      {
+        "date": "2026-11",
+        "value": 1.841
       }
     ],
     "nonfarm_payrolls_yoy": [
@@ -6788,10 +6788,6 @@
     ],
     "retail_sales": [
       {
-        "date": "2023-11",
-        "value": 666419.0
-      },
-      {
         "date": "2023-12",
         "value": 666963.0
       },
@@ -6881,11 +6877,11 @@
       },
       {
         "date": "2025-10",
-        "value": 700427.0
+        "value": 700408.0
       },
       {
         "date": "2025-11",
-        "value": 705453.0
+        "value": 704706.0
       },
       {
         "date": "2025-12",
@@ -6925,11 +6921,15 @@
       },
       {
         "date": "2026-09",
-        "value": 746637.0
+        "value": 746553.0
       },
       {
         "date": "2026-10",
-        "value": 748220.0
+        "value": 748693.0
+      },
+      {
+        "date": "2026-11",
+        "value": 748738.0
       }
     ],
     "term_premium": [
@@ -10942,10 +10942,6 @@
     ],
     "vix": [
       {
-        "date": "2025-12-26",
-        "value": 13.6
-      },
-      {
         "date": "2025-12-29",
         "value": 14.2
       },
@@ -11940,6 +11936,10 @@
       {
         "date": "2026-12-14",
         "value": 24.61
+      },
+      {
+        "date": "2026-12-15",
+        "value": 25.4
       }
     ],
     "fed_balance": [
