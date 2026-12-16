@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "update_time": "2026-12-16T11:42:01+08:00",
+    "update_time": "2026-12-17T02:48:51+08:00",
     "data_freshness_score": 65,
     "assessment_date": "2026-11-11",
     "version": "3.0",
@@ -48334,11 +48334,15 @@
               {
                 "date": "2026-12-14",
                 "value": 1.01
+              },
+              {
+                "date": "2026-12-15",
+                "value": 1.03
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
             "unit": "%",
-            "current": 1.01,
+            "current": 1.03,
             "repair": {
               "date": "2026-12-03",
               "by": "D-051",
@@ -59202,10 +59206,14 @@
               {
                 "date": "2026-12-15",
                 "value": 27.6
+              },
+              {
+                "date": "2026-12-16",
+                "value": 27.8
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/SP500",
-            "current": 27.6,
+            "current": 27.8,
             "caliber_note": "20 个交易日对数收益、样本方差(ddof=1)、×√252 年化。样本窗口见 percentile_snapshot（FRED SP500 仅保留最近 10 年滚动窗口，2016-12 起，这是免费日频能拿到的最长历史）。跨窗口不可比：10 年分位含 2020-03 与 2022 两个高波期。"
           },
           "cn_real_rate": {
@@ -105826,7 +105834,7 @@
         {
           "name": "高收益债利差",
           "layer": "market_based",
-          "current_value": 3.85,
+          "current_value": 3.91,
           "unit": "%",
           "threshold": "> 4%",
           "threshold_type": "greater_than",
@@ -105835,7 +105843,7 @@
           "status_label": "接近阈值",
           "is_breached": false,
           "frequency": "daily",
-          "as_of": "2026-12-14",
+          "as_of": "2026-12-15",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
           "caliber_note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）",
@@ -105848,8 +105856,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-14",
-          "last_updated_raw": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "last_updated_raw": "2026-12-15",
           "last_updated_from": "history_tail",
           "decimals": 2
         },

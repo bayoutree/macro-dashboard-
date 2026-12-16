@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-16T03:39:15",
+  "update_time": "2026-12-16T18:48:26",
   "generated_by": "scripts/build_asset_prices_monthly.py (P0-2: 日频聚合+口径闸门)",
   "prices": {
     "sp500": [
@@ -1057,7 +1057,7 @@
       },
       {
         "date": "2026-12",
-        "close": 6893.46
+        "close": 6952.3301
       }
     ],
     "wti_oil": [
@@ -2115,7 +2115,7 @@
       },
       {
         "date": "2026-12",
-        "value": 76.63
+        "value": 78.39
       }
     ],
     "copper": [
@@ -3173,7 +3173,7 @@
       },
       {
         "date": "2026-12",
-        "value": 11773.7728
+        "value": 11651.4164
       }
     ],
     "usd_index": [
@@ -4519,7 +4519,7 @@
       },
       {
         "date": "2026-12",
-        "value": 105.966
+        "value": 106.634
       }
     ],
     "us_10y_yield": [
@@ -5577,7 +5577,7 @@
       },
       {
         "date": "2026-12",
-        "value": 4.839
+        "value": 4.887
       }
     ],
     "us_10y_price": [
@@ -6635,7 +6635,7 @@
       },
       {
         "date": "2026-12",
-        "value": 62.34
+        "value": 62.06
       }
     ],
     "hs300": [
@@ -7837,7 +7837,7 @@
       },
       {
         "date": "2026-12",
-        "close": 3991.326
+        "close": 3995.203
       }
     ],
     "cn_10y_yield": [
@@ -8043,7 +8043,7 @@
       },
       {
         "date": "2026-12",
-        "yield": 1.501
+        "yield": 1.5018
       }
     ],
     "sp500_meta": {
@@ -9105,100 +9105,100 @@
       },
       {
         "date": "2026-12",
-        "close": 3704.0
+        "close": 3638.5
       }
     ],
     "series_meta": {
       "sp500": {
         "last_month": "2026-12",
-        "last_src_date": "2026-12-15",
+        "last_src_date": "2026-12-16",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=1.3%）",
-        "seam_deviation_pct": 1.3,
-        "effective_last_date": "2026-12-15",
-        "trading_days_stale": 1,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.85%）",
+        "seam_deviation_pct": 0.85,
+        "effective_last_date": "2026-12-16",
+        "trading_days_stale": 0,
         "stale_10td": false
       },
       "copper": {
         "last_month": "2026-12",
-        "last_src_date": "2026-12-15",
+        "last_src_date": "2026-12-16",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤5%)，max_dev=0.95%）",
-        "seam_deviation_pct": 0.95,
+        "seam": "合并成功（同尺度(重叠月偏差≤5%)，max_dev=1.04%）",
+        "seam_deviation_pct": 1.04,
         "caliber": "月频准绳=FRED PCOPPUSDM(IMF/LME, 美元/吨) | 日频延伸=COMEX 主力连续(yfinance HG=F)×2204.62(写库时换算美元/吨) | 同月基差超±5%亮灰灯注记、不静默对齐",
         "basis_dev_pct": 1.86,
         "basis_month": "2026-10",
-        "effective_last_date": "2026-12-15",
-        "trading_days_stale": 1,
+        "effective_last_date": "2026-12-16",
+        "trading_days_stale": 0,
         "stale_10td": false
       },
       "wti_oil": {
         "last_month": "2026-12",
-        "last_src_date": "2026-12-15",
+        "last_src_date": "2026-12-16",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=1.39%）",
-        "seam_deviation_pct": 1.39,
-        "effective_last_date": "2026-12-15",
-        "trading_days_stale": 1,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=2.3%）",
+        "seam_deviation_pct": 2.3,
+        "effective_last_date": "2026-12-16",
+        "trading_days_stale": 0,
         "stale_10td": false
       },
       "usd_index": {
         "last_month": "2026-12",
-        "last_src_date": "2026-12-15",
+        "last_src_date": "2026-12-16",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.01%）",
-        "seam_deviation_pct": 0.01,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.63%）",
+        "seam_deviation_pct": 0.63,
         "caliber": "主屏=DXY(ICE: EUR57.6/JPY13.6/GBP11.9/CAD9.1/SEK4.2/CHF3.6, 不含CNY/MXN, 1973起, 日频 yfinance DX-Y.NYB) | 月末最后交易日值",
-        "effective_last_date": "2026-12-15",
-        "trading_days_stale": 1,
+        "effective_last_date": "2026-12-16",
+        "trading_days_stale": 0,
         "stale_10td": false
       },
       "us_10y_yield": {
         "last_month": "2026-12",
-        "last_src_date": "2026-12-15",
+        "last_src_date": "2026-12-16",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.41%）",
-        "seam_deviation_pct": 0.41,
-        "effective_last_date": "2026-12-15",
-        "trading_days_stale": 1,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.99%）",
+        "seam_deviation_pct": 0.99,
+        "effective_last_date": "2026-12-16",
+        "trading_days_stale": 0,
         "stale_10td": false
       },
       "hs300": {
         "last_month": "2026-12",
-        "last_src_date": "2026-12-15",
+        "last_src_date": "2026-12-16",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.17%）",
-        "seam_deviation_pct": 0.17,
-        "effective_last_date": "2026-12-15",
-        "trading_days_stale": 1,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.1%）",
+        "seam_deviation_pct": 0.1,
+        "effective_last_date": "2026-12-16",
+        "trading_days_stale": 0,
         "stale_10td": false
       },
       "cn_10y_yield": {
         "last_month": "2026-12",
-        "last_src_date": "2026-12-15",
+        "last_src_date": "2026-12-16",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.44%）",
-        "seam_deviation_pct": 0.44,
-        "effective_last_date": "2026-12-15",
-        "trading_days_stale": 1,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.05%）",
+        "seam_deviation_pct": 0.05,
+        "effective_last_date": "2026-12-16",
+        "trading_days_stale": 0,
         "stale_10td": false
       },
       "gold": {
         "last_month": "2026-12",
-        "last_src_date": "2026-12-15",
+        "last_src_date": "2026-12-16",
         "source": "daily_aggregate(asset_prices.json)",
-        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=0.43%）",
-        "seam_deviation_pct": 0.43,
-        "effective_last_date": "2026-12-15",
-        "trading_days_stale": 1,
+        "seam": "合并成功（同尺度(重叠月偏差≤10%)，max_dev=1.77%）",
+        "seam_deviation_pct": 1.77,
+        "effective_last_date": "2026-12-16",
+        "trading_days_stale": 0,
         "stale_10td": false
       },
       "us_10y_price": {
         "last_month": "2026-12",
-        "last_src_date": "2026-12-15",
+        "last_src_date": "2026-12-16",
         "source": "derived(us_10y_yield)",
-        "effective_last_date": "2026-12-15",
-        "trading_days_stale": 1,
+        "effective_last_date": "2026-12-16",
+        "trading_days_stale": 0,
         "stale_10td": false
       },
       "usd_broad": {
