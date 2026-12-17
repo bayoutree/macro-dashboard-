@@ -11559,7 +11559,7 @@
   },
   {
     "date": "2026-12-17",
-    "composite_score": 49.1,
+    "composite_score": 48.8,
     "stage": "B",
     "dimensions": {
       "valuation": 46.7,
@@ -11567,7 +11567,7 @@
       "equity_bond": 29.0,
       "capital_flow": 72.5,
       "sentiment": 52.3,
-      "micro_structure": 56.2
+      "micro_structure": 53.8
     },
     "triggers": {
       "add_position": {
@@ -11622,7 +11622,7 @@
       "current": "normal",
       "since": null,
       "target_equity": null,
-      "weekly_change": 0.2,
+      "weekly_change": -0.7,
       "trigger_reason": ""
     },
     "trend_state": {
@@ -11639,7 +11639,7 @@
       "layer": "event_soft",
       "cap": 32,
       "cumulative_hike_prob": 0.9878,
-      "yield_10y": 4.86,
+      "yield_10y": 4.84,
       "triggers": [
         "fed_funds 3.88% > 3月前 3.63% + 10.0bp（加息周期确认）",
         "累计加息概率99%>85%（概率单路·A1）"
