@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-15T19:46:10+0000",
+  "generated_at": "2026-12-17T06:23:11+0000",
   "summary": {
     "scanned": 28,
     "with_selftest": 28,
-    "passed": 24,
-    "failed": 4,
+    "passed": 25,
+    "failed": 3,
     "no_selftest": 0,
-    "total_secs": 2.3
+    "total_secs": 2.2
   },
   "results": [
     {
@@ -37,7 +37,7 @@
       "file": "tools/healthcheck/cross_file_consistency.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 1.0,
+      "secs": 0.9,
       "ok": true,
       "tail": [
         "  [OK] hist: expect FAIL got FAIL",
@@ -96,13 +96,13 @@
     {
       "file": "tools/healthcheck/heartbeat_check.py",
       "flag": "--selftest",
-      "exit": 1,
+      "exit": 0,
       "secs": 0.0,
-      "ok": false,
+      "ok": true,
       "tail": [
         "  [OK] 版本漂移: exit=1 期望=1",
         "  [OK] 日期不符（3 天前）: exit=1 期望=1",
-        "selftest: 3/4"
+        "selftest: 4/4"
       ]
     },
     {

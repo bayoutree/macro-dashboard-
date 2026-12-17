@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:46:06",
+  "generated_at": "2026-12-17T06:23:08",
   "groups": [
     {
       "id": "us_cpi_yoy",
@@ -234,7 +234,7 @@
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            2.79
+            2.78
           ]
         },
         {
@@ -251,7 +251,7 @@
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            2.79
+            2.78
           ]
         }
       ],
@@ -266,28 +266,28 @@
         {
           "name": "v4.ACM期限溢价",
           "status": "OK",
-          "value": 0.9048,
+          "value": 0.8474,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            0.9048
+            0.8474
           ]
         },
         {
           "name": "v3.ACM期限溢价",
           "status": "OK",
-          "value": 0.9048,
+          "value": 0.8474,
           "date": "2026-12",
           "history_tail": null
         },
         {
           "name": "兜底副本.ACM期限溢价",
           "status": "OK",
-          "value": 0.9048,
+          "value": 0.8474,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            0.9048
+            0.8474
           ]
         }
       ],
@@ -338,28 +338,28 @@
         {
           "name": "v4.高收益债利差",
           "status": "OK",
-          "value": 3.8,
+          "value": 3.91,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            3.8
+            3.91
           ]
         },
         {
           "name": "v3.高收益债利差",
           "status": "OK",
-          "value": 3.8,
+          "value": 3.91,
           "date": "2026-12",
           "history_tail": null
         },
         {
           "name": "兜底副本.高收益债利差",
           "status": "OK",
-          "value": 3.8,
+          "value": 3.91,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            3.8
+            3.91
           ]
         }
       ],
