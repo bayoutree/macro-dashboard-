@@ -3,13 +3,13 @@
     "as_of": "2026-11-18",
     "stale_trading_days": 21,
     "status": "STALE_BLOCKED",
-    "checked_at": "2026-12-17T02:48:49+0800"
+    "checked_at": "2026-12-17T23:02:49+0800"
   },
   "micro_structure_boards": {
     "status": "OK",
     "boards": 31,
-    "last_success": "2026-12-16",
-    "checked_at": "2026-12-16T18:50:02+0000"
+    "last_success": "2026-12-17",
+    "checked_at": "2026-12-17T15:04:47+0000"
   },
   "feargreed_qvix_selfcalc": {
     "status": "STANDBY",
