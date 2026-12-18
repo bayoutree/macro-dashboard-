@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "source": "cme-fedwatch 0.2.1 (CME 30D Fed Funds futures settlements + FRED)",
   "target_range": [
     4.0,
@@ -12,13 +12,13 @@
   "meetings": [
     {
       "date": "2027-01-27",
-      "hike_prob": 0.804
+      "hike_prob": 0.85
     },
     {
       "date": "2027-03-17",
-      "hike_prob": 0.938
+      "hike_prob": 0.958
     }
   ],
-  "cumulative_hike_prob": 0.9878,
+  "cumulative_hike_prob": 0.9937,
   "note": "累计口径=1-(1-p1)(1-p2)（独立性假设偏保守，投资分析2026-10-18裁决）"
 }
