@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T06:23:08",
+  "generated_at": "2026-12-18T05:45:51",
   "groups": [
     {
       "id": "us_cpi_yoy",
@@ -74,31 +74,31 @@
         {
           "name": "v4.全球储蓄-投资缺口",
           "status": "OK",
-          "value": 0.43,
-          "date": "2024-12",
+          "value": 3.27,
+          "date": "2025-12",
           "history_tail": [
-            "2024",
-            0.43
+            "2025",
+            3.27
           ]
         },
         {
           "name": "v3.全球储蓄-投资缺口",
           "status": "OK",
-          "value": 0.43,
-          "date": "2024-12",
+          "value": 3.27,
+          "date": "2025-12",
           "history_tail": [
-            "2024",
-            0.43
+            "2025",
+            3.27
           ]
         },
         {
           "name": "兜底副本.全球储蓄-投资缺口",
           "status": "OK",
-          "value": 0.43,
-          "date": "2024-12",
+          "value": 3.27,
+          "date": "2025-12",
           "history_tail": [
-            "2024",
-            0.43
+            "2025",
+            3.27
           ]
         }
       ],
@@ -230,28 +230,28 @@
         {
           "name": "v4.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.79,
+          "value": 2.77,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            2.78
+            2.77
           ]
         },
         {
           "name": "v3.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.79,
+          "value": 2.77,
           "date": "2026-12",
           "history_tail": null
         },
         {
           "name": "兜底副本.10Y实际利率(TIPS)",
           "status": "OK",
-          "value": 2.79,
+          "value": 2.77,
           "date": "2026-12",
           "history_tail": [
             "2026-12",
-            2.78
+            2.77
           ]
         }
       ],

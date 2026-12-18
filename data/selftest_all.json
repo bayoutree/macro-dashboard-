@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-17T06:23:11+0000",
+  "generated_at": "2026-12-18T05:45:54+0000",
   "summary": {
     "scanned": 28,
     "with_selftest": 28,
     "passed": 25,
     "failed": 3,
     "no_selftest": 0,
-    "total_secs": 2.2
+    "total_secs": 2.5
   },
   "results": [
     {
@@ -25,7 +25,7 @@
       "file": "tools/healthcheck/boards_overlap_regress.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "ok": true,
       "tail": [
         "  ✓ 备源灰灯分支（CV 超限）：value=None",
@@ -37,7 +37,7 @@
       "file": "tools/healthcheck/cross_file_consistency.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.9,
+      "secs": 1.0,
       "ok": true,
       "tail": [
         "  [OK] hist: expect FAIL got FAIL",
@@ -287,7 +287,7 @@
       "file": "scripts/history_guard.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "ok": true,
       "tail": [
         "  [OK] 历史整段移除: exit 1 期望 1",
