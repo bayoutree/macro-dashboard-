@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "update_time": "2026-12-18T21:46:11+08:00",
+    "update_time": "2026-12-18T22:53:06+08:00",
     "data_freshness_score": 63,
     "assessment_date": "2026-11-11",
     "version": "3.0",
@@ -59230,10 +59230,14 @@
               {
                 "date": "2026-12-17",
                 "value": 30.48
+              },
+              {
+                "date": "2026-12-18",
+                "value": 29.62
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/SP500",
-            "current": 30.48,
+            "current": 29.62,
             "caliber_note": "20 个交易日对数收益、样本方差(ddof=1)、×√252 年化。样本窗口见 percentile_snapshot（FRED SP500 仅保留最近 10 年滚动窗口，2016-12 起，这是免费日频能拿到的最长历史）。跨窗口不可比：10 年分位含 2020-03 与 2022 两个高波期。"
           },
           "cn_real_rate": {
