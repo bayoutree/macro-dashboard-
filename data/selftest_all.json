@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-18T05:45:54+0000",
+  "generated_at": "2026-12-19T05:36:40+0000",
   "summary": {
     "scanned": 28,
     "with_selftest": 28,
     "passed": 25,
     "failed": 3,
     "no_selftest": 0,
-    "total_secs": 2.5
+    "total_secs": 4.0
   },
   "results": [
     {
@@ -37,7 +37,7 @@
       "file": "tools/healthcheck/cross_file_consistency.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 1.0,
+      "secs": 1.6,
       "ok": true,
       "tail": [
         "  [OK] hist: expect FAIL got FAIL",
@@ -97,7 +97,7 @@
       "file": "tools/healthcheck/heartbeat_check.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "ok": true,
       "tail": [
         "  [OK] 版本漂移: exit=1 期望=1",
@@ -109,7 +109,7 @@
       "file": "tools/healthcheck/history_jump_gate.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "ok": true,
       "tail": [
         "  PASS G32 软上限 WARN：Δ=10pp 当日 -20%（9.3× 下界）→ WARN 不是 FAIL",
@@ -133,7 +133,7 @@
       "file": "tools/healthcheck/manifest_diff.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "ok": true,
       "tail": [
         "  PASS 死 id 已在台账 → 不阻断（exit=0）",
@@ -157,7 +157,7 @@
       "file": "tools/healthcheck/phantom_sweep.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "ok": true,
       "tail": [
         "== 幻影门禁普查",
@@ -239,7 +239,7 @@
       "file": "tools/healthcheck/us_cpi_regress.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "ok": true,
       "tail": [
         "  [OK] 2026-09 同比按 t-12 配对 = 3.7173",
@@ -275,7 +275,7 @@
       "file": "scripts/freshness_gate.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.3,
+      "secs": 0.4,
       "ok": true,
       "tail": [
         "  [OK] 分组·下线已到期 → WATCH 不阻断: WATCH 期望 WATCH",
@@ -323,7 +323,7 @@
       "file": "scripts/ssot_check.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 0.6,
+      "secs": 0.9,
       "ok": true,
       "tail": [
         "✅ 回写后通过",
