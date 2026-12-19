@@ -1,6 +1,6 @@
 {
   "schema": "derived_recompute_report/v1",
-  "generated_at": "2026-12-19T13:49:47+00:00",
+  "generated_at": "2026-12-19T14:17:44+00:00",
   "last_run": "2026-12-19",
   "items": [
     {
@@ -81,7 +81,7 @@
       "max_abs_date": "2023-12-19",
       "status": "PASS",
       "why": "滚动滑出 30 点（2023-11-07~2023-12-18，早于源起点 2023-12-19）：源是滚动窗口，存量是它们唯一的存档，保留",
-      "aged_out_delta": 1
+      "aged_out_delta": 0
     },
     {
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
@@ -111,29 +111,29 @@
   "staleness": [
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
-      "last_run": "2026-12-18",
-      "gap_days": 1,
+      "last_run": "2026-12-19",
+      "gap_days": 0,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_baa",
-      "last_run": "2026-12-18",
-      "gap_days": 1,
+      "last_run": "2026-12-19",
+      "gap_days": 0,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_ig",
-      "last_run": "2026-12-18",
-      "gap_days": 1,
+      "last_run": "2026-12-19",
+      "gap_days": 0,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
-      "last_run": "2026-12-18",
-      "gap_days": 1,
+      "last_run": "2026-12-19",
+      "gap_days": 0,
       "interval_days": 90,
       "stale": false
     }
