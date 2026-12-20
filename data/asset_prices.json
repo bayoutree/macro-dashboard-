@@ -749,11 +749,11 @@
       ]
     },
     "copper": {
-      "latest": 11867.4692,
-      "ma200": 13637.2227,
-      "drawdown_from_high": -20.879,
-      "momentum_3m": -19.4945,
-      "ma200_dev_pct": -12.9774,
+      "latest": 12015.1786,
+      "ma200": 13637.9612,
+      "drawdown_from_high": -19.8942,
+      "momentum_3m": -18.4925,
+      "ma200_dev_pct": -11.899,
       "daily": [
         {
           "date": "2026-09-25",
@@ -993,18 +993,18 @@
         },
         {
           "date": "2026-12-18",
-          "value": 11867.4692
+          "value": 12015.1786
         }
       ],
       "unit": "USD/t",
       "unit_note": "COMEX 主力连续(yfinance HG=F)×2204.62 写库时换算（P0-2 裁决2026-11-01）；月频准绳=FRED PCOPPUSDM(IMF/LME)"
     },
     "crude_oil": {
-      "latest": 81.25,
-      "ma200": 89.6851,
-      "drawdown_from_high": -28.0655,
-      "momentum_3m": -15.1702,
-      "ma200_dev_pct": -9.4052,
+      "latest": 80.69,
+      "ma200": 89.6823,
+      "drawdown_from_high": -28.5613,
+      "momentum_3m": -15.7549,
+      "ma200_dev_pct": -10.0268,
       "daily": [
         {
           "date": "2026-09-25",
@@ -1244,7 +1244,7 @@
         },
         {
           "date": "2026-12-18",
-          "value": 81.25
+          "value": 80.69
         }
       ]
     },
@@ -1747,11 +1747,11 @@
       ]
     },
     "btc": {
-      "latest": 47174.6289,
-      "ma200": 68813.809,
-      "drawdown_from_high": -45.5277,
-      "momentum_3m": -42.4823,
-      "ma200_dev_pct": -31.446,
+      "latest": 46498.0,
+      "ma200": 68810.4259,
+      "drawdown_from_high": -46.309,
+      "momentum_3m": -43.3073,
+      "ma200_dev_pct": -32.4259,
       "daily": [
         {
           "date": "2026-10-22",
@@ -1991,7 +1991,7 @@
         },
         {
           "date": "2026-12-20",
-          "value": 47174.6289
+          "value": 46498.0
         }
       ]
     },
