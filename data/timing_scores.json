@@ -1,5 +1,5 @@
 {
-  "update_date": "2026-12-19",
+  "update_date": "2026-12-20",
   "version": "v4.1",
   "composite_score": 46.2,
   "stage": "B",
@@ -1034,7 +1034,7 @@
           ],
           "_history_meta": {
             "source": "ak.stock_index_pe_lg 月频全量 expanding 分位（接口月频化后 V22-3 续点）",
-            "synced_at": "2026-12-19"
+            "synced_at": "2026-12-20"
           },
           "frequency": "monthly"
         },
@@ -2016,7 +2016,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-19"
+            "synced_at": "2026-12-20"
           }
         },
         "buffett_ratio": {
@@ -2512,7 +2512,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-19"
+            "synced_at": "2026-12-20"
           }
         },
         "break_net_rate": {
@@ -23796,12 +23796,12 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-19"
+            "synced_at": "2026-12-20"
           },
           "last_updated": "2026-12-18",
           "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
           "data_source": "sina",
-          "collect_time": "2026-12-19T14:17:20"
+          "collect_time": "2026-12-20T13:48:16"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -24145,7 +24145,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-19"
+            "synced_at": "2026-12-20"
           }
         },
         "interest_rate": {
@@ -24721,7 +24721,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-19"
+            "synced_at": "2026-12-20"
           }
         },
         "fed_policy": {
@@ -25922,7 +25922,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-19"
+            "synced_at": "2026-12-20"
           }
         },
         "wanda_erp": {
@@ -46316,7 +46316,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-19"
+            "synced_at": "2026-12-20"
           },
           "last_updated": "2026-12-18",
           "unit": "%",
@@ -66704,7 +66704,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-19"
+            "synced_at": "2026-12-20"
           },
           "last_updated": "2026-12-18",
           "unit": "%",
@@ -128216,7 +128216,7 @@
               "value": 45.56
             },
             {
-              "date": "2026-12-19",
+              "date": "2026-12-20",
               "value": 43.31
             }
           ],
@@ -128225,7 +128225,7 @@
             "inherited_at": "2026-10-17"
           },
           "data_source": "sina",
-          "collect_time": "2026-12-19T14:17:20"
+          "collect_time": "2026-12-20T13:48:16"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
@@ -129233,7 +129233,7 @@
               "value": 957.2
             },
             {
-              "date": "2026-12-19",
+              "date": "2026-12-20",
               "value": 963.0
             }
           ],
@@ -129255,12 +129255,12 @@
           ],
           "data_source": "sw_level1",
           "source_used": "akshare:sw_level1",
-          "source_stamped_at": "2026-12-19 14:17:20",
-          "collect_time": "2026-12-19T14:17:20"
+          "source_stamped_at": "2026-12-20 13:48:16",
+          "collect_time": "2026-12-20T13:48:16"
         },
         "concentration_trend": {
           "name": "交易集中度趋势",
-          "value": "+0.6%｜持平",
+          "value": "+0.0%｜持平",
           "score": 50,
           "sub_weight": 25,
           "bottom_signal": "从集中到分散",
@@ -130188,8 +130188,8 @@
               "value": 0.0
             },
             {
-              "date": "2026-12-19",
-              "value": 0.6
+              "date": "2026-12-20",
+              "value": 0.0
             }
           ],
           "_history_meta": {
@@ -130198,7 +130198,7 @@
             "original_count": 228
           },
           "data_source": "derived_from_hhi",
-          "collect_time": "2026-12-19T14:17:20",
+          "collect_time": "2026-12-20T13:48:16",
           "note": "history 自 2026-12-02 起为 HHI 环比变化率(%)（申万一级口径，基准=上一有效交易日）；此前为 legulegu 原始趋势值（点位量纲），跨 2026-10-18 断点不做斜率/动量计算"
         },
         "csi1000_hs300_ratio": {
@@ -133100,7 +133100,7 @@
               "value": 1.5379
             },
             {
-              "date": "2026-12-19",
+              "date": "2026-12-20",
               "value": 1.5361
             }
           ],
@@ -133110,7 +133110,7 @@
             "restored_at": "2026-09-26"
           },
           "data_source": "index_daily_direct",
-          "collect_time": "2026-12-19T14:17:20"
+          "collect_time": "2026-12-20T13:48:16"
         }
       },
       "coverage": "3/3",
@@ -135550,7 +135550,7 @@
   "degrade_updated_at": "2026-12-18 16:18:40",
   "_freshness_gate": {
     "version": "P0-1/2026-12-10",
-    "applied_at": "2026-12-19 14:17:41",
+    "applied_at": "2026-12-20 13:48:36",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d",
