@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "update_time": "2026-12-20T22:18:55+08:00",
-    "data_freshness_score": 61,
+    "update_time": "2026-12-22T01:46:58+08:00",
+    "data_freshness_score": 60,
     "assessment_date": "2026-11-11",
     "version": "3.0",
     "next_assessment_date": "2026-12-11",
@@ -35,23 +35,23 @@
     "data_cutoff_date": "2026-11-11",
     "freshness_detail": {
       "method": "min(layer.score); layer.score = max(0, 100 - days_since(last_updated)); 自然日线性衰减（P0-1 修复 2026-11-01，scripts/freshness_score.py 单一真值）",
-      "as_of": "2026-12-20",
+      "as_of": "2026-12-21",
       "layers": {
         "layer_0_debt_cycle": {
           "last_updated": "2026-11-11",
-          "score": 61
+          "score": 60
         },
         "layer_1_kondratieff": {
           "last_updated": "2026-11-11",
-          "score": 61
+          "score": 60
         },
         "layer_2_perez": {
           "last_updated": "2026-11-11",
-          "score": 61
+          "score": 60
         },
         "layer_3_rate_regime": {
           "last_updated": "2026-11-11",
-          "score": 61
+          "score": 60
         }
       },
       "excluded_no_date": [
@@ -4222,7 +4222,7 @@
               "frequency": "daily"
             },
             "description": "市场隐含的长期通胀预期，锚定央行利率路径",
-            "last_updated": "2026-12-20",
+            "last_updated": "2026-12-21",
             "frequency": "daily",
             "history": [
               {
@@ -6441,7 +6441,7 @@
               ]
             },
             "description": "1年后开始的5年期远期实际利率，反映市场对长期中性利率的预期",
-            "last_updated": "2026-12-20",
+            "last_updated": "2026-12-21",
             "frequency": "daily",
             "history": [
               {
@@ -19295,7 +19295,7 @@
               ]
             },
             "description": "长债相对于短债的额外补偿，上升=市场要求更高风险补偿",
-            "last_updated": "2026-12-20",
+            "last_updated": "2026-12-21",
             "frequency": "daily",
             "history": [
               {
@@ -32226,7 +32226,7 @@
               ]
             },
             "description": "倒挂→正常化信号，当前已从深度倒挂恢复正斜率",
-            "last_updated": "2026-12-20",
+            "last_updated": "2026-12-21",
             "frequency": "daily",
             "history": [
               {
@@ -45108,7 +45108,7 @@
               ]
             },
             "description": "ICE BofA 美国投资级企业债 OAS（FRED BAMLC0A0CM），<1% 表示信用环境宽松。⚠ 2020-01~2023-11 未覆盖：该系列在 FRED 只免费提供滚动约 3 年窗口，此区间已永久滑出，见「Moody's Baa 企业债利差」参照（口径不同，只能比分位不能比数值）。",
-            "last_updated": "2026-12-20",
+            "last_updated": "2026-12-21",
             "frequency": "daily",
             "history": [
               {
@@ -48370,11 +48370,15 @@
               {
                 "date": "2026-12-17",
                 "value": 0.99
+              },
+              {
+                "date": "2026-12-18",
+                "value": 0.97
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
             "unit": "%",
-            "current": 0.99,
+            "current": 0.97,
             "repair": {
               "date": "2026-12-03",
               "by": "D-051",
@@ -48385,7 +48389,7 @@
             "unit_check": {
               "rule": "0<x<=20 (%)",
               "status": "pass",
-              "checked_at": "2026-12-20"
+              "checked_at": "2026-12-21"
             },
             "coverage_gaps": [
               {
@@ -49268,21 +49272,9 @@
               "frequency": "daily"
             },
             "description": "标普500 20 日已实现波动率年化（%），低波环境=风险偏好稳定。全量重算自 FRED SP500 日频收盘，不依赖滚动窗口累积。",
-            "last_updated": "2026-12-20",
+            "last_updated": "2026-12-21",
             "frequency": "daily",
             "history": [
-              {
-                "date": "2017-01-19",
-                "value": 6.22
-              },
-              {
-                "date": "2017-01-20",
-                "value": 6.2
-              },
-              {
-                "date": "2017-01-23",
-                "value": 6.22
-              },
               {
                 "date": "2017-01-24",
                 "value": 6.59
@@ -59246,10 +59238,14 @@
               {
                 "date": "2026-12-18",
                 "value": 30.03
+              },
+              {
+                "date": "2026-12-21",
+                "value": 26.36
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/SP500",
-            "current": 30.03,
+            "current": 26.36,
             "caliber_note": "20 个交易日对数收益、样本方差(ddof=1)、×√252 年化。样本窗口见 percentile_snapshot（FRED SP500 仅保留最近 10 年滚动窗口，2016-12 起，这是免费日频能拿到的最长历史）。跨窗口不可比：10 年分位含 2020-03 与 2022 两个高波期。"
           },
           "cn_real_rate": {
@@ -59547,7 +59543,7 @@
             "source_url": "https://fred.stlouisfed.org/series/BAA10Y",
             "unit": "%",
             "frequency": "daily",
-            "last_updated": "2026-12-20",
+            "last_updated": "2026-12-21",
             "history": [
               {
                 "date": "1986-01-02",
@@ -102133,7 +102129,7 @@
             "source": "BLS/FRED",
             "unit": "%",
             "current": 4.0,
-            "last_updated": "2026-12-20",
+            "last_updated": "2026-12-21",
             "history": [
               {
                 "date": "2015-01-01",
@@ -105886,7 +105882,7 @@
         {
           "name": "高收益债利差",
           "layer": "market_based",
-          "current_value": 3.71,
+          "current_value": 3.65,
           "unit": "%",
           "threshold": "> 4%",
           "threshold_type": "greater_than",
@@ -105895,7 +105891,7 @@
           "status_label": "接近阈值",
           "is_breached": false,
           "frequency": "daily",
-          "as_of": "2026-12-17",
+          "as_of": "2026-12-18",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED BAMLH0A0HYM2（ICE BofA 美国高收益债 OAS，%）",
           "caliber_note": "阈值 >4% 为 HY OAS 口径，与序列同源（D-051 前挂 IG 序列，永远触发不了）",
@@ -105908,8 +105904,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-17",
-          "last_updated_raw": "2026-12-17",
+          "last_updated": "2026-12-18",
+          "last_updated_raw": "2026-12-18",
           "last_updated_from": "history_tail",
           "decimals": 2
         },
