@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-20T05:29:35+0000",
+  "generated_at": "2026-12-21T06:02:15+0000",
   "summary": {
     "scanned": 28,
     "with_selftest": 28,
     "passed": 25,
     "failed": 3,
     "no_selftest": 0,
-    "total_secs": 2.6
+    "total_secs": 2.5
   },
   "results": [
     {
@@ -37,7 +37,7 @@
       "file": "tools/healthcheck/cross_file_consistency.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 1.1,
+      "secs": 1.0,
       "ok": true,
       "tail": [
         "  [OK] hist: expect FAIL got FAIL",
