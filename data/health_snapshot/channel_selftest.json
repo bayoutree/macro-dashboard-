@@ -1,10 +1,10 @@
 {
-  "tested_at": "2026-12-14 16:28:35",
+  "tested_at": "2026-12-21 07:59:16",
   "channel_arg": "issue",
   "channels": {
     "issue": {
       "ok": true,
-      "msg": "已开 issue #104 https://github.com/bayoutree/macro-dashboard-/issues/104"
+      "msg": "已开 issue #105 https://github.com/bayoutree/macro-dashboard-/issues/105"
     }
   },
   "all_ok": true,
