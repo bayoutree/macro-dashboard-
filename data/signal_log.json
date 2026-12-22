@@ -22,7 +22,10 @@
       "date": "2026-11-23",
       "composite": 47.2,
       "price": 4813.17,
-      "settled20": null,
+      "settled20": {
+        "date": "2026-12-21",
+        "ret": 0.0413
+      },
       "settled60": null
     },
     {
@@ -137,14 +140,14 @@
       "date": "2026-11-23",
       "composite": 47.2,
       "price": 4813.17,
-      "ret20": null,
+      "ret20": 0.0413,
       "ret60": null
     },
     {
       "date": "2026-11-24",
       "composite": 48.9,
       "price": 4812.85,
-      "ret20": null,
+      "ret20": 0.0281,
       "ret60": null
     },
     {
@@ -223,17 +226,24 @@
       "price": 4965.43,
       "ret20": null,
       "ret60": null
+    },
+    {
+      "date": "2026-12-22",
+      "composite": 47.8,
+      "price": 4948.01,
+      "ret20": null,
+      "ret60": null
     }
   ],
   "stats": {
     "by_type": {
       "stage": {
         "w20": {
-          "n": 1,
-          "win": 1,
+          "n": 2,
+          "win": 2,
           "draw": 0,
           "win_rate": 1.0,
-          "avg_ret": -0.0471
+          "avg_ret": -0.0029
         },
         "w60": {
           "n": 0,
@@ -245,8 +255,8 @@
       }
     },
     "ic": {
-      "ic20": 0.1961,
-      "ic20_n": 12,
+      "ic20": 0.1518,
+      "ic20_n": 14,
       "ic60": null,
       "ic60_n": 0
     },
@@ -254,5 +264,5 @@
     "disclose_min_n": 20,
     "cite_min_n": 50
   },
-  "updated": "2026-12-18"
+  "updated": "2026-12-22"
 }
