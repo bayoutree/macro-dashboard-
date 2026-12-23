@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "update_time": "2026-12-22T23:45:57+08:00",
-    "data_freshness_score": 59,
+    "update_time": "2026-12-23T21:48:36+08:00",
+    "data_freshness_score": 58,
     "assessment_date": "2026-11-11",
     "version": "3.0",
     "next_assessment_date": "2026-12-11",
@@ -35,23 +35,23 @@
     "data_cutoff_date": "2026-11-11",
     "freshness_detail": {
       "method": "min(layer.score); layer.score = max(0, 100 - days_since(last_updated)); 自然日线性衰减（P0-1 修复 2026-11-01，scripts/freshness_score.py 单一真值）",
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-23",
       "layers": {
         "constraint_debt_cycle": {
           "last_updated": "2026-11-11",
-          "score": 59
+          "score": 58
         },
         "narrative_kondratieff": {
           "last_updated": "2026-11-11",
-          "score": 59
+          "score": 58
         },
         "narrative_perez": {
           "last_updated": "2026-11-11",
-          "score": 59
+          "score": 58
         },
         "constraint_rate_regime": {
           "last_updated": "2026-11-11",
-          "score": 59
+          "score": 58
         }
       },
       "excluded_no_date": [
@@ -62,7 +62,7 @@
     },
     "assessment_overdue": true,
     "v4_builder": "scripts/build_cycle_position_v4.py",
-    "v4_built_at": "2026-12-22T15:45:57+08:00"
+    "v4_built_at": "2026-12-23T13:48:36+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -6770,7 +6770,7 @@
             "name": "远期实际利率(1Y5Y)",
             "source": "FRED",
             "us": {
-              "current": 2.84,
+              "current": 2.87,
               "unit": "%",
               "history": [
                 {
@@ -18740,6 +18740,10 @@
                 {
                   "date": "2026-12-18",
                   "value": 2.84
+                },
+                {
+                  "date": "2026-12-21",
+                  "value": 2.87
                 }
               ],
               "frequency": "daily",
@@ -18797,11 +18801,11 @@
               ],
               "source": "FRED DFII10（10 年期 TIPS 实际利率，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-12-18",
+              "last_updated": "2026-12-21",
               "last_updated_inherited_from": "real_rate_forward"
             },
             "description": "1年后开始的5年期远期实际利率，反映市场对长期中性利率的预期",
-            "last_updated": "2026-12-18",
+            "last_updated": "2026-12-21",
             "frequency": "daily",
             "history": [
               {
@@ -30771,10 +30775,14 @@
               {
                 "date": "2026-12-18",
                 "value": 2.84
+              },
+              {
+                "date": "2026-12-21",
+                "value": 2.87
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 2.84,
+            "current": 2.87,
             "rejected_points": [
               {
                 "date": "2020-01-01",
@@ -30832,7 +30840,7 @@
             "name": "期限溢价(10Y)",
             "source": "ACM模型/FRED",
             "us": {
-              "current": 0.8474,
+              "current": 0.8779,
               "unit": "%",
               "history": [
                 {
@@ -42782,6 +42790,26 @@
                 {
                   "date": "2026-12-11",
                   "value": 0.8474
+                },
+                {
+                  "date": "2026-12-14",
+                  "value": 0.8259
+                },
+                {
+                  "date": "2026-12-15",
+                  "value": 0.805
+                },
+                {
+                  "date": "2026-12-16",
+                  "value": 0.8247
+                },
+                {
+                  "date": "2026-12-17",
+                  "value": 0.8689
+                },
+                {
+                  "date": "2026-12-18",
+                  "value": 0.8779
                 }
               ],
               "frequency": "daily",
@@ -42839,11 +42867,11 @@
               ],
               "source": "FRED ACMTP10（ACM 10 年期期限溢价，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-12-11",
+              "last_updated": "2026-12-18",
               "last_updated_inherited_from": "term_premium"
             },
             "description": "长债相对于短债的额外补偿，上升=市场要求更高风险补偿",
-            "last_updated": "2026-12-11",
+            "last_updated": "2026-12-18",
             "frequency": "daily",
             "history": [
               {
@@ -54793,10 +54821,30 @@
               {
                 "date": "2026-12-11",
                 "value": 0.8474
+              },
+              {
+                "date": "2026-12-14",
+                "value": 0.8259
+              },
+              {
+                "date": "2026-12-15",
+                "value": 0.805
+              },
+              {
+                "date": "2026-12-16",
+                "value": 0.8247
+              },
+              {
+                "date": "2026-12-17",
+                "value": 0.8689
+              },
+              {
+                "date": "2026-12-18",
+                "value": 0.8779
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/TSYOREA01",
-            "current": 0.8474,
+            "current": 0.8779,
             "rejected_points": [
               {
                 "date": "2020-01-01",
@@ -54952,7 +55000,7 @@
             "name": "收益率曲线(2s10s)",
             "source": "FRED",
             "us": {
-              "current": 0.16,
+              "current": 0.17,
               "unit": "%",
               "history": [
                 {
@@ -66926,6 +66974,10 @@
                 {
                   "date": "2026-12-21",
                   "value": 0.16
+                },
+                {
+                  "date": "2026-12-22",
+                  "value": 0.17
                 }
               ],
               "frequency": "daily",
@@ -66983,11 +67035,11 @@
               ],
               "source": "FRED T10Y2Y（10Y-2Y 利差，日频）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-12-21",
+              "last_updated": "2026-12-22",
               "last_updated_inherited_from": "yield_curve_2s10s"
             },
             "description": "倒挂→正常化信号，当前已从深度倒挂恢复正斜率",
-            "last_updated": "2026-12-21",
+            "last_updated": "2026-12-22",
             "frequency": "daily",
             "history": [
               {
@@ -78961,10 +79013,14 @@
               {
                 "date": "2026-12-21",
                 "value": 0.16
+              },
+              {
+                "date": "2026-12-22",
+                "value": 0.17
               }
             ],
             "source_url": "https://fred.stlouisfed.org/",
-            "current": 0.16,
+            "current": 0.17,
             "rejected_points": [
               {
                 "date": "2020-01-01",
@@ -79018,13 +79074,13 @@
               }
             ],
             "percentile_snapshot": {
-              "as_of": "2026-12-21",
-              "n": 2993,
+              "as_of": "2026-12-22",
+              "n": 2994,
               "window_start": "2015-01-02",
-              "window_end": "2026-12-21",
+              "window_end": "2026-12-22",
               "window_years": 12.0,
               "density": 0.99,
-              "pct": 23.8,
+              "pct": 25.0,
               "median": 0.49,
               "min": -1.08,
               "max": 1.77,
@@ -85731,7 +85787,7 @@
             "name": " realized波动率(VIX 3M)",
             "source": "自算: SP500(FRED)日收益20日年化",
             "us": {
-              "current": 21.0,
+              "current": 20.96,
               "unit": "",
               "history": [
                 {
@@ -95700,7 +95756,7 @@
                 },
                 {
                   "date": "2026-12-22",
-                  "value": 21.0
+                  "value": 20.96
                 }
               ],
               "frequency": "daily",
@@ -105679,11 +105735,11 @@
               },
               {
                 "date": "2026-12-22",
-                "value": 21.0
+                "value": 20.96
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/SP500",
-            "current": 21.0,
+            "current": 20.96,
             "caliber_note": "20 个交易日对数收益、样本方差(ddof=1)、×√252 年化。样本窗口见 percentile_snapshot（FRED SP500 仅保留最近 10 年滚动窗口，2016-12 起，这是免费日频能拿到的最长历史）。跨窗口不可比：10 年分位含 2020-03 与 2022 两个高波期。",
             "percentile_snapshot": {
               "as_of": "2026-12-22",
@@ -105692,7 +105748,7 @@
               "window_end": "2026-12-22",
               "window_years": 9.9,
               "density": 1.0,
-              "pct": 81.9,
+              "pct": 81.8,
               "median": 12.7,
               "min": 3.28,
               "max": 97.9,
@@ -106189,7 +106245,7 @@
             "source_url": "https://fred.stlouisfed.org/series/BAA10Y",
             "unit": "%",
             "frequency": "daily",
-            "last_updated": "2026-12-18",
+            "last_updated": "2026-12-21",
             "history": [
               {
                 "date": "1986-01-02",
@@ -147154,20 +147210,24 @@
               {
                 "date": "2026-12-18",
                 "value": 1.57
+              },
+              {
+                "date": "2026-12-21",
+                "value": 1.56
               }
             ],
-            "current": 1.57,
+            "current": 1.56,
             "description": "Moody's Seasoned Baa 企业债收益率 − 10Y 国债收益率（FRED BAA10Y），1986 年起日频。**口径与「投资级信用利差」（ICE BofA OAS，BAMLC0A0CM）不同，不可直接比较数值**：OAS 是期权调整后利差、成分是投资级指数；Baa 是最低档投资级单评级、未做期权调整，同日常高 0.3~0.6pct（2023-11-30 Baa=1.67 vs 2023-12-04 IG OAS=1.10，差 0.57）。价值在**历史分位**：IG OAS 只有 2023-12 起三年，Baa 有 40 年，判断「当前利差在历史上什么位置」靠它。",
             "caliber_note": "【水平判断的唯一依据】本条样本 1986 年起约 40 年，分位才具备跨周期可比性。具体分位与窗口长度见节点 `percentile_snapshot`（pct / n / window_start / window_end / window_years）——不在此写死数值，写死第二天就错。与 credit_spread_ig 不是同一条序列，禁止拼接/换算/取均值，只允许各自算分位。【硬规则】凡报「分位」必须同时报样本窗口长度，3 年分位与 40 年分位不可互换（CIO 2026-12-04：IG 3 年分位 74.9% 曾被误读为「信用环境偏紧」，而这三年恰是史上最低区间，会把最松的环境说成偏紧）。",
             "is_reference_series": true,
             "percentile_snapshot": {
-              "as_of": "2026-12-18",
-              "n": 10241,
+              "as_of": "2026-12-21",
+              "n": 10242,
               "window_start": "1986-01-02",
-              "window_end": "2026-12-18",
+              "window_end": "2026-12-21",
               "window_years": 41.0,
               "density": 0.99,
-              "pct": 10.4,
+              "pct": 9.7,
               "median": 2.13,
               "min": 1.16,
               "max": 6.16,
@@ -148846,10 +148906,10 @@
           "new_orders": {
             "name": "耐用品新订单",
             "source": "Census Bureau",
-            "current": 346.848,
+            "current": 340.567,
             "unit": "十亿美元",
             "description": "领先于生产的先行指标，订单回升→补库存启动",
-            "last_updated": "2026-10-01",
+            "last_updated": "2026-11-01",
             "frequency": "monthly",
             "history": [
               {
@@ -149022,14 +149082,18 @@
               },
               {
                 "date": "2026-10-01",
-                "value": 346.848
+                "value": 346.253
+              },
+              {
+                "date": "2026-11-01",
+                "value": 340.567
               }
             ],
             "source_url": "https://www.census.gov/economic-indicators/",
             "percentile": {
-              "p25": 287.0,
-              "p50": 295.2,
-              "p75": 320.5,
+              "p25": 287.4,
+              "p50": 298.2,
+              "p75": 321.3,
               "current_rank": ">p75"
             },
             "unit_fix": {
@@ -153985,7 +154049,7 @@
         {
           "name": "10Y实际利率(TIPS)",
           "layer": "forward_looking",
-          "current_value": 2.84,
+          "current_value": 2.87,
           "unit": "%",
           "threshold": "> 1.5%",
           "threshold_type": "greater_than",
@@ -153994,7 +154058,7 @@
           "status_label": "突破阈值",
           "is_breached": true,
           "frequency": "daily",
-          "as_of": "2026-12-18",
+          "as_of": "2026-12-21",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED DFII10（10Y TIPS 实际收益率，%）",
           "caliber_note": "[D-051] 原名「5Y-5Y远期实际利率」与序列不符：该序列是 FRED DFII10（10Y TIPS 实际收益率，2015-01 起日频），5Y5Y 远期实际利率需 5Y/10Y 双点 TIPS 拆分，本仓无该数据源。按 G22 正名为「10Y实际利率(TIPS)」，阈值 >1.5% 口径不变。",
@@ -154007,8 +154071,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-18",
-          "last_updated_raw": "2026-12-18",
+          "last_updated": "2026-12-21",
+          "last_updated_raw": "2026-12-21",
           "last_updated_from": "history_tail",
           "history": [
             {
@@ -165978,6 +166042,10 @@
             {
               "date": "2026-12-18",
               "value": 2.84
+            },
+            {
+              "date": "2026-12-21",
+              "value": 2.87
             }
           ],
           "rejected_points": [
@@ -166026,7 +166094,7 @@
         {
           "name": "ACM期限溢价",
           "layer": "forward_looking",
-          "current_value": 0.8474,
+          "current_value": 0.8779,
           "unit": "%",
           "threshold": "> 0.5%",
           "threshold_type": "greater_than",
@@ -166035,7 +166103,7 @@
           "status_label": "突破阈值",
           "is_breached": true,
           "frequency": "daily",
-          "as_of": "2026-12-11",
+          "as_of": "2026-12-18",
           "status_source": "derived: is_breached → status（G23 单源派生）",
           "source": "FRED TERMPREM10（ACM 10Y 期限溢价，%）",
           "caliber_note": "阈值 >0.5% 与序列同为 % 口径",
@@ -166048,8 +166116,8 @@
           },
           "history_available": false,
           "history_note": "轻量副本：本指标日频/全量历史见 cycle_position_v4.json",
-          "last_updated": "2026-12-11",
-          "last_updated_raw": "2026-12-11",
+          "last_updated": "2026-12-18",
+          "last_updated_raw": "2026-12-18",
           "last_updated_from": "history_tail",
           "history": [
             {
@@ -177999,6 +178067,26 @@
             {
               "date": "2026-12-11",
               "value": 0.8474
+            },
+            {
+              "date": "2026-12-14",
+              "value": 0.8259
+            },
+            {
+              "date": "2026-12-15",
+              "value": 0.805
+            },
+            {
+              "date": "2026-12-16",
+              "value": 0.8247
+            },
+            {
+              "date": "2026-12-17",
+              "value": 0.8689
+            },
+            {
+              "date": "2026-12-18",
+              "value": 0.8779
             }
           ],
           "rejected_points": [
@@ -182610,7 +182698,7 @@
         {
           "name": "核心PCE",
           "layer": "structural",
-          "current_value": 3.26,
+          "current_value": 3.41,
           "unit": "%",
           "threshold": "> 3%",
           "threshold_type": "greater_than",
@@ -185818,15 +185906,19 @@
             },
             {
               "date": "2026-08",
-              "value": 3.05
+              "value": 3.06
             },
             {
               "date": "2026-09",
-              "value": 3.14
+              "value": 3.18
             },
             {
               "date": "2026-10",
-              "value": 3.26
+              "value": 3.32
+            },
+            {
+              "date": "2026-11",
+              "value": 3.41
             }
           ],
           "status_source": "derived: is_breached → status（G23 单源派生）",
@@ -185839,8 +185931,8 @@
             "match": "verified",
             "note": "[D-051] 序列为 FRED PCEPILFE 同比口径（1960-01 起 802 点，2022 峰值 5.3~5.6 与公开数据一致），阈值 >3% 与序列同口径；与 CPI 核心（CPILFESL 同比 2.57）的差属两个指数口径差异，本批未复核源文件版本，列入口径待核清单。"
           },
-          "last_updated": "2026-10-31",
-          "last_updated_raw": "2026-10",
+          "last_updated": "2026-11-30",
+          "last_updated_raw": "2026-11",
           "last_updated_from": "history_tail",
           "decimals": 2
         }
@@ -188177,7 +188269,7 @@
   },
   "asset_ranking": {
     "version": "3.1",
-    "last_updated": "2026-12-22",
+    "last_updated": "2026-12-23",
     "description": "8资产相对强弱排序（生成器按 US/CN 分区域现态重算）",
     "calculation_method": "transmission_table(US P1=2,P2=1 / CN P1=2,P2=1) + constraint_degradation(C1+C2)",
     "base_scenario": "US:扩张早期+被动补库（当前美国）(P1=2,P2=1); CN:扩张早期+被动补库(P1=2,P2=1)",
