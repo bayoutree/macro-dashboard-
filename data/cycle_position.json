@@ -63,9 +63,9 @@
     "assessment_overdue": false,
     "v4_builder": "scripts/build_cycle_position_v4.py",
     "v4_built_at": "2026-12-03T18:30:10+08:00",
-    "hrt_synced_at": "2026-12-23T13:48:36+08:00",
+    "hrt_synced_at": "2026-12-23T15:42:49+08:00",
     "hrt_synced_from": "cycle_position_v4.json（D-052 兜底副本同步）",
-    "market_based_synced_at": "2026-12-23T13:48:36+08:00"
+    "market_based_synced_at": "2026-12-23T15:42:49+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -85542,7 +85542,7 @@
             "name": " realized波动率(VIX 3M)",
             "source": "自算: SP500(FRED)日收益20日年化",
             "us": {
-              "current": 20.96,
+              "current": 20.86,
               "unit": "",
               "history": [
                 {
@@ -95512,16 +95512,20 @@
                 {
                   "date": "2026-12-22",
                   "value": 20.96
+                },
+                {
+                  "date": "2026-12-23",
+                  "value": 20.86
                 }
               ],
               "frequency": "daily",
               "source": "FRED VIXCLS（VIX 收盘，日频；波动率由该序列派生）",
               "source_backfilled": "2026-11-12 全站 source 扫描",
-              "last_updated": "2026-12-22",
+              "last_updated": "2026-12-23",
               "last_updated_inherited_from": "realized_volatility"
             },
             "description": "标普500 20 日已实现波动率年化（%），低波环境=风险偏好稳定。全量重算自 FRED SP500 日频收盘，不依赖滚动窗口累积。",
-            "last_updated": "2026-12-22",
+            "last_updated": "2026-12-23",
             "frequency": "daily",
             "history": [
               {
@@ -105491,19 +105495,23 @@
               {
                 "date": "2026-12-22",
                 "value": 20.96
+              },
+              {
+                "date": "2026-12-23",
+                "value": 20.86
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/SP500",
-            "current": 20.96,
+            "current": 20.86,
             "caliber_note": "20 个交易日对数收益、样本方差(ddof=1)、×√252 年化。样本窗口见 percentile_snapshot（FRED SP500 仅保留最近 10 年滚动窗口，2016-12 起，这是免费日频能拿到的最长历史）。跨窗口不可比：10 年分位含 2020-03 与 2022 两个高波期。",
             "percentile_snapshot": {
-              "as_of": "2026-12-22",
-              "n": 2492,
+              "as_of": "2026-12-23",
+              "n": 2493,
               "window_start": "2017-01-25",
-              "window_end": "2026-12-22",
+              "window_end": "2026-12-23",
               "window_years": 9.9,
               "density": 1.0,
-              "pct": 81.8,
+              "pct": 81.4,
               "median": 12.7,
               "min": 3.28,
               "max": 97.9,
@@ -152162,7 +152170,7 @@
         {
           "name": "美国利息/财政收入",
           "layer": "structural",
-          "current_value": 34.61,
+          "current_value": 34.57,
           "unit": "%",
           "threshold": "> 20%",
           "threshold_type": "greater_than",
@@ -153446,7 +153454,7 @@
             },
             {
               "date": "2026Q3",
-              "value": 34.61
+              "value": 34.57
             }
           ],
           "status_source": "derived: is_breached → status（G23 单源派生）",

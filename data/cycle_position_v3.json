@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "update_time": "2026-12-23T21:48:36+08:00",
+    "update_time": "2026-12-23T23:42:48+08:00",
     "data_freshness_score": 58,
     "assessment_date": "2026-11-11",
     "version": "3.0",
@@ -72,7 +72,7 @@
         "phase_code": "late_deleveraging_to_smooth",
         "signal_weight": -2,
         "debt_to_gdp": 121.19,
-        "interest_to_revenue": 34.61,
+        "interest_to_revenue": 34.57,
         "fiscal_deficit_gdp": 6.5,
         "description": "债务/GDP超130%，利息支出占财政收入>20%",
         "implication": "利率敏感资产持续承压；硬资产和现金流资产修复",
@@ -433,7 +433,7 @@
           "interest_to_revenue": {
             "name": "利息支出/财政收入",
             "source": "FRED：联邦政府利息支出 A091RC1Q027SBEA / 经常性收入 W006RC1Q027SBEA",
-            "current": 34.61,
+            "current": 34.57,
             "unit": "%",
             "threshold": {
               "warning": 15,
@@ -1715,7 +1715,7 @@
               },
               {
                 "date": "2026Q3",
-                "value": 34.61
+                "value": 34.57
               }
             ],
             "frequency": "quarterly",
@@ -59282,10 +59282,14 @@
               {
                 "date": "2026-12-22",
                 "value": 20.96
+              },
+              {
+                "date": "2026-12-23",
+                "value": 20.86
               }
             ],
             "source_url": "https://fred.stlouisfed.org/series/SP500",
-            "current": 20.96,
+            "current": 20.86,
             "caliber_note": "20 个交易日对数收益、样本方差(ddof=1)、×√252 年化。样本窗口见 percentile_snapshot（FRED SP500 仅保留最近 10 年滚动窗口，2016-12 起，这是免费日频能拿到的最长历史）。跨窗口不可比：10 年分位含 2020-03 与 2022 两个高波期。"
           },
           "cn_real_rate": {
@@ -104249,7 +104253,7 @@
         {
           "name": "美国利息/财政收入",
           "layer": "structural",
-          "current_value": 34.61,
+          "current_value": 34.57,
           "unit": "%",
           "threshold": "> 20%",
           "threshold_type": "greater_than",
@@ -105533,7 +105537,7 @@
             },
             {
               "date": "2026Q3",
-              "value": 34.61
+              "value": 34.57
             }
           ],
           "status_source": "derived: is_breached → status（G23 单源派生）",
