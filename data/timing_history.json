@@ -11856,7 +11856,7 @@
   },
   {
     "date": "2026-12-23",
-    "composite_score": 47.5,
+    "composite_score": 47.7,
     "stage": "B",
     "dimensions": {
       "valuation": 46.7,
@@ -11864,7 +11864,7 @@
       "equity_bond": 29.0,
       "capital_flow": 72.5,
       "sentiment": 43.4,
-      "micro_structure": 55.0
+      "micro_structure": 56.2
     },
     "triggers": {
       "add_position": {
@@ -11919,7 +11919,7 @@
       "current": "normal",
       "since": null,
       "target_equity": null,
-      "weekly_change": -1.3,
+      "weekly_change": -1.1,
       "trigger_reason": ""
     },
     "trend_state": {
