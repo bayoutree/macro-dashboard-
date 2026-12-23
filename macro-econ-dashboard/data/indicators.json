@@ -90,9 +90,9 @@
       "pct_10y": 99,
       "note": "近5年分位98%，处相对高位",
       "trend": {
-        "ma200_dev_pct": 7.028,
-        "dd_52w_pct": -5.4039,
-        "mom_3m_pct": -1.7599,
+        "ma200_dev_pct": 6.9428,
+        "dd_52w_pct": -5.4792,
+        "mom_3m_pct": -1.8381,
         "date": "2026-12-23",
         "caliber": "yield",
         "approx": false
@@ -100,13 +100,13 @@
     },
     "usd": {
       "name": "美元指数DXY",
-      "pct_5y": 86,
-      "pct_10y": 93,
-      "note": "近5年分位86%，处相对高位",
+      "pct_5y": 87,
+      "pct_10y": 94,
+      "note": "近5年分位87%，处相对高位",
       "trend": {
-        "ma200_dev_pct": 5.5298,
-        "dd_52w_pct": -0.2561,
-        "mom_3m_pct": 5.1899,
+        "ma200_dev_pct": 5.5958,
+        "dd_52w_pct": -0.1932,
+        "mom_3m_pct": 5.2562,
         "date": "2026-12-23",
         "caliber": "price",
         "approx": false
@@ -118,9 +118,9 @@
       "pct_10y": 88,
       "note": "近5年分位75%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -15.7336,
-        "dd_52w_pct": -32.0548,
-        "mom_3m_pct": -15.9237,
+        "ma200_dev_pct": -16.1144,
+        "dd_52w_pct": -32.3631,
+        "mom_3m_pct": -16.3053,
         "date": "2026-12-23",
         "caliber": "price",
         "approx": false
@@ -132,9 +132,9 @@
       "pct_10y": 98,
       "note": "近5年分位97%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -11.8807,
-        "dd_52w_pct": -19.9603,
-        "mom_3m_pct": -18.9477,
+        "ma200_dev_pct": -12.1868,
+        "dd_52w_pct": -20.2396,
+        "mom_3m_pct": -19.2305,
         "date": "2026-12-23",
         "caliber": "price",
         "approx": false
@@ -15501,16 +15501,16 @@
       "liquidity": {
         "state": "紧流动性",
         "icon": "🔴",
-        "desc": "Fed目标区间中值=4.125%（4.0~4.25%，fed_watch 2026-12-22）；2Y美债=4.86%（近5年分位91%，紧）",
+        "desc": "Fed目标区间中值=4.125%（4.0~4.25%，fed_watch 2026-12-23）；2Y美债=4.86%（近5年分位91%，紧）",
         "score": 1,
         "reasons": [
-          "Fed目标区间中值=4.125%（4.0~4.25%，fed_watch 2026-12-22）；2Y美债=4.86%（近5年分位91%，紧）"
+          "Fed目标区间中值=4.125%（4.0~4.25%，fed_watch 2026-12-23）；2Y美债=4.86%（近5年分位91%，紧）"
         ],
         "target_rate_mid": {
           "name": "Fed目标区间中值",
           "value": 4.125,
           "unit": "%",
-          "date": "2026-12-22",
+          "date": "2026-12-23",
           "decimals": 2,
           "source": "data/fed_watch.json (CME FedWatch target_range)"
         },
@@ -15521,9 +15521,9 @@
       },
       "quadrant_indicators": {
         "gdp": {
-          "value": 6.0157,
+          "value": 6.0529,
           "unit": "%",
-          "change": -0.2946,
+          "change": -0.2574,
           "pct_5y": 45,
           "pct_10y": 67,
           "date": "2026-07-01",
@@ -15682,7 +15682,7 @@
             },
             {
               "date": "2026-07-01",
-              "value": 6.0157
+              "value": 6.0529
             }
           ],
           "name": "GDP同比",
@@ -25824,11 +25824,11 @@
           "caliber": "2Y 美债收益率 %"
         },
         "dxy": {
-          "value": 106.348,
+          "value": 106.449,
           "unit": "",
-          "change": 0.188,
-          "pct_5y": 86,
-          "pct_10y": 93,
+          "change": 0.289,
+          "pct_5y": 87,
+          "pct_10y": 94,
           "date": "2026-12-23",
           "history": [
             {
@@ -30869,7 +30869,7 @@
             },
             {
               "date": "2026-12-23",
-              "value": 106.348
+              "value": 106.449
             }
           ],
           "name": "美元指数DXY",
@@ -35926,16 +35926,16 @@
             }
           ],
           "name": "广义美元指数(叙事参考)",
-          "delta_vs_dxy_pp": 4,
+          "delta_vs_dxy_pp": 3,
           "source": "FRED DTWEXBGS",
           "caliber": "美联储广义贸易加权美元指数、2006 起、H.10 周频；叙事参考（C2 利率层/美元环流），不进信号灯、不进 asset_valuation 分位（P0-2 裁决 2026-11-01）"
         }
       },
       "fiscal": {
         "fed_spending": {
-          "value": 4465.7242,
+          "value": 4469.4702,
           "unit": "十亿美元",
-          "change": 458.3576,
+          "change": 462.1036,
           "pct_5y": 100,
           "pct_10y": 100,
           "date": "2026-07-01",
@@ -36158,7 +36158,7 @@
             },
             {
               "date": "2026-07-01",
-              "value": 4465.7242
+              "value": 4469.4702
             }
           ],
           "name": "联邦支出",
@@ -36166,9 +36166,9 @@
           "caliber": "联邦支出 = 收入 + 赤字，十亿美元"
         },
         "fed_receipts": {
-          "value": 3839.719,
+          "value": 3843.465,
           "unit": "十亿美元",
-          "change": 30.282,
+          "change": 34.028,
           "pct_5y": 100,
           "pct_10y": 100,
           "date": "2026-07-01",
@@ -36391,7 +36391,7 @@
             },
             {
               "date": "2026-07-01",
-              "value": 3839.719
+              "value": 3843.465
             }
           ],
           "name": "联邦收入",
@@ -38870,9 +38870,9 @@
       },
       "coincident": {
         "gdp": {
-          "value": 6.0157,
+          "value": 6.0529,
           "unit": "%",
-          "change": -0.2946,
+          "change": -0.2574,
           "pct_5y": 45,
           "pct_10y": 67,
           "date": "2026-07-01",
@@ -39031,7 +39031,7 @@
             },
             {
               "date": "2026-07-01",
-              "value": 6.0157
+              "value": 6.0529
             }
           ],
           "name": "GDP同比",

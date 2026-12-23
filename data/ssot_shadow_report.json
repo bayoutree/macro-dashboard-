@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "generated_at": "2026-12-23T14:09:24+0000",
+  "generated_at": "2026-12-23T15:19:23+0000",
   "registry_version": "1.0-20261010",
   "tolerance": {
     "relative": 0.01,
@@ -44,7 +44,7 @@
           "master_series": "us.economic_cycle.quadrant_indicators.gdp.history",
           "secondary_series": "history.gdp_growth",
           "common_dates": 16,
-          "max_rel_diff": 0.006184,
+          "max_rel_diff": 0.0,
           "violations": [],
           "violation_count": 0
         }
