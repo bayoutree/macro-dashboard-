@@ -240,6 +240,12 @@
       "cny_mid": 6.6791,
       "cnh_mid": 6.6815,
       "spread_bp": 3.59
+    },
+    {
+      "date": "2026-12-25",
+      "cny_mid": 6.679,
+      "cnh_mid": 6.68,
+      "spread_bp": 1.5
     }
   ]
 }
