@@ -1,7 +1,7 @@
 {
   "update_date": "2026-12-24",
   "version": "v4.1",
-  "composite_score": 47.4,
+  "composite_score": 46.4,
   "stage": "B",
   "position_range": "32%",
   "market_status": "中性偏恐惧，正常配置",
@@ -23811,7 +23811,9 @@
             "synced_at": "2026-12-24"
           },
           "last_updated": "2026-12-23",
-          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频"
+          "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
+          "data_source": "sina",
+          "collect_time": "2026-12-24T15:38:16"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -98241,7 +98243,8 @@
           "sla_breach": true,
           "status": "stale",
           "counted": false,
-          "display": "数据待恢复"
+          "display": "数据待恢复",
+          "gap_registered": true
         },
         "flexible_fund_position": {
           "name": "灵基仓位",
@@ -128288,9 +128291,9 @@
     },
     "micro_structure": {
       "name": "微观结构",
-      "score": 58.4,
+      "score": 51.2,
       "weight": 14,
-      "weighted_score": 8.18,
+      "weighted_score": 7.17,
       "signal": "中性",
       "indicators": {
         "crowding_ratio": {
@@ -128351,12 +128354,14 @@
           "_history_meta": {
             "source": "inherited external history (1 pts)",
             "inherited_at": "2026-10-17"
-          }
+          },
+          "data_source": "sina",
+          "collect_time": "2026-12-24T15:38:16"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
-          "value": 905.0,
-          "score": 61,
+          "value": "HHI=867.3 (前三:电子/机械设备/计算机)",
+          "score": 55,
           "sub_weight": 35,
           "bottom_threshold": "前三行业<25%",
           "top_threshold": "前三行业>40%",
@@ -129363,20 +129368,35 @@
               "value": 963.0
             },
             {
-              "date": "2026-12-23",
-              "value": 905.0
+              "date": "2026-12-24",
+              "value": 867.3
             }
           ],
           "_history_meta": {
             "source": "sw_l1_industry_turnover (申万一级行业成交额HHI)",
             "restored_at": "2026-10-14",
             "original_count": 247
-          }
+          },
+          "hhi": 867.3,
+          "top3_names": [
+            "电子",
+            "机械设备",
+            "计算机"
+          ],
+          "top3_pcts": [
+            20.79,
+            10.71,
+            9.87
+          ],
+          "data_source": "sw_level1",
+          "source_used": "akshare:sw_level1",
+          "source_stamped_at": "2026-12-24 15:38:16",
+          "collect_time": "2026-12-24T15:38:16"
         },
         "concentration_trend": {
           "name": "交易集中度趋势",
-          "value": "集中(+3.8%@2026-12-23)",
-          "score": 60,
+          "value": "-4.2%｜温和分散",
+          "score": 40,
           "sub_weight": 25,
           "bottom_signal": "从集中到分散",
           "top_signal": "加速集中",
@@ -130307,15 +130327,18 @@
               "value": 0.6
             },
             {
-              "date": "2026-12-23",
-              "value": 3.8
+              "date": "2026-12-24",
+              "value": -4.2
             }
           ],
           "_history_meta": {
             "source": "sw_l1_industry_turnover_20w_momentum (申万HHI 20周动量)",
             "restored_at": "2026-10-14",
             "original_count": 228
-          }
+          },
+          "data_source": "derived_from_hhi",
+          "collect_time": "2026-12-24T15:38:16",
+          "note": "history 自 2026-12-02 起为 HHI 环比变化率(%)（申万一级口径，基准=上一有效交易日）；此前为 legulegu 原始趋势值（点位量纲），跨 2026-10-18 断点不做斜率/动量计算"
         },
         "csi1000_hs300_ratio": {
           "name": "中证1000/沪深300比值",
@@ -133228,7 +133251,9 @@
             "source": "baseline history: CSI1000/HS300 ratio weekly",
             "restored_from": "18b49566b5",
             "restored_at": "2026-09-26"
-          }
+          },
+          "data_source": "index_daily_direct",
+          "collect_time": "2026-12-24T15:38:16"
         }
       },
       "coverage": "3/3",
@@ -135668,7 +135693,7 @@
   "degrade_updated_at": "2026-12-24 14:09:31",
   "_freshness_gate": {
     "version": "P0-1/2026-12-10",
-    "applied_at": "2026-12-24 14:09:31",
+    "applied_at": "2026-12-24 15:38:35",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d",
@@ -135689,6 +135714,13 @@
     },
     "sla_warnings": [
       {
+        "dimension": "capital_flow",
+        "indicator": "margin_buying_ratio",
+        "age_days": 32,
+        "sla_days": 5,
+        "note": "已登记（owner=松子，expires=2027-01-09）"
+      },
+      {
         "dimension": "sentiment",
         "indicator": "margin_buying_ratio",
         "age_days": 32,
@@ -135697,6 +135729,10 @@
       }
     ],
     "known_gaps_used": [
+      {
+        "indicator": "margin_buying_ratio",
+        "why": "已登记（owner=松子，expires=2027-01-09）"
+      },
       {
         "indicator": "margin_buying_ratio",
         "why": "已登记（owner=松子，expires=2027-01-09）"
@@ -135712,38 +135748,17 @@
     },
     "actions": [
       {
-        "dimension": "capital_flow",
-        "indicator": "margin_buying_ratio",
-        "old_weight": 20.0,
-        "new_weight": 0,
-        "reason": "SLA 超限：age_days=32 > sla_days=5（as_of=2026-11-10）"
-      },
-      {
-        "dimension": "capital_flow",
+        "dimension": "micro_structure",
         "indicator": "_score",
-        "old": 72.5,
-        "new": 69.1,
-        "reason": "按门禁后剩余权重重算"
-      },
-      {
-        "dimension": "sentiment",
-        "indicator": "fear_greed_index",
-        "old_weight": 30.77,
-        "new_weight": 0,
-        "reason": "真值源 status=degraded（as_of=2026-11-18），旧值 83.73 不得计分"
-      },
-      {
-        "dimension": "sentiment",
-        "indicator": "_score",
-        "old": 53.1,
-        "new": 43.7,
+        "old": 58.4,
+        "new": 51.2,
         "reason": "按门禁后剩余权重重算"
       },
       {
         "dimension": "_composite",
         "indicator": "_score",
-        "old": 49.5,
-        "new": 47.4,
+        "old": 47.4,
+        "new": 46.4,
         "reason": "按维度权重重算"
       }
     ],
@@ -135752,9 +135767,9 @@
       "valuation": 46.3,
       "liquidity": 42.25,
       "equity_bond": 29.0,
-      "capital_flow": 72.51,
-      "sentiment": 53.11,
-      "micro_structure": 58.35,
+      "capital_flow": 69.06,
+      "sentiment": 43.69,
+      "micro_structure": 51.25,
       "_style_rotation": null
     },
     "after": {
@@ -135763,7 +135778,7 @@
       "equity_bond": 29.0,
       "capital_flow": 69.06,
       "sentiment": 43.69,
-      "micro_structure": 58.35,
+      "micro_structure": 51.25,
       "_style_rotation": null
     },
     "script": "tools/healthcheck/post_gate_fix.py"

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-24T21:46:01+08:00",
+  "generated_at": "2026-12-24T23:35:42+08:00",
   "boards": [
     {
       "board": "macro_cross",
       "direction": -1,
       "raw_value": "滞胀加剧/现金>黄金>商品>债券>股票",
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "effective": true,
       "status": "normal"
     },
@@ -20,8 +20,8 @@
     {
       "board": "a_timing",
       "direction": 0,
-      "raw_value": "45.1/orange",
-      "as_of": "2026-12-23",
+      "raw_value": "47.4/orange",
+      "as_of": "2026-12-24",
       "effective": true,
       "status": "normal"
     }
