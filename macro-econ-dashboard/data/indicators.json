@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-24",
+  "update_time": "2026-12-25",
   "frequency_policy": {
     "daily": [
       "dr007",
@@ -41,10 +41,10 @@
       "pct_10y": 63,
       "note": "近5年分位75%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -13.0014,
-        "dd_52w_pct": -22.3367,
-        "mom_3m_pct": -12.8211,
-        "date": "2026-12-24",
+        "ma200_dev_pct": -13.5202,
+        "dd_52w_pct": -22.8635,
+        "mom_3m_pct": -14.0261,
+        "date": "2026-12-25",
         "caliber": "price",
         "approx": false
       }
@@ -52,13 +52,13 @@
     "cn_bond": {
       "name": "中债(10Y国债)",
       "pct_5y": 1,
-      "pct_10y": 0,
+      "pct_10y": 1,
       "note": "近5年分位1%，处相对低位",
       "trend": {
-        "ma200_dev_pct": -9.4781,
-        "dd_52w_pct": -19.2019,
-        "mom_3m_pct": -8.6874,
-        "date": "2026-12-24",
+        "ma200_dev_pct": -8.6423,
+        "dd_52w_pct": -18.5183,
+        "mom_3m_pct": -7.7065,
+        "date": "2026-12-25",
         "caliber": "yield",
         "approx": false
       }
@@ -76,10 +76,10 @@
       "pct_10y": 95,
       "note": "近5年分位90%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -0.1301,
-        "dd_52w_pct": -5.6336,
-        "mom_3m_pct": -4.2275,
-        "date": "2026-12-23",
+        "ma200_dev_pct": 0.5358,
+        "dd_52w_pct": -4.9623,
+        "mom_3m_pct": -4.0354,
+        "date": "2026-12-24",
         "caliber": "price",
         "approx": false
       }
@@ -104,9 +104,9 @@
       "pct_10y": 92,
       "note": "近5年分位84%，处相对高位",
       "trend": {
-        "ma200_dev_pct": 5.2679,
-        "dd_52w_pct": -0.4333,
-        "mom_3m_pct": 5.1382,
+        "ma200_dev_pct": 5.1712,
+        "dd_52w_pct": -0.5252,
+        "mom_3m_pct": 5.0411,
         "date": "2026-12-24",
         "caliber": "price",
         "approx": false
@@ -118,9 +118,9 @@
       "pct_10y": 88,
       "note": "近5年分位75%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -14.5169,
-        "dd_52w_pct": -31.1955,
-        "mom_3m_pct": -15.3175,
+        "ma200_dev_pct": -14.81,
+        "dd_52w_pct": -31.4324,
+        "mom_3m_pct": -15.6091,
         "date": "2026-12-24",
         "caliber": "price",
         "approx": false
@@ -132,9 +132,9 @@
       "pct_10y": 98,
       "note": "近5年分位97%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -10.3993,
-        "dd_52w_pct": -18.6375,
-        "mom_3m_pct": -17.3251,
+        "ma200_dev_pct": -11.6966,
+        "dd_52w_pct": -19.8207,
+        "mom_3m_pct": -18.5274,
         "date": "2026-12-24",
         "caliber": "price",
         "approx": false
@@ -18157,12 +18157,12 @@
           "caliber": "10Y 美债收益率 %"
         },
         "hy_spread": {
-          "value": 3.58,
+          "value": 3.55,
           "unit": "%",
-          "change": 0.01,
-          "pct_5y": 94,
-          "pct_10y": 94,
-          "date": "2026-12-22",
+          "change": -0.03,
+          "pct_5y": 93,
+          "pct_10y": 93,
+          "date": "2026-12-23",
           "history": [
             {
               "date": "2023-12-26",
@@ -21303,6 +21303,10 @@
             {
               "date": "2026-12-22",
               "value": 3.58
+            },
+            {
+              "date": "2026-12-23",
+              "value": 3.55
             }
           ],
           "name": "HY信用利差(HY OAS)",
@@ -25828,9 +25832,9 @@
           "caliber": "2Y 美债收益率 %"
         },
         "dxy": {
-          "value": 106.023,
+          "value": 106.06,
           "unit": "",
-          "change": -0.347,
+          "change": -0.31,
           "pct_5y": 84,
           "pct_10y": 92,
           "date": "2026-12-24",
@@ -30873,7 +30877,7 @@
             },
             {
               "date": "2026-12-24",
-              "value": 106.023
+              "value": 106.06
             }
           ],
           "name": "美元指数DXY",
@@ -42598,17 +42602,13 @@
       "caliber": "利差 bps（pp ×100）"
     },
     "usdcny": {
-      "value": 6.704,
+      "value": 6.7004,
       "unit": "",
-      "change": -0.0041,
+      "change": -0.0036,
       "pct_5y": 9,
       "pct_10y": 26,
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "history": [
-        {
-          "date": "2026-07-02",
-          "value": 6.8088
-        },
         {
           "date": "2026-07-03",
           "value": 6.8047
@@ -43084,6 +43084,10 @@
         {
           "date": "2026-12-24",
           "value": 6.704
+        },
+        {
+          "date": "2026-12-25",
+          "value": 6.7004
         }
       ],
       "source": "中国外汇交易中心 USDCNY 即期",
