@@ -98,18 +98,27 @@
       "ratio": 1.1964,
       "up_share": 0.5447,
       "score": 54.5
+    },
+    {
+      "date": "2026-12-25",
+      "up": 712,
+      "down": 4450,
+      "flat": 55,
+      "ratio": 0.16,
+      "up_share": 0.1379,
+      "score": 13.8
     }
   ],
   "latest": {
-    "date": "2026-12-24",
-    "up": 2717,
-    "down": 2271,
-    "flat": 225,
-    "ratio": 1.1964,
-    "up_share": 0.5447,
-    "score": 54.5
+    "date": "2026-12-25",
+    "up": 712,
+    "down": 4450,
+    "flat": 55,
+    "ratio": 0.16,
+    "up_share": 0.1379,
+    "score": 13.8
   },
-  "updated_at": "2026-12-25T01:00:34+08:00",
+  "updated_at": "2026-12-25T22:00:09+08:00",
   "source": "AKShare stock_market_activity_legu（乐咕乐股·市场活跃度，交易所日频）",
   "caliber": {
     "ratio": "上涨家数/下跌家数",
