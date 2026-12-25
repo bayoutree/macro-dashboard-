@@ -1,7 +1,7 @@
 {
   "schema": "derived_recompute_report/v1",
-  "generated_at": "2026-12-24T15:38:38+00:00",
-  "last_run": "2026-12-24",
+  "generated_at": "2026-12-25T13:50:28+00:00",
+  "last_run": "2026-12-25",
   "items": [
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
@@ -33,9 +33,9 @@
       "id": "layer_3_rate_regime_market_based_credit_spread_baa",
       "label": "Moody's Baa 企业债利差",
       "kind": "identity",
-      "stored_n": 10243,
-      "source_n": 10243,
-      "overlap_n": 10243,
+      "stored_n": 10244,
+      "source_n": 10244,
+      "overlap_n": 10244,
       "store_only_n": 0,
       "store_only_sample": [],
       "tail_fill_n": 0,
@@ -57,9 +57,9 @@
       "id": "layer_3_rate_regime_market_based_credit_spread_ig",
       "label": "ICE BofA 投资级 OAS",
       "kind": "identity",
-      "stored_n": 818,
-      "source_n": 784,
-      "overlap_n": 784,
+      "stored_n": 819,
+      "source_n": 785,
+      "overlap_n": 785,
       "store_only_n": 0,
       "store_only_sample": [],
       "tail_fill_n": 0,
@@ -87,9 +87,9 @@
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
       "label": "10Y-2Y 期限利差",
       "kind": "identity",
-      "stored_n": 2995,
-      "source_n": 2995,
-      "overlap_n": 2995,
+      "stored_n": 2996,
+      "source_n": 2996,
+      "overlap_n": 2996,
       "store_only_n": 0,
       "store_only_sample": [],
       "tail_fill_n": 0,
@@ -112,28 +112,28 @@
     {
       "id": "layer_3_rate_regime_market_based_realized_volatility",
       "last_run": "2026-12-24",
-      "gap_days": 0,
+      "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_baa",
       "last_run": "2026-12-24",
-      "gap_days": 0,
+      "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_credit_spread_ig",
       "last_run": "2026-12-24",
-      "gap_days": 0,
+      "gap_days": 1,
       "interval_days": 90,
       "stale": false
     },
     {
       "id": "layer_3_rate_regime_market_based_yield_curve_2s10s",
       "last_run": "2026-12-24",
-      "gap_days": 0,
+      "gap_days": 1,
       "interval_days": 90,
       "stale": false
     }

@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-24",
+  "update_time": "2026-12-25",
   "layers": {
     "L1_cycle": {
       "conclusion": "周期共振: 朱格拉上升初期 + 基钦K型补库（共识度 55/100）",
@@ -20,7 +20,7 @@
       "signal": "mixed"
     },
     "L4_technical": {
-      "conclusion": "S&P500在200日均线上方(多头)；黄金在200日均线下方(空头)；黄金距高点回撤-31.4%；原油在200日均线下方(空头)；原油距高点回撤-28.5%；VIX低位(14.9)，市场平静",
+      "conclusion": "S&P500在200日均线上方(多头)；黄金在200日均线下方(空头)；黄金距高点回撤-31.4%；原油在200日均线下方(空头)；原油距高点回撤-28.3%；VIX低位(14.8)，市场平静",
       "signal": "bearish"
     }
   },
@@ -45,7 +45,7 @@
     "中国经济复苏乏力→大宗商品需求疲软",
     "美联储缩表超预期→流动性收紧"
   ],
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "as_of_basis": "与 timing_scores.update_date 同日；各层字段来源见 _field_sources",
   "_field_sources": {
     "L3_valuation.股权风险溢价": "asset_valuation.us_stock.erp（美股口径，勿与 A 股 ERP 混读）",

@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-24",
+  "update_time": "2026-12-25",
   "leading": {
     "ism_pmi": {
       "value": 55.4,
@@ -73,7 +73,7 @@
     },
     "inflation_expectation": {
       "value": 2.17,
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     "term_premium": {
       "value": 0.8779,
@@ -94,7 +94,7 @@
       "date": "2026-12-16"
     },
     "usdcny": {
-      "value": 6.6785,
+      "value": 6.6809,
       "date": "2026-12-25",
       "source": "sina:fx_susdcny（FRED DEXCHUS 发布滞后，仅补卡值）"
     }
@@ -7936,10 +7936,6 @@
     ],
     "inflation_expectation": [
       {
-        "date": "2025-12-24",
-        "value": 2.24
-      },
-      {
         "date": "2025-12-26",
         "value": 2.23
       },
@@ -8933,6 +8929,10 @@
       },
       {
         "date": "2026-12-23",
+        "value": 2.17
+      },
+      {
+        "date": "2026-12-24",
         "value": 2.17
       }
     ],
