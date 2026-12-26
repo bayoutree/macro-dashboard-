@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-26T13:45:53",
+  "update_time": "2026-12-26T14:50:45",
   "generated_by": "scripts/build_asset_prices_monthly.py (P0-2: 日频聚合+口径闸门)",
   "prices": {
     "sp500": [
