@@ -45,7 +45,7 @@
     "中国经济复苏乏力→大宗商品需求疲软",
     "美联储缩表超预期→流动性收紧"
   ],
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "as_of_basis": "与 timing_scores.update_date 同日；各层字段来源见 _field_sources",
   "_field_sources": {
     "L3_valuation.股权风险溢价": "asset_valuation.us_stock.erp（美股口径，勿与 A 股 ERP 混读）",

@@ -1,5 +1,5 @@
 {
-  "update_date": "2026-12-25",
+  "update_date": "2026-12-26",
   "version": "v4.1",
   "composite_score": 44.7,
   "stage": "B",
@@ -24001,6 +24001,10 @@
             {
               "date": "2026-12-25",
               "value": 31.3
+            },
+            {
+              "date": "2026-12-26",
+              "value": 31.3
             }
           ],
           "_history_meta": {
@@ -24184,7 +24188,7 @@
         },
         "interest_rate": {
           "name": "利率水平",
-          "value": "极低/偏热(1.53%)",
+          "value": "极低/偏热(1.54%)",
           "score": 60,
           "sub_weight": 35,
           "bottom_signal": "降息周期",
@@ -24510,6 +24514,10 @@
             {
               "date": "2026-12-25",
               "value": 1.53
+            },
+            {
+              "date": "2026-12-26",
+              "value": 1.54
             }
           ],
           "_history_meta": {
@@ -25977,7 +25985,7 @@
         },
         "wanda_erp": {
           "name": "中证800 ERP ★主指标（全A代理）",
-          "value": "5.83%",
+          "value": "5.82%",
           "percentile": "48.3%",
           "score": 20,
           "sub_weight": 40,
@@ -67130,6 +67138,10 @@
             {
               "date": "2026-12-25",
               "value": 3.47
+            },
+            {
+              "date": "2026-12-26",
+              "value": 3.47
             }
           ],
           "_history_meta": {
@@ -67156,10 +67168,10 @@
       "indicators": {
         "margin_ratio": {
           "name": "融资余额250日分位（沪市）",
-          "value": "4.8%分位",
-          "value_numeric": 4.8,
+          "value": "2.8%分位",
+          "value_numeric": 2.8,
           "unit": "分位%",
-          "score": 95.2,
+          "score": 97.2,
           "sub_weight": 0,
           "note": "【P1-10① 2026-10-18裁决】口径=沪市融资余额250日分位（逆向：分位高=杠杆热=score低）。原两融/流通市值分母无源弃用。局限：仅沪市（深市45%缺失偏保守）；250日窗口无法识别跨周期泡沫（2015式），V2恢复ratio口径",
           "bottom_threshold": "分位<10%（冰点）",
@@ -98262,6 +98274,10 @@
             {
               "date": "2026-12-25",
               "value": 7.54
+            },
+            {
+              "date": "2026-12-26",
+              "value": 7.54
             }
           ],
           "_history_meta": {
@@ -98273,8 +98289,7 @@
           "sla_breach": true,
           "status": "stale",
           "counted": false,
-          "display": "数据待恢复",
-          "gap_registered": true
+          "display": "数据待恢复"
         },
         "flexible_fund_position": {
           "name": "灵基仓位",
@@ -100153,18 +100168,14 @@
         },
         "margin_balance": {
           "name": "两融余额（沪市）",
-          "value": "1.15万亿",
-          "week_change": "-94亿",
+          "value": "1.14万亿",
+          "week_change": "-173亿",
           "score": 50,
           "sub_weight": 0,
           "note": "【P1-10④】外资流卡位替代：沪市融资余额（深市仅单日查询无法历史回填），周变化=杠杆资金进出方向",
-          "as_of": "2026-12-24",
+          "as_of": "2026-12-25",
           "freq": "日频",
           "history": [
-            {
-              "date": "2025-12-15",
-              "value": 12555.0
-            },
             {
               "date": "2025-12-16",
               "value": 12610.0
@@ -101160,10 +101171,14 @@
             {
               "date": "2026-12-24",
               "value": 11466.0
+            },
+            {
+              "date": "2026-12-25",
+              "value": 11355.0
             }
           ],
           "description": "沪市融资融券余额绝对水平(参考权重0)。持续上行=杠杆资金进场，快速下行=去杠杆风险。",
-          "age_days": 1,
+          "age_days": 0,
           "sla_days": 5,
           "sla_breach": false
         },
@@ -102683,6 +102698,10 @@
             },
             {
               "date": "2026-12-25",
+              "value": 3.66
+            },
+            {
+              "date": "2026-12-26",
               "value": 3.66
             }
           ],
@@ -113552,6 +113571,10 @@
             },
             {
               "date": "2026-12-25",
+              "value": 1.2
+            },
+            {
+              "date": "2026-12-26",
               "value": 1.2
             }
           ],
@@ -127706,6 +127729,10 @@
             {
               "date": "2026-12-25",
               "value": 7.54
+            },
+            {
+              "date": "2026-12-26",
+              "value": 7.54
             }
           ],
           "_history_meta": {
@@ -133575,7 +133602,7 @@
       "fed_funds 3.88% > 3月前 3.63% + 10.0bp（加息周期确认）",
       "累计加息概率99%>85%（概率单路·A1）"
     ],
-    "as_of": "2026-12-25",
+    "as_of": "2026-12-26",
     "cooldown_until": null,
     "growth_ban": [
       "创业板指",
@@ -133587,7 +133614,7 @@
     "fomc_auto": false
   },
   "global_dominance": {
-    "as_of": "2026-12-25",
+    "as_of": "2026-12-26",
     "thresholds": {
       "a_hike_slope_or_qt": {
         "met": false,
@@ -133603,14 +133630,14 @@
         "threshold_deprec_pct": 4.5,
         "usdcny_source": "us_macro.history.usdcny",
         "fx_reserve_3m_decline": false,
-        "cnh_cny_spread_latest_bp": 5.8,
+        "cnh_cny_spread_latest_bp": 5.4,
         "cnh_cny_spread_triggered": false,
         "cnh_cny_params": {
           "streak_bp": 40,
           "streak_days": 5,
           "single_bp": 70
         },
-        "cnh_cny_detail": "最新价差 +6bp（阈值：单日>70bp 或 连续5日>40bp）；序列 42 日（连判已可判）",
+        "cnh_cny_detail": "最新价差 +5bp（阈值：单日>70bp 或 连续5日>40bp）；序列 42 日（连判已可判）",
         "note": "USDCNY年贬>4.5% ∧（外储3月连降 ∨ CNH-CNY价差触发）；原外资流代理已废弃（无数据源）"
       },
       "c_credit_form": {
@@ -133628,7 +133655,7 @@
     "note": "F3④ 全球主导权仲裁（主人裁决 2026-10-23 B1+豁免）：≥2/3 满足→仓位上限25%+冻结全部加仓触发器；R7 has_catalyst=true 时保留 A 段左侧布局（其余加仓仍冻结）。数据缺失腿按未知处理不计满足。"
   },
   "catalyst_state": {
-    "asof": "2026-12-25",
+    "asof": "2026-12-26",
     "policy": {
       "pass": false,
       "manual_pivot": false,
@@ -133657,7 +133684,7 @@
     }
   },
   "r7_state": {
-    "as_of": "2026-12-25",
+    "as_of": "2026-12-26",
     "position_pct": 47.2,
     "position_zone": "normal",
     "window_n": 36,
@@ -135710,10 +135737,10 @@
       "source_used": "main"
     }
   },
-  "degrade_updated_at": "2026-12-25 17:10:37",
+  "degrade_updated_at": "2026-12-26 14:10:32",
   "_freshness_gate": {
     "version": "P0-1/2026-12-10",
-    "applied_at": "2026-12-26 13:47:29",
+    "applied_at": "2026-12-26 14:10:32",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d",
@@ -135734,13 +135761,6 @@
     },
     "sla_warnings": [
       {
-        "dimension": "capital_flow",
-        "indicator": "margin_buying_ratio",
-        "age_days": 33,
-        "sla_days": 5,
-        "note": "已登记（owner=松子，expires=2027-01-09）"
-      },
-      {
         "dimension": "sentiment",
         "indicator": "margin_buying_ratio",
         "age_days": 33,
@@ -135749,10 +135769,6 @@
       }
     ],
     "known_gaps_used": [
-      {
-        "indicator": "margin_buying_ratio",
-        "why": "已登记（owner=松子，expires=2027-01-09）"
-      },
       {
         "indicator": "margin_buying_ratio",
         "why": "已登记（owner=松子，expires=2027-01-09）"
@@ -135766,14 +135782,50 @@
       "sentiment": 4,
       "micro_structure": 3
     },
-    "actions": [],
+    "actions": [
+      {
+        "dimension": "capital_flow",
+        "indicator": "margin_buying_ratio",
+        "old_weight": 20.0,
+        "new_weight": 0,
+        "reason": "SLA 超限：age_days=33 > sla_days=5（as_of=2026-11-10）"
+      },
+      {
+        "dimension": "capital_flow",
+        "indicator": "_score",
+        "old": 72.5,
+        "new": 69.1,
+        "reason": "按门禁后剩余权重重算"
+      },
+      {
+        "dimension": "sentiment",
+        "indicator": "fear_greed_index",
+        "old_weight": 30.77,
+        "new_weight": 0,
+        "reason": "真值源 status=degraded（as_of=2026-11-18），旧值 83.73 不得计分"
+      },
+      {
+        "dimension": "sentiment",
+        "indicator": "_score",
+        "old": 43.5,
+        "new": 31.2,
+        "reason": "按门禁后剩余权重重算"
+      },
+      {
+        "dimension": "_composite",
+        "indicator": "_score",
+        "old": 47.3,
+        "new": 44.7,
+        "reason": "按维度权重重算"
+      }
+    ],
     "note": "被置 0 的子项保留 value 供追溯；排除计分不等于免检，超 SLA 必须在 known_gaps 登记且未过期。",
     "before": {
       "valuation": 46.3,
       "liquidity": 42.25,
       "equity_bond": 29.0,
-      "capital_flow": 69.06,
-      "sentiment": 31.17,
+      "capital_flow": 72.51,
+      "sentiment": 43.54,
       "micro_structure": 53.75,
       "_style_rotation": null
     },
