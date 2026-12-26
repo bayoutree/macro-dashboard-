@@ -1034,7 +1034,7 @@
           ],
           "_history_meta": {
             "source": "ak.stock_index_pe_lg 月频全量 expanding 分位（接口月频化后 V22-3 续点）",
-            "synced_at": "2026-12-25"
+            "synced_at": "2026-12-26"
           },
           "frequency": "monthly"
         },
@@ -2016,7 +2016,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-25"
+            "synced_at": "2026-12-26"
           }
         },
         "buffett_ratio": {
@@ -2512,12 +2512,12 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-25"
+            "synced_at": "2026-12-26"
           }
         },
         "break_net_rate": {
           "name": "破净率",
-          "value": 11.64,
+          "value": 12.31,
           "unit": "%",
           "score": 25,
           "sub_weight": 25,
@@ -23808,13 +23808,17 @@
             {
               "date": "2026-12-24",
               "value": 11.64
+            },
+            {
+              "date": "2026-12-25",
+              "value": 12.31
             }
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-25"
+            "synced_at": "2026-12-26"
           },
-          "last_updated": "2026-12-24",
+          "last_updated": "2026-12-25",
           "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频"
         },
         "median_pe_all_a": {
@@ -24175,7 +24179,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-25"
+            "synced_at": "2026-12-26"
           }
         },
         "interest_rate": {
@@ -24767,7 +24771,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-25"
+            "synced_at": "2026-12-26"
           }
         },
         "fed_policy": {
@@ -25968,7 +25972,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-25"
+            "synced_at": "2026-12-26"
           }
         },
         "wanda_erp": {
@@ -46382,7 +46386,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-25"
+            "synced_at": "2026-12-26"
           },
           "last_updated": "2026-12-25",
           "unit": "%",
@@ -66790,7 +66794,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-25"
+            "synced_at": "2026-12-26"
           },
           "last_updated": "2026-12-25",
           "unit": "%",
@@ -98269,7 +98273,8 @@
           "sla_breach": true,
           "status": "stale",
           "counted": false,
-          "display": "数据待恢复"
+          "display": "数据待恢复",
+          "gap_registered": true
         },
         "flexible_fund_position": {
           "name": "灵基仓位",
@@ -135708,7 +135713,7 @@
   "degrade_updated_at": "2026-12-25 17:10:37",
   "_freshness_gate": {
     "version": "P0-1/2026-12-10",
-    "applied_at": "2026-12-25 17:10:37",
+    "applied_at": "2026-12-26 13:47:29",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d",
@@ -135729,6 +135734,13 @@
     },
     "sla_warnings": [
       {
+        "dimension": "capital_flow",
+        "indicator": "margin_buying_ratio",
+        "age_days": 33,
+        "sla_days": 5,
+        "note": "已登记（owner=松子，expires=2027-01-09）"
+      },
+      {
         "dimension": "sentiment",
         "indicator": "margin_buying_ratio",
         "age_days": 33,
@@ -135737,6 +135749,10 @@
       }
     ],
     "known_gaps_used": [
+      {
+        "indicator": "margin_buying_ratio",
+        "why": "已登记（owner=松子，expires=2027-01-09）"
+      },
       {
         "indicator": "margin_buying_ratio",
         "why": "已登记（owner=松子，expires=2027-01-09）"
@@ -135750,50 +135766,14 @@
       "sentiment": 4,
       "micro_structure": 3
     },
-    "actions": [
-      {
-        "dimension": "capital_flow",
-        "indicator": "margin_buying_ratio",
-        "old_weight": 20.0,
-        "new_weight": 0,
-        "reason": "SLA 超限：age_days=33 > sla_days=5（as_of=2026-11-10）"
-      },
-      {
-        "dimension": "capital_flow",
-        "indicator": "_score",
-        "old": 72.5,
-        "new": 69.1,
-        "reason": "按门禁后剩余权重重算"
-      },
-      {
-        "dimension": "sentiment",
-        "indicator": "fear_greed_index",
-        "old_weight": 30.77,
-        "new_weight": 0,
-        "reason": "真值源 status=degraded（as_of=2026-11-18），旧值 83.73 不得计分"
-      },
-      {
-        "dimension": "sentiment",
-        "indicator": "_score",
-        "old": 43.5,
-        "new": 31.2,
-        "reason": "按门禁后剩余权重重算"
-      },
-      {
-        "dimension": "_composite",
-        "indicator": "_score",
-        "old": 47.3,
-        "new": 44.7,
-        "reason": "按维度权重重算"
-      }
-    ],
+    "actions": [],
     "note": "被置 0 的子项保留 value 供追溯；排除计分不等于免检，超 SLA 必须在 known_gaps 登记且未过期。",
     "before": {
       "valuation": 46.3,
       "liquidity": 42.25,
       "equity_bond": 29.0,
-      "capital_flow": 72.51,
-      "sentiment": 43.54,
+      "capital_flow": 69.06,
+      "sentiment": 31.17,
       "micro_structure": 53.75,
       "_style_rotation": null
     },

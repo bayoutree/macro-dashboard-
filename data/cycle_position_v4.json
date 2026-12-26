@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "update_time": "2026-12-25T23:38:41+08:00",
-    "data_freshness_score": 56,
+    "update_time": "2026-12-26T21:46:19+08:00",
+    "data_freshness_score": 55,
     "assessment_date": "2026-11-11",
     "version": "3.0",
     "next_assessment_date": "2026-12-11",
@@ -35,23 +35,23 @@
     "data_cutoff_date": "2026-11-11",
     "freshness_detail": {
       "method": "min(layer.score); layer.score = max(0, 100 - days_since(last_updated)); 自然日线性衰减（P0-1 修复 2026-11-01，scripts/freshness_score.py 单一真值）",
-      "as_of": "2026-12-25",
+      "as_of": "2026-12-26",
       "layers": {
         "constraint_debt_cycle": {
           "last_updated": "2026-11-11",
-          "score": 56
+          "score": 55
         },
         "narrative_kondratieff": {
           "last_updated": "2026-11-11",
-          "score": 56
+          "score": 55
         },
         "narrative_perez": {
           "last_updated": "2026-11-11",
-          "score": 56
+          "score": 55
         },
         "constraint_rate_regime": {
           "last_updated": "2026-11-11",
-          "score": 56
+          "score": 55
         }
       },
       "excluded_no_date": [
@@ -62,7 +62,7 @@
     },
     "assessment_overdue": true,
     "v4_builder": "scripts/build_cycle_position_v4.py",
-    "v4_built_at": "2026-12-25T15:38:41+08:00"
+    "v4_built_at": "2026-12-26T13:46:19+08:00"
   },
   "cycle_layers": {
     "constraint_debt_cycle": {
@@ -147761,7 +147761,7 @@
               },
               {
                 "date": "2023-06",
-                "value": 11.8
+                "value": 20.2
               },
               {
                 "date": "2023-07",
@@ -147773,7 +147773,7 @@
               },
               {
                 "date": "2023-09",
-                "value": 11.3
+                "value": 20.2
               },
               {
                 "date": "2023-10",
@@ -147825,7 +147825,7 @@
               },
               {
                 "date": "2024-11",
-                "value": 7.0
+                "value": 8.2
               },
               {
                 "date": "2026-02",
@@ -147871,7 +147871,7 @@
             "frequency": "monthly",
             "source_url": "https://data.stats.gov.cn/",
             "percentile": {
-              "p25": 7.0,
+              "p25": 7.4,
               "p50": 10.4,
               "p75": 22.2,
               "current_rank": "<=p25"
@@ -188337,7 +188337,7 @@
   },
   "asset_ranking": {
     "version": "3.1",
-    "last_updated": "2026-12-25",
+    "last_updated": "2026-12-26",
     "description": "8资产相对强弱排序（生成器按 US/CN 分区域现态重算）",
     "calculation_method": "transmission_table(US P1=2,P2=1 / CN P1=2,P2=1) + constraint_degradation(C1+C2)",
     "base_scenario": "US:扩张早期+被动补库（当前美国）(P1=2,P2=1); CN:扩张早期+被动补库(P1=2,P2=1)",
