@@ -500,11 +500,11 @@
       ]
     },
     "gold": {
-      "latest": 3646.7,
-      "ma200": 4280.6655,
-      "drawdown_from_high": -31.4324,
-      "momentum_3m": -15.6091,
-      "ma200_dev_pct": -14.81,
+      "latest": 3651.5,
+      "ma200": 4280.6895,
+      "drawdown_from_high": -31.3421,
+      "momentum_3m": -15.498,
+      "ma200_dev_pct": -14.6983,
       "daily": [
         {
           "date": "2026-10-01",
@@ -744,16 +744,16 @@
         },
         {
           "date": "2026-12-24",
-          "value": 3646.7
+          "value": 3651.5
         }
       ]
     },
     "copper": {
-      "latest": 12026.2019,
-      "ma200": 13619.1834,
-      "drawdown_from_high": -19.8207,
-      "momentum_3m": -18.5274,
-      "ma200_dev_pct": -11.6966,
+      "latest": 12152.9673,
+      "ma200": 13619.8172,
+      "drawdown_from_high": -18.9755,
+      "momentum_3m": -17.6686,
+      "ma200_dev_pct": -10.77,
       "daily": [
         {
           "date": "2026-10-01",
@@ -993,18 +993,18 @@
         },
         {
           "date": "2026-12-24",
-          "value": 12026.2019
+          "value": 12152.9673
         }
       ],
       "unit": "USD/t",
       "unit_note": "COMEX 主力连续(yfinance HG=F)×2204.62 写库时换算（P0-2 裁决2026-11-01）；月频准绳=FRED PCOPPUSDM(IMF/LME)"
     },
     "crude_oil": {
-      "latest": 80.93,
-      "ma200": 89.5458,
-      "drawdown_from_high": -28.3488,
-      "momentum_3m": -12.4229,
-      "ma200_dev_pct": -9.6217,
+      "latest": 80.63,
+      "ma200": 89.5443,
+      "drawdown_from_high": -28.6144,
+      "momentum_3m": -12.7475,
+      "ma200_dev_pct": -9.9552,
       "daily": [
         {
           "date": "2026-10-01",
@@ -1244,7 +1244,7 @@
         },
         {
           "date": "2026-12-24",
-          "value": 80.93
+          "value": 80.63
         }
       ]
     },
@@ -1747,11 +1747,11 @@
       ]
     },
     "btc": {
-      "latest": 49447.2188,
-      "ma200": 68323.6689,
-      "drawdown_from_high": -42.9035,
-      "momentum_3m": -38.2095,
-      "ma200_dev_pct": -27.628,
+      "latest": 49671.8789,
+      "ma200": 68324.7922,
+      "drawdown_from_high": -42.6441,
+      "momentum_3m": -37.9288,
+      "ma200_dev_pct": -27.3004,
       "daily": [
         {
           "date": "2026-10-29",
@@ -1991,7 +1991,7 @@
         },
         {
           "date": "2026-12-27",
-          "value": 49447.2188
+          "value": 49671.8789
         }
       ]
     },
