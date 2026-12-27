@@ -1,5 +1,5 @@
 {
-  "update_time": "2026-12-26T14:50:45",
+  "update_time": "2026-12-27T13:46:01",
   "generated_by": "scripts/build_asset_prices_monthly.py (P0-2: 日频聚合+口径闸门)",
   "prices": {
     "sp500": [
@@ -9116,7 +9116,7 @@
         "seam": "合并成功（同尺度(重叠月偏差≤10%)）",
         "seam_deviation_pct": 0.0,
         "effective_last_date": "2026-12-24",
-        "trading_days_stale": 1,
+        "trading_days_stale": 2,
         "stale_10td": false
       },
       "copper": {
@@ -9131,7 +9131,7 @@
         "basis_breach": true,
         "seam_mismatch": true,
         "effective_last_date": "2026-12-24",
-        "trading_days_stale": 1,
+        "trading_days_stale": 2,
         "stale_10td": false
       },
       "wti_oil": {
@@ -9141,7 +9141,7 @@
         "seam": "合并成功（同尺度(重叠月偏差≤10%)）",
         "seam_deviation_pct": 0.0,
         "effective_last_date": "2026-12-24",
-        "trading_days_stale": 1,
+        "trading_days_stale": 2,
         "stale_10td": false
       },
       "usd_index": {
@@ -9152,7 +9152,7 @@
         "seam_deviation_pct": 0.0,
         "caliber": "主屏=DXY(ICE: EUR57.6/JPY13.6/GBP11.9/CAD9.1/SEK4.2/CHF3.6, 不含CNY/MXN, 1973起, 日频 yfinance DX-Y.NYB) | 月末最后交易日值",
         "effective_last_date": "2026-12-24",
-        "trading_days_stale": 1,
+        "trading_days_stale": 2,
         "stale_10td": false
       },
       "us_10y_yield": {
@@ -9162,7 +9162,7 @@
         "seam": "合并成功（同尺度(重叠月偏差≤10%)）",
         "seam_deviation_pct": 0.0,
         "effective_last_date": "2026-12-24",
-        "trading_days_stale": 1,
+        "trading_days_stale": 2,
         "stale_10td": false
       },
       "hs300": {
@@ -9192,7 +9192,7 @@
         "seam": "合并成功（同尺度(重叠月偏差≤10%)）",
         "seam_deviation_pct": 0.0,
         "effective_last_date": "2026-12-24",
-        "trading_days_stale": 1,
+        "trading_days_stale": 2,
         "stale_10td": false
       },
       "us_10y_price": {
@@ -9200,7 +9200,7 @@
         "last_src_date": "2026-12-24",
         "source": "derived(us_10y_yield)",
         "effective_last_date": "2026-12-24",
-        "trading_days_stale": 1,
+        "trading_days_stale": 2,
         "stale_10td": false
       },
       "usd_broad": {
@@ -9209,7 +9209,7 @@
         "source": "legacy_preserved(FRED DTWEXBGS 月均，P0-2 裁决降级为叙事参考)",
         "caliber": "叙事参考=DTWEXBGS(美联储广义贸易加权, 2006起, H.10周频) | 展示位=C2利率层/美元环流叙事，不进信号灯、不进 asset_valuation 分位",
         "effective_last_date": "2026-09-30",
-        "trading_days_stale": 62,
+        "trading_days_stale": 63,
         "stale_10td": true
       }
     },

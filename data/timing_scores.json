@@ -1,5 +1,5 @@
 {
-  "update_date": "2026-12-26",
+  "update_date": "2026-12-27",
   "version": "v4.1",
   "composite_score": 44.7,
   "stage": "B",
@@ -1034,7 +1034,7 @@
           ],
           "_history_meta": {
             "source": "ak.stock_index_pe_lg 月频全量 expanding 分位（接口月频化后 V22-3 续点）",
-            "synced_at": "2026-12-26"
+            "synced_at": "2026-12-27"
           },
           "frequency": "monthly"
         },
@@ -2016,7 +2016,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-26"
+            "synced_at": "2026-12-27"
           }
         },
         "buffett_ratio": {
@@ -2512,7 +2512,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-26"
+            "synced_at": "2026-12-27"
           }
         },
         "break_net_rate": {
@@ -23816,12 +23816,12 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-26"
+            "synced_at": "2026-12-27"
           },
           "last_updated": "2026-12-25",
           "caliber": "全A（沪深全部上市A股）市净率<1 的个股数 / 全部A股个股数；日频",
           "data_source": "sina",
-          "collect_time": "2026-12-26T14:52:49"
+          "collect_time": "2026-12-27T13:49:03"
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
@@ -24185,7 +24185,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-26"
+            "synced_at": "2026-12-27"
           }
         },
         "interest_rate": {
@@ -24781,7 +24781,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-26"
+            "synced_at": "2026-12-27"
           }
         },
         "fed_policy": {
@@ -25982,7 +25982,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-26"
+            "synced_at": "2026-12-27"
           }
         },
         "wanda_erp": {
@@ -46396,7 +46396,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-26"
+            "synced_at": "2026-12-27"
           },
           "last_updated": "2026-12-25",
           "unit": "%",
@@ -66804,7 +66804,7 @@
           ],
           "_history_meta": {
             "source": "sync_timing_scores_history.py (cn_macro/asset_valuation 真实采集)",
-            "synced_at": "2026-12-26"
+            "synced_at": "2026-12-27"
           },
           "last_updated": "2026-12-25",
           "unit": "%",
@@ -82261,7 +82261,7 @@
         },
         "equity_fund_position": {
           "name": "股基仓位",
-          "value": 93.5,
+          "value": 93.13,
           "score": 85,
           "sub_weight": 25,
           "bottom_signal": "仓位极低(恐慌)",
@@ -84127,6 +84127,14 @@
             {
               "date": "2026-12-11",
               "value": 93.5
+            },
+            {
+              "date": "2026-12-18",
+              "value": 92.97
+            },
+            {
+              "date": "2026-12-25",
+              "value": 93.13
             }
           ],
           "_history_meta": {
@@ -98296,7 +98304,7 @@
         },
         "flexible_fund_position": {
           "name": "灵基仓位",
-          "value": 87.53,
+          "value": 88.81,
           "score": 75,
           "sub_weight": 20,
           "bottom_signal": "仓位极低",
@@ -100162,6 +100170,14 @@
             {
               "date": "2026-12-11",
               "value": 87.53
+            },
+            {
+              "date": "2026-12-18",
+              "value": 85.8
+            },
+            {
+              "date": "2026-12-25",
+              "value": 88.81
             }
           ],
           "_history_meta": {
@@ -128419,7 +128435,7 @@
               "value": 43.31
             },
             {
-              "date": "2026-12-26",
+              "date": "2026-12-27",
               "value": 41.41
             }
           ],
@@ -128428,7 +128444,7 @@
             "inherited_at": "2026-10-17"
           },
           "data_source": "sina",
-          "collect_time": "2026-12-26T14:52:49"
+          "collect_time": "2026-12-27T13:49:03"
         },
         "industry_concentration": {
           "name": "行业成交集中度",
@@ -129440,7 +129456,7 @@
               "value": 963.0
             },
             {
-              "date": "2026-12-26",
+              "date": "2026-12-27",
               "value": 873.6
             }
           ],
@@ -129462,12 +129478,12 @@
           ],
           "data_source": "sw_level1",
           "source_used": "akshare:sw_level1",
-          "source_stamped_at": "2026-12-26 14:52:49",
-          "collect_time": "2026-12-26T14:52:49"
+          "source_stamped_at": "2026-12-27 13:49:03",
+          "collect_time": "2026-12-27T13:49:03"
         },
         "concentration_trend": {
           "name": "交易集中度趋势",
-          "value": "-0.0%｜持平",
+          "value": "+0.0%｜持平",
           "score": 50,
           "sub_weight": 25,
           "bottom_signal": "从集中到分散",
@@ -130399,8 +130415,8 @@
               "value": 0.6
             },
             {
-              "date": "2026-12-26",
-              "value": -0.0
+              "date": "2026-12-27",
+              "value": 0.0
             }
           ],
           "_history_meta": {
@@ -130409,7 +130425,7 @@
             "original_count": 228
           },
           "data_source": "derived_from_hhi",
-          "collect_time": "2026-12-26T14:52:49",
+          "collect_time": "2026-12-27T13:49:03",
           "note": "history 自 2026-12-02 起为 HHI 环比变化率(%)（申万一级口径，基准=上一有效交易日）；此前为 legulegu 原始趋势值（点位量纲），跨 2026-10-18 断点不做斜率/动量计算"
         },
         "csi1000_hs300_ratio": {
@@ -133315,7 +133331,7 @@
               "value": 1.5361
             },
             {
-              "date": "2026-12-26",
+              "date": "2026-12-27",
               "value": 1.5195
             }
           ],
@@ -133325,7 +133341,7 @@
             "restored_at": "2026-09-26"
           },
           "data_source": "index_daily_direct",
-          "collect_time": "2026-12-26T14:52:49"
+          "collect_time": "2026-12-27T13:49:03"
         }
       },
       "coverage": "3/3",
@@ -135765,7 +135781,7 @@
   "degrade_updated_at": "2026-12-26 14:10:32",
   "_freshness_gate": {
     "version": "P0-1/2026-12-10",
-    "applied_at": "2026-12-26 14:53:07",
+    "applied_at": "2026-12-27 13:49:24",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d",
