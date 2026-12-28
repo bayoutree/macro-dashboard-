@@ -23823,7 +23823,7 @@
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
-          "value": 31.3,
+          "value": 31.19,
           "unit": "倍",
           "score": null,
           "sub_weight": 0,
@@ -24012,7 +24012,7 @@
             },
             {
               "date": "2026-12-28",
-              "value": 31.3
+              "value": 31.19
             }
           ],
           "_history_meta": {
@@ -133652,7 +133652,7 @@
     "current": "normal",
     "since": null,
     "target_equity": null,
-    "weekly_change": -1.2,
+    "weekly_change": 0.0,
     "trigger_reason": ""
   },
   "p1_6_state": {
@@ -133702,14 +133702,14 @@
         "threshold_deprec_pct": 4.5,
         "usdcny_source": "us_macro.history.usdcny",
         "fx_reserve_3m_decline": false,
-        "cnh_cny_spread_latest_bp": 1.2,
+        "cnh_cny_spread_latest_bp": 0.1,
         "cnh_cny_spread_triggered": false,
         "cnh_cny_params": {
           "streak_bp": 40,
           "streak_days": 5,
           "single_bp": 70
         },
-        "cnh_cny_detail": "最新价差 +1bp（阈值：单日>70bp 或 连续5日>40bp）；序列 43 日（连判已可判）",
+        "cnh_cny_detail": "最新价差 +0bp（阈值：单日>70bp 或 连续5日>40bp）；序列 44 日（连判已可判）",
         "note": "USDCNY年贬>4.5% ∧（外储3月连降 ∨ CNH-CNY价差触发）；原外资流代理已废弃（无数据源）"
       },
       "c_credit_form": {
@@ -135809,10 +135809,10 @@
       "source_used": "main"
     }
   },
-  "degrade_updated_at": "2026-12-28 14:08:27",
+  "degrade_updated_at": "2026-12-28 20:42:47",
   "_freshness_gate": {
     "version": "P0-1/2026-12-10",
-    "applied_at": "2026-12-28 14:08:27",
+    "applied_at": "2026-12-28 20:42:47",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d",
