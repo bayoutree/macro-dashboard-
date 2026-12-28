@@ -41,10 +41,10 @@
       "pct_10y": 63,
       "note": "近5年分位75%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -13.5202,
-        "dd_52w_pct": -22.8635,
-        "mom_3m_pct": -14.0261,
-        "date": "2026-12-25",
+        "ma200_dev_pct": -13.5112,
+        "dd_52w_pct": -22.9205,
+        "mom_3m_pct": -14.1845,
+        "date": "2026-12-28",
         "caliber": "price",
         "approx": false
       }
@@ -55,10 +55,10 @@
       "pct_10y": 1,
       "note": "近5年分位1%，处相对低位",
       "trend": {
-        "ma200_dev_pct": -8.6423,
-        "dd_52w_pct": -18.5183,
-        "mom_3m_pct": -7.7065,
-        "date": "2026-12-25",
+        "ma200_dev_pct": -8.8142,
+        "dd_52w_pct": -18.7339,
+        "mom_3m_pct": -8.0383,
+        "date": "2026-12-28",
         "caliber": "yield",
         "approx": false
       }
@@ -90,24 +90,24 @@
       "pct_10y": 99,
       "note": "近5年分位98%，处相对高位",
       "trend": {
-        "ma200_dev_pct": 6.9196,
-        "dd_52w_pct": -5.3286,
-        "mom_3m_pct": -3.0093,
-        "date": "2026-12-24",
+        "ma200_dev_pct": 6.6868,
+        "dd_52w_pct": -5.4604,
+        "mom_3m_pct": -4.1794,
+        "date": "2026-12-28",
         "caliber": "yield",
         "approx": false
       }
     },
     "usd": {
       "name": "美元指数DXY",
-      "pct_5y": 86,
-      "pct_10y": 93,
-      "note": "近5年分位86%，处相对高位",
+      "pct_5y": 87,
+      "pct_10y": 94,
+      "note": "近5年分位87%，处相对高位",
       "trend": {
-        "ma200_dev_pct": 5.1712,
-        "dd_52w_pct": -0.5252,
-        "mom_3m_pct": 5.0411,
-        "date": "2026-12-24",
+        "ma200_dev_pct": 5.4923,
+        "dd_52w_pct": -0.1885,
+        "mom_3m_pct": 5.1571,
+        "date": "2026-12-28",
         "caliber": "price",
         "approx": false
       }
@@ -118,10 +118,10 @@
       "pct_10y": 88,
       "note": "近5年分位75%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -14.6983,
-        "dd_52w_pct": -31.3421,
-        "mom_3m_pct": -15.498,
-        "date": "2026-12-24",
+        "ma200_dev_pct": -15.7018,
+        "dd_52w_pct": -32.271,
+        "mom_3m_pct": -13.5855,
+        "date": "2026-12-28",
         "caliber": "price",
         "approx": false
       }
@@ -132,10 +132,10 @@
       "pct_10y": 98,
       "note": "近5年分位97%，处相对高位",
       "trend": {
-        "ma200_dev_pct": -10.77,
-        "dd_52w_pct": -18.9755,
-        "mom_3m_pct": -17.6686,
-        "date": "2026-12-24",
+        "ma200_dev_pct": -11.6863,
+        "dd_52w_pct": -19.8354,
+        "mom_3m_pct": -16.9357,
+        "date": "2026-12-28",
         "caliber": "price",
         "approx": false
       }
@@ -15501,16 +15501,16 @@
       "liquidity": {
         "state": "紧流动性",
         "icon": "🔴",
-        "desc": "Fed目标区间中值=4.125%（4.0~4.25%，fed_watch 2026-12-27）；2Y美债=4.85%（近5年分位90%，紧）",
+        "desc": "Fed目标区间中值=4.125%（4.0~4.25%，fed_watch 2026-12-28）；2Y美债=4.85%（近5年分位90%，紧）",
         "score": 1,
         "reasons": [
-          "Fed目标区间中值=4.125%（4.0~4.25%，fed_watch 2026-12-27）；2Y美债=4.85%（近5年分位90%，紧）"
+          "Fed目标区间中值=4.125%（4.0~4.25%，fed_watch 2026-12-28）；2Y美债=4.85%（近5年分位90%，紧）"
         ],
         "target_rate_mid": {
           "name": "Fed目标区间中值",
           "value": 4.125,
           "unit": "%",
-          "date": "2026-12-27",
+          "date": "2026-12-28",
           "decimals": 2,
           "source": "data/fed_watch.json (CME FedWatch target_range)"
         },
@@ -18157,25 +18157,13 @@
           "caliber": "10Y 美债收益率 %"
         },
         "hy_spread": {
-          "value": 3.55,
+          "value": 3.53,
           "unit": "%",
-          "change": -0.03,
-          "pct_5y": 93,
-          "pct_10y": 93,
-          "date": "2026-12-23",
+          "change": -0.02,
+          "pct_5y": 92,
+          "pct_10y": 92,
+          "date": "2026-12-24",
           "history": [
-            {
-              "date": "2023-12-26",
-              "value": 3.37
-            },
-            {
-              "date": "2023-12-27",
-              "value": 3.34
-            },
-            {
-              "date": "2023-12-28",
-              "value": 3.32
-            },
             {
               "date": "2023-12-29",
               "value": 3.34
@@ -21307,6 +21295,10 @@
             {
               "date": "2026-12-23",
               "value": 3.55
+            },
+            {
+              "date": "2026-12-24",
+              "value": 3.53
             }
           ],
           "name": "HY信用利差(HY OAS)",
@@ -25832,11 +25824,11 @@
           "caliber": "2Y 美债收益率 %"
         },
         "dxy": {
-          "value": 106.36,
+          "value": 106.465,
           "unit": "",
-          "change": 0.3,
-          "pct_5y": 86,
-          "pct_10y": 93,
+          "change": 0.405,
+          "pct_5y": 87,
+          "pct_10y": 94,
           "date": "2026-12-28",
           "history": [
             {
@@ -30877,7 +30869,7 @@
             },
             {
               "date": "2026-12-28",
-              "value": 106.36
+              "value": 106.465
             }
           ],
           "name": "美元指数DXY",
@@ -35934,7 +35926,7 @@
             }
           ],
           "name": "广义美元指数(叙事参考)",
-          "delta_vs_dxy_pp": 4,
+          "delta_vs_dxy_pp": 3,
           "source": "FRED DTWEXBGS",
           "caliber": "美联储广义贸易加权美元指数、2006 起、H.10 周频；叙事参考（C2 利率层/美元环流），不进信号灯、不进 asset_valuation 分位（P0-2 裁决 2026-11-01）"
         }
