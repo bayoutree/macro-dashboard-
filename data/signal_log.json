@@ -178,7 +178,7 @@
       "date": "2026-11-30",
       "composite": 49.8,
       "price": 5091.3,
-      "ret20": null,
+      "ret20": -0.0562,
       "ret60": null
     },
     {
@@ -257,6 +257,13 @@
       "price": 4817.3,
       "ret20": null,
       "ret60": null
+    },
+    {
+      "date": "2026-12-28",
+      "composite": 47.3,
+      "price": 4805.08,
+      "ret20": null,
+      "ret60": null
     }
   ],
   "stats": {
@@ -279,8 +286,8 @@
       }
     },
     "ic": {
-      "ic20": 0.2294,
-      "ic20_n": 17,
+      "ic20": 0.1095,
+      "ic20_n": 18,
       "ic60": null,
       "ic60_n": 0
     },
@@ -288,5 +295,5 @@
     "disclose_min_n": 20,
     "cite_min_n": 50
   },
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
 }
