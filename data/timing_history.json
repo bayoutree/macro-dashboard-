@@ -12530,7 +12530,7 @@
       "layer": "event_soft",
       "cap": 32,
       "cumulative_hike_prob": 0.9927,
-      "yield_10y": 5.02,
+      "yield_10y": 5.04,
       "triggers": [
         "fed_funds 3.88% > 3月前 3.63% + 10.0bp（加息周期确认）",
         "累计加息概率99%>85%（概率单路·A1）"

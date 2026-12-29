@@ -23823,7 +23823,7 @@
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
-          "value": 31.19,
+          "value": 31.35,
           "unit": "倍",
           "score": null,
           "sub_weight": 0,
@@ -24016,7 +24016,7 @@
             },
             {
               "date": "2026-12-29",
-              "value": 31.19
+              "value": 31.35
             }
           ],
           "_history_meta": {
@@ -133697,7 +133697,7 @@
     "layer": "event_soft",
     "cap": 32,
     "cumulative_hike_prob": 0.9927,
-    "yield_10y": 5.02,
+    "yield_10y": 5.04,
     "triggers": [
       "fed_funds 3.88% > 3月前 3.63% + 10.0bp（加息周期确认）",
       "累计加息概率99%>85%（概率单路·A1）"
@@ -133719,25 +133719,25 @@
       "a_hike_slope_or_qt": {
         "met": false,
         "slope_bp_annualized": 100.0,
-        "qt_3m_pct": 0.046,
-        "detail": "加息斜率年化 100bp（阈值 300bp）；fed_balance 近3月 +0.05%（QT 阈值 -0.5%）"
+        "qt_3m_pct": 0.154,
+        "detail": "加息斜率年化 100bp（阈值 300bp）；fed_balance 近3月 +0.15%（QT 阈值 -0.5%）"
       },
       "b_fx_valve": {
         "met": false,
         "data_status": "ok",
         "valve_open": false,
-        "usdcny_annual_deprec_pct": -4.799,
+        "usdcny_annual_deprec_pct": -4.679,
         "threshold_deprec_pct": 4.5,
         "usdcny_source": "us_macro.history.usdcny",
         "fx_reserve_3m_decline": false,
-        "cnh_cny_spread_latest_bp": -0.9,
+        "cnh_cny_spread_latest_bp": -4.0,
         "cnh_cny_spread_triggered": false,
         "cnh_cny_params": {
           "streak_bp": 40,
           "streak_days": 5,
           "single_bp": 70
         },
-        "cnh_cny_detail": "最新价差 -1bp（阈值：单日>70bp 或 连续5日>40bp）；序列 44 日（连判已可判）",
+        "cnh_cny_detail": "最新价差 -4bp（阈值：单日>70bp 或 连续5日>40bp）；序列 45 日（连判已可判）",
         "note": "USDCNY年贬>4.5% ∧（外储3月连降 ∨ CNH-CNY价差触发）；原外资流代理已废弃（无数据源）"
       },
       "c_credit_form": {
@@ -135837,10 +135837,10 @@
       "source_used": "main"
     }
   },
-  "degrade_updated_at": "2026-12-29 14:10:10",
+  "degrade_updated_at": "2026-12-29 17:54:49",
   "_freshness_gate": {
     "version": "P0-1/2026-12-10",
-    "applied_at": "2026-12-29 14:10:11",
+    "applied_at": "2026-12-29 17:54:49",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d",
