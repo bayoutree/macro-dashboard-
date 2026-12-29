@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-28T07:15:42+0000",
+  "generated_at": "2026-12-29T07:34:01+0000",
   "summary": {
     "scanned": 28,
     "with_selftest": 28,
     "passed": 25,
     "failed": 3,
     "no_selftest": 0,
-    "total_secs": 2.6
+    "total_secs": 2.3
   },
   "results": [
     {
@@ -25,7 +25,7 @@
       "file": "tools/healthcheck/boards_overlap_regress.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "ok": true,
       "tail": [
         "  ✓ 备源灰灯分支（CV 超限）：value=None",
@@ -37,7 +37,7 @@
       "file": "tools/healthcheck/cross_file_consistency.py",
       "flag": "--selftest",
       "exit": 0,
-      "secs": 1.1,
+      "secs": 1.0,
       "ok": true,
       "tail": [
         "  [OK] hist: expect FAIL got FAIL",
@@ -323,7 +323,7 @@
       "file": "scripts/ssot_check.py",
       "flag": "--self-test",
       "exit": 0,
-      "secs": 0.7,
+      "secs": 0.6,
       "ok": true,
       "tail": [
         "✅ 回写后通过",
