@@ -23823,7 +23823,7 @@
         },
         "median_pe_all_a": {
           "name": "中位数PE(全A)",
-          "value": 31.19,
+          "value": 31.58,
           "unit": "倍",
           "score": null,
           "sub_weight": 0,
@@ -24024,7 +24024,7 @@
             },
             {
               "date": "2026-12-31",
-              "value": 31.19
+              "value": 31.58
             }
           ],
           "_history_meta": {
@@ -133756,7 +133756,7 @@
     "layer": "event_soft",
     "cap": 32,
     "cumulative_hike_prob": 0.994,
-    "yield_10y": 5.04,
+    "yield_10y": 5.07,
     "triggers": [
       "fed_funds 3.88% > 3月前 3.63% + 10.0bp（加息周期确认）",
       "累计加息概率99%>85%（概率单路·A1）"
@@ -133789,14 +133789,14 @@
         "threshold_deprec_pct": 4.5,
         "usdcny_source": "us_macro.history.usdcny",
         "fx_reserve_3m_decline": false,
-        "cnh_cny_spread_latest_bp": 1.8,
+        "cnh_cny_spread_latest_bp": 4.5,
         "cnh_cny_spread_triggered": false,
         "cnh_cny_params": {
           "streak_bp": 40,
           "streak_days": 5,
           "single_bp": 70
         },
-        "cnh_cny_detail": "最新价差 +2bp（阈值：单日>70bp 或 连续5日>40bp）；序列 46 日（连判已可判）",
+        "cnh_cny_detail": "最新价差 +4bp（阈值：单日>70bp 或 连续5日>40bp）；序列 47 日（连判已可判）",
         "note": "USDCNY年贬>4.5% ∧（外储3月连降 ∨ CNH-CNY价差触发）；原外资流代理已废弃（无数据源）"
       },
       "c_credit_form": {
@@ -135896,10 +135896,10 @@
       "source_used": "main"
     }
   },
-  "degrade_updated_at": "2026-12-31 14:07:26",
+  "degrade_updated_at": "2026-12-31 17:53:55",
   "_freshness_gate": {
     "version": "P0-1/2026-12-10",
-    "applied_at": "2026-12-31 14:07:26",
+    "applied_at": "2026-12-31 17:53:55",
     "rules": [
       "G1_status_not_ok",
       "G2_daily_stale_gt_5d",
