@@ -107,6 +107,12 @@ jobs:
       - name: History jump gate (report-only, G32)
         run: python tools/healthcheck/history_jump_gate.py --report-only
 
+      # ---- 数据文件登记门禁（阻断，2027-01-02）----
+      # data/*.json 未登记已发生两次（第二次 rejected_points.json）。原对账只在 monthly_audit→
+      # daily_snapshot，次日 08:30 才报 = 谁新增文件、第二天别人替他被拦。提前到提交前当场阻断。
+      - name: Data file registry gate (blocking)
+        run: python tools/healthcheck/file_registry_gate.py
+
       # ---- 1) 先 commit/push 入库 ----
       - name: Commit and push data changes
         id: commit

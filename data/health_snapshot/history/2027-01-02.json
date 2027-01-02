@@ -1,0 +1,241 @@
+{
+  "execution_id": "20270102T184918-950cf7d3",
+  "assertion_version": "DHS-2026.12.03.1",
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02 18:49:18",
+  "verdict": "FAIL",
+  "counts": {
+    "PASS": 58,
+    "WARN": 16,
+    "FAIL": 3,
+    "SKIP": 2
+  },
+  "layers": {
+    "L1": {
+      "ok": true,
+      "error": "",
+      "secs": 25.1
+    },
+    "L1b": {
+      "ok": true,
+      "restored": 0,
+      "escalated": 0,
+      "checked_at": null,
+      "secs": 0.1
+    },
+    "L2": {
+      "ok": null,
+      "skipped": "offline"
+    },
+    "L3": {
+      "ok": null,
+      "skipped": "offline/no-render"
+    },
+    "L4": {
+      "ok": true,
+      "files": {
+        "index.html": "b858aa94abfb8d5bab457d7d8c25a851f096dca331006610bf0389f8abefdff6",
+        "data/alert_weekly.json": "47722d84c4eea99f436773c3665c68bb5865f94f8805efc571daa06a64bfb397",
+        "data/all_a_gxl_spread.json": "dfa1182822d9ea792bf94fc5824ca02bdf60014c3e49e3114cd4222adbaff29a",
+        "data/asset_prices.json": "27e940fee768b63d698207523c122258d7400851b0ffe3fd56b5ece48bf694ca",
+        "data/asset_prices_monthly.json": "82aa1119df0c3c73ad55e0f3ffb960d8e465ee9745a67f7800d14b109c70605e",
+        "data/asset_prices_monthly_gold.json": "0feff3bb96b958f7c918360458760ad5964dac7b16dd94426b2bae4cd56ffb1a",
+        "data/asset_valuation.json": "e7921551cc6866a897cdf414ed45e5a91edb5b5081c1b07bfd6d4fa265dffeb5",
+        "data/boards_overlap.json": "57d35f09beff366a3ee11cf986b0a4946bea6054b1021c2f04842f0ab4b90057",
+        "data/break_net_asset_rate.json": "f16669ad0cc33f48e5b0b1a3fca4f4abca5625e72480e61d6e9f61376205f2e7",
+        "data/cn_macro.json": "62fa4c6bfb9650ea6a7bdedd90a9b5b460a4a0adb597c54e9e808c35f8b3d83d",
+        "data/cn_macro_supplement.json": "c707f881ba81a5650d5adeb271207ecd7368f45337eeaebe92b32bece867ea2b",
+        "data/cn_macro_v2.json": "32a3a32c880041420955628030f8058cff99d6309c56800124da832b35234733",
+        "data/code_refs.json": "de02732d0571773262905805879d54457725a28967dc0449548a0784d28a77ae",
+        "data/collector_health.json": "653050eaa3d1ad231bae68fd574fff79fbc670be11962337d07c2035e95e6532",
+        "data/commodity_index_monthly.json": "90b5121a90b7b21b8cdd3f20995913bc9e3bbeba6d1c1ce1d4d7d5c0efde28d1",
+        "data/composite_backtest.json": "df1f901ecbc3cf4b99707c92c779e04d23ab99fe9c49e5500027c7cb2ebae933",
+        "data/composite_reference_dist.json": "fa4a1b44f7df692e9bb3a423ced7693874cb366a86eae8b9e84fa13c9773105e",
+        "data/conflict_flags.json": "5b60dbb49aa1b1455b4723f485e9415d34e8d970bc27709b6d4ce8a4b338df6c",
+        "data/cross_file_consistency.json": "d70e843ab7ca12659f95e13d4f4fe9e08c6e79615f0194345db636460c422937",
+        "data/cycle_position.json": "57d7d405744c5fd60c1b3f2d322d391d63c09ea1f90a5548cbf464ef62e794a4",
+        "data/cycle_position_v3.json": "5527beb43967ecf0fb5fbf410a984f9b8041562b1168d39fee1a50969386c8bd",
+        "data/cycle_position_v4.json": "79c468bd99f51567994c3292eb9932fc0311758f48af736a934672ed3d2b1c0e",
+        "data/dashboard_summary.json": "b5366e4ad8a2dd43622841fbcbc02fa059818b40dd598f51ff55ce86526bf563",
+        "data/degrade_matrix.json": "e66278252b149f68920a186ad0edd9a83e14751c88e6dd2315a6281834d70e6b",
+        "data/derived_recompute_report.json": "caa7da40fd087a6d49ce7f470d65fef8d4c9dcebafd0d2e88eb52b78d16a8a82",
+        "data/derived_series_registry.json": "4f5b232340bcba52478372c985e6ec3c4b29cd07d3ab20894c89ad2c88923387",
+        "data/direction_signals.json": "3ed632758891b3905b47753b9968441dad8789b7c5b2c8b086ad2bc1bd4e3ab4",
+        "data/fallback_probe.json": "fb69ca43a2a96759c3ab122a16f346858e96af43d318eff81a8e39767e4a6472",
+        "data/feargreed_pointer.json": "31f046a52e278652472e84caef4d86317b14ab50ed0f6bd8311aed8c62e54b51",
+        "data/fed_watch.json": "caf92e96b20ffe310b073c275c8478a456704276100395864c5f48ea8d0bef0b",
+        "data/fomc_calendar.json": "5762caa2f2e1109aaef478a7dc82b8f89a491e6aa6c3212aea8c7029e931aca4",
+        "data/fred_raw.json": "e236a8cf6f15f94d9489ed67765191ad73ecdeda3077be2f4ca997df71cbf5bb",
+        "data/freshness_manifest.json": "38c870881176e9afd4a2b377d84ed7096b2224854e32144aa473eca31e386dfa",
+        "data/fx_rates_em.json": "438715591c71d0a56272c0d8c359a7bf4629cfbce808d41162c7786804c9417b",
+        "data/fx_rates_sina.json": "137d647c5ca79627034788bab659bdec43fc453fe2da83f7f03b900cb09b5207",
+        "data/guard_margin_buying_ratio_daily_2010_2026.json": "8b0375fa6f4e6cda62a1252772cb13918162a206c02dd624ac04afe963961061",
+        "data/history_jump_baseline.json": "ce6610661ff11135e722a286fd495818b9ac9600010516a8646fe17c50fdce8a",
+        "data/history_jump_exempt.json": "84dbac5d7aa292ad59163e990917410efe6916e2464ae8910f972f670b30d590",
+        "data/history_jump_report.json": "c609a2d7112eef2c9510a7f4af5bf0fda77003d2d30241a2b1c6aad6829fb872",
+        "data/ism_pmi.json": "a8ddfaf458902287294df3ba64f0554a1a53341ab7ebd5c691c45afd7cb72bea",
+        "data/known_gaps.json": "29e25718c93ed88d55d1e3ef878f54adc65959b2c896b6fd80a57801767521f6",
+        "data/manifest_backfill_class.json": "5e4c901ff3392d5eb302b2dcaebe44e91256b120b62fe4f5a5b8547bf8bbf730",
+        "data/manifest_backfill_list.json": "2fcd5df9763c46961ce34482e3e1f7690d75f985ebba4856d8e9e435c691fe9c",
+        "data/manifest_code_diff.json": "b9d16a57c10ee748cf2ad393bbcf5c73067bf7663808b1107b0449f418a71c58",
+        "data/margin_sentiment.json": "7c74c37ba3e21bb2d4a82d4bd58c627b4d18ace28a21cd7df2ea1c7d4cb98e96",
+        "data/market_breadth.json": "4f1f3ca6db116520b5137e307dc79625b6a741ae21ffc574f7c11f952ded3fe9",
+        "data/mirror_map.json": "2076b34a0101628d805d6bf22bbd5b45cfa0e528641e56e4570416a08fdfa0f9",
+        "data/nbs_high_tech_raw.json": "ace4a4e9080fb19e398df6698ca8c022f5af572bd761735bff5ba64f6e1c9fb1",
+        "data/nbs_inventory_raw.json": "3a18342e68da2f22144c48a0fa822f5c095bfae093c12a0bce0eed19ed56d5ed",
+        "data/offline_ledger.json": "40c56dfe0961ef2df4a0dcbae68cc27a5240642e8b8fef4bd8cfac35d7064ab1",
+        "data/p2_13_backtest.json": "2aa89d346ca5ec5c51fa570d64229d9bd12994816f683c4e2174d277ca39c589",
+        "data/p2_13_state.json": "ab51cac960d183291c3372f7b7343db22d3d700eec04e59cdbaa47d6c483db0a",
+        "data/phantom_sweep.json": "d5482c3e88e648c638d98b9662a7c26cb25813e8de3e1bae26f09017927bf392",
+        "data/policy_dead_ids.json": "ee8910eb636b5c4cb2c673b1cd33a45a273149643424cf4f75f61547cc4fb6e9",
+        "data/qvix_selfcalc.json": "11ef7fc333d177d4d28b991947002f20aae36a1350a02e320a451db57d703fe1",
+        "data/qvix_takeover.json": "03ec4658a3b4c461d5842a32416f130c36d9eb3ad2b981e087eb1f0943975acc",
+        "data/regress_allowlist.json": "fecb53dc26b66b2c775fe8b79ea664e208b585e72c34b02fe81c4de131cb3273",
+        "data/rejected_points.json": "221949fb06ff874ddc3bf4f2c5bdcb1b321eb331f5e0b99edba6ec92d2bb7206",
+        "data/second_order_checks.json": "1a6cbdd278b492ff9f94b772a139e358ca36630bf009855bfb694013d05cd06e",
+        "data/selftest_all.json": "d3c7d489a43277fc0ec1239e1a5d356eec7c28404a2cde462911fe5a6071209b",
+        "data/signal_log.json": "349d90249ae5803589285044c3dcab037a5be39c688a9f1985dda19724f35a76",
+        "data/source_registry.json": "295639863443418f3e6f3cb0bbcdde518bbd0531ffcca8c317ea7c0344abaf7f",
+        "data/source_used_audit.json": "c1ec805c70d5fc56aef9cc031513343734694f8309c7eec0af4e514edfc85f72",
+        "data/ssot_shadow_report.json": "1ac94a9e0dedccb8ba23cf4801cb0b5abc2934d09a9f6d901b74c2bba19ca038",
+        "data/timing_history.json": "0ca996f2759b88b8478156a17b69cead642df9778a117a8aa1062ebf367f6bbb",
+        "data/timing_history_gaps.json": "0c0b3d5f106f63eb75ceef94b1c6547dff2569aa62683d189df2df9872c22e7f",
+        "data/timing_right_scores.json": "c392ef98e6edfddde09bec68f36ad1f082ce9b5b3a0fa8fcd8661536983bc7aa",
+        "data/timing_scores.json": "efa270f4226d6bfe333e93635f99c8157a1950cc0d07673761663f504bd32972",
+        "data/us_macro.json": "4317382930e321ecdac0fc17f99afadce7d7e5b3c35a8f4cf2374caf0fae253e",
+        "data/v4_stub_flags.json": "5628aa92a7f7dca591c2404fb9bc2f9c284182a6022f9493cc9bd588ca4b09ee",
+        "data/writer_audit.json": "a68b88816806419eac45b4c20dff8589d42ed2e0129c9b23c1a12a22b17d4248"
+      },
+      "changed": [
+        "data/derived_recompute_report.json",
+        "data/freshness_manifest.json",
+        "data/history_jump_report.json"
+      ],
+      "new": [],
+      "missing": [],
+      "file_count": 71,
+      "changed_count": 3,
+      "secs": 2.4
+    },
+    "L5": {
+      "ok": true,
+      "secs": 0.0,
+      "readback_execution_id": "20270102T184918-950cf7d3"
+    }
+  },
+  "coverage": {
+    "l1_active_items": 71,
+    "l1_manifest_items": 73,
+    "l1_data_files": 71,
+    "l1_registered_files": 71,
+    "l1_orphan_files": 0,
+    "l1_value_history_checked": 44,
+    "l1_jump_fail": 0,
+    "l1_jump_new": 0,
+    "l1_jump_persisted": 0,
+    "l1_jump_exempted": 30,
+    "l1_recompute_total": 4,
+    "l1_recompute_fail": 0,
+    "l1_recompute_warn": 0,
+    "l1_threshold_checked": 18
+  },
+  "fail_items": [
+    {
+      "code": "HC-D-001",
+      "target": "feargreed_qvix",
+      "detail": "STALE | daily · 末点 2026-11-18 · lag=1d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-006",
+      "target": "timing_capital_flow",
+      "detail": "STALE | daily · 末点 2026-12-31 · lag=1d · critical=True · sev=block · 拖后腿子序列：new_fund(2026-09, STALE, 落后88交易日)、industrial_capital(2026-09, STALE, 落后88交易日)、fiscal_expenditure(2026-09, STALE, 落后88交易日)、equity_fund_position(2026-12-25, WATCH, 落后5交易日)"
+    },
+    {
+      "code": "HC-D-007",
+      "target": "timing_sentiment",
+      "detail": "STALE | daily · 末点 2026-12-31 · lag=1d · critical=True · sev=block · 拖后腿子序列：fear_greed_index(2026-11-18, STALE, 落后32交易日) · 已下线子项（不计入判定）：margin_buying_ratio、new_account_opening"
+    }
+  ],
+  "warn_items": [
+    {
+      "code": "HC-D-003",
+      "target": "timing_valuation",
+      "detail": "WATCH | daily · 末点 2026-12-31 · lag=1d · critical=True · sev=block · 拖后腿子序列：break_net_rate(2026-12-25, WATCH, 落后5交易日)"
+    },
+    {
+      "code": "HC-D-005",
+      "target": "timing_equity_bond",
+      "detail": "WATCH | daily · 末点 2026-12-31 · lag=1d · critical=True · sev=block · 拖后腿子序列：dividend_bond_spread_red(2026-12-25, WATCH, 落后5交易日)、dividend_bond_spread_hs300(2026-12-25, WATCH, 落后5交易日)"
+    },
+    {
+      "code": "HC-D-010",
+      "target": "treasury_10y",
+      "detail": "WATCH | daily · 末点 2026-12-29 · lag=1d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-012",
+      "target": "treasury_3m",
+      "detail": "WATCH | daily · 末点 2026-12-29 · lag=1d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-016",
+      "target": "fed_funds",
+      "detail": "FRESH | 期次落后 1 期：数据期 2026-11，应已发布至 2026-12（发布窗口内） | 自然日口径=FRESH · monthly · 末点 2026-11 · lag=1d · critical=True · sev=block"
+    },
+    {
+      "code": "HC-D-058",
+      "target": "advance_decline_ratio",
+      "detail": "WATCH | daily · 末点 2026-12-25 · lag=0d · critical=False · sev=warn"
+    },
+    {
+      "code": "HC-D-060",
+      "target": "layer_0_debt_cycle_us_interest_to_revenue",
+      "detail": "WATCH | 期次落后 1 期：数据期 2026-09，应已发布至 2026-12（发布窗口内） | 自然日口径=WATCH · quarterly · 末点 2026-09 · lag=1d · critical=False · sev=warn"
+    },
+    {
+      "code": "HC-D-061",
+      "target": "layer_3_rate_regime_market_based_cn_real_rate",
+      "detail": "FRESH | 期次落后 1 期：数据期 2026-11，应已发布至 2026-12（发布窗口内） | 自然日口径=FRESH · monthly · 末点 2026-11 · lag=1d · critical=False · sev=warn"
+    },
+    {
+      "code": "HC-D-062",
+      "target": "layer_3_rate_regime_market_based_credit_spread_ig",
+      "detail": "WATCH | daily · 末点 2026-12-23 · lag=1d · critical=False · sev=warn"
+    },
+    {
+      "code": "HC-D-063",
+      "target": "layer_3_rate_regime_market_based_realized_volatility",
+      "detail": "WATCH | daily · 末点 2026-12-24 · lag=1d · critical=False · sev=warn"
+    },
+    {
+      "code": "HC-D-064",
+      "target": "layer_4_juglar_cn_industrial_capacity_utilization",
+      "detail": "WATCH | 期次落后 1 期：数据期 2026-09，应已发布至 2026-12（发布窗口内） | 自然日口径=WATCH · quarterly · 末点 2026-09 · lag=1d · critical=False · sev=warn"
+    },
+    {
+      "code": "HC-D-068",
+      "target": "hrt_tips_10y",
+      "detail": "STALE | daily · 末点 2026-12-22 · lag=1d · critical=False · sev=warn｜待处置清单（非 critical 不阻断，剩余 49 天 后升 FAIL）"
+    },
+    {
+      "code": "HC-D-069",
+      "target": "hrt_acm_term_premium",
+      "detail": "STALE | daily · 末点 2026-12-18 · lag=1d · critical=False · sev=warn｜待处置清单（非 critical 不阻断，剩余 45 天 后升 FAIL）"
+    },
+    {
+      "code": "HC-D-071",
+      "target": "hrt_hy_spread",
+      "detail": "WATCH | daily · 末点 2026-12-23 · lag=1d · critical=False · sev=warn"
+    },
+    {
+      "code": "HC-D-073",
+      "target": "credit_spread_baa",
+      "detail": "WATCH | daily · 末点 2026-12-23 · lag=1d · critical=False · sev=warn"
+    },
+    {
+      "code": "HC-D-RESTORE0",
+      "target": "静默回填守卫",
+      "detail": "守卫已部署但尚未运行过（checked_at 为空）：下一次 macro-econ 更新后生效"
+    }
+  ]
+}

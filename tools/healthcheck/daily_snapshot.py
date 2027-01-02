@@ -124,6 +124,57 @@ def main() -> int:
         results.append(M.Result("HC-S-L1", "L1", "采集层", M.R["FAIL"], f"L1 执行中断：{l1_err}"))
     layers["L1"] = {"ok": l1_ok, "error": l1_err, "secs": round(time.time() - ts, 1)}
 
+    # ---- L1b 静默回填守卫（CIO 2027-01-02：七种幻影门禁里最毒的一种）----
+    # 采集失败 → grab() 重试 3 次全抛错 → add() 只记 fail 不阻断 → 序列整键消失
+    # → _restore_lost_series() 用旧值顶上 → workflow **success**。dr007 失明 7 周没人发现。
+    # 上游已把回填记录落盘到 macro-econ-dashboard/data/indicators.json 的 _meta.restored，
+    # 这里读它进 fail/warn items → alert.py 自动开 issue（health_alert.yml 每日 00:50 UTC）。
+    ts = time.time()
+    try:
+        _ind = _load(root / "macro-econ-dashboard" / "data" / "indicators.json") or {}
+        _meta = _ind.get("_meta")
+        _recs = []
+        if not isinstance(_meta, dict):
+            results.append(M.Result("HC-S-RESTORE", "indicators._meta", "静默回填守卫", M.R["FAIL"],
+                                    "_meta 缺失：回填记录未落盘，无法判断采集是否被静默顶上（守卫失明）"))
+        else:
+            _recs = [r for r in (_meta.get("restored") or []) if isinstance(r, dict)]
+            _esc = [r for r in _recs if int(r.get("streak") or 1) >= 2]
+            _ck = _meta.get("checked_at")
+            if _esc:
+                results.append(M.Result(
+                    "HC-S-RESTORE", "indicators._meta.restored", "静默回填守卫", M.R["FAIL"],
+                    f"{len(_esc)} 个序列连续 ≥2 天被 last-known-good 顶上（采集持续失败）："
+                    + "；".join(f"{r.get('path')}（尾点 {r.get('tail_date')}，连续 {r.get('streak')} 天）"
+                                for r in _esc[:5])))
+            elif _recs:
+                results.append(M.Result(
+                    "HC-D-RESTORE", "indicators._meta.restored", "静默回填守卫", M.R["WARN"],
+                    f"{len(_recs)} 个序列本轮被回填（瞬时失败，已顶旧值，未连续）："
+                    + "；".join(f"{r.get('path')}（尾点 {r.get('tail_date')}）" for r in _recs[:5])))
+            if not _ck:
+                results.append(M.Result("HC-D-RESTORE0", "indicators._meta", "静默回填守卫", M.R["WARN"],
+                                        "守卫已部署但尚未运行过（checked_at 为空）：下一次 macro-econ 更新后生效"))
+            else:
+                try:
+                    _lag = (dt.date.fromisoformat(eval_date)
+                            - dt.date.fromisoformat(str(_ck)[:10])).days
+                except Exception:
+                    _lag = 0
+                if _lag > 2:
+                    results.append(M.Result(
+                        "HC-D-RESTORE1", "indicators._meta", "静默回填守卫", M.R["WARN"],
+                        f"守卫 {_lag} 天没跑（checked_at={_ck}）：macro-econ 更新可能停摆，回填状况未知"))
+        layers["L1b"] = {"ok": not any(r.code.startswith("HC-S-RESTORE") for r in results),
+                         "restored": len(_recs),
+                         "escalated": sum(1 for r in _recs if int(r.get("streak") or 1) >= 2),
+                         "checked_at": (_meta or {}).get("checked_at") if isinstance(_meta, dict) else None,
+                         "secs": round(time.time() - ts, 1)}
+    except Exception as exc:
+        results.append(M.Result("HC-S-RESTORE", "indicators._meta", "静默回填守卫", M.R["FAIL"],
+                                f"检查中断：{type(exc).__name__}: {exc}"))
+        layers["L1b"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+
     # ---- L2 发布一致性 ----
     ts = time.time()
     if args.offline:

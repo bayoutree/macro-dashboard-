@@ -17,6 +17,7 @@ import re
 import sys
 import math
 import time
+import datetime
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
@@ -399,6 +400,96 @@ def _house_price_series(df):
 
 
 # ----------------------------------------------------------------------------
+# DR007（口径换源，2027-01-02 CIO 派单②）
+# ----------------------------------------------------------------------------
+# 历史包袱：原实现用 ak.macro_china_shibor_all 的「1W-定价」当 DR007 代理，
+#   1.20.42 该接口更名 interest_rate_shibor_js → AttributeError → 序列静默失明 7 周
+#   （尾点停在 2026-11-13），且页面一直标着「DR007」= 名不符实。
+# 现改用中国外汇交易中心（CFETS / chinamoney.com.cn）「银银间回购定盘利率」FDR007：
+#   存款类机构 7 天质押式回购**定盘**利率，与 DR007（同主体、同期限的**加权**利率）
+#   是公开免费源里最近的口径。加权口径 DR007 无免费公开源，不假装能拿到。
+#   定盘 ≠ 加权，两者水平可差几个 bp，**不可与旧 Shibor 1W 值拼接**（不同口径不同序列），
+#   所以本函数只在上一版 caliber 已是 CFETS 时才继承历史，否则整段重建。
+# 上游若整体断更（CFETS 全站不可达）：本函数返回 None → add() 记 fail → 序列整键缺失
+#   → update.py 删史守卫回填 last-known-good 并写 _meta.restored（连续 2 天升级告警）。
+#   这就是 CIO 要的「C：保留代理但加降级告警」，只不过告警由①的守卫承担，不再另起一套。
+DR007_CALIBER = "CFETS 银银间回购定盘利率 FDR007（存款类机构 7 天质押式回购定盘，非加权）"
+_DR007_URL = "https://www.chinamoney.com.cn/ags/ms/cm-u-bk-currency/FrrHis"
+_DR007_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+             "(KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36")
+
+
+def _fdr007_fetch(start, end):
+    """按自然月分段拉 FDR007（CFETS 单次查询上限约一个月）。
+    返回 {YYYY-MM-DD: float}；任一段失败即抛错，由调用方决定降级，不静默吞点。"""
+    import requests
+    out = {}
+    cur = start
+    while cur <= end:
+        nxt = (cur.replace(day=1) + datetime.timedelta(days=32)).replace(day=1)
+        seg_end = min(nxt - datetime.timedelta(days=1), end)
+        r = requests.post(_DR007_URL, timeout=20, headers={"User-Agent": _DR007_UA},
+                          params={"lang": "CN", "startDate": cur.isoformat(),
+                                  "endDate": seg_end.isoformat()})
+        r.raise_for_status()
+        for it in (r.json().get("records") or []):
+            m = it.get("frValueMap") or {}
+            d, v = m.get("date"), m.get("FDR007")
+            if not d or v in (None, ""):
+                continue
+            try:
+                out[str(d)] = float(v)
+            except (TypeError, ValueError):
+                continue
+        cur = nxt
+    return out
+
+
+def _dr007_series(backfill_days=1825, tail_pad_days=30):
+    """返回 [(date, value), ...]。有可继承历史时只补尾段（日常 1–2 次请求），
+    无历史（首次换源 / 口径不符）时全量回填 5 年（CFETS 存档自 2022-01-04 起）。"""
+    today = datetime.date.today()
+    hist = {}
+    prev_node = {}
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                     "data", "indicators.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            _d = json.load(f)
+        prev_node = (((_d.get("china") or {}).get("economic_cycle") or {})
+                     .get("monetary_indicators") or {}).get("dr007") or {}
+    except Exception as e:
+        print(f"[china-warn] 读取既有 dr007 节点失败，按全量回填处理：{e}", file=sys.stderr)
+
+    if str(prev_node.get("caliber") or "").startswith("CFETS"):
+        for pt in (prev_node.get("history") or []):
+            if isinstance(pt, dict) and pt.get("date"):
+                try:
+                    hist[str(pt["date"])] = float(pt["value"])
+                except (TypeError, ValueError):
+                    continue
+    elif prev_node:
+        print("[china] dr007 上一版为 Shibor 1W 代理口径，不继承其历史（不同口径不可拼接）",
+              file=sys.stderr)
+
+    if hist:
+        try:
+            start = datetime.date.fromisoformat(max(hist)) - datetime.timedelta(days=tail_pad_days)
+        except ValueError:
+            start = today - datetime.timedelta(days=backfill_days)
+    else:
+        start = today - datetime.timedelta(days=backfill_days)
+
+    try:
+        hist.update(_fdr007_fetch(start, today))
+    except Exception as e:
+        # 不写代理值兜底：宁缺不假。缺的由删史守卫回填并进 _meta.restored 升级告警。
+        print(f"[china-warn] CFETS FDR007 抓取失败，不回退代理口径：{e}", file=sys.stderr)
+        return None
+    return sorted(hist.items()) or None
+
+
+# ----------------------------------------------------------------------------
 # 抓取主流程
 # ----------------------------------------------------------------------------
 def get_china_groups():
@@ -556,14 +647,11 @@ def get_china_groups():
     add("lagging", "unemployment", _unemp, unit="%")
 
     # ---- 金融条件 ----
-    # Bug 1 修复：DR007 使用 Shibor 1W 作为代理
-    # repo_rate_hist 数据陈旧（2020年），且列名不匹配（FDR007 而非 DR007）
-    # Shibor 1W 是当前最稳定的货币市场利率代理，与 DR007 高度相关
-    dr_series = None
-    df = grab(ak.macro_china_shibor_all)
-    if df is not None and len(df) > 0:
-        dr_series = extract_series(df, ["日期"], ["1W-定价"])
-    add("financial", "dr007", dr_series, unit="%")
+    # [2027-01-02 换源] DR007 不再用 Shibor 1W 代理（旧实现 ak.macro_china_shibor_all，
+    # 1.20.42 更名后 AttributeError，序列静默失明 7 周且页面仍标「DR007」）。
+    # 现走 CFETS 银银间回购定盘利率 FDR007，见 _dr007_series() 上方注释。
+    dr_series = run_with_timeout(_dr007_series, timeout=300)
+    add("financial", "dr007", dr_series, unit="%", hist_limit=1400)
 
     # 10Y 国债收益率（东方财富 - 数据到最新，覆盖 2002 至今）
     # 替代 bond_china_yield（只到 2021-01，无法与 US 10Y 计算利差）

@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-27T13:49:30+00:00",
+  "generated_at": "2027-01-02T18:49:15+08:00",
   "scanned": 73,
   "threshold": 0.5,
   "checked": 64,
   "expected": 66,
-  "checked_pairs": 65873,
+  "checked_pairs": 67037,
   "declared_excluded": [
     "advance_decline_ratio",
     "feargreed_qvix"

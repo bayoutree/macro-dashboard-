@@ -96,6 +96,33 @@ def _contains_series(node):
     return False
 
 
+def _series_tail_date(node):
+    """取序列尾点日期（回填记录要写「原尾点日期」，否则看不出回填的是哪天的旧值）。"""
+    if not _is_series(node):
+        return ""
+    last = node["history"][-1]
+    if isinstance(last, dict):
+        return str(last.get("date") or last.get("d") or "")
+    if isinstance(last, (list, tuple)) and last:
+        return str(last[0])
+    return ""
+
+
+def _get_by_path(root, path):
+    cur = root
+    for seg in path.split("/"):
+        if not isinstance(cur, dict) or seg not in cur:
+            return None
+        cur = cur[seg]
+    return cur
+
+
+def _restore_rec(path, old_node):
+    """单条回填记录。streak 在 _apply_no_delete_guard 里按上一轮记录补算。"""
+    return {"path": path, "tail_date": _series_tail_date(old_node), "streak": 1,
+            "first_restored_on": datetime.now().strftime("%Y-%m-%d")}
+
+
 def _restore_lost_series(new, old, path, restored):
     """将旧 payload 中存在、新 payload 中整键丢失的指标序列回填（last-known-good）。
 
@@ -112,7 +139,7 @@ def _restore_lost_series(new, old, path, restored):
             # （键存在→旧"整键消失"判定漏过→history_guard 判 REMOVED）。None 且旧含序列→回填。
             if new[key] is None and _contains_series(old_val):
                 new[key] = old_val
-                restored.append("/".join(path + [str(key)]))
+                restored.append(_restore_rec("/".join(path + [str(key)]), old_val))
                 continue
             _restore_lost_series(new[key], old_val, path + [str(key)], restored)
     missing = [k for k in old if k not in new and _contains_series(old[k])]
@@ -120,7 +147,7 @@ def _restore_lost_series(new, old, path, restored):
         return
     for k in missing:
         new[k] = old[k]
-        restored.append("/".join(path + [str(k)]))
+        restored.append(_restore_rec("/".join(path + [str(k)]), old[k]))
     # 按旧键序重建本层（旧有键在前，仅新有键追加到末尾）
     rebuilt = {}
     for k in old:
@@ -134,23 +161,64 @@ def _restore_lost_series(new, old, path, restored):
 
 
 def _apply_no_delete_guard(payload, out_path):
-    """读取既有 indicators.json，回填本轮丢失的序列；返回被回填的路径列表。"""
+    """读取既有 indicators.json，回填本轮丢失的序列；返回被回填的记录列表。
+
+    [CIO 2027-01-02] 这里原先只 print，是七种幻影门禁里最毒的一种：
+      采集失败 → grab() 重试 3 次全抛错 → add() 只记 fail 不阻断 → 序列整键消失
+      → 本函数用旧值顶上 → workflow **success**。
+    dr007 失明 7 周没人发现，就是因为这一条。所以回填必须**落盘**成机器可读记录：
+      indicators.json._meta.restored = [{path, restored_on, tail_date, streak, first_restored_on}]
+    下游 daily_snapshot.py 读它 → 进 fail/warn items → alert.py 自动开 issue。
+    同一序列连续 ≥2 天被回填 → 升级为 HC-S-（P0 当日必达），不再只是 WARN。
+    """
+    today = datetime.now().strftime("%Y-%m-%d")
+    records = []
+    prev = {}
+    if os.path.exists(out_path):
+        try:
+            with open(out_path, encoding="utf-8") as f:
+                prev = json.load(f)
+        except Exception as e:
+            print(f"[update] WARN 读取既有 indicators.json 失败，跳过删史守卫：{e}")
+            payload["_meta"] = {"restored": [], "checked_at": today,
+                                "guard_error": f"读取既有文件失败：{e}"}
+            return records
+    if not isinstance(prev, dict):
+        prev = {}
+
+    prev_recs = {}
+    for r in ((prev.get("_meta") or {}).get("restored") or []):
+        if isinstance(r, dict) and r.get("path"):
+            prev_recs[r["path"]] = r
+
     restored = []
-    if not os.path.exists(out_path):
-        return restored
-    try:
-        with open(out_path, encoding="utf-8") as f:
-            prev = json.load(f)
-    except Exception as e:
-        print(f"[update] WARN 读取既有 indicators.json 失败，跳过删史守卫：{e}")
-        return restored
-    _restore_lost_series(payload, prev, [], restored)
-    if restored:
-        print(f"[update] WARN 删史守卫：检测到 {len(restored)} 个序列本轮丢失"
-              f"（采集源瞬时失败），已回填 last-known-good：")
-        for r in restored:
-            print(f"[update]   - {r}")
-    return restored
+    if prev:
+        _restore_lost_series(payload, prev, [], restored)
+
+    for rec in restored:
+        p = rec["path"]
+        pr = prev_recs.get(p) or {}
+        last_on = pr.get("restored_on") or ""
+        # 连续计数：上一轮记录的不是今天（说明中间确实又跑过一轮）→ streak+1
+        streak = (int(pr.get("streak") or 1) + 1) if (last_on and last_on != today) else 1
+        records.append({
+            "path": p,
+            "restored_on": today,
+            "tail_date": rec.get("tail_date") or _series_tail_date(_get_by_path(payload, p)),
+            "streak": streak,
+            "first_restored_on": pr.get("first_restored_on") or last_on or today,
+        })
+
+    # 无论有无回填都写 _meta：空列表 = 「今天跑过、没回填」，与「键不存在」是两件事
+    payload["_meta"] = {"restored": records, "checked_at": today}
+
+    if records:
+        print(f"[update] WARN 删史守卫：检测到 {len(records)} 个序列本轮丢失"
+              f"（采集源瞬时失败），已回填 last-known-good 并写入 _meta.restored：")
+        for r in records:
+            flag = "  ⚠ 连续≥2 天（升级告警）" if r["streak"] >= 2 else ""
+            print(f"[update]   - {r['path']}  尾点 {r['tail_date']}  连续 {r['streak']} 天{flag}")
+    return records
 
 
 def main():
@@ -173,6 +241,87 @@ def main():
     return payload
 
 
+# ----------------------------------------------------------------------------
+# 自检（G33：新判据必须能自证，且断言验数值不只验状态）
+# 不出网、不写仓库文件，全在临时目录里跑。
+# ----------------------------------------------------------------------------
+def _selftest():
+    import tempfile, shutil
+    ok = total = 0
+    tmp = tempfile.mkdtemp()
+    try:
+        def _ser(tail, n=3):
+            return {"unit": "x", "history": [[f"2026-11-{10+i:02d}", float(i)] for i in range(n - 1)]
+                    + [[tail, 9.9]]}
+
+        def _payload(keys):
+            return {"china": {k: _ser("2026-11-13") for k in keys}}
+
+        # ① 整键丢失 → 回填 + 记录路径/尾点日期/连续 1 天
+        total += 1
+        f1 = os.path.join(tmp, "a.json")
+        json.dump({"china": {"x": _ser("2026-11-13"), "y": _ser("2026-11-12")}},
+                  open(f1, "w", encoding="utf-8"))
+        pay = _payload(["x"])                       # y 丢了
+        recs = _apply_no_delete_guard(pay, f1)
+        meta = pay.get("_meta") or {}
+        r0 = (meta.get("restored") or [{}])[0]
+        if (len(recs) == 1 and r0.get("path") == "china/y" and r0.get("tail_date") == "2026-11-12"
+                and r0.get("streak") == 1 and meta.get("checked_at")):
+            ok += 1
+            print("  PASS ① 整键丢失 → 回填 china/y，尾点 2026-11-12，streak=1，_meta 落盘")
+        else:
+            print(f"  FAIL ① recs={recs} meta={meta}")
+
+        # ② 同一序列连续第 2 天回填 → streak=2（这是升级告警的触发条件）
+        total += 1
+        f2 = os.path.join(tmp, "b.json")
+        # 真实时序：昨天丢 y → 回填并写盘 → 今天文件里 x、y 都在 → 今天又丢 y
+        json.dump({"china": {"x": _ser("2026-11-13"), "y": _ser("2026-11-12")},
+                   "_meta": {"restored": [{"path": "china/y", "restored_on": "2026-12-31",
+                                           "tail_date": "2026-11-12", "streak": 1,
+                                           "first_restored_on": "2026-12-31"}],
+                             "checked_at": "2026-12-31"}},
+                  open(f2, "w", encoding="utf-8"))
+        pay = _payload(["x"])
+        _apply_no_delete_guard(pay, f2)
+        r0 = (pay["_meta"]["restored"] or [{}])[0]
+        if r0.get("streak") == 2 and r0.get("first_restored_on") == "2026-12-31":
+            ok += 1
+            print("  PASS ② 连续第 2 天回填 → streak=2，first_restored_on 保持 2026-12-31")
+        else:
+            print(f"  FAIL ② {r0}")
+
+        # ③ 没丢序列 → _meta.restored 必须是空列表（「跑过没回填」≠「键不存在」）
+        total += 1
+        f3 = os.path.join(tmp, "c.json")
+        json.dump({"china": {"x": _ser("2026-11-13")}}, open(f3, "w", encoding="utf-8"))
+        pay = _payload(["x"])
+        _apply_no_delete_guard(pay, f3)
+        if pay.get("_meta") == {"restored": [], "checked_at": pay["_meta"]["checked_at"]} \
+                and pay["_meta"]["restored"] == []:
+            ok += 1
+            print("  PASS ③ 无丢失 → _meta.restored=[] 且 checked_at 存在（不是键缺失）")
+        else:
+            print(f"  FAIL ③ {pay.get('_meta')}")
+
+        # ④ 上一版文件不存在（首跑）→ 不崩、仍写 _meta
+        total += 1
+        pay = _payload(["x"])
+        recs = _apply_no_delete_guard(pay, os.path.join(tmp, "none.json"))
+        if recs == [] and pay["_meta"]["restored"] == []:
+            ok += 1
+            print("  PASS ④ 首跑无既有文件 → 不崩、_meta.restored=[]")
+        else:
+            print(f"  FAIL ④ recs={recs} meta={pay.get('_meta')}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(f"[update] selftest {ok}/{total}")
+    return 0 if ok == total else 1
+
+
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        sys.exit(_selftest())
     main()
 

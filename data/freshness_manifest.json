@@ -968,8 +968,9 @@
       "watch_max_trading_days": 8,
       "critical": true,
       "severity_on_gap": "block",
-      "note": "DR007 银行间7天质押回购加权利率（宽货币唯一依据，2026-12-03 补登记）",
-      "status": "active"
+      "note": "DR007 口径：CFETS 银银间回购定盘利率 FDR007（存款类机构 7 天质押式回购定盘，非加权）。2027-01-02 换源，原 Shibor 1W 代理已废弃（不同口径不可拼接）。加权口径 DR007 无免费公开源。",
+      "status": "active",
+      "source": "chinamoney.com.cn FrrHis"
     },
     {
       "id": "quadrant_gdp",

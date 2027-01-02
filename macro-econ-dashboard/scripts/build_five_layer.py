@@ -559,7 +559,7 @@ def _cn_money_desc(dr007, m_state):
     if v is None:
         return "DR007 数据缺失"
     tag = "宽松" if "宽" in m_state else ("收紧" if "紧" in m_state else "中性")
-    return f"DR007={v}%，近5年分位{p}%（{tag}）"
+    return f"DR007(FDR007定盘)={v}%，近5年分位{p}%（{tag}）"
 
 
 def _cn_credit_desc(m1, shrzgm, c_state):
@@ -1455,7 +1455,11 @@ def _build_asset_valuation(cn_g, us_g, cross, av_tmpl):
 # ============================================================================
 SOURCE_REGISTRY = {
     # ---------------- 中国 ----------------
-    ("china", "dr007"): ("akshare：银行间质押式回购加权利率 DR007（中国货币网）", "7 天期、加权平均、%"),
+    # [2027-01-02 口径换源] 原登记「加权平均 DR007」与实现不符（实现是 Shibor 1W 代理）。
+    # 现为 CFETS 银银间回购定盘利率 FDR007：同主体（存款类机构）、同期限（7 天），定盘口径。
+    # 加权口径 DR007 无免费公开源，不假装拿得到；定盘≠加权，跨口径不可直接接续。
+    ("china", "dr007"): ("CFETS 中国货币网 银银间回购定盘利率 FDR007（chinamoney.com.cn FrrHis）",
+                         "7 天期、存款类机构质押式回购**定盘**利率（DR007 定盘口径，非加权）%"),
     ("china", "m2"): ("NBS 货币供应量 M2（akshare macro_china_money_supply）", "同比 %、月末"),
     ("china", "m1"): ("NBS 货币供应量 M1（akshare macro_china_money_supply）", "同比 %、月末"),
     ("china", "retail"): ("NBS 社会消费品零售总额（akshare macro_china_consumer_goods_retail）", "当月同比 %"),

@@ -235,12 +235,12 @@ function renderCnCycleDims(ec) {
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="p-4 bg-dash-bg/30 rounded-lg border border-dash-border/50">
         <div class="flex items-center justify-between mb-3">
-          <div class="text-xs text-gray-500 uppercase tracking-wide">货币维度 (DR007 / M2)</div>
+          <div class="text-xs text-gray-500 uppercase tracking-wide">货币维度 (DR007·定盘 / M2)</div>
           <span class="text-base">${m.icon} ${m.state}</span>
         </div>
         <div class="text-xs text-gray-400 leading-relaxed mb-3">${m.desc}</div>
         <div class="grid grid-cols-2 gap-2">
-          ${dr007 ? renderMiniMetricCard('DR007', dr007, 'cn-m-d') : ''}
+          ${dr007 ? renderMiniMetricCard('DR007·定盘', dr007, 'cn-m-d') : ''}
           ${m2 ? renderMiniMetricCard('M2同比', m2, 'cn-m-m2') : ''}
         </div>
       </div>
