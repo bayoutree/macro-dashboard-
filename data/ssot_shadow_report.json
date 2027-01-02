@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "generated_at": "2027-01-02T06:56:33+0000",
+  "generated_at": "2027-01-02T13:50:49+0000",
   "registry_version": "1.0-20261010",
   "tolerance": {
     "relative": 0.01,
@@ -158,7 +158,7 @@
         "file": "data/timing_scores.json",
         "path": "dimensions.sentiment.indicators.turnover_rate",
         "series": "dimensions.sentiment.indicators.turnover_rate.history",
-        "points": 115,
+        "points": 116,
         "note": "节点内 history 命中"
       },
       "secondaries": []
@@ -199,7 +199,7 @@
         "file": "data/feargreed_pointer.json",
         "path": "score",
         "series": "history",
-        "points": 2600,
+        "points": 2640,
         "note": "registry 显式登记"
       },
       "secondaries": [
@@ -209,7 +209,7 @@
           "resolved": true,
           "master_series": "history",
           "secondary_series": "dimensions.sentiment.indicators.fear_greed_index.history",
-          "common_dates": 2600,
+          "common_dates": 2640,
           "max_rel_diff": 0.0,
           "violations": [],
           "violation_count": 0
@@ -220,7 +220,7 @@
           "resolved": true,
           "master_series": "history",
           "secondary_series": "dimensions.sentiment.indicators.fear_greed_index.history",
-          "common_dates": 2600,
+          "common_dates": 2640,
           "max_rel_diff": 0.0,
           "violations": [],
           "violation_count": 0
