@@ -1,9 +1,9 @@
 {
   "feargreed_qvix": {
     "as_of": "2026-12-31",
-    "stale_trading_days": 0,
-    "status": "OK",
-    "checked_at": "2027-01-02T19:46:16+0800"
+    "stale_trading_days": 1,
+    "status": "STALE_TOLERATED",
+    "checked_at": "2027-01-02T21:01:30+0800"
   },
   "micro_structure_boards": {
     "status": "OK",

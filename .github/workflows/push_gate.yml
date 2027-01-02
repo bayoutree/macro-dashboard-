@@ -1,0 +1,53 @@
+name: Push Gate (轻量)
+
+# [2027-01-02] 远端 push 兜底。定位必须说清：
+#   这是**体温计**，不是门禁 —— 它在 push 之后才跑，事后可见，不阻断。
+#   真正的事前阻断只有两处：本地 .githooks/pre-push（依赖克隆后配置 + 不手滑 --no-verify）
+#   和 branch protection（需要仓库管理员开，且对 bot 直推 main 会连带影响数据链路）。
+# 它存在的理由：9 个既有 workflow 的 trigger 全是 schedule + workflow_dispatch，
+# 没有一个 on: push —— 本地 hook 一旦没配或被绕过，就没有任何第二双眼睛。
+# 这个 workflow 红了而本地 hook 是绿的，说明本地 hook 没装或被绕过，本身就是体检信号。
+#
+# 只跑秒级、纯标准库的门禁（不装依赖、不碰网络），保证每次 push 都跑得起。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push-gate
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 数据文件登记对账（file_registry_gate）
+        run: python tools/healthcheck/file_registry_gate.py
+
+      - name: 锚点/占位符（anchor_placeholder_gate）
+        run: python tools/healthcheck/anchor_placeholder_gate.py
+
+      - name: 未定义名（undefined_name_gate）
+        run: python tools/healthcheck/undefined_name_gate.py
+
+      # 只验「hook 文件本身在库里且可执行」——不验 core.hooksPath：
+      # CI 是全新 checkout，git config 里永远不会有本地配置，验了就是恒红。
+      # 「某人本地没装 hook」的信号不在这里，而在：远端红了、他本地却没拦。
+      - name: hook 资产完整性（文件在库 + 可执行位）
+        run: |
+          test -f .githooks/pre-push || { echo "::error::缺少 .githooks/pre-push"; exit 1; }
+          test -x .githooks/pre-push || { echo "::error::.githooks/pre-push 丢了可执行位"; exit 1; }
+          test -f tools/install_hooks.sh || { echo "::error::缺少 tools/install_hooks.sh"; exit 1; }
+          echo "✓ .githooks/pre-push + tools/install_hooks.sh 就位"

@@ -1,8 +1,8 @@
 {
-  "execution_id": "20270102T202809-1c758a93",
+  "execution_id": "20270102T211433-ee691856",
   "assertion_version": "DHS-2026.12.03.1",
   "date": "2027-01-02",
-  "generated_at": "2027-01-02 20:28:09",
+  "generated_at": "2027-01-02 21:14:33",
   "verdict": "FAIL",
   "counts": {
     "PASS": 61,
@@ -14,7 +14,7 @@
     "L1": {
       "ok": true,
       "error": "",
-      "secs": 18.3
+      "secs": 20.1
     },
     "L1b": {
       "ok": true,
@@ -35,7 +35,7 @@
     "L4": {
       "ok": true,
       "files": {
-        "index.html": "8aaffeb2bfbb9d5e14013dfa9e7d1b7e9c8a1d941f3f841b46d26c3790f70f3c",
+        "index.html": "2aeb7ce7a63ff4b650bfe44414f60ec0f307d0c593eb262e83cb9d90b53f7a51",
         "data/alert_weekly.json": "47722d84c4eea99f436773c3665c68bb5865f94f8805efc571daa06a64bfb397",
         "data/all_a_gxl_spread.json": "dfa1182822d9ea792bf94fc5824ca02bdf60014c3e49e3114cd4222adbaff29a",
         "data/asset_prices.json": "27e940fee768b63d698207523c122258d7400851b0ffe3fd56b5ece48bf694ca",
@@ -48,7 +48,7 @@
         "data/cn_macro_supplement.json": "c707f881ba81a5650d5adeb271207ecd7368f45337eeaebe92b32bece867ea2b",
         "data/cn_macro_v2.json": "32a3a32c880041420955628030f8058cff99d6309c56800124da832b35234733",
         "data/code_refs.json": "de02732d0571773262905805879d54457725a28967dc0449548a0784d28a77ae",
-        "data/collector_health.json": "d7fe9856821083084ad9c9bf8c29005a51e710d35fd51d69dad83e56221aecd6",
+        "data/collector_health.json": "5bab53a925db0ef254aa97a50699f452c226acaad65adccc089f0dbe3bdfe489",
         "data/commodity_index_monthly.json": "90b5121a90b7b21b8cdd3f20995913bc9e3bbeba6d1c1ce1d4d7d5c0efde28d1",
         "data/composite_backtest.json": "df1f901ecbc3cf4b99707c92c779e04d23ab99fe9c49e5500027c7cb2ebae933",
         "data/composite_reference_dist.json": "fa4a1b44f7df692e9bb3a423ced7693874cb366a86eae8b9e84fa13c9773105e",
@@ -59,21 +59,21 @@
         "data/cycle_position_v4.json": "79c468bd99f51567994c3292eb9932fc0311758f48af736a934672ed3d2b1c0e",
         "data/dashboard_summary.json": "b5366e4ad8a2dd43622841fbcbc02fa059818b40dd598f51ff55ce86526bf563",
         "data/degrade_matrix.json": "e66278252b149f68920a186ad0edd9a83e14751c88e6dd2315a6281834d70e6b",
-        "data/derived_recompute_report.json": "8db8ed54bd76e93b6683cede764b4edf727e13bb770054bcbf4c7ceb3b5e0581",
+        "data/derived_recompute_report.json": "ab6852d9353e2578ab9db75760f728cb703980dc4c59d2b26af6f730b6823ec0",
         "data/derived_series_registry.json": "4f5b232340bcba52478372c985e6ec3c4b29cd07d3ab20894c89ad2c88923387",
         "data/direction_signals.json": "3ed632758891b3905b47753b9968441dad8789b7c5b2c8b086ad2bc1bd4e3ab4",
         "data/fallback_probe.json": "fb69ca43a2a96759c3ab122a16f346858e96af43d318eff81a8e39767e4a6472",
-        "data/feargreed_pointer.json": "1253cc21564ae4dec393fb0e74c93a51d63bfc157e4df6e2015323ab5794fbf2",
+        "data/feargreed_pointer.json": "5d567452cfbfccce75995ad27856290b15438422037ef8e07c595023391b8aa0",
         "data/fed_watch.json": "caf92e96b20ffe310b073c275c8478a456704276100395864c5f48ea8d0bef0b",
         "data/fomc_calendar.json": "5762caa2f2e1109aaef478a7dc82b8f89a491e6aa6c3212aea8c7029e931aca4",
         "data/fred_raw.json": "e236a8cf6f15f94d9489ed67765191ad73ecdeda3077be2f4ca997df71cbf5bb",
-        "data/freshness_manifest.json": "9463ce589192c8f3795b84400819dbd759650d6eb0e6ebcd9c1c8edcef2791ed",
+        "data/freshness_manifest.json": "8dca81572b8ac9bb37d82644709090665034e6ca604e11628c5eabe9fd6f91c8",
         "data/fx_rates_em.json": "438715591c71d0a56272c0d8c359a7bf4629cfbce808d41162c7786804c9417b",
         "data/fx_rates_sina.json": "b3b1b0637bb84d95f8ce92cde7ca7c2ed046f0f2f5bdd0612d1764a6c74305d9",
         "data/guard_margin_buying_ratio_daily_2010_2026.json": "8b0375fa6f4e6cda62a1252772cb13918162a206c02dd624ac04afe963961061",
         "data/history_jump_baseline.json": "4b5f54a0ce7a6185ed4d4717f7ba1a33a6f7b0b3746fcb611846d047d3468f5c",
         "data/history_jump_exempt.json": "12fc69865697d43c85f8f85ff7d66862a9350b3aa37b429e606acb39d98e3fe1",
-        "data/history_jump_report.json": "a7e1cae56fe67470adfa74866f3a54669a05f45d8dcb8f85a7930a306bf2170e",
+        "data/history_jump_report.json": "db6aba3309ecdd789318da8e186791bfb9fad2950274166a970ee8e0a7cdb39d",
         "data/ism_pmi.json": "a8ddfaf458902287294df3ba64f0554a1a53341ab7ebd5c691c45afd7cb72bea",
         "data/known_gaps.json": "29e25718c93ed88d55d1e3ef878f54adc65959b2c896b6fd80a57801767521f6",
         "data/manifest_backfill_class.json": "5e4c901ff3392d5eb302b2dcaebe44e91256b120b62fe4f5a5b8547bf8bbf730",
@@ -111,20 +111,21 @@
         "data/writer_audit.json": "a68b88816806419eac45b4c20dff8589d42ed2e0129c9b23c1a12a22b17d4248"
       },
       "changed": [
+        "data/collector_health.json",
         "data/derived_recompute_report.json",
-        "data/freshness_manifest.json",
-        "data/qvix_rebuilt.json"
+        "data/feargreed_pointer.json",
+        "index.html"
       ],
       "new": [],
       "missing": [],
       "file_count": 74,
-      "changed_count": 3,
-      "secs": 1.7
+      "changed_count": 4,
+      "secs": 1.8
     },
     "L5": {
       "ok": true,
       "secs": 0.0,
-      "readback_execution_id": "20270102T202809-1c758a93"
+      "readback_execution_id": "20270102T211433-ee691856"
     }
   },
   "coverage": {
@@ -137,7 +138,7 @@
     "l1_jump_fail": 0,
     "l1_jump_new": 0,
     "l1_jump_persisted": 0,
-    "l1_jump_exempted": 30,
+    "l1_jump_exempted": 32,
     "l1_recompute_total": 4,
     "l1_recompute_fail": 0,
     "l1_recompute_warn": 0,

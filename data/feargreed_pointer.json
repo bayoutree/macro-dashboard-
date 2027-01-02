@@ -15862,7 +15862,7 @@
         }
     ],
     "source_used": "qvix_rebuilt",
-    "source_used_origin": "backfill-2026-12-03",
+    "source_used_origin": "rebuild-2027-01-02",
     "status": "active",
     "display": null,
     "degrade_reason": "官方 QVIX（optbbs k.csv）自 2026-11-19 起停发，2027-01-02 起全序列改用自建方差互换口径（qvix_rebuilt，方法论对齐 CBOE）；与官方重叠期 2016-02-24~2026-11-18 的 252 日滚动分位 Spearman 秩相关 r=0.9446（n=2345），阈值 0.9",
@@ -15878,5 +15878,6 @@
         "rule": "可算率>=80%；n>=252；252 日滚动分位 Spearman r>=0.9（D-039 判据，水平相关仅参考）"
     },
     "qvix_rebuilt_close": 14.38,
-    "qvix_rebuilt_pctile_252": 15.87
+    "qvix_rebuilt_pctile_252": 15.87,
+    "upstream_last_date": "2026-11-18"
 }

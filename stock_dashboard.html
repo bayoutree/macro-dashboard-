@@ -3624,13 +3624,36 @@ function applyTimingDataToMockData() {
     const _pctVal = (fgp.qvix_rebuilt_pctile_252 !== undefined) ? fgp.qvix_rebuilt_pctile_252 : fgp.qvix_pctile_252;
     const _qvixTxt = (_qvixVal !== undefined) ? (+_qvixVal).toFixed(2) : '--';
     const _pctTxt = (_pctVal !== undefined) ? (+_pctVal).toFixed(1) + '%' : '--';
-    M[2].description = '<span class="desc-range">QVIX ' + _qvixTxt + ' · 一年分位 ' + _pctTxt + '</span>'
-      + ' <span style="display:inline-block;background:#e8f0fe;color:#1a56db;font-size:10px;padding:1px 6px;border-radius:3px;margin-left:6px;font-weight:600;">QVIX 单因子体系</span>'
+    // [G1 2027-01-02] 页面必须自报口径。官方 QVIX 已停发，2027-01-02 起全序列是自建 SSE-IV 方差互换口径；
+    // 只在 JS 注释里写等于没写——用户看到「QVIX 单因子体系」会理解成官方口径的延续，而 11-18 前后
+    // 实际是两个口径拼起来的（12-04 铁律：异常信号不得随口径一起隐藏）。文案取自 fgp.degrade_reason，
+    // 不在此处另写一遍，避免数据换了文案没换。
+    const _isSelfBuilt = String(fgp.series_key || '') === 'qvix_rebuilt' || /自建/.test(String(fgp.caliber || ''));
+    const _caliberBadge = _isSelfBuilt
+      ? '<span style="display:inline-block;background:#fff7ed;color:#b45309;border:1px solid #f59e0b;font-size:10px;padding:1px 6px;border-radius:3px;margin-left:6px;font-weight:600;">自建 SSE-IV 口径</span>'
+      : ' <span style="display:inline-block;background:#e8f0fe;color:#1a56db;font-size:10px;padding:1px 6px;border-radius:3px;margin-left:6px;font-weight:600;">QVIX 单因子体系</span>';
+    const _caliberBlock = (_isSelfBuilt && fgp.degrade_reason)
+      ? '<span style="display:block;font-size:10px;color:#b45309;background:#fff7ed;border-left:2px solid #f59e0b;padding:3px 6px;margin-top:3px;line-height:1.5;">⚙ 口径变更：' + String(fgp.degrade_reason).replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</span>'
+      : '';
+    M[2].description = '<span class="desc-range">' + (_isSelfBuilt ? 'SSE-IV ' : 'QVIX ') + _qvixTxt + ' · 一年分位 ' + _pctTxt + '</span>'
+      + _caliberBadge
+      + _caliberBlock
       + ' 50ETF期权隐含波动率反向标准化；低分=恐慌(底部区域)，高分=自满(拥挤)。'
       + '极度恐惧&lt;15；极度贪婪需 score&gt;85 且 QVIX&lt;14 双重确认。'
       + '<span style="display:block;font-size:10px;color:#e65100;margin-top:2px;">⚠ 本指标基于 50ETF 期权隐含波动率(QVIX)单因子体系，与 CNN Fear &amp; Greed、baifenwei.com 等多因子体系口径不同，数值不可直接比较。</span>'
       + (fgp.note ? '<details style="margin-top:3px;"><summary style="cursor:pointer;color:var(--text-muted);font-size:10px;">非对称阈值设计说明</summary><div style="font-size:10px;color:var(--text-muted);margin-top:2px;line-height:1.5;">' + String(fgp.note).replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div></details>' : '');
     M[2].updateTime = fgp.as_of || '';
+    // [G2 2027-01-02] 两个日期分开判：as_of = 当前口径末点（判「这份数据新不新」），
+    // upstream_last_date = 上游官方源末个发布日期（判「上游死了没有」）。
+    // 换源后 as_of 逐日前移，若只判 as_of，上游 2026-11-18 停更这件事会从页面上彻底消失
+    // ——判据本身没坏，是监测对象换人了（第九种形态）。上游死 ≠ 读数失效，故只提示不降级。
+    const _upLast = fgp.upstream_last_date || '';
+    if (_upLast) {
+      const _upDays = Math.round((new Date() - new Date(_upLast + 'T00:00:00')) / 86400000 * 5/7);
+      if (_upDays > 5) {
+        M[2].description += '<span style="display:block;font-size:10px;color:var(--text-muted);margin-top:2px;">⏸ 上游官方源（optbbs）自 ' + _upLast + ' 起停发，已 ' + _upDays + ' 个交易日无更新；当前读数由自建口径接管，不受上游停更影响。</span>';
+      }
+    }
     // [P0① 2026-10-13] 数据新鲜度警告：as_of 距今 >3 交易日则标注滞后
     const _asOf = fgp.as_of || '';
     if (_asOf) {
@@ -3641,8 +3664,8 @@ function applyTimingDataToMockData() {
       // 停更>5 个交易日→灰灯「停更待复核」，不输出信号分档（2026-09 曾停更15天）
       if (_tradingDaysSince > 5) {
         M[2].signal = 'gray';
-        M[2].signalText = 'QVIX停更' + _tradingDaysSince + '交易日·待复核';
-        M[2].description += '<span style="display:block;font-size:10px;color:var(--text-muted);margin-top:2px;">⏸ QVIX 单一外部源停更超 5 个交易日，恐贪指针灰灯（P1-7 门禁6 新鲜度条款）。</span>';
+        M[2].signalText = '数据源停更' + _tradingDaysSince + '交易日·待复核';
+        M[2].description += '<span style="display:block;font-size:10px;color:var(--text-muted);margin-top:2px;">⏸ 当前数据源停更超 5 个交易日，恐贪指针灰灯（P1-7 门禁6 新鲜度条款）。</span>';
       } else if (_tradingDaysSince > 3) {
         M[2].signalText = fgp.zone_confirmed + ' ⚠数据滞后' + _tradingDaysSince + '天';
       }

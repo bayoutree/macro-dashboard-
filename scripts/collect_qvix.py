@@ -225,6 +225,14 @@ def main():
     fg['history'] = history
     fg['series_key'] = series_key
     fg['source_used'] = src_used
+    # [G3 2027-01-02] 来源来源标记：这批数据是哪次换源生成的。原值 backfill-2026-12-03 是
+    # source_used_audit 补字段时写的，换源后不更新 = 审计看不出这 2640 点是新口径重算的。
+    fg['source_used_origin'] = 'rebuild-2027-01-02' if use_rebuilt else f'official-live'
+    # [G2 2027-01-02] 上游官方源末个发布日期，与 as_of 分开记。
+    # 换源后 as_of 是「当前口径的末点」，会逐日前移；上游 optbbs 停在 2026-11-18 这件事
+    # 若只靠 as_of 表达就会彻底消失 —— 页面灰灯只能监测「自建源停更」，监测不到「上游死了」。
+    # （判据判错对象的第九种形态：判据本身没坏，对象换人了。）
+    fg['upstream_last_date'] = (off[0][-1] if off else None)
     fg['source'] = ('上交所官方逐合约隐含波动率 → 自建 CBOE 方差互换口径 30 天恒定到期波动率指数'
                     if use_rebuilt else '50ETF期权QVIX隐含波动率, AKShare index_option_50etf_qvix')
     fg['caliber'] = caliber
