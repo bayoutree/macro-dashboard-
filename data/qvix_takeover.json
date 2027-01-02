@@ -1,31 +1,27 @@
 {
-  "checked_at": "2026-12-03 12:26:47",
-  "rule": "n>=20 且 r>=0.90（判定值取 r_primary = max(atm_iv, iv_index)）",
-  "overlap_from": "2026-09-01",
+  "checked_at": "2027-01-02 19:46:10",
+  "rule": "可算率>=80%；n>=252；252 日滚动分位 Spearman r>=0.9（D-039 判据，水平相关仅参考）",
+  "judge_object": "252 日滚动分位序列（score = 100 − 分位，故验分位不验水平）",
+  "overlap_from": "2016-02-24",
   "overlap_to": "2026-11-18",
-  "effective_from": null,
-  "n": 46,
-  "r_primary": 0.7756,
+  "effective_from": "2027-01-02",
+  "r_primary": 0.9446,
+  "r": 0.9446,
   "r_series": {
-    "atm_iv": {
-      "r": 0.7239,
-      "desc": "近月平值(±2%) call/put 隐含波动率均值，Black-76 反解",
-      "role": "备选口径"
-    },
-    "iv_index": {
-      "r": 0.7756,
-      "desc": "CBOE 方差公式合成的 30 天恒定到期波动率指数（IV 反推 OTM 价格）",
-      "role": "主口径（与官方 QVIX 结构最接近）"
+    "pctile_rank": {
+      "r": 0.9446,
+      "role": "判定口径（252 日滚动分位 Spearman）"
     },
     "close_level": {
-      "r": 0.5564,
-      "desc": "自算 iv_index 与官方 QVIX 收盘水平的直接相关（含口径/平滑差异，非结构差异）",
+      "r": 0.9464,
       "role": "参考，不作判定"
     }
   },
-  "r": 0.7756,
-  "approved": false,
-  "reason": "r_primary=0.7756 < 0.90，且 D-039 指出真正该验的是 252 日滚动分位序列的秩相关，需 ≥252 交易日自算历史（当前 61 天）——水平相关不达标，分位相关暂无样本",
-  "next_check": "自算序列累积至 ≥252 交易日后，改用 252 日滚动分位序列的 Spearman 秩相关复核",
-  "history_boundary": "见 data/qvix_selfcalc.json.backfill（ak.option_risk_indicator_sse 可回溯边界，已回补 2026-09-01 起 61 个交易日）"
+  "rate": 1.0,
+  "n_total": 2891,
+  "r_rank": 0.9446,
+  "r_level": 0.9464,
+  "n": 2345,
+  "approved": true,
+  "reason": "252 日滚动分位 Spearman r=0.9446 >= 0.9，n=2345，可算率 100.0%"
 }

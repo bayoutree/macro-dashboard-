@@ -3224,13 +3224,13 @@ function renderActionBar() {
     const _eeBanner = document.getElementById('extreme-emotion-banner');
     const _eeText = document.getElementById('extreme-emotion-text');
     if (_eeBanner && _eeText) {
-      const _triggered = _fgp && typeof _fgp.score === 'number' && typeof _fgp.qvix_close === 'number'
-        && _fgp.score > 85 && _fgp.qvix_close < 14;
+      const _triggered = _fgp && typeof _fgp.score === 'number' && typeof _fgp.qvix_rebuilt_close === 'number'
+        && _fgp.score > 85 && _fgp.qvix_rebuilt_close < 14;
       // 当日已关闭则不再显示（新的一天重新评估）
       const _dismissKey = 'extreme_emotion_dismissed_' + (_fgp && _fgp.as_of ? _fgp.as_of : '');
       const _dismissed = _triggered && localStorage.getItem(_dismissKey) === '1';
       if (_triggered && !_dismissed) {
-        _eeText.innerHTML = `⚠️ <b>极端情绪警告</b>：恐贪指针 ${_fgp.score.toFixed(1)}（>85）且 QVIX ${_fgp.qvix_close.toFixed(1)}（<14），达「极度贪婪」双确认阈值。`
+        _eeText.innerHTML = `⚠️ <b>极端情绪警告</b>：恐贪指针 ${_fgp.score.toFixed(1)}（>85）且波动率指数 ${_fgp.qvix_rebuilt_close.toFixed(1)}（<14），达「极度贪婪」双确认阈值。`
           + `该信号<b>独立于左侧综合分</b>（当前 ${(typeof e.composite_score==='number') ? e.composite_score.toFixed(1) : '--'}），综合分尚未确认此极端读数。`
           + `建议：在下方建议仓位基础上<b>保守下调一档</b>，等待综合分确认后再回补。`;
         _eeBanner.style.display = 'block';
@@ -3618,8 +3618,12 @@ function applyTimingDataToMockData() {
     M[2].dates = fgp.history.map(p => p.date);
     M[2].history = fgp.history.map(p => +p.value);
     M[2].history2 = undefined;
-    const _qvixTxt = (fgp.qvix_close !== undefined) ? (+fgp.qvix_close).toFixed(2) : '--';
-    const _pctTxt = (fgp.qvix_pctile_252 !== undefined) ? (+fgp.qvix_pctile_252).toFixed(1) + '%' : '--';
+    // [2027-01-02] 官方 QVIX 停发，feargreed 全序列改用自建 qvix_rebuilt（不占官方名）；
+    // 兼容旧字段回退，避免缓存未刷新时显示 '--'
+    const _qvixVal = (fgp.qvix_rebuilt_close !== undefined) ? fgp.qvix_rebuilt_close : fgp.qvix_close;
+    const _pctVal = (fgp.qvix_rebuilt_pctile_252 !== undefined) ? fgp.qvix_rebuilt_pctile_252 : fgp.qvix_pctile_252;
+    const _qvixTxt = (_qvixVal !== undefined) ? (+_qvixVal).toFixed(2) : '--';
+    const _pctTxt = (_pctVal !== undefined) ? (+_pctVal).toFixed(1) + '%' : '--';
     M[2].description = '<span class="desc-range">QVIX ' + _qvixTxt + ' · 一年分位 ' + _pctTxt + '</span>'
       + ' <span style="display:inline-block;background:#e8f0fe;color:#1a56db;font-size:10px;padding:1px 6px;border-radius:3px;margin-left:6px;font-weight:600;">QVIX 单因子体系</span>'
       + ' 50ETF期权隐含波动率反向标准化；低分=恐慌(底部区域)，高分=自满(拥挤)。'

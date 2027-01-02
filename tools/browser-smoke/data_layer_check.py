@@ -82,7 +82,7 @@ def stage1(repo, code, g):
     g.check("P0-1 触发项齐备（加/减各含恐贪项）", bool(add) and bool(red))
     if add: g.check("P0-1 加仓『恐贪<20』方向正确(当前值)", add[0]["met"] == (fgp_score < 20), f"met={add[0]['met']}, score={fgp_score}")
     if red:
-        _qv = fgp.get("qvix_close")
+        _qv = fgp.get("qvix_rebuilt_close", fgp.get("qvix_close"))
         _exp_red = (fgp_score is not None and fgp_score > 85) and (_qv is not None and _qv < 14)
         g.check("P0-3 减仓『恐贪>85且QVIX<14』方向正确(当前值)", red[0]["met"] == _exp_red, f"met={red[0]['met']}, score={fgp_score}, qvix={_qv}")
 

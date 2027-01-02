@@ -2550,6 +2550,20 @@
       "item": "layer_3_rate_regime_market_based_realized_volatility",
       "triaged": true,
       "change_pct": 56.5
+    },
+    "data/qvix_rebuilt.json|points|2015-08-25|2015-08-24": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "item": "qvix_rebuilt",
+      "triaged": true,
+      "change_pct": 54.7
+    },
+    "data/qvix_rebuilt.json|points|2025-04-07|2025-04-03": {
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "item": "qvix_rebuilt",
+      "triaged": true,
+      "change_pct": 62.5
     }
   }
 }

@@ -77,6 +77,29 @@ def source_consistency(registry_path: Path, indicators_path: Path):
     for key, spec in reg.items():
         if not isinstance(spec, dict):
             continue
+        # 序列可能不在指标树里（如 feargreed_pointer / qvix_rebuilt 是独立数据文件）：
+        # registry 用 "file" 指明载体，版本戳与 source 就到那个文件的顶层取。
+        _f = spec.get("file")
+        if _f:
+            # 相对路径解析：先按 registry 所在目录、再按上一级、最后按仓库根。
+            # （自检用临时目录时 registry 在 tmp/ 下，生产在 data/ 下 —— 两处都要能定位）
+            _cands = [registry_path.parent / _f, registry_path.parent.parent / _f, ROOT / _f]
+            _fp = next((c for c in _cands if c.exists()), _cands[-1])
+            if not _fp.exists():
+                fails.append(f"{key}: registry 指明 file={_f}，但文件不存在")
+                continue
+            _doc = _load(_fp)
+            _ver = spec.get("caliber_version")
+            if _ver and _doc.get("caliber_version") != _ver:
+                fails.append(f"{key}: registry caliber_version={_ver} ≠ {_f} 顶层 "
+                             f"{_doc.get('caliber_version')!r}")
+                continue
+            _toks = _TOKEN.findall(str(spec.get("primary") or ""))
+            _src = str(_doc.get("source") or "")
+            if _toks and _src and not any(t.lower() in _src.lower() for t in _toks):
+                warns.append(f"{key}: registry primary「{str(spec.get('primary'))[:40]}」"
+                             f" 与 {_f} 的 source「{_src[:40]}」无共同标识")
+            continue
         nodes = _find_node(ind, key)
         ver = spec.get("caliber_version")
         if ver:
@@ -183,6 +206,49 @@ def _selftest() -> int:
         print("  PASS ⑥ 声明了版本戳但节点缺失 → FAIL（不静默放过）")
     else:
         print(f"  FAIL ⑥ fail={f}")
+
+    # ⑦ 独立数据文件型条目（feargreed_pointer / qvix_rebuilt 不在指标树里）：
+    #    registry 用 file 指载体，版本戳与 source 到文件顶层取 —— 一致 → 0 FAIL
+    total += 1
+    fdata = tmp / "data" / "fgp.json"
+    fdata.write_text(json.dumps({"caliber_version": "sse_iv_cboe_v1",
+                                 "source": "SSE 510050 期权 IV → CBOE 方差互换"}),
+                     encoding="utf-8")
+    regf = tmp / "regf.json"
+    regf.write_text(json.dumps({"items": {"qvix_rebuilt": {
+        "primary": "SSE 510050 IV", "file": "data/fgp.json",
+        "caliber_version": "sse_iv_cboe_v1"}}}), encoding="utf-8")
+    ind.write_text(json.dumps({"china": {}}), encoding="utf-8")
+    f, w = source_consistency(regf, ind)
+    if f == [] and w == []:
+        ok += 1
+        print("  PASS ⑦ 文件型条目：file 顶层版本戳一致 → 0 FAIL / 0 WARN（不去指标树里误判缺失）")
+    else:
+        print(f"  FAIL ⑦ fail={f} warn={w}")
+
+    # ⑧ 文件型条目版本戳不一致 → 必须 FAIL 并点名（防线不能靠「找不到节点」绕过）
+    total += 1
+    regf.write_text(json.dumps({"items": {"qvix_rebuilt": {
+        "primary": "SSE 510050 IV", "file": "data/fgp.json",
+        "caliber_version": "atm_iv_v1"}}}), encoding="utf-8")
+    f, w = source_consistency(regf, ind)
+    if len(f) == 1 and "qvix_rebuilt" in f[0] and "atm_iv_v1" in f[0]:
+        ok += 1
+        print("  PASS ⑧ 文件型条目版本戳不一致 → FAIL 且点名 qvix_rebuilt / atm_iv_v1")
+    else:
+        print(f"  FAIL ⑧ fail={f}")
+
+    # ⑨ 文件型条目声明的 file 不存在 → 必须 FAIL（不许当没声明）
+    total += 1
+    regf.write_text(json.dumps({"items": {"qvix_rebuilt": {
+        "primary": "SSE 510050 IV", "file": "data/nope.json",
+        "caliber_version": "sse_iv_cboe_v1"}}}), encoding="utf-8")
+    f, w = source_consistency(regf, ind)
+    if len(f) == 1 and "文件不存在" in f[0]:
+        ok += 1
+        print("  PASS ⑨ file 指向不存在 → FAIL（不静默放过）")
+    else:
+        print(f"  FAIL ⑨ fail={f}")
 
     print(f"[file-registry] selftest {ok}/{total}")
     return 0 if ok == total else 1

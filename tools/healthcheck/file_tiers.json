@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "updated": "2027-01-02",
-  "note": "数据文件分级登记。Tier A = 呈现指标，必须在 data/freshness_manifest.json 登记并受门禁；Tier B = 中间产物/派生（有下游消费者，可无 as_of，只查文件存在与可解析）；Tier C = 回测/日志/历史归档（不巡检）。未登记文件由 monthly_audit 报 UNREGISTERED（strict 下 FAIL）。 [12-01] 新增 data/collector_health.json（采集器自检台账，Tier B）。 [12-03] 新增 phantom_sweep / selftest_all / alert_weekly 三份门禁自检台账（Tier B）。 [12-03] 新增 data/offline_ledger.json（下线子项到期台账，Tier B；与 G19 到期锁配套）。 [D-051] 新增 history_jump_exempt.json（定性台账）/ history_jump_baseline.json（首见日台账）Tier B；history_jump_report.json（每次扫描产物）Tier ignore。 [G31/G32 2026-12-04] 新增 second_order_checks.json（二阶量判据台账）/ derived_series_registry.json（派生序列重算台账）Tier B；derived_recompute_report.json（每次比对产物）Tier ignore。 [2027-01-02] 新增 data/rejected_points.json（点位处置台账，Tier B）。这是它第 2 次漏登记 → 按 CIO 要求把登记对账从「次日快照才报」提前到 daily_update 提交前阻断（tools/healthcheck/file_registry_gate.py），谁新增 data/*.json 谁当场被拦。",
+  "note": "数据文件分级登记。Tier A = 呈现指标，必须在 data/freshness_manifest.json 登记并受门禁；Tier B = 中间产物/派生（有下游消费者，可无 as_of，只查文件存在与可解析）；Tier C = 回测/日志/历史归档（不巡检）。未登记文件由 monthly_audit 报 UNREGISTERED（strict 下 FAIL）。 [12-01] 新增 data/collector_health.json（采集器自检台账，Tier B）。 [12-03] 新增 phantom_sweep / selftest_all / alert_weekly 三份门禁自检台账（Tier B）。 [12-03] 新增 data/offline_ledger.json（下线子项到期台账，Tier B；与 G19 到期锁配套）。 [D-051] 新增 history_jump_exempt.json（定性台账）/ history_jump_baseline.json（首见日台账）Tier B；history_jump_report.json（每次扫描产物）Tier ignore。 [G31/G32 2026-12-04] 新增 second_order_checks.json（二阶量判据台账）/ derived_series_registry.json（派生序列重算台账）Tier B；derived_recompute_report.json（每次比对产物）Tier ignore。 [2027-01-02] 新增 data/rejected_points.json（点位处置台账，Tier B）。这是它第 2 次漏登记 → 按 CIO 要求把登记对账从「次日快照才报」提前到 daily_update 提交前阻断（tools/healthcheck/file_registry_gate.py），谁新增 data/*.json 谁当场被拦。 [2027-01-02 恐贪换源] 新增 qvix_rebuilt_raw.json（SSE 逐合约 IV 原始回取，Tier B，供 scripts/collect_qvix_rebuilt.py 幂等续跑与 qvix_rebuilt.json 发布）；qvix_official_archive.json（官方 QVIX 停发前全序列存档，Tier B，只作历史核对/相关性检验，不再作数据源）。",
   "tier_b": [
     "data/alert_weekly.json",
     "data/asset_prices_monthly.json",
@@ -40,6 +40,8 @@
     "data/offline_ledger.json",
     "data/phantom_sweep.json",
     "data/policy_dead_ids.json",
+    "data/qvix_official_archive.json",
+    "data/qvix_rebuilt_raw.json",
     "data/qvix_selfcalc.json",
     "data/qvix_takeover.json",
     "data/regress_allowlist.json",

@@ -18,7 +18,27 @@
       "critical": true,
       "severity_on_gap": "block",
       "status": "active",
-      "note": "恐贪指数；QVIX=**上证50ETF期权**波动率指数（AKShare index_option_50etf_qvix，feargreed_pointer.json:23 source 与 scripts/collect_qvix.py:4 均为 50ETF，旧 note 误写「中证500ETF」已于 2026-12-03 更正）。[V22-1 2026-11-07实测] 上游发布滞后无SLA：11-06的QVIX数据11-07才出现在源，阈值 fresh3/watch7 交易日。[D-039 2026-12-03] 自算接管方案降级为中期路线：该指标用的是 252 日滚动分位，自算序列需 ≥252 交易日历史才可验证分位可用性（当前仅 61 天，水平 r=0.72/0.78 不达 0.9）；断更期间按 D-040 处置=子项下线+权重重归一化+页面标「数据待恢复」，不挂占位。"
+      "note": "恐贪指数；**2027-01-02 换源**：官方 QVIX（optbbs k.csv → AKShare index_option_50etf_qvix）自 2026-11-19 起末行全空、18 个 QVIX 函数同日全灭，改为自建 qvix_rebuilt（上交所 option_risk_indicator_sse 逐合约 IV + CBOE 方差互换公式，scripts/collect_qvix_rebuilt.py）。判据按 D-039 用 **252 日滚动分位序列的 Spearman 秩相关**（score=100−分位，验水平相关是验错对象）：重叠期 2016-02-24~2026-11-18 n=2345，r_rank=0.9446 ≥0.9 → 接管；可算率 100%（门槛 80%，防 G30 density 陷阱）；全序列换口径不拼接。官方原序列存档于 data/qvix_official_archive.json（不可拼接≠应删除）。单位注意：SSE 的 iv 是小数、iv_index/QVIX 是百分数。旧 note 中「中证500ETF」为误写（2026-12-03 已更正）。",
+      "source": "上交所官方逐合约隐含波动率 → 自建 CBOE 方差互换口径 30 天恒定到期波动率指数（data/qvix_rebuilt.json，2027-01-02 起接管）"
+    },
+    {
+      "id": "qvix_rebuilt",
+      "file": "data/qvix_rebuilt.json",
+      "date_path": "as_of",
+      "freq": "daily",
+      "calendar": "CN",
+      "lag_days": 1,
+      "fresh_max_trading_days": 3,
+      "watch_max_trading_days": 7,
+      "history_path": "points",
+      "value_path": "value",
+      "history_count_tolerance": 0.05,
+      "critical": false,
+      "severity_on_gap": "warn",
+      "status": "active",
+      "source": "上交所 option_risk_indicator_sse 逐合约隐含波动率（CBOE 方差互换公式合成）",
+      "note": "自建 30 天恒定到期波动率指数（qvix_rebuilt，方法论对齐 CBOE），2027-01-02 起接管官方 QVIX。口径版本 sse_iv_cboe_v1；可算率 100%；与官方重叠期 252 日滚动分位 Spearman r=0.9446（n=2345）。键名不占官方 qvix；官方原序列见 data/qvix_official_archive.json。",
+      "point_value_key": "iv_index"
     },
     {
       "id": "timing_composite",

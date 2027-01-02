@@ -114,8 +114,14 @@ def _expand_star(doc, path: str) -> list:
     return paths
 
 
-def points_of(node) -> list:
-    """从节点取 [{date,value}]：支持「列表本身」与「带 history 的 dict」。"""
+def points_of(node, value_keys=()) -> list:
+    """从节点取 [{date,value}]：支持「列表本身」与「带 history 的 dict」。
+
+    value_keys：manifest 条目声明的 value_path 尾段（如 iv_index）。旧实现只认
+    value/close/score/ratio 白名单 —— 白名单外的序列「登记了但 0 个点可解析」，
+    在 G24 分母自证里表现为「登记未查」，与「未登记=没监测」是同一类幻影。
+    判据必须跟对象同源：登记里写了 value_path，就用它取数。
+    """
     if isinstance(node, dict):
         node = node.get("history")
     if not isinstance(node, list):
@@ -127,7 +133,11 @@ def points_of(node) -> list:
         d = x.get("date") or x.get("period")
         # [D-052 附四] 值字段不止 value/close：feargreed 用 score、市场宽度用 ratio，
         # 旧实现只认 value/close → 这类序列「登记了但 0 个点可解析」，等于没查
-        v = x.get("value", x.get("close", x.get("score", x.get("ratio"))))
+        v = None
+        for _k in ("value", "close", "score", "ratio") + tuple(k for k in value_keys if k):
+            if isinstance(x.get(_k), (int, float)):
+                v = x.get(_k)
+                break
         if d is None or not isinstance(v, (int, float)):
             continue
         out.append({"date": str(d)[:10], "value": float(v)})
@@ -509,8 +519,12 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
         subs = 0
         _pairs = 0
         _series_skipped = 0
+        # 逐点值字段：point_value_key 显式声明优先（value_path 指的是「当前值」位置，
+        # 不一定等于历史点里的字段名，如 qvix_rebuilt 顶层 value / 点内 iv_index）
+        _vkeys = [str(it.get("point_value_key")
+                      or (it.get("value_path") or "").split(".")[-1])]
         for _p in _expand_star(doc, hp):
-            pts = points_of(deep_get(doc, _p))
+            pts = points_of(deep_get(doc, _p), _vkeys)
             if len(pts) < 2:
                 continue
             _n = sum(1 for a, b in zip(pts, pts[1:])
@@ -595,6 +609,7 @@ def scan(manifest_path: Path = MANIFEST, exempt_path: Path = EXEMPT,
             "second_order_warn": second_order_warn,
             "dead_registrations": dead, "declared_not_scanned": declared,
             "expected_not_checked": unregistered,
+            "checked_ids": sorted(checked_ids),
             "vacuous": vacuous, "coverage": coverage,
             "fail": fails, "exempted": exempted, "skipped": len(skipped),
             "new_fail": new_fails, "persisted_fail": [x for x in fails if not x["is_new"]]}
@@ -727,6 +742,39 @@ def _selftest() -> int:
         print("  PASS G32 离窗放行：当日 0%，20 个交易日前 -8% 滑出 → PASS（比值不判上限）")
     else:
         print(f"  FAIL G32 离窗放行: ok={_ok} why={_why}")
+
+    # ---------------- value_path 取数（2027-01-02）----------------
+    # qvix_rebuilt 的值字段叫 iv_index，旧白名单（value/close/score/ratio）取不到 →
+    # 整条序列 0 个点可解析，在 G24 分母自证里表现为「登记未查」。判据必须跟对象同源：
+    # manifest 写了 value_path，就用它取数。这两条是它的自证。
+    total += 1
+    _ivp = [{"date": f"2026-05-{d:02d}", "iv_index": 1.0} for d in range(1, 6)]
+    _ivp.append({"date": "2026-05-06", "iv_index": 3.6})      # +260% 断崖
+    (tmp / "data" / "iv.json").write_text(json.dumps({"points": _ivp}), encoding="utf-8")
+    _man = {"items": [
+        {"id": "iv_series", "file": "data/iv.json", "history_path": "points",
+         "value_path": "iv_index", "freq": "daily", "status": "active"},
+    ]}
+    (tmp / "data" / "m2.json").write_text(json.dumps(_man), encoding="utf-8")
+    _r = scan(tmp / "data" / "m2.json", tmp / "data" / "exempt.json", tmp, dt.date(2026, 6, 1),
+              baseline_path=tmp / "data" / "base_iv.json")
+    if _r["checked"] == 1 and len(_r["fail"]) == 1 and not _r["vacuous"]:
+        ok += 1
+        print("  PASS value_path=iv_index：非白名单值字段也能取数 → checked=1 且断崖报出（非「登记未查」）")
+    else:
+        print(f"  FAIL value_path: checked={_r['checked']} fail={len(_r['fail'])} vacuous={_r['vacuous']}")
+
+    # 反向：同样的数据、value_path 指向不存在的字段 → 必须 vacuous（0 点可解析不能算查过）
+    total += 1
+    _man["items"][0]["value_path"] = "nonexistent_field"
+    (tmp / "data" / "m2.json").write_text(json.dumps(_man), encoding="utf-8")
+    _r = scan(tmp / "data" / "m2.json", tmp / "data" / "exempt.json", tmp, dt.date(2026, 6, 1),
+              baseline_path=tmp / "data" / "base_iv2.json")
+    if _r["vacuous"] and _r["checked"] == 0:
+        ok += 1
+        print("  PASS value_path 指错字段 → vacuous（0 点可解析不许算「查过」）")
+    else:
+        print(f"  FAIL value_path 指错: checked={_r['checked']} vacuous={_r['vacuous']}")
 
     print(f"selftest {ok}/{total}")
     return 0 if ok == total else 1

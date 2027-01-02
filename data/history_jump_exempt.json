@@ -1,7 +1,7 @@
 {
   "schema": "history_jump_exempt/v2",
   "note": "G20 扩展（D-051）序列内部突变台账。两类条目：kind=series（口径不适配相对判据，永久，必须写 reason）/ 单点条目（verdict=real_event|base_effect|near_zero_artifact|historical_unverified|data_error_fixed，必须写 reason + expires_at，到期自动失效重新 FAIL，G19）。file+date 匹配即覆盖同文件的重复登记 id。 [D-052 附五 2026-12-03] 删除 ACM期限溢价 7 条 historical_unverified 豁免：它们只是 909aa12 年度占位点（2020–2024 各年 1/1）造成的跳变，占位点已按台账删除（data/rejected_points.json），跳变随之消失，豁免留着就是死配置。 [G32 2026-12-04] 原 realized_volatility 的 kind=series 放行条目已删除——CIO 裁定「判据不适配我认，但免检我不接受」，改由 data/second_order_checks.json 的专用判据（跳变必须有当日实际行情支撑）接管。",
-  "updated_at": "2026-12-10",
+  "updated_at": "2027-01-02",
   "items": [
     {
       "kind": "series",
@@ -261,6 +261,24 @@
       "verdict": "real_event",
       "reason": "真市场事件：2015 股灾期融资买入占比 4.6%→8.45%（融资盘在暴跌中占比剧烈波动，交易所公布口径），非数据错误；同一序列在 capital_flow 与 sentiment 两个维度各存一份，故两处同时登记。",
       "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/qvix_rebuilt.json",
+      "id": "qvix_rebuilt",
+      "path": "points",
+      "date": "2015-08-25",
+      "verdict": "real_event",
+      "reason": "真市场事件：2015 年 8 月第二轮股灾，510050 现货 2015-08-24 2.047 → 08-25 1.886（-7.9%，上证 08-24 -8.49%、08-25 -7.63%），自建 30 天恒定到期波动率指数 27.9 → 43.15（+54.7%）是恐慌真实抬升；同日 n_used 48→56（虚值合约增厚），非解析错误。",
+      "expires_at": "2027-06-03"
+    },
+    {
+      "file": "data/qvix_rebuilt.json",
+      "id": "qvix_rebuilt",
+      "path": "points",
+      "date": "2025-04-07",
+      "verdict": "real_event",
+      "reason": "真市场事件：2025-04-07 对等关税冲击，510050 现货 2025-04-03 2.72 → 04-07 2.571（-5.5%，节后首日跳空），波动率指数 16.15 → 26.25（+62.5%）；gap=4d 为清明休市，非数据缺失。",
+      "expires_at": "2027-06-03"
     }
   ],
   "review_log": [
@@ -280,6 +298,11 @@
         "258/285 条为 2026-12-03 19:25-22:10 期间旧键格式（file|to|from）留下的孤儿键：d2fe0b9 改键为 file|path|to|from 时未迁移，这些条目既无法被门禁再次匹配、也无法从键内追溯序列。已在本日按原始比值回查数据后逐条定性并置 triaged=true，但机制未修——未来任何键格式变更都会再次产生孤儿键。",
         "kind=series 条目按现行设计为永久（判据不适配不随时间变化），未设 expires_at，与 G19 期限纪律存在口径冲突，需 CIO 裁决是否给 series 条目也设复核期。"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "by": "松子",
+      "action": "新增 qvix_rebuilt 2 条（2015-08-25 / 2025-04-07）：自建方差互换序列首次纳入 jump_gate 扫描后暴露，均用 510050 现货同日跌幅与 n_used 变化逐条核对，定性为真市场事件。"
     }
   ]
 }

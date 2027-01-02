@@ -4,10 +4,14 @@
   "note": "primary/backup/degrade 三元组；source_used 契约校验的唯一真源",
   "items": {
     "feargreed_qvix": {
-      "primary": "optbbs k.csv（akshare index_option_50etf_qvix）",
-      "backup": "自算 ATM 隐波（上证50ETF 期权链 akshare option_finance_board → 近月平值 IV）",
-      "degrade": "DERIVE：自算链接管；过渡期剩余子项降级合成并标 N/M",
-      "provider_type": "akshare封装"
+      "primary": "上交所 option_risk_indicator_sse 逐合约隐含波动率 → 自建 CBOE 方差互换口径（data/qvix_rebuilt.json）",
+      "backup": "官方 QVIX 若复活（akshare index_option_50etf_qvix）且末点更新，优先官方（字段回落 qvix_*）",
+      "degrade": "FWD：冻结上一有效值并标 stale（不回退 optbbs 已停发的空值）",
+      "provider_type": "官方",
+      "caliber": "30 天恒定到期波动率指数（近月 510050 合约，0.02<T≤0.25），方法论对齐 CBOE，非官方 QVIX；单位百分数",
+      "caliber_version": "sse_iv_cboe_v1",
+      "note": "2027-01-02 换源：原 primary 为 optbbs k.csv，该源 2026-11-19 起末行全空、18 个 QVIX 函数同日全灭。现改为自建 qvix_rebuilt，接管判据 D-039（252 日滚动分位 Spearman r=0.9446 ≥0.9，n=2345，可算率 100%）。官方原序列存档 data/qvix_official_archive.json。",
+      "file": "data/feargreed_pointer.json"
     },
     "timing_composite": {
       "primary": "12 维子项加权自算",
@@ -281,6 +285,16 @@
       "backup": "国家统计局 CPI 同比（备源）",
       "degrade": "DERIVE：用 PPI+食品分项推算并标 N/M",
       "provider_type": "官方"
+    },
+    "qvix_rebuilt": {
+      "primary": "上交所 option_risk_indicator_sse 逐合约隐含波动率（CBOE 方差互换公式合成）",
+      "backup": "无（官方 QVIX 已停发；本序列即备份路径）",
+      "degrade": "FWD：冻结上一有效值并标 stale",
+      "provider_type": "官方",
+      "caliber": "自建 30 天恒定到期波动率指数（近月 510050 合约），方法论对齐 CBOE，非官方 QVIX；单位百分数",
+      "caliber_version": "sse_iv_cboe_v1",
+      "note": "2027-01-02 新建。键名不占官方 qvix；回取脚本 scripts/collect_qvix_rebuilt.py，判定 tools/healthcheck/qvix_overlap_check.py。",
+      "file": "data/qvix_rebuilt.json"
     }
   }
 }

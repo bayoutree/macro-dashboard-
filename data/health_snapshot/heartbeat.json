@@ -1,20 +1,20 @@
 {
-  "execution_id": "20270102T192403-75b6c94e",
+  "execution_id": "20270102T202809-1c758a93",
   "assertion_version": "DHS-2026.12.03.1",
   "date": "2027-01-02",
-  "generated_at": "2027-01-02 19:24:03",
+  "generated_at": "2027-01-02 20:28:09",
   "verdict": "FAIL",
   "counts": {
-    "PASS": 58,
+    "PASS": 61,
     "WARN": 16,
-    "FAIL": 3,
+    "FAIL": 1,
     "SKIP": 2
   },
   "layers": {
     "L1": {
       "ok": true,
       "error": "",
-      "secs": 25.4
+      "secs": 18.3
     },
     "L1b": {
       "ok": true,
@@ -35,15 +35,17 @@
     "L4": {
       "ok": true,
       "changed": [
-        "data/derived_recompute_report.json"
+        "data/derived_recompute_report.json",
+        "data/freshness_manifest.json",
+        "data/qvix_rebuilt.json"
       ],
       "new": [],
       "missing": [],
-      "file_count": 71,
-      "changed_count": 1,
-      "secs": 3.0
+      "file_count": 74,
+      "changed_count": 3,
+      "secs": 1.7
     }
   },
-  "git_sha": "b756f2f",
-  "elapsed_secs": 33.8
+  "git_sha": "8af0546",
+  "elapsed_secs": 23.6
 }
