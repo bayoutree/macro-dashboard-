@@ -12,7 +12,7 @@ from __future__ import annotations
 import os
 import sys
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 
 # 让 `python3 scripts/update.py` 能直接 import 同级模块
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -195,22 +195,34 @@ def _apply_no_delete_guard(payload, out_path):
     if prev:
         _restore_lost_series(payload, prev, [], restored)
 
+    yesterday = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
     for rec in restored:
         p = rec["path"]
         pr = prev_recs.get(p) or {}
-        last_on = pr.get("restored_on") or ""
-        # 连续计数：上一轮记录的不是今天（说明中间确实又跑过一轮）→ streak+1
-        streak = (int(pr.get("streak") or 1) + 1) if (last_on and last_on != today) else 1
+        last_on = str(pr.get("restored_on") or "")
+        # 连续计数（CIO 2027-01-02 F3）：**必须是「昨天也回填过」才 +1**。
+        # 原实现只判「上一轮日期不是今天」，CI 停 5 天后重启一次回填就 streak=2 → 假 P0，
+        # 假阳性会消耗告警信誉，真出事就没人看了。
+        streak = (int(pr.get("streak") or 1) + 1) if last_on == yesterday else 1
         records.append({
             "path": p,
             "restored_on": today,
             "tail_date": rec.get("tail_date") or _series_tail_date(_get_by_path(payload, p)),
             "streak": streak,
-            "first_restored_on": pr.get("first_restored_on") or last_on or today,
+            "streak_basis": "natural_day",
+            "first_restored_on": (pr.get("first_restored_on") or last_on or today) if streak > 1 else today,
         })
 
-    # 无论有无回填都写 _meta：空列表 = 「今天跑过、没回填」，与「键不存在」是两件事
-    payload["_meta"] = {"restored": records, "checked_at": today}
+    # 无论有无回填都写 _meta：空列表 = 「今天跑过、没回填」，与「键不存在」是两件事。
+    # archived / caliber_correction / deployed_at 属历史存档，跨轮保留（CIO 非阻断项1：
+    # 「不可拼接 ≠ 应该删除」，旧口径的点要留档，不能只靠 git 兜底）。
+    _pm = prev.get("_meta") if isinstance(prev.get("_meta"), dict) else {}
+    meta = {"restored": records, "checked_at": today,
+            "schema": _pm.get("schema") or "silent_restore/v1"}
+    for _k in ("archived", "caliber_correction", "deployed_at", "note"):
+        if _pm.get(_k):
+            meta[_k] = _pm[_k]
+    payload["_meta"] = meta
 
     if records:
         print(f"[update] WARN 删史守卫：检测到 {len(records)} 个序列本轮丢失"
@@ -273,24 +285,59 @@ def _selftest():
         else:
             print(f"  FAIL ① recs={recs} meta={meta}")
 
-        # ② 同一序列连续第 2 天回填 → streak=2（这是升级告警的触发条件）
+        # ② 昨天回填过 + 今天又回填 → streak=2（这是升级告警的触发条件）
+        #    日期必须动态取「昨天」：streak 的语义已从「连续两次运行」改成「连续两个自然日」
+        #    （CIO 2027-01-02 F3），写死日期会让这条用例随日历失效。
         total += 1
         f2 = os.path.join(tmp, "b.json")
+        _yst = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
         # 真实时序：昨天丢 y → 回填并写盘 → 今天文件里 x、y 都在 → 今天又丢 y
         json.dump({"china": {"x": _ser("2026-11-13"), "y": _ser("2026-11-12")},
-                   "_meta": {"restored": [{"path": "china/y", "restored_on": "2026-12-31",
+                   "_meta": {"restored": [{"path": "china/y", "restored_on": _yst,
                                            "tail_date": "2026-11-12", "streak": 1,
-                                           "first_restored_on": "2026-12-31"}],
-                             "checked_at": "2026-12-31"}},
+                                           "first_restored_on": _yst}],
+                             "checked_at": _yst}},
                   open(f2, "w", encoding="utf-8"))
         pay = _payload(["x"])
         _apply_no_delete_guard(pay, f2)
         r0 = (pay["_meta"]["restored"] or [{}])[0]
-        if r0.get("streak") == 2 and r0.get("first_restored_on") == "2026-12-31":
+        if r0.get("streak") == 2 and r0.get("first_restored_on") == _yst \
+                and r0.get("streak_basis") == "natural_day":
             ok += 1
-            print("  PASS ② 连续第 2 天回填 → streak=2，first_restored_on 保持 2026-12-31")
+            print(f"  PASS ② 昨天({_yst})也回填过 → streak=2，first_restored_on 保持")
         else:
             print(f"  FAIL ② {r0}")
+
+        # ⑤ 上一轮是 5 天前（CI 停摆后重启）→ streak 必须重置为 1，不得假升级 P0
+        total += 1
+        f5 = os.path.join(tmp, "e.json")
+        _old = (datetime.now() - timedelta(days=5)).strftime("%Y-%m-%d")
+        json.dump({"china": {"x": _ser("2026-11-13"), "y": _ser("2026-11-12")},
+                   "_meta": {"restored": [{"path": "china/y", "restored_on": _old,
+                                           "tail_date": "2026-11-12", "streak": 3,
+                                           "first_restored_on": _old}],
+                             "checked_at": _old}},
+                  open(f5, "w", encoding="utf-8"))
+        pay = _payload(["x"])
+        _apply_no_delete_guard(pay, f5)
+        r0 = (pay["_meta"]["restored"] or [{}])[0]
+        if r0.get("streak") == 1:
+            ok += 1
+            print(f"  PASS ⑤ 上轮在 5 天前({_old}) → streak 重置 1（不按「连续运行次数」误升级）")
+        else:
+            print(f"  FAIL ⑤ {r0}")
+
+        # ⑥ 上一版文件读不动（损坏 JSON）→ 必须写 guard_error，供 L1b 判 FAIL 而非 PASS
+        total += 1
+        f6 = os.path.join(tmp, "f.json")
+        open(f6, "w", encoding="utf-8").write("{ this is not json")
+        pay = _payload(["x"])
+        _apply_no_delete_guard(pay, f6)
+        if pay.get("_meta", {}).get("guard_error"):
+            ok += 1
+            print("  PASS ⑥ 既有文件损坏 → _meta.guard_error 落盘（L1b 据此报 FAIL，不再假 PASS）")
+        else:
+            print(f"  FAIL ⑥ {pay.get('_meta')}")
 
         # ③ 没丢序列 → _meta.restored 必须是空列表（「跑过没回填」≠「键不存在」）
         total += 1
@@ -298,8 +345,7 @@ def _selftest():
         json.dump({"china": {"x": _ser("2026-11-13")}}, open(f3, "w", encoding="utf-8"))
         pay = _payload(["x"])
         _apply_no_delete_guard(pay, f3)
-        if pay.get("_meta") == {"restored": [], "checked_at": pay["_meta"]["checked_at"]} \
-                and pay["_meta"]["restored"] == []:
+        if pay["_meta"].get("restored") == [] and pay["_meta"].get("checked_at"):
             ok += 1
             print("  PASS ③ 无丢失 → _meta.restored=[] 且 checked_at 存在（不是键缺失）")
         else:

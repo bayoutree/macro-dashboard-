@@ -414,6 +414,11 @@ def _house_price_series(df):
 #   → update.py 删史守卫回填 last-known-good 并写 _meta.restored（连续 2 天升级告警）。
 #   这就是 CIO 要的「C：保留代理但加降级告警」，只不过告警由①的守卫承担，不再另起一套。
 DR007_CALIBER = "CFETS 银银间回购定盘利率 FDR007（存款类机构 7 天质押式回购定盘，非加权）"
+# 口径版本戳：历史继承判据只认这个显式字段，**不做业务语义的字符串匹配**。
+# 教训（CIO 2027-01-02 F1）：原判据 `caliber.startswith("CFETS")` 判的对象是口径描述串，
+# 而该串以「7 天期」开头 → 恒 False → 每次全量回填 5 年，且「不继承历史」的告警恒假。
+# 判据逻辑写对了、判错对象，全绿也没人发现 —— G33 精神的反面教材。
+DR007_CALIBER_VERSION = "cfets_fdr007_v1"
 _DR007_URL = "https://www.chinamoney.com.cn/ags/ms/cm-u-bk-currency/FrrHis"
 _DR007_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
              "(KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36")
@@ -445,6 +450,25 @@ def _fdr007_fetch(start, end):
     return out
 
 
+def dr007_same_caliber(node) -> bool:
+    """上一版 dr007 节点是否与当前同口径（决定能否继承历史）。
+
+    [CIO 2027-01-02 F1] 原判据 `caliber.startswith("CFETS")` 判错了对象：caliber 是口径描述串
+    （以「7 天期」开头），CFETS 在 source 里 → 恒 False → 每次全量回填 5 年，且
+    「不继承历史」的告警恒假。现在以显式版本戳为准，字符串只作无戳旧节点的兼容兜底。
+    """
+    if not isinstance(node, dict) or not node:
+        return False
+    ver = node.get("caliber_version")
+    if ver is not None:
+        return ver == DR007_CALIBER_VERSION
+    src = str(node.get("source") or "")
+    cal = str(node.get("caliber") or "")
+    # 注意：口径串里写的是「（DR007 定盘口径…）」，FDR007 只在 source 里 —— 两侧合并判，
+    # 不要只判 caliber（这行是被自检②打出来才改对的）。
+    return ("CFETS" in src) and ("FDR007" in src + cal)
+
+
 def _dr007_series(backfill_days=1825, tail_pad_days=30):
     """返回 [(date, value), ...]。有可继承历史时只补尾段（日常 1–2 次请求），
     无历史（首次换源 / 口径不符）时全量回填 5 年（CFETS 存档自 2022-01-04 起）。"""
@@ -461,7 +485,8 @@ def _dr007_series(backfill_days=1825, tail_pad_days=30):
     except Exception as e:
         print(f"[china-warn] 读取既有 dr007 节点失败，按全量回填处理：{e}", file=sys.stderr)
 
-    if str(prev_node.get("caliber") or "").startswith("CFETS"):
+    _same_caliber = dr007_same_caliber(prev_node)
+    if _same_caliber:
         for pt in (prev_node.get("history") or []):
             if isinstance(pt, dict) and pt.get("date"):
                 try:
@@ -472,7 +497,8 @@ def _dr007_series(backfill_days=1825, tail_pad_days=30):
         print("[china] dr007 上一版为 Shibor 1W 代理口径，不继承其历史（不同口径不可拼接）",
               file=sys.stderr)
 
-    if hist:
+    inherited = bool(hist)
+    if inherited:
         try:
             start = datetime.date.fromisoformat(max(hist)) - datetime.timedelta(days=tail_pad_days)
         except ValueError:
@@ -485,6 +511,14 @@ def _dr007_series(backfill_days=1825, tail_pad_days=30):
     except Exception as e:
         # 不写代理值兜底：宁缺不假。缺的由删史守卫回填并进 _meta.restored 升级告警。
         print(f"[china-warn] CFETS FDR007 抓取失败，不回退代理口径：{e}", file=sys.stderr)
+        return None
+
+    # 全量模式的断崖护栏（CIO 2027-01-02 F1 后果③）：全量回填时 hist 从空开始，
+    # 若 CFETS 分页/限流导致只回来几十点，落盘就是一次真断崖，而且会被①守卫
+    # 用旧值顶上、只记一条 streak=1，看起来像「瞬时失败」。宁可这次不写。
+    if not inherited and len(hist) < 1000:
+        print(f"[china-warn] FDR007 全量回填仅 {len(hist)} 点（<1000），疑似抓取不完整，"
+              f"本次不落盘（宁缺不假）", file=sys.stderr)
         return None
     return sorted(hist.items()) or None
 
@@ -795,3 +829,57 @@ if __name__ == "__main__":
     import json
     g, r = get_china_groups()
     print(json.dumps(g, ensure_ascii=False, indent=2)[:2000])
+
+
+def _selftest() -> int:
+    """G33：新增/修改判据必须自证。这里覆盖 F1 那个「判错对象」的口径继承判据。"""
+    ok = total = 0
+
+    total += 1
+    if dr007_same_caliber({"caliber_version": "cfets_fdr007_v1",
+                           "source": "CFETS 中国货币网 FDR007",
+                           "caliber": "7 天期、存款类机构质押式回购定盘利率（DR007 定盘口径，非加权）%"}):
+        ok += 1
+        print("  PASS ① 版本戳 cfets_fdr007_v1 → 同口径（可继承历史）")
+    else:
+        print("  FAIL ① 版本戳相同却判为不同口径")
+
+    total += 1
+    if dr007_same_caliber({"source": "CFETS 中国货币网 FDR007",
+                           "caliber": "7 天期、存款类机构质押式回购定盘利率（DR007 定盘口径，非加权）%"}):
+        ok += 1
+        print("  PASS ② 无版本戳的旧节点但 source=CFETS / caliber 含 FDR007 → 兼容判同口径")
+    else:
+        print("  FAIL ② 兼容兜底失效（这正是 F1 的形状：caliber 以「7 天期」开头）")
+
+    total += 1
+    if not dr007_same_caliber({"caliber_version": "shibor_1w_proxy_v1",
+                               "source": "akshare macro_china_shibor_all",
+                               "caliber": "7 天期、Shibor 1W 代理 %"}):
+        ok += 1
+        print("  PASS ③ 旧 Shibor 代理节点（另一版本戳）→ 不同口径（不继承）")
+    else:
+        print("  FAIL ③ Shibor 代理被判为同口径，会拼接两种口径")
+
+    total += 1
+    if not dr007_same_caliber({"source": "akshare macro_china_shibor_all",
+                               "caliber": "1W-定价"}):
+        ok += 1
+        print("  PASS ④ 无版本戳的旧 Shibor 节点 → 不同口径（source 无 CFETS）")
+    else:
+        print("  FAIL ④ 无戳 Shibor 节点被误判同口径")
+
+    total += 1
+    if not dr007_same_caliber({}):
+        ok += 1
+        print("  PASS ⑤ 空节点（首跑）→ 不同口径，走全量回填")
+    else:
+        print("  FAIL ⑤ 空节点被判同口径")
+
+    print(f"[china] dr007 selftest {ok}/{total}")
+    return 0 if ok == total else 1
+
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv or "--self-test" in sys.argv:
+        sys.exit(_selftest())

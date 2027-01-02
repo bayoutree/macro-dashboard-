@@ -16,8 +16,11 @@ sys.path.insert(0, str(HERE))
 from gen_immunity_plan import TRIPLE  # noqa: E402
 
 EXTRA = {
-    "dr007": ("FRED DFF 近似 / 官方银行间质押回购（待接）", "银行间同业拆借 7 天（待接）",
-              "FWD：冻结上一有效值并标 stale"),
+    # [2027-01-02] 原默认值「FRED DFF 近似 / 待接」与实现不符（实现是 Shibor 1W 代理）。
+    # 现与 fetch_china._dr007_series 一致：CFETS 银银间回购定盘利率 FDR007。
+    "dr007": ("CFETS 中国货币网 银银间回购定盘利率 FDR007（chinamoney.com.cn FrrHis）",
+              "akshare interest_rate_repo_query_cm(symbol='银银间回购定盘利率') 同一 CSV 口径",
+              "FWD：冻结上一有效值并标 stale（不回退 Shibor 1W 代理口径）"),
     "quadrant_gdp": ("FRED GDP（BEA 季调）", "国家统计局 GDP 同比（备源）",
                      "DERIVE：用工业增加值+社零加权估算并标 N/M"),
     "quadrant_cpi": ("FRED CPIAUCSL", "国家统计局 CPI 同比（备源）",

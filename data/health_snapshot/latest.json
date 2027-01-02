@@ -1,8 +1,8 @@
 {
-  "execution_id": "20270102T184918-950cf7d3",
+  "execution_id": "20270102T192403-75b6c94e",
   "assertion_version": "DHS-2026.12.03.1",
   "date": "2027-01-02",
-  "generated_at": "2027-01-02 18:49:18",
+  "generated_at": "2027-01-02 19:24:03",
   "verdict": "FAIL",
   "counts": {
     "PASS": 58,
@@ -14,13 +14,14 @@
     "L1": {
       "ok": true,
       "error": "",
-      "secs": 25.1
+      "secs": 25.4
     },
     "L1b": {
       "ok": true,
-      "restored": 0,
+      "guard_error": null,
+      "restored": 34,
       "escalated": 0,
-      "checked_at": null,
+      "checked_at": "2027-01-02",
       "secs": 0.1
     },
     "L2": {
@@ -58,7 +59,7 @@
         "data/cycle_position_v4.json": "79c468bd99f51567994c3292eb9932fc0311758f48af736a934672ed3d2b1c0e",
         "data/dashboard_summary.json": "b5366e4ad8a2dd43622841fbcbc02fa059818b40dd598f51ff55ce86526bf563",
         "data/degrade_matrix.json": "e66278252b149f68920a186ad0edd9a83e14751c88e6dd2315a6281834d70e6b",
-        "data/derived_recompute_report.json": "caa7da40fd087a6d49ce7f470d65fef8d4c9dcebafd0d2e88eb52b78d16a8a82",
+        "data/derived_recompute_report.json": "1ab22fc5eef1564a773c781742580ad11ad75db1904c0ca199751d8432c6ba20",
         "data/derived_series_registry.json": "4f5b232340bcba52478372c985e6ec3c4b29cd07d3ab20894c89ad2c88923387",
         "data/direction_signals.json": "3ed632758891b3905b47753b9968441dad8789b7c5b2c8b086ad2bc1bd4e3ab4",
         "data/fallback_probe.json": "fb69ca43a2a96759c3ab122a16f346858e96af43d318eff81a8e39767e4a6472",
@@ -72,7 +73,7 @@
         "data/guard_margin_buying_ratio_daily_2010_2026.json": "8b0375fa6f4e6cda62a1252772cb13918162a206c02dd624ac04afe963961061",
         "data/history_jump_baseline.json": "ce6610661ff11135e722a286fd495818b9ac9600010516a8646fe17c50fdce8a",
         "data/history_jump_exempt.json": "84dbac5d7aa292ad59163e990917410efe6916e2464ae8910f972f670b30d590",
-        "data/history_jump_report.json": "c609a2d7112eef2c9510a7f4af5bf0fda77003d2d30241a2b1c6aad6829fb872",
+        "data/history_jump_report.json": "fdb43c0bc14210a937c3f5cfc00f7524def3f4a851dd6a5a80ebe561235c31d9",
         "data/ism_pmi.json": "a8ddfaf458902287294df3ba64f0554a1a53341ab7ebd5c691c45afd7cb72bea",
         "data/known_gaps.json": "29e25718c93ed88d55d1e3ef878f54adc65959b2c896b6fd80a57801767521f6",
         "data/manifest_backfill_class.json": "5e4c901ff3392d5eb302b2dcaebe44e91256b120b62fe4f5a5b8547bf8bbf730",
@@ -95,7 +96,7 @@
         "data/second_order_checks.json": "1a6cbdd278b492ff9f94b772a139e358ca36630bf009855bfb694013d05cd06e",
         "data/selftest_all.json": "d3c7d489a43277fc0ec1239e1a5d356eec7c28404a2cde462911fe5a6071209b",
         "data/signal_log.json": "349d90249ae5803589285044c3dcab037a5be39c688a9f1985dda19724f35a76",
-        "data/source_registry.json": "295639863443418f3e6f3cb0bbcdde518bbd0531ffcca8c317ea7c0344abaf7f",
+        "data/source_registry.json": "5074235f4717cbabae770af80f5f5de72612560ae53ccd8bec77317db12aab59",
         "data/source_used_audit.json": "c1ec805c70d5fc56aef9cc031513343734694f8309c7eec0af4e514edfc85f72",
         "data/ssot_shadow_report.json": "1ac94a9e0dedccb8ba23cf4801cb0b5abc2934d09a9f6d901b74c2bba19ca038",
         "data/timing_history.json": "0ca996f2759b88b8478156a17b69cead642df9778a117a8aa1062ebf367f6bbb",
@@ -107,20 +108,18 @@
         "data/writer_audit.json": "a68b88816806419eac45b4c20dff8589d42ed2e0129c9b23c1a12a22b17d4248"
       },
       "changed": [
-        "data/derived_recompute_report.json",
-        "data/freshness_manifest.json",
-        "data/history_jump_report.json"
+        "data/derived_recompute_report.json"
       ],
       "new": [],
       "missing": [],
       "file_count": 71,
-      "changed_count": 3,
-      "secs": 2.4
+      "changed_count": 1,
+      "secs": 3.0
     },
     "L5": {
       "ok": true,
       "secs": 0.0,
-      "readback_execution_id": "20270102T184918-950cf7d3"
+      "readback_execution_id": "20270102T192403-75b6c94e"
     }
   },
   "coverage": {
@@ -233,9 +232,9 @@
       "detail": "WATCH | daily · 末点 2026-12-23 · lag=1d · critical=False · sev=warn"
     },
     {
-      "code": "HC-D-RESTORE0",
+      "code": "HC-D-RESTORE",
       "target": "静默回填守卫",
-      "detail": "守卫已部署但尚未运行过（checked_at 为空）：下一次 macro-econ 更新后生效"
+      "detail": "34 个序列本轮被回填（瞬时失败，已顶旧值，未连续）其中 34 条为本地手跑（local_run，网络受限环境），不代表生产：us/economic_cycle/quadrant_indicators/gdp（尾点 2026-07-01）；us/economic_cycle/quadrant_indicators/cpi（尾点 2026-11-01）；us/economic_cycle/quadrant_indicators/ppi（尾点 2026-11-01）；us/economic_cycle/liquidity_indicators/fed_funds（尾点 2026-12-30）；us/economic_cycle/liquidity_indicators/tips_10y（尾点 2026-12-30）"
     }
   ]
 }

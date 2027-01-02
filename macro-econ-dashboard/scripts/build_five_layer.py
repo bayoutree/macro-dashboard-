@@ -1459,7 +1459,8 @@ SOURCE_REGISTRY = {
     # 现为 CFETS 银银间回购定盘利率 FDR007：同主体（存款类机构）、同期限（7 天），定盘口径。
     # 加权口径 DR007 无免费公开源，不假装拿得到；定盘≠加权，跨口径不可直接接续。
     ("china", "dr007"): ("CFETS 中国货币网 银银间回购定盘利率 FDR007（chinamoney.com.cn FrrHis）",
-                         "7 天期、存款类机构质押式回购**定盘**利率（DR007 定盘口径，非加权）%"),
+                         "7 天期、存款类机构质押式回购定盘利率（DR007 定盘口径，非加权）%",
+                         "cfets_fdr007_v1"),
     ("china", "m2"): ("NBS 货币供应量 M2（akshare macro_china_money_supply）", "同比 %、月末"),
     ("china", "m1"): ("NBS 货币供应量 M1（akshare macro_china_money_supply）", "同比 %、月末"),
     ("china", "retail"): ("NBS 社会消费品零售总额（akshare macro_china_consumer_goods_retail）", "当月同比 %"),
@@ -1533,11 +1534,16 @@ def _annotate_sources(node, region="", leaf=""):
     if isinstance(node, dict):
         keys = set(node.keys())
         if "value" in keys and "history" in keys:
-            src, cal = SOURCE_REGISTRY.get((region, leaf), SOURCE_FALLBACK)
+            _entry = SOURCE_REGISTRY.get((region, leaf), SOURCE_FALLBACK)
+            src, cal = _entry[0], _entry[1]
             if src == SOURCE_FALLBACK[0]:
                 raise KeyError(f"P2-3 未登记来源: region={region} key={leaf}")
             node["source"] = src
             node["caliber"] = cal
+            # 口径版本戳（可选第三元）：供上游做「同口径才继承历史」的精确判据。
+            # 用字符串匹配业务语义判口径已经翻过车（CIO 2027-01-02 F1），故显式打戳。
+            if len(_entry) > 2 and _entry[2]:
+                node["caliber_version"] = _entry[2]
             return 1
         for k, v in node.items():
             child_leaf = leaf if k.isdigit() else k

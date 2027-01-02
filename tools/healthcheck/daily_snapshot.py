@@ -139,8 +139,17 @@ def main() -> int:
                                     "_meta 缺失：回填记录未落盘，无法判断采集是否被静默顶上（守卫失明）"))
         else:
             _recs = [r for r in (_meta.get("restored") or []) if isinstance(r, dict)]
-            _esc = [r for r in _recs if int(r.get("streak") or 1) >= 2]
+            _esc = [r for r in _recs
+                    if int(r.get("streak") or 1) >= 2 and not r.get("local_run")]
             _ck = _meta.get("checked_at")
+            # 守卫自己失明必须报 FAIL（CIO 2027-01-02 F2）：update.py 读既有文件失败时会写
+            # guard_error 且 restored=[]，若这里只看 restored/checked_at 会判「跑过、没回填」→ PASS，
+            # 而实际整层守卫被跳过、序列可能正被静默顶上。第七种幻影：守卫失明却报告没回填。
+            _gerr = _meta.get("guard_error")
+            if _gerr:
+                results.append(M.Result(
+                    "HC-S-RESTORE", "indicators._meta.guard_error", "静默回填守卫", M.R["FAIL"],
+                    f"守卫本轮被跳过（读取既有 indicators.json 失败），回填状况未知：{_gerr}"))
             if _esc:
                 results.append(M.Result(
                     "HC-S-RESTORE", "indicators._meta.restored", "静默回填守卫", M.R["FAIL"],
@@ -148,9 +157,12 @@ def main() -> int:
                     + "；".join(f"{r.get('path')}（尾点 {r.get('tail_date')}，连续 {r.get('streak')} 天）"
                                 for r in _esc[:5])))
             elif _recs:
+                _local = [r for r in _recs if r.get("local_run")]
+                _tag = (f"其中 {len(_local)} 条为本地手跑（local_run，网络受限环境），"
+                        f"不代表生产" if _local else "")
                 results.append(M.Result(
                     "HC-D-RESTORE", "indicators._meta.restored", "静默回填守卫", M.R["WARN"],
-                    f"{len(_recs)} 个序列本轮被回填（瞬时失败，已顶旧值，未连续）："
+                    f"{len(_recs)} 个序列本轮被回填（瞬时失败，已顶旧值，未连续）{_tag}："
                     + "；".join(f"{r.get('path')}（尾点 {r.get('tail_date')}）" for r in _recs[:5])))
             if not _ck:
                 results.append(M.Result("HC-D-RESTORE0", "indicators._meta", "静默回填守卫", M.R["WARN"],
@@ -166,6 +178,7 @@ def main() -> int:
                         "HC-D-RESTORE1", "indicators._meta", "静默回填守卫", M.R["WARN"],
                         f"守卫 {_lag} 天没跑（checked_at={_ck}）：macro-econ 更新可能停摆，回填状况未知"))
         layers["L1b"] = {"ok": not any(r.code.startswith("HC-S-RESTORE") for r in results),
+                         "guard_error": (_meta or {}).get("guard_error") if isinstance(_meta, dict) else None,
                          "restored": len(_recs),
                          "escalated": sum(1 for r in _recs if int(r.get("streak") or 1) >= 2),
                          "checked_at": (_meta or {}).get("checked_at") if isinstance(_meta, dict) else None,

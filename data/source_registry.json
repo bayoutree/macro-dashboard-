@@ -262,10 +262,13 @@
       "provider_type": "其他"
     },
     "dr007": {
-      "primary": "FRED DFF 近似 / 官方银行间质押回购（待接）",
-      "backup": "银行间同业拆借 7 天（待接）",
-      "degrade": "FWD：冻结上一有效值并标 stale",
-      "provider_type": "官方"
+      "primary": "CFETS 中国货币网 银银间回购定盘利率 FDR007（chinamoney.com.cn FrrHis）",
+      "backup": "akshare interest_rate_repo_query_cm(symbol='银银间回购定盘利率') 同一 CSV 口径",
+      "degrade": "FWD：冻结上一有效值并标 stale（不回退 Shibor 1W 代理口径）",
+      "provider_type": "官方",
+      "caliber": "7 天期、存款类机构质押式回购定盘利率（DR007 定盘口径，非加权）%",
+      "caliber_version": "cfets_fdr007_v1",
+      "note": "2027-01-02 换源：原登记为「FRED DFF 近似/待接」，实现却是 Shibor 1W 代理且标称 DR007。现口径与实现一致。"
     },
     "quadrant_gdp": {
       "primary": "FRED GDP（BEA 季调）",
