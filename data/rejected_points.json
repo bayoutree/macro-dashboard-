@@ -1,7 +1,7 @@
 {
   "_comment": "点位处置台账（D-052 附五）。action=drop 删点 / set 改值 / review 仅登记待裁。status=applied 已执行，pending 只 WARN（expires_at 到期转阻断），exempt 结构性合法。执行器：scripts/apply_point_ledger.py；门禁：tools/healthcheck/anchor_placeholder_gate.py。 2026-12-03 附五：按 CIO 裁决把 2s10s 5 点、30Y 2026-01-01 1 点转 applied/drop；IG 5 点标 backfill_blocked（上游 BAMLC0A0CM 起点 2023-12-04，回填物理不可行），等 CIO 二次裁决。 2026-12-04：IG 5 点按 CIO 裁决②走 A 删除（留白），台账标 applied+disposition=exempt（结构性不可得，非欠账）；新增参照序列 credit_spread_baa（BAA10Y，1986 起）不参与本台账。",
   "version": 1,
-  "updated_at": "2026-12-04",
+  "updated_at": "2027-01-02",
   "rule": "按频率判不按日期形态判：日频（邻近 ±10 日有 ≥5 个点且周末缺位）序列出现 01-01 = 不可能观测（美股休市）→ 异常；月频/年频序列日期为 X-01-01 = 正常锚点，值必须等于上游当月真值。24/7 市场（连续日无缺口）不在此列。",
   "entries": [
     {
@@ -476,6 +476,45 @@
       "source_commit": "909aa12",
       "decided_by": "CIO 2026-12-03（附五裁决③：删）",
       "expires_at": "2026-12-31"
+    },
+    {
+      "id": "fx_2027",
+      "series": "USDCNY/USDCNH 中间价",
+      "keys": [
+        "daily"
+      ],
+      "file": "data/fx_rates_sina.json",
+      "path": "daily",
+      "date": "2027-01-01",
+      "value": null,
+      "action": "drop",
+      "status": "applied",
+      "expected_targets": 1,
+      "reason": "元旦（CN 休市）不可能有外汇中间价观测。根因是采集器 scripts/collect_fx_rates_sina.py 直接采信新浪快照里的日期字段，休市日新浪把上一交易日中值标成当天 → 落了一个 2027-01-01 的点（6.6662/6.6692，与 12-31 的 6.6669/6.6681 不连续）。已给采集器加交易日历守卫（休市日只打印不落点），本点按台账删除。",
+      "evidence": "2026-12-31 CNY 6.6669 → 2027-01-01 CNY 6.6662 → 下一交易日 2027-01-04；ak.calendar_trade_date_hist_sina() 不含 2027-01-01；邻近 9 点/±10 日 → 日频口径",
+      "source_commit": "8af0546",
+      "decided_by": "松子 2027-01-02（anchor_placeholder_gate 首次抓到，规则明确：日频 01-01=不可能观测 → drop）",
+      "applied_at": "2027-01-02"
+    },
+    {
+      "id": "fomc_2026",
+      "series": "FOMC 目标区间",
+      "keys": [
+        "target_range_history"
+      ],
+      "file": "data/fomc_calendar.json",
+      "path": "target_range_history",
+      "date": "2026-01-01",
+      "value": null,
+      "action": "keep",
+      "status": "exempt",
+      "expected_targets": 0,
+      "reason": "目标区间是**阶梯序列**：美联储只在议息日改区间，其余每日按最新区间结转，元旦 3.5–3.75 与前后交易日完全同值，是口径本身而非插值伪造。与「日频观测在元旦留空」不是同一类——删掉反而会让阶梯断一天。",
+      "evidence": "2025-12-31 / 2026-01-01 / 2026-01-02 三点均为 lower=3.5 upper=3.75；2026 全年 366 点逐日结转，改区间日才跳变",
+      "source_commit": "8af0546",
+      "decided_by": "松子 2027-01-02（结构性豁免：阶梯序列逐日结转）",
+      "exempt_type": "structural_step_series",
+      "expires_at": "2027-12-31"
     }
   ]
 }

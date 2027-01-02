@@ -19,6 +19,7 @@ CI 里 `pip install akshare` 不带版本，每次跑都自动升到最新，于
   macro_china_gyzjz          -> macro_china_industrial_value_added (1.20.42)
   macro_china_shrzgm         -> macro_china_social_financing  (1.20.42)
   macro_china_shibor_all     -> interest_rate_shibor_js       (1.20.48，二次改名)
+  tool_trade_date_hist_sina  -> calendar_trade_date_hist_sina (1.20.45)
 
 已彻底移除、无替代（调用方须自行降级，本层不伪造）：
   macro_usa_ism_pmi 等 84 个金十源宏观接口（金十数据中心 2025-09 起停更）
@@ -36,6 +37,7 @@ CI 里 `pip install akshare` 不带版本，每次跑都自动升到最新，于
 import akshare as ak
 
 ALIASES = {
+    "tool_trade_date_hist_sina": "calendar_trade_date_hist_sina",
     "bond_zh_us_rate": "bond_zh_us_yield_em",
     "macro_china_fx_gold": "macro_china_fx_gold_em",
     "macro_china_money_supply": "macro_china_money_supply_em",

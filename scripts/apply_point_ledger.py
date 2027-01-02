@@ -154,6 +154,53 @@ def main():
             continue
         expect = ent.get("expected_targets")
         found = 0
+        # [2027-01-02 扩面] 显式定点条目：序列不在 FILES 里、history 也不叫 history
+        # （如 data/fx_rates_sina.json 的 daily、data/fomc_calendar.json 的 target_range_history）。
+        # 台账是本项目的唯一真值，执行器不能只认自己熟悉的那几个文件形态 ——
+        # 「登记了但执行器走不到」和「没登记」是同一类幻影。
+        if ent.get("file") and ent.get("path"):
+            _f = ent["file"]
+            _fp = ROOT / _f
+            if not _fp.exists():
+                problems.append(f"{ent.get('id')}: 声明 file={_f} 但文件不存在")
+                continue
+            if _f not in docs:
+                docs[_f] = load(_fp)
+            _doc = docs[_f]
+            _cur = _doc
+            _okp = True
+            for _seg in ent["path"].split("."):
+                if isinstance(_cur, dict) and _seg in _cur:
+                    _cur = _cur[_seg]
+                else:
+                    _okp = False
+                    break
+            if not _okp or not isinstance(_cur, list):
+                problems.append(f"{ent.get('id')}: 声明 path={ent['path']} 在 {_f} 里不可达")
+                continue
+            _pos = [i for i, q in enumerate(_cur) if str(q.get("date")) == date]
+            if not _pos:
+                report.append(f"  ALREADY {_f} {ent['path']} {date}（点已不存在，幂等）")
+                continue
+            _old = _cur[_pos[0]]
+            if action == "drop":
+                if args.apply:
+                    _cur.pop(_pos[0])
+                changed += 1
+                report.append(f"  DROP {_f} {ent['path']} {date} value={val_of(_old)}")
+            else:
+                _new = ent["new_value"]
+                if val_of(_old) == _new:
+                    report.append(f"  SAME {_f} {ent['path']} {date} = {_new}")
+                    continue
+                if args.apply:
+                    _cur[_pos[0]] = {**_old, "value": _new}
+                changed += 1
+                report.append(f"  SET  {_f} {ent['path']} {date} {val_of(_old)} -> {_new}")
+            if expect is not None and expect != 1:
+                problems.append(f"{ent.get('id')} {date}: 定点条目 expected_targets 必须为 1，"
+                                f"声明 {expect}")
+            continue
         for f, idx in index.items():
             for key in keys:
                 for path, hist, holder in idx.get(key, []):

@@ -19,6 +19,9 @@ collect_fx_rates_sina.py - 采集 USDCNY/USDCNH 实时快照，自积累日频�
 - 每次采集取 buy/sell 中值
 - spread_bp = (cnh_mid - cny_mid) * 10000
 - 同一天重复采集会更新当天数据
+- **非交易日不落点**（2027-01-02 修）：新浪快照在休市日会把上一交易日的中值
+  标成当天日期，写进去就成了「元旦有外汇中间价」的幻影观测（anchor_placeholder_gate
+  按 01-01 占位点抓到）。落盘前用交易日历核一次，休市日只打印不写。
 - 按日期升序排列
 
 判定逻辑（在 update_data.py 中实现）：
@@ -38,6 +41,22 @@ HEADERS = {
     "Referer": "https://finance.sina.com.cn",
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 }
+
+def _is_cn_trading_day(day: str):
+    """day 是否为中国大陆交易日。取不到日历 → 返回 None（由调用方降级为只告警）。"""
+    try:
+        import akshare as ak
+        try:
+            import ak_compat  # noqa: F401  旧名 tool_trade_date_hist_sina 的别名
+        except Exception:
+            pass
+        df = ak.calendar_trade_date_hist_sina()
+        col = df.columns[0]
+        return day in set(str(x)[:10] for x in df[col])
+    except Exception as exc:
+        print(f"  ⚠️  交易日历不可用（{exc}），本次跳过休市校验")
+        return None
+
 
 def fetch_sina_fx(symbol: str) -> dict:
     """
@@ -107,6 +126,13 @@ def main():
     
     print(f"  ✅ {today}: CNY={cny['mid']}, CNH={cnh['mid']}, spread={spread_bp:.2f}bp (相对口径)")
     
+    _trade = _is_cn_trading_day(today)
+    if _trade is False:
+        print(f"  ⏸️  {today} 非交易日（休市）：新浪快照把上一交易日中值标成了当天，不落点")
+        return
+    if _trade is None:
+        print(f"  ⚠️  {today} 交易日历不可用，无法确认是否为交易日，仍按原逻辑落点")
+
     # 读取现有数据
     existing_data = []
     if OUTPUT_FILE.exists():

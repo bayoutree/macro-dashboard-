@@ -101,9 +101,14 @@ def load_ledger():
     return led.get("entries", [])
 
 
-def _match(entries, key, date_str):
+def _match(entries, key, date_str, rel=None):
+    """台账匹配。条目可带 file 做**文件级限定**：不同文件的日期数组可能同名
+    （fx_rates_sina 的 daily、其它文件的 daily），只按 series_key 匹配会张冠李戴 ——
+    「台账写了、其实匹配到另一个文件」与「没登记」同样危险。"""
     for e in entries:
         if e.get("date") != date_str:
+            continue
+        if e.get("file") and rel and e["file"] != rel:
             continue
         keys = e.get("keys") or [e.get("series")]
         if key in keys:
@@ -138,7 +143,7 @@ def scan():
                     checked += 1
                     continue
                 checked += 1
-                ent = _match(entries, key, ds)
+                ent = _match(entries, key, ds, rel)
                 loc = f"{rel} :: {path} @ {ds} = {p.get('value')}"
                 if ent is None:
                     violations.append(f"未登记占位点 {loc}（邻近 {n} 点/±{WINDOW}日 → 日频口径，元旦不可能有观测）")
