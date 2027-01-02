@@ -1,8 +1,8 @@
 {
-  "execution_id": "20270102T211433-ee691856",
+  "execution_id": "20270102T213537-d0e5f21e",
   "assertion_version": "DHS-2026.12.03.1",
   "date": "2027-01-02",
-  "generated_at": "2027-01-02 21:14:33",
+  "generated_at": "2027-01-02 21:35:37",
   "verdict": "FAIL",
   "counts": {
     "PASS": 61,
@@ -14,7 +14,7 @@
     "L1": {
       "ok": true,
       "error": "",
-      "secs": 20.1
+      "secs": 21.9
     },
     "L1b": {
       "ok": true,
@@ -59,7 +59,7 @@
         "data/cycle_position_v4.json": "79c468bd99f51567994c3292eb9932fc0311758f48af736a934672ed3d2b1c0e",
         "data/dashboard_summary.json": "b5366e4ad8a2dd43622841fbcbc02fa059818b40dd598f51ff55ce86526bf563",
         "data/degrade_matrix.json": "e66278252b149f68920a186ad0edd9a83e14751c88e6dd2315a6281834d70e6b",
-        "data/derived_recompute_report.json": "ab6852d9353e2578ab9db75760f728cb703980dc4c59d2b26af6f730b6823ec0",
+        "data/derived_recompute_report.json": "303fe6167a3a017c2e2fc6c7d8493bde581ed5f92a22e7a09a0e430d2912ae91",
         "data/derived_series_registry.json": "4f5b232340bcba52478372c985e6ec3c4b29cd07d3ab20894c89ad2c88923387",
         "data/direction_signals.json": "3ed632758891b3905b47753b9968441dad8789b7c5b2c8b086ad2bc1bd4e3ab4",
         "data/fallback_probe.json": "fb69ca43a2a96759c3ab122a16f346858e96af43d318eff81a8e39767e4a6472",
@@ -111,21 +111,18 @@
         "data/writer_audit.json": "a68b88816806419eac45b4c20dff8589d42ed2e0129c9b23c1a12a22b17d4248"
       },
       "changed": [
-        "data/collector_health.json",
-        "data/derived_recompute_report.json",
-        "data/feargreed_pointer.json",
-        "index.html"
+        "data/derived_recompute_report.json"
       ],
       "new": [],
       "missing": [],
       "file_count": 74,
-      "changed_count": 4,
-      "secs": 1.8
+      "changed_count": 1,
+      "secs": 2.7
     },
     "L5": {
       "ok": true,
       "secs": 0.0,
-      "readback_execution_id": "20270102T211433-ee691856"
+      "readback_execution_id": "20270102T213537-d0e5f21e"
     }
   },
   "coverage": {
