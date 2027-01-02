@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# 推送前门禁（2027-01-02 建立）。
+# 起因：data/ 新增文件未登记已发生 3 次（file_tiers / rejected_points / qvix_rebuilt_raw）。
+# 门禁脚本早就存在，但只挂在 daily_update.yml 里 —— 那是 CI 里机器人自己 commit 的路径；
+# 我们手动 `git push` 走的是另一条路，没有任何拦截点。所以「门禁有了却没拦住」不是门禁失效，
+# 是手动路径上根本没有门禁。此 hook 把拦截点补在 push 这一刀上（本地未推送 = 不存在）。
+#
+# 启用：git config core.hooksPath .githooks
+# 绕过：不要用 `git push --no-verify`。某条门禁若因既有红而卡住，先修门禁或修数据，
+#       并把情况报到群里 —— 绕过会让这条线重新变成装饰。
+set -uo pipefail
+
+ROOT=$(git rev-parse --show-toplevel) || exit 0
+cd "$ROOT" || exit 0
+
+# 变更集：优先对比上游，没有上游则退化为最近一次提交
+if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
+  CHANGED=$(git diff --name-only '@{u}..HEAD')
+else
+  CHANGED=$(git diff --name-only HEAD~1..HEAD 2>/dev/null || echo "")
+fi
+DATA_CHANGED=$(printf '%s\n' "$CHANGED" | grep -E '(^|/)data/.*\.json$' || true)
+
+fail=0
+run_gate() {  # $1=标题  $2..=命令
+  local title="$1"; shift
+  echo "[pre-push] ▶ $title"
+  if "$@"; then
+    echo "[pre-push] ✓ $title"
+  else
+    echo "[pre-push] ✗ $title 未通过 —— 拒绝推送"
+    fail=1
+  fi
+}
+
+run_gate "数据文件登记对账（file_registry_gate）" python3 tools/healthcheck/file_registry_gate.py
+run_gate "锚点/占位符（anchor_placeholder_gate）" python3 tools/healthcheck/anchor_placeholder_gate.py
+run_gate "未定义名（undefined_name_gate）" python3 tools/healthcheck/undefined_name_gate.py
+
+if [ -n "$DATA_CHANGED" ]; then
+  echo "[pre-push] 检测到 data/*.json 变更，跑历史序列守卫（约 6-9 分钟）"
+  run_gate "历史序列守卫（history_guard --baseline-ref HEAD）" \
+    python3 scripts/history_guard.py --baseline-ref HEAD
+else
+  echo "[pre-push] 无 data/*.json 变更，跳过 history_guard"
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo "[pre-push] 有门禁未通过，推送已中止。修完再推，不要用 --no-verify。"
+  exit 1
+fi
+echo "[pre-push] 全部门禁通过，放行"
+exit 0
